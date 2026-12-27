@@ -46,7 +46,7 @@ Updated **23 November 2026**. The separate CCTV-trained candidate detected 1/4 t
 
 Full requirements, file catalog, assets and continuation instructions: [project handover](<project info documentation.md>).
 
-The latest ten-minute desktop stream played 600.113 seconds and produced complete exchange scores for 412.373 distinct source seconds. Keyboard inspection of coverage, replay and evidence preservation passed. The case, alerts and live screens now display the origin of each exchange score when known. The [editable HCI assignment](<docs/SentinelAI HCI Assignment.docx>) discusses these results and the remaining usability work. [Live verification](docs/LIVE_VERIFICATION.md#23-november-2026)
+The latest ten-minute desktop stream played 600.113 seconds and produced complete exchange scores for 412.373 distinct source seconds. Keyboard inspection of coverage, replay and evidence preservation passed. The case, alerts and live screens now display the origin of each exchange score when known. [Live verification](docs/LIVE_VERIFICATION.md#23-november-2026)
 
 ## 19 November reliability and coverage
 

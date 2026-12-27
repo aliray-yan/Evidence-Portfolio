@@ -6,7 +6,7 @@ An evidence-centered, locally runnable FYP application for police-interaction re
 
 Start with [the complete project and AI-agent handover](<project info documentation.md>) for the requirements, file catalog, downloaded assets, experiments, current training, verified results and remaining work.
 
-The [two-page HCI assignment](<docs/SentinelAI HCI Assignment.docx>) describes the experience of submitting and reviewing a case, the drawbacks found during testing and the remaining work. The [HCI progress report](docs/HCI_PROGRESS.md) links the supporting checks.
+The [HCI progress report](docs/HCI_PROGRESS.md) covers the interaction design, the drawbacks found during testing, the remaining work and the supporting checks.
 
 **23 November 2026.** Reviewers can inspect which moments in the most recent minute of live footage received a complete exchange score. On eight reserved CCTV examples, a new research model detected one of four transfers and flagged two of four ordinary hand interactions. The application continues using the previously selected model. [Model comparison and live coverage](docs/EXCHANGE_COVERAGE_PILOT.md)
 
