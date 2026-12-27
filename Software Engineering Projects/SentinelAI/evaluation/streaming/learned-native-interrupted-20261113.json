@@ -1,0 +1,135 @@
+{
+  "scope": "Local browser stream using a repeated attributed stock control; actual installed violence model and learned exchange model. Not Android/Wi-Fi or independent accuracy validation.",
+  "started_at": "2026-11-13T14:17:27.102Z",
+  "completed": false,
+  "verification": {
+    "measurement": false,
+    "continuity": false,
+    "replay": false,
+    "preservation": false
+  },
+  "failure": null,
+  "requested_duration": 600,
+  "elapsed": 554.207,
+  "playback": 553.282,
+  "playback_ratio": 0.998330948544497,
+  "source_rtp_samples": 1760,
+  "source_rtp_matches": 1739,
+  "exchange_rtp_samples": 536,
+  "exchange_rtp_matches": 528,
+  "schema": 1,
+  "raw_report": ".local/live-benchmark/native-learned-20261113/report.json",
+  "note": "Stopped at 554.207 seconds; no benchmark process remained on 14 November. Cause unestablished. No completion, replay or preservation pass is claimed. Original queue capacity was one.",
+  "quantiles": "Nearest-rank p95; resource/status values are sampled, not every call",
+  "final_counters": {
+    "decoded_frames": 8350,
+    "decode_errors": 0,
+    "bridge_dropped": 0,
+    "skipped_video_windows": 1,
+    "skipped_exchange_frames": 187,
+    "video_windows": 110,
+    "exchange_frames": 2041,
+    "exchange_coverage": {
+      "sample_hz": 4,
+      "buffered_frames": 8,
+      "completed_windows": 1427,
+      "gap_resets": 132,
+      "status": "scored",
+      "currency_identified": false
+    },
+    "exchange_queue_capacity": null,
+    "video_pending": 0,
+    "exchange_pending": 0,
+    "ring_bytes": 7790835,
+    "recommended_buffer_ms": 2525,
+    "exchange_latency_p95_seconds": 0.438,
+    "exchange_inference_p95_seconds": 0.312
+  },
+  "final_view": {
+    "time": 554.518,
+    "rate": 1,
+    "totalVideoFrames": 8314,
+    "droppedVideoFrames": 0
+  },
+  "all_sampled_playback_rates_one": true,
+  "violence": {
+    "results": 110,
+    "flagged": 0,
+    "inference_seconds": {
+      "count": 110,
+      "median": 1.5,
+      "p95": 2,
+      "maximum": 2.156
+    },
+    "result_latency_seconds": {
+      "count": 110,
+      "median": 1.516,
+      "p95": 2.032,
+      "maximum": 3.094
+    },
+    "sampling_error_seconds": {
+      "count": 110,
+      "median": 0.0342,
+      "p95": 0.0389,
+      "maximum": 0.0551
+    }
+  },
+  "visual_exchange": {
+    "results": 67,
+    "flagged": 67,
+    "inference_seconds": {
+      "count": 67,
+      "median": 0.203,
+      "p95": 0.344,
+      "maximum": 0.485
+    },
+    "result_latency_seconds": {
+      "count": 67,
+      "median": 0.25,
+      "p95": 0.437,
+      "maximum": 0.641
+    },
+    "sampling_error_seconds": null
+  },
+  "receiver_receive_to_callback_seconds": {
+    "count": 8192,
+    "median": 2.478,
+    "p95": 2.4925,
+    "maximum": 2.5482
+  },
+  "camera_capture_time_available": false,
+  "camera_capture_to_callback_seconds": null,
+  "resources": {
+    "backend_rss_mb": {
+      "count": 52,
+      "median": 766.0,
+      "p95": 804.9,
+      "maximum": 840.5
+    },
+    "backend_cpu_percent": {
+      "count": 52,
+      "median": 31.65,
+      "p95": 48.6,
+      "maximum": 54.4
+    },
+    "system_ram_percent": {
+      "count": 52,
+      "median": 88.8,
+      "p95": 91,
+      "maximum": 91.9
+    },
+    "system_available_mb": {
+      "count": 52,
+      "median": 902.45,
+      "p95": 1007,
+      "maximum": 1075.2
+    }
+  },
+  "limits": [
+    "One local looped stock camera, not physical Android or field accuracy.",
+    "Exchange result latencies describe emitted positives only; status p95 includes recent samples.",
+    "Backend RSS excludes browser/MediaMTX; system RAM includes unrelated applications.",
+    "Missing samples/temporal resets reduce coverage; absence of a finding does not prove safety.",
+    "Source RTP matches do not measure spatial localization; active classifiers supply no boxes."
+  ]
+}

@@ -10,8 +10,9 @@ CURRENT STATUS (see docs/model_card.md for the full writeup)
 =====================================================================
 A real EfficientNet-B0 checkpoint is wired in as of this build,
 trained on Kaggle (Tesla T4) using ml/train_classifier.py against all
-9 canonical labels in labels.py, including acne_scars. Its
-`labels.json` matches DISPLAY_NAMES/EXPLANATIONS below exactly, so —
+9 canonical labels in labels.py. It never learned acne_scars, which is
+left out of results (see classifier_unsupported_labels in config.py). Its
+`labels.json` matches DISPLAY_NAMES/FEATURES below exactly, so —
 unlike the detector (see detector.py's docstring for that story) —
 this one needed no code changes to wire in correctly, just the
 checkpoint files and the config flag.
@@ -44,10 +45,11 @@ numbers that a heuristic actually produced. See docs/model_card.md.
 from __future__ import annotations
 
 import logging
+import threading
 
 import cv2
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageOps
 
 from app.config import settings
 from app.schemas import Concern, ConcernLabel
@@ -55,30 +57,42 @@ from app.services.model_loader import get_classifier
 
 logger = logging.getLogger("skinvision.classifier")
 
+_load_lock = threading.Lock()
+
 DISPLAY_NAMES: dict[ConcernLabel, str] = {
-    "acne": "Possible acne",
-    "blackheads": "Possible blackheads",
-    "whiteheads": "Possible whiteheads",
+    "acne": "Acne",
+    "blackheads": "Blackheads",
+    "whiteheads": "Whiteheads",
     "visible_pores": "Visible pores",
-    "redness": "Visible redness",
+    "redness": "Redness",
     "dark_spots": "Dark spots",
     "pigmentation": "Pigmentation",
-    "wrinkles": "Fine lines / wrinkles",
-    "acne_scars": "Possible acne scarring",
+    "wrinkles": "Fine lines and wrinkles",
+    "acne_scars": "Acne scarring",
 }
 
-# Approved-wording explanations (PRD section 3 "Approved wording").
-EXPLANATIONS: dict[ConcernLabel, str] = {
-    "acne": "The model detected visible features associated with acne.",
-    "blackheads": "The image contains small dark features consistent with blackheads.",
-    "whiteheads": "The image contains small light, raised features consistent with whiteheads.",
-    "visible_pores": "Possible visible or enlarged pores.",
-    "redness": "The image contains features consistent with redness.",
-    "dark_spots": "The image contains darker patches consistent with dark spots.",
-    "pigmentation": "The image contains features consistent with uneven pigmentation.",
-    "wrinkles": "The image contains texture consistent with fine lines or wrinkles.",
-    "acne_scars": "The image contains features that may be consistent with acne scarring.",
+# What each label looks like, in approved wording (PRD section 3). Used to
+# build the per-status explanation below.
+FEATURES: dict[ConcernLabel, str] = {
+    "acne": "inflamed spots of the kind associated with acne",
+    "blackheads": "small dark dots consistent with blackheads",
+    "whiteheads": "small light, raised bumps consistent with whiteheads",
+    "visible_pores": "visible or enlarged pores",
+    "redness": "areas of redness",
+    "dark_spots": "darker patches consistent with dark spots",
+    "pigmentation": "uneven pigmentation",
+    "wrinkles": "texture consistent with fine lines or wrinkles",
+    "acne_scars": "marks that may be consistent with acne scarring",
 }
+
+
+def _explain(label: ConcernLabel, status: str) -> str:
+    feature = FEATURES[label]
+    if status == "detected":
+        return f"The photo shows {feature}."
+    if status == "possible":
+        return f"The photo may show {feature}, but the signal is weak."
+    return f"The model did not pick out {feature}."
 
 
 def _to_gray(face_rgb: np.ndarray) -> np.ndarray:
@@ -187,7 +201,8 @@ def _classify_trained(face_rgb: np.ndarray) -> list[Concern] | None:
     loadable. Returns None (never raises) if it isn't available, so
     the caller can fall back to the heuristic — see model_loader.py
     for exactly what "available" checks."""
-    loaded = get_classifier()
+    with _load_lock:
+        loaded = get_classifier()
     if loaded is None:
         return None
     model, label_order, transform = loaded
@@ -195,20 +210,42 @@ def _classify_trained(face_rgb: np.ndarray) -> list[Concern] | None:
     try:
         import torch
 
-        pil_image = Image.fromarray(face_rgb)
-        tensor = transform(pil_image).unsqueeze(0)
-        with torch.no_grad():
-            probabilities = torch.sigmoid(model(tensor))[0].tolist()
+        face = Image.fromarray(face_rgb)
+        dx, dy = int(face.width * 0.11), int(face.height * 0.11)
+        closer = face.crop((dx, dy, face.width - dx, face.height - dy))
+        views = [face, ImageOps.mirror(face), closer]
+        batch = torch.stack([transform(view) for view in views])
+        with torch.inference_mode():
+            # Same steps as model.forward(), keeping the feature maps.
+            features = model.features(batch)
+            scores = torch.sigmoid(model.classifier(model.avgpool(features).flatten(1)))
+            probabilities = scores.mean(dim=0).tolist()
+            spreads = (scores.max(dim=0).values - scores.min(dim=0).values).tolist()
+            # Class activation maps: with global average pooling followed
+            # by one linear layer, weighting the feature maps by a label's
+            # weights gives that label's evidence per grid cell exactly.
+            # Mirrored view is flipped back and averaged in.
+            maps = torch.einsum("lc,vchw->vlhw", model.classifier[1].weight, features[:2])
+            maps = ((maps[0] + maps[1].flip(-1)) / 2).clamp(min=0)
     except Exception:  # noqa: BLE001 - inference failure should degrade, not 500
         logger.exception("Trained classifier inference failed — falling back to heuristic.")
         return None
 
     concerns: list[Concern] = []
-    for label, probability in zip(label_order, probabilities):
+    for index, (label, probability) in enumerate(zip(label_order, probabilities)):
+        if label in settings.classifier_unsupported_labels:
+            continue
         if label not in DISPLAY_NAMES:
             logger.warning("Trained classifier produced unknown label %r — skipping it.", label)
             continue
         confidence, status = _confidence_and_status_trained(probability)
+        steady = spreads[index] <= settings.classifier_max_steady_spread
+        if confidence == "high" and not steady:
+            confidence = "medium"
+        attention = None
+        if status != "not_detected" and float(maps[index].max()) > 0:
+            grid = maps[index] / maps[index].max()
+            attention = [[round(v, 2) for v in row] for row in grid.tolist()]
         concerns.append(
             Concern(
                 label=label,  # type: ignore[arg-type]
@@ -216,7 +253,9 @@ def _classify_trained(face_rgb: np.ndarray) -> list[Concern] | None:
                 probability=round(probability, 2),
                 confidence_level=confidence,
                 status=status,
-                explanation=EXPLANATIONS[label],  # type: ignore[index]
+                explanation=_explain(label, status),  # type: ignore[arg-type]
+                steady=steady,
+                attention=attention,
             )
         )
     return concerns
@@ -274,7 +313,7 @@ def _classify_heuristic(face_rgb: np.ndarray) -> list[Concern]:
                 probability=round(probability, 2),
                 confidence_level=confidence,
                 status=status,
-                explanation=EXPLANATIONS[label],
+                explanation=_explain(label, status),
             )
         )
     return concerns

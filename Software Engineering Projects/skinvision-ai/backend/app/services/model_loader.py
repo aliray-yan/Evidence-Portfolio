@@ -13,7 +13,9 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import sys
+import threading
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -77,6 +79,12 @@ def get_detector() -> Any | None:
         )
         return None
 
+    # ultralytics posts usage events to Google Analytics by default, and
+    # pip-installs missing extras at runtime (a corrupt upload is enough to
+    # trigger it). This app promises no third-party calls while handling a
+    # photo, so turn both off before the import reads these.
+    os.environ["YOLO_OFFLINE"] = "true"
+    os.environ["YOLO_AUTOINSTALL"] = "false"
     try:
         from ultralytics import YOLO
     except ImportError:
@@ -93,3 +101,28 @@ def get_detector() -> Any | None:
     except Exception:  # noqa: BLE001
         logger.exception("Failed to load trained detector checkpoint — using heuristic detector.")
         return None
+
+
+_ready = threading.Event()
+
+
+def warm_up() -> None:
+    """Loads both models and runs each once, so the first visitor doesn't
+    wait several seconds for it. Called in the background at startup."""
+    try:
+        if settings.models_are_trained:
+            import numpy as np
+
+            from app.services import classifier, detector
+
+            blank = np.zeros((224, 224, 3), dtype=np.uint8)
+            classifier.classify(blank)
+            detector.detect_lesions(blank, crop_offset=(0, 0), original_size=(224, 224))
+    except Exception:  # noqa: BLE001 - requests still work without a warm-up
+        logger.exception("Model warm-up failed.")
+    finally:
+        _ready.set()
+
+
+def is_ready() -> bool:
+    return _ready.is_set()

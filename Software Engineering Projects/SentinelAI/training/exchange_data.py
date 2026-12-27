@@ -175,11 +175,38 @@ def verify_inventory(root, data):
     """A resumed inventory never excuses changed bytes or split leakage."""
     base = Path(root).resolve()
     verified = {}
+    emaro = {}
+    meva = {}
+    if any(row['dataset'] == 'meva' for row in data['rows']):
+        from .meva_cohort import inventory as camera_inventory
+        meva = {r['id']: r for r in camera_inventory(base)}
+        if 'meva_extension_sha256' in data:
+            from .extend_camera_cohort import MANIFEST as extension_manifest, inventory as extension_inventory
+            if data['meva_extension_sha256'] != digest(extension_manifest):
+                raise ValueError('Changed camera extension manifest')
+            meva.update({r['id']:r for r in extension_inventory(base)})
+        supplied = [r for r in data['rows'] if r['dataset'] == 'meva']
+        if len(supplied) != len(meva) or {r['id'] for r in supplied} != set(meva):
+            raise ValueError('Incomplete or duplicated CCTV inventory')
+    if any(row['dataset'] == 'emaro' for row in data['rows']):
+        from .emaro_data import inventory as emaro_inventory
+        emaro = {r['id']: r for r in emaro_inventory(base)}
+        supplied = [r for r in data['rows'] if r['dataset'] == 'emaro']
+        if len(supplied) != len(emaro) or {r['id'] for r in supplied} != set(emaro):
+            raise ValueError('Incomplete or duplicated EmaroLab inventory')
     for row in data['rows']:
         path = (base / row['path']).resolve()
         if not path.is_relative_to(base):
             raise ValueError('Dataset path escapes its root')
-        if row['dataset'] == 'ut':
+        if row['dataset'] == 'meva':
+            if meva[row['id']] != row:
+                raise ValueError('CCTV partition or annotation changed')
+            expected_split = meva[row['id']]['split']
+        elif row['dataset'] == 'emaro':
+            if emaro[row['id']] != row:
+                raise ValueError('Reviewed EmaroLab annotation changed')
+            expected_split = emaro[row['id']]['split']
+        elif row['dataset'] == 'ut':
             if row['group'] != 'ut-all-training' or row['label'] != 0:
                 raise ValueError('UT records must remain non-transfer training examples')
             expected_split = 'train'

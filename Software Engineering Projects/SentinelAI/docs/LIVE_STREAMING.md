@@ -1,6 +1,6 @@
 # Continuous camera streaming
 
-Updated 6 November 2026. This extends the existing application; Capture & upload still supports finished videos. Live cameras publishes one continuous camera-only video stream, with independent playback and analysis. This is a browser application, not a native Android background service.
+Updated 14 November 2026. This extends the existing application; Capture & upload still supports finished videos. Live cameras publishes one continuous camera-only video stream, with independent playback and analysis. This is a browser application, not a native Android background service.
 
 ## Start and test
 
@@ -29,18 +29,22 @@ Phone H.264 video → WebRTC/WHIP → private MediaMTX → WebRTC/WHEP viewer. A
 
 The source video clock is 90 kHz, with explicit 32-bit wraparound handling. MediaMTX preserves the source H.264 RTP timestamp when forwarding WebRTC. The viewer obtains the displayed frame's RTP timestamp through `requestVideoFrameCallback`. Clock epochs isolate reconnects. If frame timestamp metadata is unavailable, frame overlays are disabled instead of guessed. Arrival time is retained separately from source time, so an on-time result does not become mislabeled as late simply because the viewer advances.
 
-Audio packets from legacy clients are ignored; no ASR, speaker/sound analysis, phrase matching or audiovisual classification runs. Person/hand/object candidates retain the source video frame timestamp. The [vision-only baseline](VISION_ONLY.md) compares consecutive frames and abstains on missing/ambiguous ownership. Its first real cash control was missed; integration does not imply reliable exchange detection.
+Audio packets from legacy clients are ignored; no ASR, speaker/sound analysis, phrase matching or audiovisual classification runs. Samples retain source video frame timestamps. The selected [learned exchange model](LEARNED_EXCHANGE_INTEGRATION.md) compares eight consecutive samples at 4 Hz and supplies window scores without action boxes. The earlier [geometric baseline](VISION_ONLY.md) remains a fallback only when no learned model is explicitly configured. An invalid learned selection fails visibly. The learned model detected new handovers but also falsely flagged a chess-handshake clip; see [fresh validation](FRESH_EXCHANGE_VALIDATION.md).
 
 ## Model contract and overload policy
 
 - R3D-18 consumes 16 uniform RGB samples spanning five seconds, with the Kaggle resize/crop/normalization contract. Incomplete boundaries, large timing gaps or insufficient frames yield no score. The model's threshold and checksum travel with each result.
-- R3D-18 produces a **clip score**, not spatial boxes or an exact action frame. No bounding boxes are fabricated. The frontend's box interface accepts only genuine normalized coordinates tied to an exact source frame; no spatial violence detector is active.
+- R3D-18 produces a **clip score**, not spatial boxes or an exact action frame. No bounding boxes are fabricated. The frontend's box interface accepts only genuine normalized coordinates tied to an exact source frame; no spatial violence detector is active. Since 23 December 2026 a fight alert also carries a still from the middle of its window with YOLO26n person boxes. They show where people were, not who fought.
 - Experimental person/hand/rectangular-patch analysis samples 2 fps. Before/contact/after observations are required. Gaps over 0.8 seconds reset an incomplete transfer hypothesis. Returned boxes are actual proposals tied to sampled frames, not currency or violence localization. Ordinary document transfers can satisfy the same geometry. Confidence is labeled heuristic support.
-- Each analysis lane has one pending window plus the in-flight window. Overload replaces the oldest pending whole window and increments the skipped counter. It never shortens the violence model's temporal input or presents skipped content as safe.
+- The selected native DINOv2/GRU model instead samples 4 Hz, retains eight consecutive frames, and resets incomplete history on a source-time gap over 0.4 seconds. It reports uncalibrated model scores and actual sampled timestamps, with no spatial/currency/intent claim. The rail shows completed temporal windows, history resets and recent exchange result delay. A reset reduces coverage; it is not a negative prediction.
+- Violence and the geometric baseline each retain one pending item. The learned exchange queue holds eight samples. When it fills, new arrivals count as skipped until the worker drains the existing burst. Before scoring an exchange sample, the worker checks its age after loading the model and acquiring the inference lock. Samples waiting longer than six seconds expire. The dashboard shows these expirations, skipped samples, and unique seconds covered by scored windows. Late results retain their original source timestamps.
+- Creating a live session loads the exchange and fight models in the background, one after the other. Loading took about 18 seconds in total on the development laptop, so a camera started immediately after the first session of a server run still loses its first seconds. Later sessions reuse the loaded models. A failed early load is retried and reported by the analysis worker.
+- The fight model runs on the CPU by default. `SENTINEL_FIGHT_GPU=1` uses a verified full-precision OpenVINO conversion on an Intel integrated GPU, prepared with `python -m sentinel_ml.fight_gpu <bundle> <videos...>`. Loading checks the source weights, artifact hashes, library version, device and a stored CPU reference. A failed check or a failed inference returns to the CPU model with the same weights. Results record the runtime that was used.
+- Low free memory reduces coverage. Close development tools and other large programs before a demonstration, and keep at least 1.5 GB free.
 - The adapter caps its queue at 256 encoded units and 8 MiB. The replay ring caps both age (60 seconds) and compressed size (24 MiB). Decode windows and frontend result history are bounded. Replay may expire sooner due to byte limits; no hidden infinite recording is kept.
 - One publisher and three reviewer connections are supported per process. The default camera target is 640 × 360 at 15 fps, with a 1280 × 720 limit. This is not a validated multi-camera profile. New ordinary processing jobs wait while live analysis is active; already-running jobs can finish.
 
-Five seconds of temporal context already exceeds a 2.5-second viewing buffer for the first frame in a violence window. A two-second inference does **not** mean a two-second event-to-result delay. Temporal exchange rules also require a before/contact/after sequence. A maximum four-second buffer keeps viewing live; late alerts and replay are necessary, even when the model keeps up on average.
+Five seconds of temporal context already exceeds a 2.5-second viewing buffer for the first frame in a violence window. A two-second inference does **not** mean a two-second event-to-result delay. Learned exchange windows need approximately 1.75 seconds between their first and last samples, plus computation; temporal rules also require before/contact/after observations. Buffer recommendations consider both measured analysis lanes and remain capped at four seconds. Late alerts and replay are necessary, even when the models keep up on average.
 
 ## Replay, privacy and persistence
 
@@ -52,15 +56,20 @@ Browser session, role and connection leases are rechecked. Missing heartbeats ex
 
 ## Measurements and reproducible tests
 
-The actual-model sustained test is opt-in, uses an isolated database, synthetic video with no microphone, and never inherits a cloud key:
+The actual-model sustained test is opt-in, uses an isolated database, a generated pattern or an explicitly selected attributed stock clip with no microphone, and never inherits a cloud key:
 
 ```powershell
 $env:SENTINEL_STREAM_BENCH='1'
+$env:SENTINEL_BENCH_OUTPUT='.local/live-benchmark/new-measurement'
+# Optional: exercise positive transfers with the existing licensed stock control.
+$env:SENTINEL_BENCH_VIDEO='.local/visual-exchange-evaluation/cash.mp4'
+$env:SENTINEL_BENCH_EXPECT_TRANSFER='1'
 npx.cmd playwright test e2e/live-benchmark.spec.ts
 Remove-Item Env:SENTINEL_STREAM_BENCH
+Remove-Item Env:SENTINEL_BENCH_OUTPUT,Env:SENTINEL_BENCH_VIDEO,Env:SENTINEL_BENCH_EXPECT_TRANSFER
 ```
 
-Use the project Python environment on PATH and the installed Playwright Chromium path if needed, as in VERIFICATION.md. Artifacts are `.local/live-benchmark/report.json` and `progress.json`. The report records wall-clock and playback duration, source-RTP sample matches, frame drops, estimated browser capture-to-display timing, inference/result latency, queue gaps, backend RSS/CPU and system RAM. Browser capture time is an RTCP estimate, not hardware-measured camera latency. Backend CPU is normalized by logical CPU count; RSS excludes browser and MediaMTX, while system RAM includes everything running.
+Use the project Python environment on PATH and the installed Playwright Chromium path if needed, as in VERIFICATION.md. Artifacts are `report.json` and `progress.json` in the selected output directory. Existing reports cannot be overwritten. The optional authorized research source is converted to bounded 640 × 360 / 15 fps fake-camera input; this does not simulate a real phone. The report records wall-clock and playback duration, source-RTP sample matches, frame drops, browser capture timestamps when available, inference/result latency, queue gaps, backend RSS/CPU and system RAM. Completion requires measurement, continuity, replay playback and explicit preservation checks. Browser capture time is an RTCP estimate, not hardware-measured camera latency. Backend CPU is normalized by logical CPU count; RSS excludes browser and MediaMTX, while system RAM includes everything running.
 
 Earlier audio-enabled profiles are historical. Current vision-only measurements are separated in [LIVE_VERIFICATION.md](LIVE_VERIFICATION.md). A generated test pattern proves streaming/inference plumbing, not accuracy on people or the worst-case cost of four visible hands. No unexecuted performance claim is implied.
 
@@ -70,7 +79,7 @@ Earlier audio-enabled profiles are historical. Current vision-only measurements 
 - **Unavailable service:** install/build the verified streaming runtime, restart the application and inspect the visible service error. `SENTINEL_STREAMING=0` explicitly disables it.
 - **Replay expired:** the rolling interval was not preserved before expiry or belongs to an earlier connection. Do not treat an absent replay as stored evidence.
 - **Skipped analysis:** close competing heavy workloads, retain the single-camera/low-resolution profile, and inspect coverage counters. The live picture can continue while analysis is incomplete.
-- **Model score without a box:** expected for R3D-18. A trained spatial detector and separate evaluation are needed for real action localization.
+- **Model score without a box:** expected for R3D-18 and the selected DINOv2/GRU exchange classifier. A trained spatial detector and separate evaluation are needed for real action localization.
 
 Physical Android Wi-Fi, browser compatibility, overnight reliability, multi-camera operation and independent policing-domain model quality remain separate acceptance work. Software timing tests are not accuracy validation or a basis for declaring misconduct.
 

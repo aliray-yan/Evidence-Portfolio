@@ -1,0 +1,148 @@
+{
+  "source": "https://limu.ait.kyushu-u.ac.jp/~resource/dataset/en/interaction_dataset.html",
+  "archive": "https://limu.ait.kyushu-u.ac.jp/~resource/dataset/interaction_dataset/video.zip",
+  "archive_bytes": 1765174327,
+  "files": [
+    {
+      "file": "handover_1.avi",
+      "category": "handover",
+      "bytes": 22353408,
+      "crc32": "71b8c851",
+      "sha256": "73e4ae18cc3abb85e9a570f95e228552a4c5650c629a2f60c09811303ab28f3d"
+    },
+    {
+      "file": "handover_2.avi",
+      "category": "handover",
+      "bytes": 23275008,
+      "crc32": "deeb5d86",
+      "sha256": "17da1efb80742e4bc9c7f27714cb36637e97724b259b1da804d5d05545ac761f"
+    },
+    {
+      "file": "handover_3.avi",
+      "category": "handover",
+      "bytes": 39635456,
+      "crc32": "946e9f3c",
+      "sha256": "1d5a64923235b7b5eaf7f56b4c6f9502092724954befed4d9496a7b2baba5c0c"
+    },
+    {
+      "file": "handover_4.avi",
+      "category": "handover",
+      "bytes": 24888320,
+      "crc32": "461f2431",
+      "sha256": "227595cc2235649c207af06022f9ec06d831290bf42ddadc9094e4a351aed293"
+    },
+    {
+      "file": "handover_5.avi",
+      "category": "handover",
+      "bytes": 33413632,
+      "crc32": "520fda72",
+      "sha256": "b559809247fcbdc75ee2c83fc6859cfbb270ec9bc5aa3bac6cb08f156e9f2118"
+    },
+    {
+      "file": "handover_6.avi",
+      "category": "handover",
+      "bytes": 29496832,
+      "crc32": "932b60ca",
+      "sha256": "98404062c1a2f890b3a32dfb94adc209fca6e1b6c448a46b17b77fcb6533df4d"
+    },
+    {
+      "file": "handover_7.avi",
+      "category": "handover",
+      "bytes": 20971008,
+      "crc32": "1e7867ac",
+      "sha256": "7f4a5c40f70203da87f0838b76094cd22d8f540244cec2ae36cbecd45926b7ac"
+    },
+    {
+      "file": "handover_8.avi",
+      "category": "handover",
+      "bytes": 30418432,
+      "crc32": "37269fc9",
+      "sha256": "2b42119acc63a5dd5c867fe6eaf6cdfcfc1cac55c0e84895307fd98e08675c8e"
+    },
+    {
+      "file": "handover_9.avi",
+      "category": "handover",
+      "bytes": 23044608,
+      "crc32": "61258a67",
+      "sha256": "5da6783cc17a2ff2bbd24d7ce6ad75d517dd3df2caca3920b506f63b534fdd4c"
+    },
+    {
+      "file": "handover_10.avi",
+      "category": "handover",
+      "bytes": 22353408,
+      "crc32": "a4418003",
+      "sha256": "ec95a2f6b00f5af564b09b2334ab67427271369d4b3d7e8e9834f9ddb9b679fa"
+    },
+    {
+      "file": "handshake_1.avi",
+      "category": "handshake",
+      "bytes": 17514496,
+      "crc32": "909eb9e9",
+      "sha256": "426c75707e3f77757d5547d34bf235c026245ba874a47cf23813fa890d38c541"
+    },
+    {
+      "file": "handshake_2.avi",
+      "category": "handshake",
+      "bytes": 24196608,
+      "crc32": "a2e954f7",
+      "sha256": "0d0cb9d631e4e1b59f11ec724e628e9fb8cf366a43e63c3d3b2735ea78f6d943"
+    },
+    {
+      "file": "handshake_3.avi",
+      "category": "handshake",
+      "bytes": 39405056,
+      "crc32": "31dbee9b",
+      "sha256": "496983a0919bc9f7c95f8b88293d3ea1e4b0fff26136d765ab12760c78c34bea"
+    },
+    {
+      "file": "handshake_4.avi",
+      "category": "handshake",
+      "bytes": 35718144,
+      "crc32": "b9129624",
+      "sha256": "c85a6826dd13f87afbed47d3f252af4af556ccc8413acc1dad70529e9d8e5684"
+    },
+    {
+      "file": "handshake_5.avi",
+      "category": "handshake",
+      "bytes": 28574720,
+      "crc32": "9bd729c1",
+      "sha256": "9eac8d4f0e915ff621407b40418c58e8e9b9c59df88fe89b4b99319085bc1344"
+    },
+    {
+      "file": "handshake_6.avi",
+      "category": "handshake",
+      "bytes": 29496832,
+      "crc32": "3ce1c44b",
+      "sha256": "6590c90af63a39a9784df92472f7ec5c67cce576562d92e60734a8a2b58a32aa"
+    },
+    {
+      "file": "handshake_7.avi",
+      "category": "handshake",
+      "bytes": 21892608,
+      "crc32": "3f3d81d1",
+      "sha256": "1e9394a34a4d6d7836308ffd9b308e0324d1ec803287f107145da3c1dec143ff"
+    },
+    {
+      "file": "handshake_8.avi",
+      "category": "handshake",
+      "bytes": 29727232,
+      "crc32": "34311c68",
+      "sha256": "8088286fa45d5f6d8a0e0882a0fc82d1ef0de52e4fd4a9a9a959f23dc35b11b6"
+    },
+    {
+      "file": "handshake_9.avi",
+      "category": "handshake",
+      "bytes": 15440896,
+      "crc32": "0857b3ab",
+      "sha256": "b6934855e458f2ad1bd9835e24120f34fa08df6f86deb160c97af7a2d70bc027"
+    },
+    {
+      "file": "handshake_10.avi",
+      "category": "handshake",
+      "bytes": 17744896,
+      "crc32": "5684716c",
+      "sha256": "8f0d22c4eb7bbe585905a8fc9512e4fbb510be91a1de40fc9d6b3b73df13517e"
+    }
+  ],
+  "use": "External validation only. No training, development, or media redistribution."
+}

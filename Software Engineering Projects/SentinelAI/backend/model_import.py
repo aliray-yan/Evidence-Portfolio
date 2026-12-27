@@ -3,12 +3,12 @@
 Never executes the notebook. Weights load only through the fixed architecture and
 PyTorch's tensor-only loader. This checks reproducibility, not dataset authenticity.
 """
+
 import argparse
 from datetime import datetime, timezone
 import json
 import math
 from pathlib import Path
-import shutil
 import tempfile
 import zipfile
 
@@ -17,9 +17,14 @@ from sentinel_ml.bundle import load_network, manifest_at
 from sentinel_ml.video import sha256
 from training.data import metrics
 
-FILES = {"manifest.json": 65536, "weights.pt": 160 * 1024**2,
-         "split.json": 20 * 1024**2, "history.json": 1024**2,
-         "test_predictions.json": 10 * 1024**2, "curation.json": 10 * 1024**2}
+FILES = {
+    "manifest.json": 65536,
+    "weights.pt": 160 * 1024**2,
+    "split.json": 20 * 1024**2,
+    "history.json": 1024**2,
+    "test_predictions.json": 10 * 1024**2,
+    "curation.json": 10 * 1024**2,
+}
 
 
 def extract_export(archive, destination):
@@ -72,7 +77,11 @@ def verify_records(directory):
     if len(predictions) != len(heldout) or {r["relative"] for r in predictions} != set(heldout):
         raise ValueError("Test predictions are not a one-to-one match for the holdout.")
     for prediction in predictions:
-        if prediction["label"] != heldout[prediction["relative"]]["label"] or not math.isfinite(prediction["score"]) or not 0 <= prediction["score"] <= 1:
+        if (
+            prediction["label"] != heldout[prediction["relative"]]["label"]
+            or not math.isfinite(prediction["score"])
+            or not 0 <= prediction["score"] <= 1
+        ):
             raise ValueError("Invalid test prediction or label mismatch.")
     measured = metrics([p["label"] for p in predictions], [p["score"] for p in predictions], manifest["threshold"])
     for key, value in measured.items():
@@ -83,7 +92,11 @@ def verify_records(directory):
         elif value != claimed:
             raise ValueError(f"Saved predictions do not reproduce {key}.")
     excluded = curation.get("excluded", [])
-    if curation.get("kept_count") != len(rows) or curation.get("excluded_count") != len(excluded) or curation.get("source_count") != len(rows) + len(excluded):
+    if (
+        curation.get("kept_count") != len(rows)
+        or curation.get("excluded_count") != len(excluded)
+        or curation.get("source_count") != len(rows) + len(excluded)
+    ):
         raise ValueError("Curation counts disagree with the exported split.")
     by_name = {r["relative"]: r for r in rows}
     for entry in excluded:
@@ -91,10 +104,15 @@ def verify_records(directory):
             raise ValueError("Curation references do not match retained evidence.")
         if entry.get("reason") == "train_holdout_overlap" and by_name[entry["kept"]]["split"] != "test":
             raise ValueError("Overlap curation did not preserve the held-out copy.")
-    return manifest, {"verified_at": datetime.now(timezone.utc).isoformat(), "evaluation_recomputed": measured,
-                      "counts": counts, "unique_exported_hashes": len(rows),
-                      "excluded_duplicates": len(excluded), "source_grouped": training.get("grouped", False),
-                      "limitations": "Verified against exported records only; original dataset, near-duplicates and local-domain accuracy are not independently verified."}
+    return manifest, {
+        "verified_at": datetime.now(timezone.utc).isoformat(),
+        "evaluation_recomputed": measured,
+        "counts": counts,
+        "unique_exported_hashes": len(rows),
+        "excluded_duplicates": len(excluded),
+        "source_grouped": training.get("grouped", False),
+        "limitations": "Verified against exported records only; original dataset, near-duplicates and local-domain accuracy are not independently verified.",
+    }
 
 
 def install(archive, root=ROOT, activate=False):
@@ -106,6 +124,7 @@ def install(archive, root=ROOT, activate=False):
         extract_export(archive, staging)
         manifest, report = verify_records(staging)
         import torch
+
         torch.set_num_threads(2)
         network, _ = load_network(staging)
         with torch.inference_mode():
@@ -132,7 +151,11 @@ def install(archive, root=ROOT, activate=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive")
-    parser.add_argument("--activate", action="store_true", help="Select this verified bundle for subsequent server starts; explicit environment setting takes precedence")
+    parser.add_argument(
+        "--activate",
+        action="store_true",
+        help="Select this verified bundle for subsequent server starts; explicit environment setting takes precedence",
+    )
     args = parser.parse_args()
     target, report = install(args.archive, activate=args.activate)
     print(json.dumps({"installed": str(target), "selected_for_next_start": args.activate, "verification": report}, indent=2))

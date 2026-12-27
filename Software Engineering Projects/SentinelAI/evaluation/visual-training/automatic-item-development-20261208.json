@@ -1,0 +1,464 @@
+{
+  "protocol_sha256": "3de44f1dac9848f3ab6b1c4f9ab8bfd7de05db97e0fd983950edf924c1aed6df",
+  "code_sha256": "4e2428422983ef4428d0208e3534352fd2f4a52e8d9b44f8954673a261a7ad09",
+  "pose_sha256": "eb3bb8268828aeaf515cec23a4bfafd793944a86fe9af94ba7823609c14522a9",
+  "object_model_sha256": "292bdf157a9ec7315f34b567cb93467c5043cd1889a1cc18abbfdeb88d7a948d",
+  "annotations_sha256": "deb7a68f0ae1d1be418c19af565dba686d89a90fcb7f65cfd6d982ff75f0ba72",
+  "metrics": {
+    "items_localized_both_sides": 0,
+    "development_transfers": 0,
+    "development_false_alerts": 0,
+    "windows_without_two_people": 1
+  },
+  "eligible_for_fresh_test": false,
+  "windows": [
+    {
+      "recording": "2018-03-07.16-50-00.16-55-00.school.G421",
+      "split": "train",
+      "label": 1,
+      "indices": [
+        2260,
+        2268,
+        2275,
+        2282,
+        2290,
+        2298,
+        2305,
+        2312
+      ],
+      "two_people": true,
+      "events": [],
+      "annotation_matches": [
+        {
+          "index": 2268,
+          "holder": "A",
+          "best_iou": 0.0
+        },
+        {
+          "index": 2275,
+          "holder": "A",
+          "best_iou": 0.0
+        },
+        {
+          "index": 2282,
+          "holder": "uncertain",
+          "best_iou": 0.696
+        },
+        {
+          "index": 2290,
+          "holder": "B",
+          "best_iou": 0.0005
+        },
+        {
+          "index": 2298,
+          "holder": "B",
+          "best_iou": 0.0
+        },
+        {
+          "index": 2305,
+          "holder": "B",
+          "best_iou": 0.0
+        },
+        {
+          "index": 2312,
+          "holder": "B",
+          "best_iou": 0.0
+        }
+      ]
+    },
+    {
+      "recording": "2018-03-07.11-05-00.11-10-00.bus.G331",
+      "split": "train",
+      "label": 1,
+      "indices": [
+        3983,
+        3991,
+        3998,
+        4005,
+        4013,
+        4021,
+        4028,
+        4035
+      ],
+      "two_people": true,
+      "events": [],
+      "annotation_matches": [
+        {
+          "index": 3983,
+          "holder": "A",
+          "best_iou": 0.6588
+        },
+        {
+          "index": 3991,
+          "holder": "A",
+          "best_iou": 0.0
+        },
+        {
+          "index": 3998,
+          "holder": "uncertain",
+          "best_iou": 0.0
+        },
+        {
+          "index": 4005,
+          "holder": "uncertain",
+          "best_iou": 0.6846
+        },
+        {
+          "index": 4013,
+          "holder": "B",
+          "best_iou": 0.0
+        },
+        {
+          "index": 4021,
+          "holder": "B",
+          "best_iou": 0.0
+        },
+        {
+          "index": 4028,
+          "holder": "B",
+          "best_iou": 0.0
+        },
+        {
+          "index": 4035,
+          "holder": "B",
+          "best_iou": 0.0
+        }
+      ]
+    },
+    {
+      "recording": "2018-03-07.11-00-01.11-05-01.school.G421",
+      "split": "train",
+      "label": 1,
+      "indices": [
+        1201,
+        1209,
+        1216,
+        1223,
+        1231,
+        1239,
+        1246,
+        1253
+      ],
+      "two_people": true,
+      "events": [
+        [
+          {
+            "index": 1201,
+            "box": [
+              929,
+              451,
+              1056,
+              598
+            ]
+          },
+          {
+            "index": 1209,
+            "box": [
+              926,
+              455,
+              1055,
+              630
+            ]
+          },
+          {
+            "index": 1223,
+            "box": [
+              924,
+              459,
+              1031,
+              630
+            ]
+          },
+          {
+            "index": 1231,
+            "box": [
+              1088,
+              387,
+              1151,
+              522
+            ]
+          }
+        ]
+      ],
+      "annotation_matches": [
+        {
+          "index": 1201,
+          "holder": "A",
+          "best_iou": 0.0
+        },
+        {
+          "index": 1209,
+          "holder": "A",
+          "best_iou": 0.0
+        },
+        {
+          "index": 1216,
+          "holder": "A",
+          "best_iou": 0.0059
+        },
+        {
+          "index": 1246,
+          "holder": "B",
+          "best_iou": 0.7427
+        },
+        {
+          "index": 1253,
+          "holder": "B",
+          "best_iou": 0.1918
+        }
+      ]
+    },
+    {
+      "recording": "2018-03-12.10-05-00.10-10-00.school.G330",
+      "split": "dev",
+      "label": 0,
+      "indices": [
+        86,
+        94,
+        101,
+        108,
+        116,
+        124,
+        131,
+        138
+      ],
+      "two_people": true,
+      "events": [],
+      "annotation_matches": []
+    },
+    {
+      "recording": "2018-03-12.10-05-00.10-10-00.school.G299",
+      "split": "dev",
+      "label": 0,
+      "indices": [
+        1387,
+        1395,
+        1402,
+        1409,
+        1417,
+        1425,
+        1432,
+        1439
+      ],
+      "two_people": true,
+      "events": [],
+      "annotation_matches": []
+    },
+    {
+      "recording": "2018-03-12.11-00-01.11-05-01.school.G423",
+      "split": "dev",
+      "label": 1,
+      "indices": [
+        1827,
+        1835,
+        1842,
+        1849,
+        1857,
+        1865,
+        1872,
+        1879
+      ],
+      "two_people": true,
+      "events": [],
+      "annotation_matches": []
+    },
+    {
+      "recording": "2018-03-12.10-50-00.10-55-00.school.G330",
+      "split": "dev",
+      "label": 1,
+      "indices": [
+        4926,
+        4934,
+        4941,
+        4948,
+        4956,
+        4964,
+        4971,
+        4978
+      ],
+      "two_people": true,
+      "events": [],
+      "annotation_matches": []
+    },
+    {
+      "recording": "2018-03-12.10-00-00.10-05-00.school.G299",
+      "split": "dev",
+      "label": 0,
+      "indices": [
+        8510,
+        8518,
+        8525,
+        8532,
+        8540,
+        8548,
+        8555,
+        8562
+      ],
+      "two_people": true,
+      "events": [],
+      "annotation_matches": []
+    },
+    {
+      "recording": "2018-03-12.10-15-04.10-20-04.school.G424",
+      "split": "dev",
+      "label": 1,
+      "indices": [
+        3539,
+        3547,
+        3554,
+        3561,
+        3569,
+        3577,
+        3584,
+        3591
+      ],
+      "two_people": false,
+      "events": [],
+      "annotation_matches": []
+    },
+    {
+      "recording": "2018-03-12.10-25-00.10-30-00.school.G299",
+      "split": "dev",
+      "label": 0,
+      "indices": [
+        153,
+        161,
+        168,
+        175,
+        183,
+        191,
+        198,
+        205
+      ],
+      "two_people": true,
+      "events": [],
+      "annotation_matches": []
+    },
+    {
+      "recording": "2018-03-12.10-55-00.11-00-00.school.G330",
+      "split": "dev",
+      "label": 1,
+      "indices": [
+        5039,
+        5047,
+        5054,
+        5061,
+        5069,
+        5077,
+        5084,
+        5091
+      ],
+      "two_people": true,
+      "events": [],
+      "annotation_matches": []
+    },
+    {
+      "recording": "2018-03-12.11-05-00.11-10-00.school.G330",
+      "split": "dev",
+      "label": 1,
+      "indices": [
+        103,
+        111,
+        118,
+        125,
+        133,
+        141,
+        148,
+        155
+      ],
+      "two_people": true,
+      "events": [],
+      "annotation_matches": []
+    },
+    {
+      "recording": "2018-03-12.10-50-01.10-55-01.school.G423",
+      "split": "dev",
+      "label": 1,
+      "indices": [
+        1132,
+        1140,
+        1147,
+        1154,
+        1162,
+        1170,
+        1177,
+        1184
+      ],
+      "two_people": true,
+      "events": [],
+      "annotation_matches": []
+    },
+    {
+      "recording": "2018-03-12.10-45-00.10-50-00.school.G330",
+      "split": "dev",
+      "label": 0,
+      "indices": [
+        68,
+        76,
+        83,
+        90,
+        98,
+        106,
+        113,
+        120
+      ],
+      "two_people": true,
+      "events": [],
+      "annotation_matches": []
+    },
+    {
+      "recording": "2018-03-12.11-05-01.11-10-01.school.G423",
+      "split": "dev",
+      "label": 1,
+      "indices": [
+        4414,
+        4422,
+        4429,
+        4436,
+        4444,
+        4452,
+        4459,
+        4466
+      ],
+      "two_people": true,
+      "events": [],
+      "annotation_matches": []
+    },
+    {
+      "recording": "2018-03-12.10-10-01.10-15-01.school.G423",
+      "split": "dev",
+      "label": 0,
+      "indices": [
+        246,
+        254,
+        261,
+        268,
+        276,
+        284,
+        291,
+        298
+      ],
+      "two_people": true,
+      "events": [],
+      "annotation_matches": []
+    },
+    {
+      "recording": "2018-03-12.10-00-00.10-05-00.school.G330",
+      "split": "dev",
+      "label": 0,
+      "indices": [
+        8501,
+        8509,
+        8516,
+        8523,
+        8531,
+        8539,
+        8546,
+        8553
+      ],
+      "two_people": true,
+      "events": [],
+      "annotation_matches": []
+    }
+  ]
+}

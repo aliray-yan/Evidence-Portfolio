@@ -1,0 +1,51 @@
+{
+  "candidate": "4351b642b6927398bab35f46adc54b0adc22ce18a7ec111ca49f5bebf029295d",
+  "frozen_reference": "31f77f7fa1d5022a3e0e60eed52018014ad20b54a96a648eb60f527d83e4709c",
+  "threshold": 0.36,
+  "controls": [
+    {
+      "control": "cash",
+      "sha256": "6f323d5e944abe56ace1284379a8b9ffc151b5702d6b86ffc5fa4a109c948067",
+      "expected_visible_transfer": true,
+      "windows": 18,
+      "motion_positive_windows": 1,
+      "motion_detected": true,
+      "motion_maximum": 0.42368857083435535,
+      "installed_detected": true,
+      "source": "https://mixkit.co/free-stock-video/hands-of-people-during-a-money-transaction-18247/"
+    },
+    {
+      "control": "document",
+      "sha256": "459c3a7ac2bb5d12b902487988d87ed5da4b758187004f1e4b29ba385925e74b",
+      "expected_visible_transfer": true,
+      "windows": 33,
+      "motion_positive_windows": 8,
+      "motion_detected": true,
+      "motion_maximum": 0.7991818311589618,
+      "installed_detected": true,
+      "source": "https://mixkit.co/free-stock-video/postman-delivering-envelopes-to-a-person-at-home-31137/"
+    },
+    {
+      "control": "handshake",
+      "sha256": "050a323e629fcde22c3a078ff394ebb465d29b34335f4bf525e246efffab456e",
+      "expected_visible_transfer": false,
+      "windows": 30,
+      "motion_positive_windows": 0,
+      "motion_detected": false,
+      "motion_maximum": 0.3022187528475998,
+      "installed_detected": false,
+      "source": "https://mixkit.co/free-stock-video/people-hands-giving-a-handshake-on-a-white-background-30017/"
+    },
+    {
+      "control": "normal",
+      "sha256": "84d93098f5fb4540fdb69ed8a65ef6c230dd86619df0d2dd6c697558c6d8f231",
+      "expected_visible_transfer": false,
+      "windows": 57,
+      "motion_positive_windows": 22,
+      "motion_detected": true,
+      "motion_maximum": 0.6194841218780182,
+      "installed_detected": false,
+      "source": "https://mixkit.co/free-stock-video/a-young-couple-engages-in-conversation-at-a-romantic-adorned-51638/"
+    }
+  ]
+}

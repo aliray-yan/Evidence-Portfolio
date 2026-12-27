@@ -9,19 +9,18 @@ this version — real trained models, wired in and active by default.
 | Piece | Status |
 |---|---|
 | Frontend (Next.js, all 3 screens, full upload flow) | Real, working |
-| Image quality checks (face detection, blur, brightness) | Real, working (OpenCV) |
+| Photo checks (face, size, focus, lighting) | Real, working (OpenCV). Independent of camera resolution |
+| Where the model looked (per-finding attention map) | Real, computed from the classifier itself |
 | Rule-based recommendation engine | Real, working |
 | API contract, validation, error handling | Real, working |
-| Skin-concern classifier (9 labels, EfficientNet-B0) | **Real trained checkpoint, active by default** |
-| Lesion detector (bounding boxes, YOLOv8n) | **Real trained checkpoint, active by default — but experimental: validation mAP50 = 0.148** |
+| Skin-concern classifier (EfficientNet-B0) | **Trained, active by default.** Covers 8 concerns. It also has an output for acne scarring, but never learned it (F1 0.0), so the app leaves that out |
+| Spot detector (bounding boxes, YOLOv8n) | **Trained, but weak: validation mAP50 = 0.148.** Its outlines are off by default in the UI. [`ml/kaggle_detector.ipynb`](ml/kaggle_detector.ipynb) retrains it; that has not been run on real data yet |
 
 Both models were trained on Kaggle (Tesla T4). If either checkpoint is
 ever missing or fails to load, the backend automatically falls back to
 a heuristic computer-vision placeholder rather than crashing — see
-[`docs/model_card.md`](docs/model_card.md) for exactly how that works,
-what the detector's low mAP50 means in practice, and a bug this update
-fixed (the detector's real classes didn't match an earlier hardcoded
-assumption and were causing 500 errors on real detections).
+[`docs/model_card.md`](docs/model_card.md) for how that works and what
+each model can and can't do.
 
 ## Running it locally
 
@@ -49,6 +48,8 @@ npm install
 cp .env.local.example .env.local
 npm run dev
 ```
+Tests: `npm test`, `npm run lint`, `npm run build`.
+
 Open http://localhost:3000. The frontend expects the backend at
 `http://localhost:8000` (configurable via `NEXT_PUBLIC_API_URL`).
 
@@ -56,22 +57,21 @@ Open http://localhost:3000. The frontend expects the backend at
 ```
 backend/    FastAPI app — quality checks, classifier/detector, recommendations
   app/ml_models/   Trained checkpoints live here (classifier + detector)
-frontend/   Next.js 14 (App Router) + Tailwind v4 + Motion
+frontend/   Next.js 16 (App Router) + Tailwind v4
 docs/       Model card, privacy notes, dataset audit template
 ml/         Dataset audit + training scripts (for retraining/improving either model)
 QUICKSTART.md   Full step-by-step, including retraining and troubleshooting
 ```
 
 ## What's not built yet
-- **A better detector.** mAP50 0.148 is low — usable as a demo, not
-  reliable. Retraining with more epochs, more data, or a larger base
-  model (yolov8s/m instead of yolov8n) is the natural next step; see
-  `ml/README.md`.
+- **A better detector.** The retraining notebook is ready but needs a
+  GPU and the original dataset; see `ml/README.md`.
 - The fairness/bias audit from PRD section 11 — hasn't been run on
   either trained model yet.
 - Deployment/infra (PRD section 21 phases 11-13).
 
 ## Privacy
-No uploaded photo is ever written to disk or logged by the backend —
-it lives in request memory only, per the PRD's privacy requirements.
+No uploaded photo is ever written to disk, logged, or passed to a third
+party. The browser strips its metadata before uploading, and the backend
+keeps it in request memory only.
 See [`docs/privacy.md`](docs/privacy.md).

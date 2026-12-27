@@ -5,7 +5,7 @@ import uuid
 from fastapi import APIRouter, File, HTTPException, UploadFile
 
 from app.config import settings
-from app.schemas import AnalyzeResponse, ModelStatus
+from app.schemas import AnalyzeResponse, BoundingBox, ModelStatus
 from app.services import classifier, detector, quality, recommendations
 
 router = APIRouter()
@@ -36,7 +36,9 @@ def _build_model_status(classifier_source: str, detector_source: str) -> ModelSt
 
 
 @router.post("/analyze", response_model=AnalyzeResponse)
-async def analyze(image: UploadFile = File(...)) -> AnalyzeResponse:
+def analyze(image: UploadFile = File(...)) -> AnalyzeResponse:
+    # A plain `def` on purpose: FastAPI runs it in a worker thread, so
+    # inference doesn't freeze every other request (including /health).
     # --- FR-02 validation ------------------------------------------------
     if image.content_type not in settings.allowed_content_types:
         raise HTTPException(
@@ -44,7 +46,7 @@ async def analyze(image: UploadFile = File(...)) -> AnalyzeResponse:
             detail=f"Unsupported file type '{image.content_type}'. Use JPG, PNG, or WebP.",
         )
 
-    raw_bytes = await image.read()
+    raw_bytes = image.file.read(settings.max_upload_size_bytes + 1)
     if len(raw_bytes) > settings.max_upload_size_bytes:
         raise HTTPException(
             status_code=413,
@@ -61,7 +63,8 @@ async def analyze(image: UploadFile = File(...)) -> AnalyzeResponse:
     # Uploaded bytes are never persisted to disk or logged — PRD rules
     # 12/13 ("Do not store uploaded facial images", "Do not log raw
     # images"). `raw_bytes` and `decoded` live only in this request's
-    # memory and are discarded once this function returns.
+    # memory and are discarded once this function returns. main.py
+    # configures the multipart parser so it doesn't spool to disk either.
 
     quality_result, faces = quality.assess_quality(decoded)
     request_id = str(uuid.uuid4())
@@ -85,15 +88,13 @@ async def analyze(image: UploadFile = File(...)) -> AnalyzeResponse:
         )
 
     largest_face = max(faces, key=lambda f: f.w * f.h)
-    face_crop = quality.crop_face_region(decoded, largest_face)
+    region = quality.face_region(decoded, largest_face)
+    face_crop = quality.crop(decoded, region)
 
     concerns, classifier_source = classifier.classify(face_crop)
-    margin_x = int(largest_face.w * 0.35)
-    margin_y = int(largest_face.h * 0.35)
-    crop_offset = (max(largest_face.x - margin_x, 0), max(largest_face.y - margin_y, 0))
     detections, detector_source = detector.detect_lesions(
         face_crop,
-        crop_offset=crop_offset,
+        crop_offset=(region.x, region.y),
         original_size=(decoded.width, decoded.height),
     )
     recs, professional_eval = recommendations.generate_recommendations(concerns)
@@ -101,6 +102,12 @@ async def analyze(image: UploadFile = File(...)) -> AnalyzeResponse:
     return AnalyzeResponse(
         request_id=request_id,
         quality=quality_result,
+        analyzed_region=BoundingBox(
+            x=region.x / decoded.width,
+            y=region.y / decoded.height,
+            width=region.w / decoded.width,
+            height=region.h / decoded.height,
+        ),
         concerns=concerns,
         detections=detections,
         recommendations=recs,

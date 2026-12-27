@@ -1,0 +1,542 @@
+{
+  "split_manifest_sha256": "b324a8336e0e577647a71ba31c4e4b122214a470f3fb70d89e38d681403955b7",
+  "scope": "Day- and camera-separated windows from one facility.",
+  "camera_training": {
+    "seed": 42,
+    "epochs_run": 13,
+    "selected_epoch": 1,
+    "seconds": 157.729,
+    "device": "cpu",
+    "encoder": "Official Meta DINOv2 Small, frozen; CLS plus mean patch features",
+    "head": "Learned GRU over eight ordered RGB embeddings",
+    "static_negative_fraction": 0.25,
+    "emaro_windows": 24,
+    "meva_windows": 70,
+    "within_class_handshake_weight": 4,
+    "cap_hard_negatives": true,
+    "ut_hard_negatives": true,
+    "selection": "Mean development dataset F1 (negative-only sources use specificity); threshold grid 0.10 to 0.95 by 0.025"
+  },
+  "camera_reserved_source_metrics": {
+    "cap": {
+      "count": 90,
+      "threshold": 0.22499999999999998,
+      "confusion_matrix": [
+        [
+          90,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "cornell": {
+      "count": 342,
+      "threshold": 0.22499999999999998,
+      "confusion_matrix": [
+        [
+          170,
+          52
+        ],
+        [
+          24,
+          96
+        ]
+      ],
+      "accuracy": 0.7777777777777778,
+      "precision": 0.6486486486486487,
+      "recall": 0.8,
+      "f1": 0.7164179104477612
+    },
+    "emaro": {
+      "count": 6,
+      "threshold": 0.22499999999999998,
+      "confusion_matrix": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "accuracy": 0.6666666666666666,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8
+    },
+    "meva": {
+      "count": 20,
+      "threshold": 0.22499999999999998,
+      "confusion_matrix": [
+        [
+          6,
+          4
+        ],
+        [
+          9,
+          1
+        ]
+      ],
+      "accuracy": 0.35,
+      "precision": 0.2,
+      "recall": 0.1,
+      "f1": 0.13333333333333333
+    },
+    "sbu": {
+      "count": 28,
+      "threshold": 0.22499999999999998,
+      "confusion_matrix": [
+        [
+          24,
+          0
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "models": {
+    "active": {
+      "manifest_sha256": "635636276804b88311157b3bcf8415f3f632d0415b73a8dd44717900c8a09586",
+      "metrics": {
+        "count": 12,
+        "threshold": 0.5999999999999999,
+        "confusion_matrix": [
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            0
+          ]
+        ],
+        "accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "windows": [
+        {
+          "id": "meva/2018-03-13.16-10-00.16-15-00.bus.G506",
+          "sha256": "6d25ec006636371925a865842c83abc5f041c60bc8168f848e737cc51af302dd",
+          "label": 0,
+          "score": 0.0004762395692523569,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-13.17-25-03.17-30-03.hospital.G436",
+          "sha256": "34652882eb820ea9a59e6ab20813d57457a84b910af6c553d1b77174bc6dfda3",
+          "label": 1,
+          "score": 0.0003710821329150349,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-13.15-50-00.15-55-00.school.G638",
+          "sha256": "5811eab8caa88bffa11d705d192c638db07ee724f9b38b7d79957e03e9e816ba",
+          "label": 0,
+          "score": 0.0036724007222801447,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-13.15-55-02.16-00-02.hospital.G436",
+          "sha256": "8bb8bdde9c6d07675deb53908140b3eed7f5baaaec74595e76fe8a0a296743bf",
+          "label": 0,
+          "score": 0.000316133868182078,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-13.16-00-02.16-05-02.hospital.G436",
+          "sha256": "5c2675c4ec49ebce8b2d87ff12d7c212fa0815f54de7f470abc8a15d4df2de6b",
+          "label": 0,
+          "score": 0.00034710296313278377,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-13.16-05-00.16-10-00.bus.G506",
+          "sha256": "dea6da82bcf986ee2b861102be5d0a90b48f564301b511c4464e839d6c09a24c",
+          "label": 0,
+          "score": 0.0005627093487419188,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-13.17-10-03.17-15-02.hospital.G436",
+          "sha256": "5bcc8f6eeb24db7a6cde6703dc651b7743cd57bbbb608a7536e08993dbba4ac1",
+          "label": 0,
+          "score": 0.0003405497409403324,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-13.15-55-00.16-00-00.school.G638",
+          "sha256": "bbb48858f8595ef13ce5458ea658cb93fc02489b524e78b043733e613f8e8549",
+          "label": 1,
+          "score": 0.01601359434425831,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-15.15-45-00.15-50-00.school.G638",
+          "sha256": "07c0a9f7668b56a65bab1556a036fcaf28f2f8d4400df4d479d307115b6fefa9",
+          "label": 1,
+          "score": 0.13549785315990448,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-15.15-00-06.15-05-06.hospital.G341",
+          "sha256": "4370536e395e2083c9104aa5e91807d0f233ed5adca814e8f57ea0e2dfc49f2c",
+          "label": 1,
+          "score": 0.00033042856375686824,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-15.15-45-00.15-50-00.bus.G505",
+          "sha256": "2e84ccc7d7ea1a3d998cf57472070af9b5e3fb4ebe0e3368a8c8f99b24e5a09a",
+          "label": 1,
+          "score": 0.00038294936530292034,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-15.15-00-07.15-05-07.hospital.G436",
+          "sha256": "971b2f081b9ff28b7f9873b430197e4fb4a7217068fed748ff75f6c6dd110f4e",
+          "label": 1,
+          "score": 0.00025416535208933055,
+          "flagged": false
+        }
+      ]
+    },
+    "emaro": {
+      "manifest_sha256": "d9c7cb76e200eea447edab65c2ce7a171bb0afc29014bad7ef7a54976c6c9d01",
+      "metrics": {
+        "count": 12,
+        "threshold": 0.8749999999999998,
+        "confusion_matrix": [
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            0
+          ]
+        ],
+        "accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "windows": [
+        {
+          "id": "meva/2018-03-13.16-10-00.16-15-00.bus.G506",
+          "sha256": "6d25ec006636371925a865842c83abc5f041c60bc8168f848e737cc51af302dd",
+          "label": 0,
+          "score": 0.000698058633133769,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-13.17-25-03.17-30-03.hospital.G436",
+          "sha256": "34652882eb820ea9a59e6ab20813d57457a84b910af6c553d1b77174bc6dfda3",
+          "label": 1,
+          "score": 0.0006679704529233277,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-13.15-50-00.15-55-00.school.G638",
+          "sha256": "5811eab8caa88bffa11d705d192c638db07ee724f9b38b7d79957e03e9e816ba",
+          "label": 0,
+          "score": 0.00147981324698776,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-13.15-55-02.16-00-02.hospital.G436",
+          "sha256": "8bb8bdde9c6d07675deb53908140b3eed7f5baaaec74595e76fe8a0a296743bf",
+          "label": 0,
+          "score": 0.0006787727470509708,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-13.16-00-02.16-05-02.hospital.G436",
+          "sha256": "5c2675c4ec49ebce8b2d87ff12d7c212fa0815f54de7f470abc8a15d4df2de6b",
+          "label": 0,
+          "score": 0.0006281192181631923,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-13.16-05-00.16-10-00.bus.G506",
+          "sha256": "dea6da82bcf986ee2b861102be5d0a90b48f564301b511c4464e839d6c09a24c",
+          "label": 0,
+          "score": 0.0008504473371431231,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-13.17-10-03.17-15-02.hospital.G436",
+          "sha256": "5bcc8f6eeb24db7a6cde6703dc651b7743cd57bbbb608a7536e08993dbba4ac1",
+          "label": 0,
+          "score": 0.0006192204309627414,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-13.15-55-00.16-00-00.school.G638",
+          "sha256": "bbb48858f8595ef13ce5458ea658cb93fc02489b524e78b043733e613f8e8549",
+          "label": 1,
+          "score": 0.013939185068011284,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-15.15-45-00.15-50-00.school.G638",
+          "sha256": "07c0a9f7668b56a65bab1556a036fcaf28f2f8d4400df4d479d307115b6fefa9",
+          "label": 1,
+          "score": 0.15712328255176544,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-15.15-00-06.15-05-06.hospital.G341",
+          "sha256": "4370536e395e2083c9104aa5e91807d0f233ed5adca814e8f57ea0e2dfc49f2c",
+          "label": 1,
+          "score": 0.0006199307972565293,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-15.15-45-00.15-50-00.bus.G505",
+          "sha256": "2e84ccc7d7ea1a3d998cf57472070af9b5e3fb4ebe0e3368a8c8f99b24e5a09a",
+          "label": 1,
+          "score": 0.0005248656962066889,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-15.15-00-07.15-05-07.hospital.G436",
+          "sha256": "971b2f081b9ff28b7f9873b430197e4fb4a7217068fed748ff75f6c6dd110f4e",
+          "label": 1,
+          "score": 0.0005445642746053636,
+          "flagged": false
+        }
+      ]
+    },
+    "camera": {
+      "manifest_sha256": "2ad509430e13d2d483e822057a5b99dc1fb5c1e1891559afdf6d384d1d3e01e9",
+      "metrics": {
+        "count": 12,
+        "threshold": 0.22499999999999998,
+        "confusion_matrix": [
+          [
+            4,
+            2
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "accuracy": 0.4166666666666667,
+        "precision": 0.3333333333333333,
+        "recall": 0.16666666666666666,
+        "f1": 0.2222222222222222
+      },
+      "windows": [
+        {
+          "id": "meva/2018-03-13.16-10-00.16-15-00.bus.G506",
+          "sha256": "6d25ec006636371925a865842c83abc5f041c60bc8168f848e737cc51af302dd",
+          "label": 0,
+          "score": 0.07251553237438202,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-13.17-25-03.17-30-03.hospital.G436",
+          "sha256": "34652882eb820ea9a59e6ab20813d57457a84b910af6c553d1b77174bc6dfda3",
+          "label": 1,
+          "score": 0.22180971503257751,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-13.15-50-00.15-55-00.school.G638",
+          "sha256": "5811eab8caa88bffa11d705d192c638db07ee724f9b38b7d79957e03e9e816ba",
+          "label": 0,
+          "score": 0.1305268406867981,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-13.15-55-02.16-00-02.hospital.G436",
+          "sha256": "8bb8bdde9c6d07675deb53908140b3eed7f5baaaec74595e76fe8a0a296743bf",
+          "label": 0,
+          "score": 0.22269122302532196,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-13.16-00-02.16-05-02.hospital.G436",
+          "sha256": "5c2675c4ec49ebce8b2d87ff12d7c212fa0815f54de7f470abc8a15d4df2de6b",
+          "label": 0,
+          "score": 0.2679010033607483,
+          "flagged": true
+        },
+        {
+          "id": "meva/2018-03-13.16-05-00.16-10-00.bus.G506",
+          "sha256": "dea6da82bcf986ee2b861102be5d0a90b48f564301b511c4464e839d6c09a24c",
+          "label": 0,
+          "score": 0.08743352442979813,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-13.17-10-03.17-15-02.hospital.G436",
+          "sha256": "5bcc8f6eeb24db7a6cde6703dc651b7743cd57bbbb608a7536e08993dbba4ac1",
+          "label": 0,
+          "score": 0.25722333788871765,
+          "flagged": true
+        },
+        {
+          "id": "meva/2018-03-13.15-55-00.16-00-00.school.G638",
+          "sha256": "bbb48858f8595ef13ce5458ea658cb93fc02489b524e78b043733e613f8e8549",
+          "label": 1,
+          "score": 0.1505052149295807,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-15.15-45-00.15-50-00.school.G638",
+          "sha256": "07c0a9f7668b56a65bab1556a036fcaf28f2f8d4400df4d479d307115b6fefa9",
+          "label": 1,
+          "score": 0.20407763123512268,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-15.15-00-06.15-05-06.hospital.G341",
+          "sha256": "4370536e395e2083c9104aa5e91807d0f233ed5adca814e8f57ea0e2dfc49f2c",
+          "label": 1,
+          "score": 0.619210422039032,
+          "flagged": true
+        },
+        {
+          "id": "meva/2018-03-15.15-45-00.15-50-00.bus.G505",
+          "sha256": "2e84ccc7d7ea1a3d998cf57472070af9b5e3fb4ebe0e3368a8c8f99b24e5a09a",
+          "label": 1,
+          "score": 0.19156886637210846,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-15.15-00-07.15-05-07.hospital.G436",
+          "sha256": "971b2f081b9ff28b7f9873b430197e4fb4a7217068fed748ff75f6c6dd110f4e",
+          "label": 1,
+          "score": 0.1501363068819046,
+          "flagged": false
+        }
+      ]
+    },
+    "previous_camera": {
+      "manifest_sha256": "1a7487002cfa6f6c7b70591db02cfc8a159b619686fd284a1537ba33cb8a42db",
+      "metrics": {
+        "count": 12,
+        "threshold": 0.47499999999999987,
+        "confusion_matrix": [
+          [
+            6,
+            0
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "accuracy": 0.5833333333333334,
+        "precision": 1.0,
+        "recall": 0.16666666666666666,
+        "f1": 0.2857142857142857
+      },
+      "windows": [
+        {
+          "id": "meva/2018-03-13.16-10-00.16-15-00.bus.G506",
+          "sha256": "6d25ec006636371925a865842c83abc5f041c60bc8168f848e737cc51af302dd",
+          "label": 0,
+          "score": 0.23391807079315186,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-13.17-25-03.17-30-03.hospital.G436",
+          "sha256": "34652882eb820ea9a59e6ab20813d57457a84b910af6c553d1b77174bc6dfda3",
+          "label": 1,
+          "score": 0.07618371397256851,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-13.15-50-00.15-55-00.school.G638",
+          "sha256": "5811eab8caa88bffa11d705d192c638db07ee724f9b38b7d79957e03e9e816ba",
+          "label": 0,
+          "score": 0.046124186366796494,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-13.15-55-02.16-00-02.hospital.G436",
+          "sha256": "8bb8bdde9c6d07675deb53908140b3eed7f5baaaec74595e76fe8a0a296743bf",
+          "label": 0,
+          "score": 0.08361054211854935,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-13.16-00-02.16-05-02.hospital.G436",
+          "sha256": "5c2675c4ec49ebce8b2d87ff12d7c212fa0815f54de7f470abc8a15d4df2de6b",
+          "label": 0,
+          "score": 0.013576298952102661,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-13.16-05-00.16-10-00.bus.G506",
+          "sha256": "dea6da82bcf986ee2b861102be5d0a90b48f564301b511c4464e839d6c09a24c",
+          "label": 0,
+          "score": 0.2850852906703949,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-13.17-10-03.17-15-02.hospital.G436",
+          "sha256": "5bcc8f6eeb24db7a6cde6703dc651b7743cd57bbbb608a7536e08993dbba4ac1",
+          "label": 0,
+          "score": 0.20195211470127106,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-13.15-55-00.16-00-00.school.G638",
+          "sha256": "bbb48858f8595ef13ce5458ea658cb93fc02489b524e78b043733e613f8e8549",
+          "label": 1,
+          "score": 0.08325056731700897,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-15.15-45-00.15-50-00.school.G638",
+          "sha256": "07c0a9f7668b56a65bab1556a036fcaf28f2f8d4400df4d479d307115b6fefa9",
+          "label": 1,
+          "score": 0.24737811088562012,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-15.15-00-06.15-05-06.hospital.G341",
+          "sha256": "4370536e395e2083c9104aa5e91807d0f233ed5adca814e8f57ea0e2dfc49f2c",
+          "label": 1,
+          "score": 0.685424268245697,
+          "flagged": true
+        },
+        {
+          "id": "meva/2018-03-15.15-45-00.15-50-00.bus.G505",
+          "sha256": "2e84ccc7d7ea1a3d998cf57472070af9b5e3fb4ebe0e3368a8c8f99b24e5a09a",
+          "label": 1,
+          "score": 0.26822271943092346,
+          "flagged": false
+        },
+        {
+          "id": "meva/2018-03-15.15-00-07.15-05-07.hospital.G436",
+          "sha256": "971b2f081b9ff28b7f9873b430197e4fb4a7217068fed748ff75f6c6dd110f4e",
+          "label": 1,
+          "score": 0.20332708954811096,
+          "flagged": false
+        }
+      ]
+    }
+  }
+}

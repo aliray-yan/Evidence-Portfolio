@@ -1,0 +1,201 @@
+[
+  {
+    "name": "2018-03-07.16-50-00.16-55-00.bus.G331",
+    "action": "Object_Transfer",
+    "label": 1,
+    "annotation_url": "https://mevadata-public-01.s3.amazonaws.com/examples/annotations/2018-03-07/16/2018-03-07.16-50-00.16-55-00.bus.G331.activities.yml",
+    "annotation_sha256": "a7ad936be7206e3f8173aed00bc43805b574fd7bc13906c4ab23c466183b79e2",
+    "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/16/2018-03-07.16-50-00.16-55-00.bus.G331.r13.avi",
+    "rate": 30.0,
+    "interval": [
+      1269,
+      1339
+    ],
+    "frames": [
+      1278,
+      1286,
+      1293,
+      1300,
+      1308,
+      1316,
+      1323,
+      1330
+    ],
+    "hashes": [
+      "b925cddd4368a0920a8af5419351213ff0f779067b0a02a31487099b26a256e3",
+      "494d49b6d92ea923db7ac0ce95dbb3d9ee3b6f3c81d45a316b302b2fc6177d26",
+      "2d37226dc4ea9a0acf2aee04184ea985467995766aaed2209521717e5da991cc",
+      "7bb8a3561dc5cd9305d558e2e5af1523e244a54749eadf5cb5870c32dd2223af",
+      "7b74807291def73707c2628eabd05530c3ed4eec7819276c47aff58a6b83f7c2",
+      "2df95a0331244ed499a639dd452a625c713503b31897be7eb4697de6cd6976bf",
+      "211b64305f46ea9cb2bae09385edcc46adb1aee4b79af59b2d6d57c1da194d9b",
+      "d9d8ce5642bd576516ca258576edf033666a1cf90c2ae9a754a5a3e519b36fa5"
+    ]
+  },
+  {
+    "name": "2018-03-11.13-50-00.13-54-59.school.G330",
+    "action": "Hand_Interaction",
+    "label": 0,
+    "annotation_url": "https://mevadata-public-01.s3.amazonaws.com/examples/annotations/2018-03-11/13/2018-03-11.13-50-00.13-54-59.school.G330.activities.yml",
+    "annotation_sha256": "96271af9eddfd966a430e446ef9fccb67dd01d41f7e6213495aa56d3b484ffb1",
+    "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-11/13/2018-03-11.13-50-00.13-54-59.school.G330.r13.avi",
+    "rate": 30.0,
+    "interval": [
+      2613,
+      2712
+    ],
+    "frames": [
+      2636,
+      2644,
+      2651,
+      2658,
+      2666,
+      2674,
+      2681,
+      2688
+    ],
+    "hashes": [
+      "0fb0c1194cb40ef7e903c81883e77b61d4b849372e88b0adc217914bfacb52e6",
+      "8578a5acaf9776b56c0cc04bca71e1f25787f007b24052120605cdcc11237b6f",
+      "a5a5666a87762f0c6aad616e3d681a4377439b8c37352012678d4c4e6add4545",
+      "49c7f71209bcecaa768c7c4346ed9110bbb920315bee840bfbd7e4cf3a97824b",
+      "99afc8cf48e8acb1aeb5f24f86593e6215aca41da5c563ab315c3d45ffd716ae",
+      "ce582a1782bf7a67a1b21a943cde34211a6c4d7e70c3f2d4af915022dd76d023",
+      "ed78afd6befcec8fa1f32ea6acce2c9d5a8a282e81494997cd24c2bb82adbd7f",
+      "0f923f9180ef8e7edaba7cfc961e0ccb022f8403a82beec7d4049b8f2380cca3"
+    ]
+  },
+  {
+    "name": "2018-03-11.13-50-00.13-55-00.school.G299",
+    "action": "Hand_Interaction",
+    "label": 0,
+    "annotation_url": "https://mevadata-public-01.s3.amazonaws.com/examples/annotations/2018-03-11/13/2018-03-11.13-50-00.13-55-00.school.G299.activities.yml",
+    "annotation_sha256": "6ab2f93d25514aa249ddb53d67233da8bef910ed63f49ed402684584168cee82",
+    "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-11/13/2018-03-11.13-50-00.13-55-00.school.G299.r13.avi",
+    "rate": 30.0,
+    "interval": [
+      3589,
+      3689
+    ],
+    "frames": [
+      3613,
+      3621,
+      3628,
+      3635,
+      3643,
+      3651,
+      3658,
+      3665
+    ],
+    "hashes": [
+      "e5586417d7c63492524008f55f320c58614f9db2d0d0292f80909cdb8db655ca",
+      "6cd5543cb286f5702881847546cc2dcf572748f2a33e03b79faa49177ade3552",
+      "c5707f83ba3bf51e98830d6c5fa9d9290054ad97a696b4d2e09b89695faf41df",
+      "424cd44977f8f154d1f4e707d30fe399e0e09cc045daee8e333b429e18908902",
+      "3c284b1541d63b1de39f56487dc324fb0971ab4f31444e6c4049255821951487",
+      "04bd262017db2045f4a8ff8681d22acde7b25ec7392644cadc7948fed6e1f7ee",
+      "be5bbeb3bf1975477afceb72866c67e5b7ba97ab8d073b3defccdfdf0bd96794",
+      "8ca16b67ea79240e2b7141ee9981aceafbcefae13d0885ea43b7e890ad171642"
+    ]
+  },
+  {
+    "name": "2018-03-12.10-00-01.10-05-01.school.G423",
+    "action": "Object_Transfer",
+    "label": 1,
+    "annotation_url": "https://mevadata-public-01.s3.amazonaws.com/examples/annotations/2018-03-12/10/2018-03-12.10-00-01.10-05-01.school.G423.activities.yml",
+    "annotation_sha256": "7958cfca137a1ab55c5df131c65f16366838bccfaacbbe167ecff4d9366b2074",
+    "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-12/10/2018-03-12.10-00-01.10-05-01.school.G423.r13.avi",
+    "rate": 30.0,
+    "interval": [
+      2868,
+      2931
+    ],
+    "frames": [
+      2873,
+      2881,
+      2888,
+      2895,
+      2903,
+      2911,
+      2918,
+      2925
+    ],
+    "hashes": [
+      "d75bc1b575b74eaa106fcdcc3ac18f68f55e4c00c45798524ccdf1b61f3e98dc",
+      "bbe822c25d427e8187d7fabbff0e9aa6dd3efe2e5bb6a81497fef339dde0c379",
+      "6c7f901c655aed983aad5036fe30030a0439f735315985471fb32451cb01b859",
+      "699b5cf4dcf266c6404a742c8e44eb1dcf5fd3516e86a5d664d628bc228adf67",
+      "63b8c7e845d7156b41231122ef4c4f893b40fe5ea9d892dccba61d04018aa684",
+      "8a5092e0555ae85a58f099c811bba18ef9aa2967b831bb681e89b570ffe38ec7",
+      "5aa7896e3274bedb8c8f611ca44ae645e60fc28e37f0ff7cf61d224096910007",
+      "f3ece11cc5795d437ca0d3a46fc0a91cb08bac6a5aa64bed748f9204404cec0f"
+    ]
+  },
+  {
+    "name": "2018-03-13.17-05-00.17-10-00.school.G421",
+    "action": "Object_Transfer",
+    "label": 1,
+    "annotation_url": "https://mevadata-public-01.s3.amazonaws.com/examples/annotations/2018-03-13/17/2018-03-13.17-05-00.17-10-00.school.G421.activities.yml",
+    "annotation_sha256": "0566570f1e42690d6e1aa28bc2ea488fb1580c4e61ed1c2984f85969bc851791",
+    "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-13/17/2018-03-13.17-05-00.17-10-00.school.G421.r13.avi",
+    "rate": 30.0,
+    "interval": [
+      1714,
+      1812
+    ],
+    "frames": [
+      1737,
+      1745,
+      1752,
+      1759,
+      1767,
+      1775,
+      1782,
+      1789
+    ],
+    "hashes": [
+      "b7104aef59953f8a32a3a5bbba6d9965df55f2782fb62fa6c72dcdeba7f5543b",
+      "1448c0c0227285cc697ec115e57c82267b8798f69da1d754e6b099e02e6d5343",
+      "606104b8bab50cecc99089d78510723e00b74718ea31e846409bc3b5078d49f5",
+      "8cbc0f8ac24f425053c4287c195a403933bb4486e4b9444924b0a045db8c6ce1",
+      "7a2bc3523d46ab9f79fc0eb9b8d577b30a8d2b224b6c742fb41d8089312f3726",
+      "baf86a19528f8e63c971183357354f87c51603a585e6ad3c9c3b6a401cbc0b7a",
+      "197e626eba4619867173b95c930899f55d9f5ae00e24b266b60248e0b0abc00d",
+      "d9ef496eb7d51d75c42943ab7cf91e8ed492ee16bcb2167ebda16c5140acc068"
+    ]
+  },
+  {
+    "name": "2018-03-13.17-25-03.17-30-03.school.G336",
+    "action": "Hand_Interaction",
+    "label": 0,
+    "annotation_url": "https://mevadata-public-01.s3.amazonaws.com/examples/annotations/2018-03-13/17/2018-03-13.17-25-03.17-30-03.school.G336.activities.yml",
+    "annotation_sha256": "ab25958501f76336d983ace46b23ead26db9b394cb5983d9a072795e8b4dc0b0",
+    "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-13/17/2018-03-13.17-25-03.17-30-03.school.G336.r13.avi",
+    "bytes_fetched": 7105320,
+    "rate": 30.0,
+    "interval": [
+      5120,
+      5210
+    ],
+    "frames": [
+      5139,
+      5147,
+      5154,
+      5161,
+      5169,
+      5177,
+      5184,
+      5191
+    ],
+    "hashes": [
+      "6ef945ecc238e12a388f88b8ad79c66020e4cdd358b52682e8b59a28ac365df9",
+      "87014c70d3f557453d62283dfcb0f36fb81f64e06746afa490e31d7f05d102e8",
+      "bb47131751b47dc54d3c17880a0b759119adc43237e170c15d6fafbd158a7c41",
+      "e62ba528741d25d6cb8c8d51a60ebb361ff5efde76c863824e39f56fb009d72c",
+      "64ffefd48e4f1fc2f3617d1f92e69fd295e2b6d5878eaa470a11913539252bdd",
+      "25dd4905f6b039198b6763feb1ac47809ec3d356ff32172b3064733633c84d1d",
+      "58aad0796010936bca5cf31ad90581c77191eeedff5c14c261fc9678912a6d6b",
+      "e8c6a7cf360233ae0b493b53eea7255b2b3242caaf3ebaf9474311d43a89e52e"
+    ]
+  }
+]

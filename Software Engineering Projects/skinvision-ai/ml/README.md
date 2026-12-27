@@ -1,10 +1,7 @@
 # ML — training the real models
 
-This directory has real, runnable training code — it's just never been
-run against real data, because this build environment has no network
-access to `kaggle.com` and no GPU. Once you download the datasets
-yourself, this is the whole path (also see the repo root
-`QUICKSTART.md` for the copy-pasteable command sequence).
+Training code for both models. The shipped checkpoints were trained on
+Kaggle GPUs; this needs a GPU, a normal laptop would take days.
 
 ## 1. Get the datasets (PRD section 8)
 
@@ -56,6 +53,24 @@ output over the labels in `labels.py`. Outputs `best.pt`,
 `labels.json`, and `training_log.csv` (per-epoch loss + per-label F1).
 
 ## 4. Train the detector
+
+### Recommended: `kaggle_detector.ipynb`
+Import it on Kaggle and follow the steps at its top. It runs
+`improve_detector.py`, which differs from the original recipe in four ways:
+
+- **1024 px input instead of 640**, because most spots were only a few
+  pixels wide.
+- **A larger base model** (`yolo11s`), because the old one underfit.
+- **A second variant with one "spot" class.** Telling papules from pustules
+  is much harder than finding them, and the app only draws outlines.
+- **No leaked photos.** Training images that also appear in validation,
+  including augmented copies, are dropped first.
+
+It scores the new models and the current one on the same images and names
+a winner only if it beats the current one. After editing
+`improve_detector.py`, run `python build_kaggle_notebook.py`.
+
+### Original recipe
 ```bash
 # Dataset C doesn't ship a ready data.yaml in every mirror — if yours
 # doesn't, generate one (after inspecting the real class order — see

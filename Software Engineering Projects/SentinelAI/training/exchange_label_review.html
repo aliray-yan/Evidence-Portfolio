@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SentinelAI · Independent object review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101e2c;color:#ecf2f7;font:16px/1.45 system-ui,sans-serif}main{max-width:1060px;margin:auto;padding:24px}h1{font-size:1.6rem;margin:0}h2{font-size:1.1rem}p{max-width:82ch}.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:13px 0}button,select,input{font:inherit;border-radius:5px;border:1px solid #8196a8;padding:6px 10px;background:#142d42;color:white}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #58e3cf;outline-offset:2px}.field{background:#1c3041;padding:12px;border-radius:7px}.picture{display:flex;align-items:center;justify-content:center;background:#08131c;min-height:240px}canvas{display:block;max-width:100%;width:auto;height:auto;max-height:52vh;touch-action:none;cursor:crosshair}.coord{width:5em}#message{color:#f8d690;min-height:1.5em}label{display:inline-flex;gap:6px;align-items:center}
+label{max-width:100%;flex-wrap:wrap}input[type=file]{max-width:100%;min-width:0}select{max-width:100%}.picture.native{display:block;overflow:auto;max-height:65vh}.native canvas{max-height:none;max-width:none;margin:auto}
+</style>
+<main><h1>Independent object review</h1>
+<p>Inspect eight frames from each staged research interaction, sampled about four times a second. Views are cropped around the participants where their positions are available. Use the same item throughout a window. A is the person initially holding it and B is the other person. A document passed from A to B counts as a transfer. Choose “Indeterminate” when the evidence leaves the outcome unclear.</p>
+<div class="row"><label for="clip">Window</label><select id="clip"></select><span id="progress"></span><button id="export">Export review</button><label>Resume saved review <input type="file" id="restore" accept=".json"></label></div>
+<div class="picture"><canvas id="canvas" width="500" height="300" aria-label="Current source frame. Draw a box around the visible item or enter the four coordinates below."></canvas></div>
+<div class="row"><button id="prev">Previous frame</button><button id="play">Play sequence</button><button id="next">Next frame</button><button id="zoom" aria-pressed="false">Source size</button><span id="frame"></span></div>
+<section class="field"><h2>Frame annotation</h2>
+<div class="row"><label>Item and holder <select id="state"><option value="">Choose</option><option value="holder_A">Visible with A</option><option value="holder_B">Visible with B</option><option value="both">Both touching</option><option value="holder_unclear">Visible, holder unclear</option><option value="item_unseen">No item I can distinguish</option></select></label></div>
+<p>Drag a box on the image or enter its pixel coordinates. Mark the item as unseen when a box would be a guess.</p>
+<div class="row" id="coords"></div></section>
+<div class="row"><label>Window outcome <select id="outcome"><option value="">Choose</option><option value="transfer">Visible transfer</option><option value="no_visible_transfer">No visible transfer</option><option value="indeterminate">Indeterminate</option></select></label><button id="finish">Check window</button></div>
+<p id="message" role="status"></p><p>Your work is saved in this browser when local storage is available. Export a copy before closing. Partial exports can be resumed.</p>
+</main>
+<script>
+const manifest=/*REVIEW_MANIFEST*/null;
+const byId=id=>document.getElementById(id);
+const canvas=byId('canvas'),ctx=canvas.getContext('2d'), storageKey='sentinel-object-review-'+manifest.package;
+let reviews={},clipIndex=0,position=0,timer=null,picture=null,loadNumber=0,drag=null;
+const validStates=['holder_A','holder_B','both','holder_unclear','item_unseen'];
+const validOutcomes=['transfer','no_visible_transfer','indeterminate'];
+const clip=()=>manifest.clips[clipIndex], frame=()=>clip().frames[position], note=s=>byId('message').textContent=s;
+const record=()=>reviews[clip().id]??={outcome:'',frames:{}};
+const mark=()=>record().frames[frame().index]??={state:'',box:null};
+function save(){try{localStorage.setItem(storageKey,JSON.stringify(reviews));}catch{note('Browser storage is unavailable. Export your review to save it.');}}
+function stop(){clearInterval(timer);timer=null;byId('play').textContent='Play sequence';}
+function errorFor(c,r){
+  if(!r||!validOutcomes.includes(r.outcome))return 'Choose a window outcome.';
+  const states=[];
+  for(const [i,f] of c.frames.entries()){
+    const v=r.frames?.[f.index], box=v?.box;
+    if(!v||!validStates.includes(v.state))return 'Review frame '+(i+1)+'.';
+    if(v.state!=='item_unseen'&&!(Array.isArray(box)&&box.length===4&&box.every(Number.isInteger)&&0<=box[0]&&box[0]<box[2]&&box[2]<=c.width&&0<=box[1]&&box[1]<box[3]&&box[3]<=c.height))return 'Mark the visible item on frame '+(i+1)+'.';
+    states.push(v.state);
+  }
+  if(r.outcome==='transfer'&&(states.indexOf('holder_A')<0||states.lastIndexOf('holder_B')<=states.indexOf('holder_A')))return 'Mark the item with A and later with B, or choose Indeterminate.';
+  return '';
+}
+function progress(){const n=manifest.clips.filter(c=>!errorFor(c,reviews[c.id])).length;byId('progress').textContent=n+' of '+manifest.clips.length+' windows complete';}
+function draw(box=mark().box){if(!picture)return;ctx.drawImage(picture,0,0);if(box){ctx.strokeStyle='#46ffda';ctx.lineWidth=2;ctx.strokeRect(box[0],box[1],box[2]-box[0],box[3]-box[1]);}}
+function show(){
+  const c=clip(), f=frame(), current=++loadNumber;
+  drag=null;picture=null;canvas.width=c.width;canvas.height=c.height;
+  const image=new Image();image.onload=()=>{if(loadNumber===current){picture=image;draw();}};image.onerror=()=>{if(loadNumber===current)note('Could not load the source frame. Rebuild the review package.');};image.src=f.image;
+  byId('state').value=mark().state;byId('outcome').value=record().outcome;byId('clip').value=clipIndex;
+  byId('frame').textContent='Frame '+(position+1)+' of '+c.frames.length+' · '+((f.index-c.frames[0].index)/30).toFixed(2)+' s from start';
+  byId('prev').disabled=position===0;byId('next').disabled=position===c.frames.length-1;
+  document.querySelectorAll('.coord').forEach((el,i)=>{el.value=mark().box?.[i]??'';el.max=i%2?c.height:c.width;});
+  progress();
+}
+function setBox(b){mark().box=b;save();show();}
+function point(e){const r=canvas.getBoundingClientRect();return [Math.max(0,Math.min(canvas.width,Math.round((e.clientX-r.left)*canvas.width/r.width))),Math.max(0,Math.min(canvas.height,Math.round((e.clientY-r.top)*canvas.height/r.height)))];}
+function rectangle(a,b){return [Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[0],b[0]),Math.max(a[1],b[1])];}
+canvas.onpointerdown=e=>{if(!picture)return;if(mark().state==='item_unseen'){note('Select a visible holder state before drawing.');return;}stop();drag=point(e);canvas.setPointerCapture(e.pointerId);};
+canvas.onpointermove=e=>{if(drag)draw(rectangle(drag,point(e)));};
+canvas.onpointerup=e=>{if(!drag)return;const b=rectangle(drag,point(e));drag=null;if(b[2]>b[0]&&b[3]>b[1])setBox(b);else draw();};
+canvas.onpointercancel=()=>{drag=null;draw();};
+for(const name of ['Left','Top','Right','Bottom']){const label=document.createElement('label');label.textContent=name;const field=document.createElement('input');field.type='number';field.min=0;field.className='coord';label.append(field);byId('coords').append(label);}
+const apply=document.createElement('button');apply.textContent='Apply box';apply.onclick=()=>{stop();const b=Array.from(document.querySelectorAll('.coord'),e=>e.value===''?NaN:Number(e.value));if(mark().state==='item_unseen'||!b.every(Number.isInteger)||b[0]<0||b[1]<0||b[2]>clip().width||b[3]>clip().height||b[0]>=b[2]||b[1]>=b[3])return note('Choose a visible state and enter an in-bounds box.');setBox(b);};byId('coords').append(apply);
+manifest.clips.forEach((c,i)=>byId('clip').add(new Option(String(i+1),i)));
+byId('zoom').onclick=()=>{const native=canvas.parentElement.classList.toggle('native');byId('zoom').setAttribute('aria-pressed',String(native));};
+byId('clip').onchange=e=>{stop();clipIndex=Number(e.target.value);position=0;note('');show();};
+byId('next').onclick=()=>{stop();position++;show();};byId('prev').onclick=()=>{stop();position--;show();};
+byId('play').onclick=()=>{if(timer){stop();return;}position=0;show();byId('play').textContent='Pause';timer=setInterval(()=>{if(position===clip().frames.length-1){stop();return;}position++;show();},250);};
+byId('state').onchange=e=>{stop();mark().state=e.target.value;if(mark().state==='item_unseen')mark().box=null;save();show();};
+byId('outcome').onchange=e=>{stop();record().outcome=e.target.value;save();progress();};
+byId('finish').onclick=()=>{stop();note(errorFor(clip(),record())||'Window complete.');progress();};
+byId('export').onclick=()=>{stop();const url=URL.createObjectURL(new Blob([JSON.stringify({format:1,package:manifest.package,reviews},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='sentinel-item-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);note('Review exported.');};
+function readReviews(data){
+ if(!data||Array.isArray(data)||typeof data!=='object')throw Error();
+ const clean={};
+ for(const c of manifest.clips){const r=data[c.id];if(!r)continue;
+   if(typeof r!=='object'||!r.frames||typeof r.frames!=='object'||!['',...validOutcomes].includes(r.outcome))throw Error();
+   const frames={};for(const f of c.frames){const v=r.frames[f.index];if(!v)continue;
+     if(!['',...validStates].includes(v.state)||!(v.box===null||v.state!=='item_unseen'&&Array.isArray(v.box)&&v.box.length===4&&v.box.every(Number.isInteger)&&0<=v.box[0]&&v.box[0]<v.box[2]&&v.box[2]<=c.width&&0<=v.box[1]&&v.box[1]<v.box[3]&&v.box[3]<=c.height))throw Error();
+     frames[f.index]={state:v.state,box:v.box};}
+   clean[c.id]={outcome:r.outcome,frames};}return clean;
+}
+byId('restore').onchange=async e=>{stop();try{const f=e.target.files[0];if(!f)return;if(f.size>1024*1024)throw Error();const d=JSON.parse(await f.text());if(d.format!==1||d.package!==manifest.package)throw Error();const clean=readReviews(d.reviews);if(Object.values(reviews).some(r=>r.outcome||Object.values(r.frames).some(v=>v.state||v.box))&&!confirm('Replace current browser annotations with the saved review?'))return;reviews=clean;save();show();note('Saved review restored.');}catch{note('This file is invalid or belongs to another review package.');}finally{e.target.value='';}};
+try{const saved=localStorage.getItem(storageKey);if(saved)reviews=readReviews(JSON.parse(saved));}catch{note('Stored annotations could not be loaded. Resume from your last export.');}show();
+</script></html>

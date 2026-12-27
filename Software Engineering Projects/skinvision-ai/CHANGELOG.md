@@ -1,5 +1,38 @@
 # Changelog
 
+## Unreleased — reliability, privacy and a new interface
+**Fixed**
+- Sharp phone photos were rejected. At 12 MP the same portrait that passed
+  at 512 px was reported as "5 faces" and "too blurry", after 6 seconds.
+  Photo checks are now independent of resolution.
+- Concerns that were *not* detected said "The model detected visible
+  features associated with acne".
+- Acne scarring was reported as "not detected" although the classifier
+  never learned it. It is no longer reported.
+- Uploads over 1 MB were written to a temp file, and the detector library
+  sent usage events to Google Analytics. Both contradicted
+  `docs/privacy.md`.
+- Server errors lacked CORS headers, so the browser reported them as "can't
+  reach the backend".
+- Starting the backend from another folder silently ignored `.env` and the
+  trained models.
+- One analysis blocked every other request. The first one took about 6
+  seconds; models now load at startup.
+- `npm run lint` had no configuration and couldn't run.
+
+**Added**
+- Each finding shows where the model looked and whether its score held
+  across three views of the photo.
+- Camera capture, a photo checklist, print/PDF, cancel, and offline notices.
+- `ml/improve_detector.py` and `ml/kaggle_detector.ipynb` for retraining the
+  detector. Tested on synthetic images only; no new checkpoint yet.
+- 22 backend tests, including the first ones that use a real face, and the
+  first frontend unit tests.
+
+**Changed**
+- New interface throughout. Next.js 14 to 16 and React 18 to 19, which
+  clears one critical and two high security advisories. `motion` removed.
+
 ## Unreleased — real trained models wired in + a real bug fix
 - **Real trained checkpoints shipped and active by default**
   (`backend/app/ml_models/`, `backend/.env` sets

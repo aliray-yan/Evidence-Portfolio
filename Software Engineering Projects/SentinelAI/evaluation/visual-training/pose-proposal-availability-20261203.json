@@ -1,0 +1,257 @@
+{
+  "scope": "Best possible pair selection among the actual fixed proposals. Uses publisher annotations only for diagnosis.",
+  "windows": [
+    {
+      "name": "2018-03-07.11-10-07.11-15-07.school.G339",
+      "split": "train",
+      "annotated_actors": 2,
+      "candidates": 0,
+      "best_iou": 0
+    },
+    {
+      "name": "2018-03-05.13-20-01.13-25-01.school.G328",
+      "split": "train",
+      "annotated_actors": 2,
+      "candidates": 0,
+      "best_iou": 0
+    },
+    {
+      "name": "2018-03-07.17-30-00.17-35-00.school.G421",
+      "split": "train",
+      "annotated_actors": 2,
+      "candidates": 41,
+      "best_iou": 0.465670040008081
+    },
+    {
+      "name": "2018-03-11.17-10-00.17-15-00.school.G639",
+      "split": "train",
+      "annotated_actors": 2,
+      "candidates": 3,
+      "best_iou": 0.6364917545892959
+    },
+    {
+      "name": "2018-03-09.10-10-01.10-15-01.school.G339",
+      "split": "train",
+      "annotated_actors": 2,
+      "candidates": 1,
+      "best_iou": 0.0
+    },
+    {
+      "name": "2018-03-07.17-35-00.17-40-00.school.G421",
+      "split": "train",
+      "annotated_actors": 2,
+      "candidates": 47,
+      "best_iou": 0.16637036036608094
+    },
+    {
+      "name": "2018-03-07.11-00-01.11-05-01.school.G328",
+      "split": "train",
+      "annotated_actors": 2,
+      "candidates": 0,
+      "best_iou": 0
+    },
+    {
+      "name": "2018-03-07.17-25-06.17-30-06.school.G339",
+      "split": "train",
+      "annotated_actors": 2,
+      "candidates": 15,
+      "best_iou": 0.5892242946767278
+    },
+    {
+      "name": "2018-03-05.13-20-00.13-25-00.school.G336",
+      "split": "train",
+      "annotated_actors": 2,
+      "candidates": 1,
+      "best_iou": 0.36533380251032144
+    },
+    {
+      "name": "2018-03-09.10-10-00.10-15-01.school.G328",
+      "split": "train",
+      "annotated_actors": 2,
+      "candidates": 0,
+      "best_iou": 0
+    },
+    {
+      "name": "2018-03-11.17-10-00.17-15-00.school.G421",
+      "split": "train",
+      "annotated_actors": 2,
+      "candidates": 1,
+      "best_iou": 0.4908300808370673
+    },
+    {
+      "name": "2018-03-07.17-05-00.17-10-00.school.G336",
+      "split": "train",
+      "annotated_actors": 3,
+      "candidates": 0,
+      "best_iou": 0
+    },
+    {
+      "name": "2018-03-07.11-05-07.11-10-07.school.G339",
+      "split": "train",
+      "annotated_actors": 3,
+      "candidates": 0,
+      "best_iou": 0
+    },
+    {
+      "name": "2018-03-07.16-50-00.16-55-00.school.G421",
+      "split": "train",
+      "annotated_actors": 2,
+      "candidates": 23,
+      "best_iou": 0.7829538265138121
+    },
+    {
+      "name": "2018-03-07.17-20-00.17-25-00.bus.G331",
+      "split": "train",
+      "annotated_actors": 2,
+      "candidates": 15,
+      "best_iou": 0.0
+    },
+    {
+      "name": "2018-03-07.10-55-01.11-00-01.school.G421",
+      "split": "train",
+      "annotated_actors": 2,
+      "candidates": 71,
+      "best_iou": 0.4103351051653529
+    },
+    {
+      "name": "2018-03-07.17-00-00.17-05-00.bus.G331",
+      "split": "train",
+      "annotated_actors": 2,
+      "candidates": 56,
+      "best_iou": 0.3758818021631972
+    },
+    {
+      "name": "2018-03-05.14-10-00.14-15-00.school.G421",
+      "split": "train",
+      "annotated_actors": 2,
+      "candidates": 26,
+      "best_iou": 0.4716426545266203
+    },
+    {
+      "name": "2018-03-07.17-30-06.17-35-06.school.G339",
+      "split": "train",
+      "annotated_actors": 3,
+      "candidates": 10,
+      "best_iou": 0.0
+    },
+    {
+      "name": "2018-03-07.11-05-00.11-10-00.bus.G331",
+      "split": "train",
+      "annotated_actors": 3,
+      "candidates": 52,
+      "best_iou": 0.5749628379752035
+    },
+    {
+      "name": "2018-03-07.11-00-01.11-05-01.school.G421",
+      "split": "train",
+      "annotated_actors": 3,
+      "candidates": 67,
+      "best_iou": 0.7198610475698614
+    },
+    {
+      "name": "2018-03-07.11-10-01.11-15-01.school.G421",
+      "split": "train",
+      "annotated_actors": 3,
+      "candidates": 60,
+      "best_iou": 0.20102979210407837
+    },
+    {
+      "name": "2018-03-12.10-05-00.10-10-00.school.G330",
+      "split": "dev",
+      "annotated_actors": 2,
+      "candidates": 2,
+      "best_iou": 0.0
+    },
+    {
+      "name": "2018-03-12.10-05-00.10-10-00.school.G299",
+      "split": "dev",
+      "annotated_actors": 2,
+      "candidates": 31,
+      "best_iou": 0.38991095727393904
+    },
+    {
+      "name": "2018-03-12.11-00-01.11-05-01.school.G423",
+      "split": "dev",
+      "annotated_actors": 3,
+      "candidates": 6,
+      "best_iou": 0.5740169903380032
+    },
+    {
+      "name": "2018-03-12.10-50-00.10-55-00.school.G330",
+      "split": "dev",
+      "annotated_actors": 2,
+      "candidates": 45,
+      "best_iou": 0.7200465850600247
+    },
+    {
+      "name": "2018-03-12.10-00-00.10-05-00.school.G299",
+      "split": "dev",
+      "annotated_actors": 2,
+      "candidates": 9,
+      "best_iou": 0.6004219507020854
+    },
+    {
+      "name": "2018-03-12.10-15-04.10-20-04.school.G424",
+      "split": "dev",
+      "annotated_actors": 2,
+      "candidates": 0,
+      "best_iou": 0
+    },
+    {
+      "name": "2018-03-12.10-25-00.10-30-00.school.G299",
+      "split": "dev",
+      "annotated_actors": 2,
+      "candidates": 6,
+      "best_iou": 0.0
+    },
+    {
+      "name": "2018-03-12.10-55-00.11-00-00.school.G330",
+      "split": "dev",
+      "annotated_actors": 2,
+      "candidates": 40,
+      "best_iou": 0.0
+    },
+    {
+      "name": "2018-03-12.11-05-00.11-10-00.school.G330",
+      "split": "dev",
+      "annotated_actors": 2,
+      "candidates": 38,
+      "best_iou": 0.0
+    },
+    {
+      "name": "2018-03-12.10-50-01.10-55-01.school.G423",
+      "split": "dev",
+      "annotated_actors": 2,
+      "candidates": 6,
+      "best_iou": 0.43041571672158807
+    },
+    {
+      "name": "2018-03-12.10-45-00.10-50-00.school.G330",
+      "split": "dev",
+      "annotated_actors": 2,
+      "candidates": 35,
+      "best_iou": 0.0
+    },
+    {
+      "name": "2018-03-12.11-05-01.11-10-01.school.G423",
+      "split": "dev",
+      "annotated_actors": 0,
+      "candidates": 6,
+      "best_iou": 0.0
+    },
+    {
+      "name": "2018-03-12.10-10-01.10-15-01.school.G423",
+      "split": "dev",
+      "annotated_actors": 2,
+      "candidates": 10,
+      "best_iou": 0.1191525262263784
+    },
+    {
+      "name": "2018-03-12.10-00-00.10-05-00.school.G330",
+      "split": "dev",
+      "annotated_actors": 2,
+      "candidates": 4,
+      "best_iou": 0.0
+    }
+  ]
+}

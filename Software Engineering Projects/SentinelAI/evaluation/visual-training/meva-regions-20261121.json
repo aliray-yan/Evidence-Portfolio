@@ -1,0 +1,309 @@
+{
+  "scope": "Post-hoc research diagnosis on exposed windows. Manual boxes use ground truth. Neither crop is deployed.",
+  "meva_manifest": "5be8d1744c85bba5624c20293e4c30cf95e9e9c8042e8837bf5460579733c57a",
+  "person_model": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+  "models": {
+    "installed": "635636276804b88311157b3bcf8415f3f632d0415b73a8dd44717900c8a09586",
+    "candidate": "d9c7cb76e200eea447edab65c2ce7a171bb0afc29014bad7ef7a54976c6c9d01"
+  },
+  "windows": [
+    {
+      "scene": "2018-03-07.16-50-00.16-55-00.bus.G331",
+      "label": 1,
+      "frame_size": [
+        1920,
+        1080
+      ],
+      "annotation_sha256": {
+        "activities": "a7ad936be7206e3f8173aed00bc43805b574fd7bc13906c4ab23c466183b79e2",
+        "geom": "133c6d4550a335723657678a099964fa438a529e3dc934fbfdf1cc0938a5beb6"
+      },
+      "actor_heights_at_224px_input": [
+        25.8,
+        19.1
+      ],
+      "crops": {
+        "annotated": {
+          "status": "scored",
+          "region_xyxy": [
+            998,
+            35,
+            1176,
+            324
+          ],
+          "installed": {
+            "score": 0.0002184531622333452,
+            "flagged": false
+          },
+          "candidate": {
+            "score": 0.00052026251796633,
+            "flagged": false
+          }
+        },
+        "automatic": {
+          "status": "scored",
+          "region_xyxy": [
+            861,
+            71,
+            1326,
+            428
+          ],
+          "installed": {
+            "score": 0.0010100650833919644,
+            "flagged": false
+          },
+          "candidate": {
+            "score": 0.0031834186520427465,
+            "flagged": false
+          }
+        }
+      }
+    },
+    {
+      "scene": "2018-03-11.13-50-00.13-54-59.school.G330",
+      "label": 0,
+      "frame_size": [
+        1920,
+        1080
+      ],
+      "annotation_sha256": {
+        "activities": "96271af9eddfd966a430e446ef9fccb67dd01d41f7e6213495aa56d3b484ffb1",
+        "geom": "245f3fbd30b8121ceef9deb1a33ee4f5899e9e7ad501799dfd8ba12aeb9ebb66"
+      },
+      "actor_heights_at_224px_input": [
+        16.1,
+        15.3
+      ],
+      "crops": {
+        "annotated": {
+          "status": "scored",
+          "region_xyxy": [
+            1285,
+            327,
+            1422,
+            509
+          ],
+          "installed": {
+            "score": 0.016293533146381378,
+            "flagged": false
+          },
+          "candidate": {
+            "score": 0.024500032886862755,
+            "flagged": false
+          }
+        },
+        "automatic": {
+          "status": "no pair"
+        }
+      }
+    },
+    {
+      "scene": "2018-03-11.13-50-00.13-55-00.school.G299",
+      "label": 0,
+      "frame_size": [
+        1920,
+        1080
+      ],
+      "annotation_sha256": {
+        "activities": "6ab2f93d25514aa249ddb53d67233da8bef910ed63f49ed402684584168cee82",
+        "geom": "d63e6a8bc049940c4ae557e45244f201e97b6a4a4f788b77be00be4f41cc8ee4"
+      },
+      "actor_heights_at_224px_input": [
+        17.5,
+        20.1
+      ],
+      "crops": {
+        "annotated": {
+          "status": "scored",
+          "region_xyxy": [
+            1758,
+            354,
+            1920,
+            588
+          ],
+          "installed": {
+            "score": 0.0004925850662402809,
+            "flagged": false
+          },
+          "candidate": {
+            "score": 0.0005947843310423195,
+            "flagged": false
+          }
+        },
+        "automatic": {
+          "status": "scored",
+          "region_xyxy": [
+            946,
+            321,
+            1920,
+            658
+          ],
+          "installed": {
+            "score": 0.0025187272112816572,
+            "flagged": false
+          },
+          "candidate": {
+            "score": 0.014400172047317028,
+            "flagged": false
+          }
+        }
+      }
+    },
+    {
+      "scene": "2018-03-12.10-00-01.10-05-01.school.G423",
+      "label": 1,
+      "frame_size": [
+        1920,
+        1072
+      ],
+      "annotation_sha256": {
+        "activities": "7958cfca137a1ab55c5df131c65f16366838bccfaacbbe167ecff4d9366b2074",
+        "geom": "85d1960e65409d12cce7e82e13390880f4c2ee4fbf561b639196e5d70513c563"
+      },
+      "actor_heights_at_224px_input": [
+        36.0,
+        37.6
+      ],
+      "crops": {
+        "annotated": {
+          "status": "scored",
+          "region_xyxy": [
+            814,
+            410,
+            1263,
+            832
+          ],
+          "installed": {
+            "score": 0.006117574870586395,
+            "flagged": false
+          },
+          "candidate": {
+            "score": 0.761016309261322,
+            "flagged": false
+          }
+        },
+        "automatic": {
+          "status": "scored",
+          "region_xyxy": [
+            815,
+            420,
+            1234,
+            820
+          ],
+          "installed": {
+            "score": 0.01640133187174797,
+            "flagged": false
+          },
+          "candidate": {
+            "score": 0.9863736629486084,
+            "flagged": true
+          }
+        }
+      }
+    },
+    {
+      "scene": "2018-03-13.17-05-00.17-10-00.school.G421",
+      "label": 1,
+      "frame_size": [
+        1920,
+        1072
+      ],
+      "annotation_sha256": {
+        "activities": "0566570f1e42690d6e1aa28bc2ea488fb1580c4e61ed1c2984f85969bc851791",
+        "geom": "9c6d9ce1e3a486778cd6912e4ef17c5330afbcb246503d415388bae90aaff5a1"
+      },
+      "actor_heights_at_224px_input": [
+        21.2,
+        21.2
+      ],
+      "crops": {
+        "annotated": {
+          "status": "scored",
+          "region_xyxy": [
+            78,
+            159,
+            280,
+            410
+          ],
+          "installed": {
+            "score": 0.0011100571136921644,
+            "flagged": false
+          },
+          "candidate": {
+            "score": 0.0012526612263172865,
+            "flagged": false
+          }
+        },
+        "automatic": {
+          "status": "scored",
+          "region_xyxy": [
+            149,
+            117,
+            478,
+            408
+          ],
+          "installed": {
+            "score": 0.0075120809487998486,
+            "flagged": false
+          },
+          "candidate": {
+            "score": 0.004058473743498325,
+            "flagged": false
+          }
+        }
+      }
+    },
+    {
+      "scene": "2018-03-13.17-25-03.17-30-03.school.G336",
+      "label": 0,
+      "frame_size": [
+        1920,
+        1080
+      ],
+      "annotation_sha256": {
+        "activities": "ab25958501f76336d983ace46b23ead26db9b394cb5983d9a072795e8b4dc0b0",
+        "geom": "2b6838704dc13f584c94af45233121b56c43545abb4de4044d6a51d5c686de3f"
+      },
+      "actor_heights_at_224px_input": [
+        15.4,
+        15.4
+      ],
+      "crops": {
+        "annotated": {
+          "status": "scored",
+          "region_xyxy": [
+            25,
+            672,
+            146,
+            891
+          ],
+          "installed": {
+            "score": 0.00019114806491415948,
+            "flagged": false
+          },
+          "candidate": {
+            "score": 0.0005708818207494915,
+            "flagged": false
+          }
+        },
+        "automatic": {
+          "status": "scored",
+          "region_xyxy": [
+            1189,
+            596,
+            1538,
+            732
+          ],
+          "installed": {
+            "score": 0.00018293558969162405,
+            "flagged": false
+          },
+          "candidate": {
+            "score": 0.0005204654298722744,
+            "flagged": false
+          }
+        }
+      }
+    }
+  ]
+}

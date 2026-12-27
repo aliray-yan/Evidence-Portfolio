@@ -1,0 +1,10 @@
+{
+  "name": "yoloe-11s-seg-pf.pt",
+  "release": "v8.4.0",
+  "url": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yoloe-11s-seg-pf.pt",
+  "release_page": "https://github.com/ultralytics/assets/releases/expanded_assets/v8.4.0",
+  "sha256": "292bdf157a9ec7315f34b567cb93467c5043cd1889a1cc18abbfdeb88d7a948d",
+  "publisher_sha256": "292bdf157a9ec7315f34b567cb93467c5043cd1889a1cc18abbfdeb88d7a948d",
+  "bytes": 27948751,
+  "license": "Ultralytics AGPL-3.0 / Enterprise"
+}

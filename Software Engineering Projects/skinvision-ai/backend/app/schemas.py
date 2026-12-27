@@ -44,6 +44,15 @@ class QualityWarning(BaseModel):
     message: str
 
 
+class QualityCheck(BaseModel):
+    """One pass/fail line of the photo check, sent for good photos too so
+    the UI can show what was checked."""
+
+    code: Literal["face", "resolution", "sharpness", "lighting"]
+    label: str
+    passed: bool
+
+
 class ImageQuality(BaseModel):
     """PRD section FR-03 example output."""
 
@@ -51,6 +60,7 @@ class ImageQuality(BaseModel):
     face_count: int
     quality_score: float = Field(ge=0.0, le=1.0)
     warnings: list[QualityWarning] = []
+    checks: list[QualityCheck] = []
 
 
 class BoundingBox(BaseModel):
@@ -73,6 +83,13 @@ class Concern(BaseModel):
     # Not present in the PRD's minimal FR-05 JSON example, added
     # because FR-07 explicitly requires "a short explanation" per card.
     explanation: str
+    # False when the score moved a lot between views of the same photo.
+    # None when only one view was scored (heuristic path).
+    steady: bool | None = None
+    # Coarse grid (rows of 0-1 values) of where the classifier's evidence
+    # for this label came from, covering AnalyzeResponse.analyzed_region.
+    # Only set for flagged concerns from the trained model.
+    attention: list[list[float]] | None = None
 
 
 class Detection(BaseModel):
@@ -109,6 +126,7 @@ class AnalyzeResponse(BaseModel):
 
     request_id: str
     quality: ImageQuality
+    analyzed_region: BoundingBox | None = None
     concerns: list[Concern] = []
     detections: list[Detection] = []
     recommendations: list[Recommendation] = []

@@ -1,0 +1,449 @@
+====================================================================================================
+EMPTY WORKSPACE: first administrator, no cases
+====================================================================================================
+First screen                                   Welcome to SentinelAI Sign in to your evidence review workspace. Email address Password An administrator must provision your account. There are no default production credentials. Sign in Findings support investigation. A phrase, g
+Wrong password                                 Something needs attention Email or password is incorrect.
+Correct password                               signed in
+admin /                                        says: Your case workspace is ready
+admin /cases                                   says: No cases yet
+admin /cases?q=anything                        says: No cases match these filters
+admin /capture                                 shows 2066 characters
+admin /live                                    says: No camera sessions
+admin /alerts                                  says: No alerts in this view | Select an alert
+admin /health                                  says: No semantic indexes prepared | No processing jobs yet
+admin /admin?tab=users                         shows 312 characters
+admin /admin?tab=devices                       says: No capture devices registered
+admin /admin?tab=policies                      shows 1739 characters
+admin /admin?tab=models                        shows 924 characters
+admin /audit                                   shows 3169 characters
+admin /cases/SA-DOES-NOT-EXIST                 says: Case not found or access has not been granted.
+admin /live/nothing                            says: Live session not found or access has not been granted.
+admin /no-such-page                            shows 33 characters
+admin /cases?page=99999999999999999999         says: page: Input should be less than or equal to 1000000
+admin /cases?sort=nonsense                     says: Choose a supported sort order.
+admin /cases?since=not-a-date                  says: Choose a valid start date.
+Short password                                 Please lengthen this text to 12 characters or more (you are currently using 5 characters).
+Create citizen                                 Account created. Share the initial password through your authorized process.
+Same email again                               Something needs attention This record conflicts with an existing record. Refresh and try again.
+Citizen on a phone screen                      signed in
+citizen /                                      says: Your case workspace is ready
+citizen /cases                                 says: No cases yet
+citizen /capture                               shows 2066 characters
+citizen /live                                  says: No camera sessions
+citizen /alerts                                says: This page is restricted to an authorized role. Your access has not changed.
+citizen /admin                                 says: This page is restricted to an authorized role. Your access has not changed.
+citizen /audit                                 says: This page is restricted to an authorized role. Your access has not changed.
+Seven wrong passwords                          Something needs attention Too many attempts. Try again in 15 minutes.
+errors: none
+
+====================================================================================================
+OFFLINE, DOUBLE CLICKS, TWO REVIEWERS, SERVER KILLED MID-UPLOAD (the last step stopped on a test-script mistake: the page had already recovered, so its Retry button was gone; see next section)
+====================================================================================================
+OFFLINE save a note                                  Something needs attention Connection lost. Check that the SentinelAI server is running, then retry.
+OFFLINE is my text still there?                      Written while the network was down 237677
+BACK ONLINE press save again                         note saved
+DOUBLE-CLICK save note: copies saved                 1
+DOUBLE-CLICK decision: copies saved                  1
+TWO REVIEWERS, slower one sees                       Something needs attention This case changed. Refresh before submitting your decision.
+SERVER KILLED during upload                          Something needs attention Connection lost. Check that the SentinelAI server is running, then retry. Your file and case details are kept here. Resume to continue from the server’s saved position.
+   progress shown                                    Upload paused 15% Progress shows bytes saved by the server. Encrypted parts expire 24 hours after starting. Keep this page open to resume with your selected file.
+SERVER KILLED open the dashboard                     Something needs attention Connection lost. Check that the SentinelAI server is running, then retry. Retry
+SERVER BACK press Resume                             case created SA-26-164FCEA0
+STOPPED locator.click: Timeout 15000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'Retry' }).first()
+
+====================================================================================================
+SERVER KILLED WHILE A DASHBOARD IS OPEN (the last step stopped because the new video was still queued behind the interrupted one)
+====================================================================================================
+SERVER KILLED while dashboard is open                Something needs attention Connection lost. Check that the SentinelAI server is running, then retry. Retry
+SERVER BACK, touching nothing                        dashboard refreshed itself, still signed in
+STOPPED locator.waitFor: Timeout 60000ms exceeded.
+Call log:
+  - waiting for locator('.stage.running').first() to be visible
+
+====================================================================================================
+AFTER RESTART: both interrupted cases finished
+====================================================================================================
+SA-26-164FCEA0 Server stopped during this upload completed 4 15:33:03 partial ['comp', 'comp', 'comp', 'comp', 'comp', 'comp', 'comp']
+SA-26-B9F0B6F4 Server killed while analyzing this completed 1 15:33:34 partial ['comp', 'comp', 'comp', 'comp', 'comp', 'comp', 'comp']
+
+====================================================================================================
+FULL JOURNEY, FIRST RUN (the failures are a test-script mistake: two fields share the word Rationale)
+====================================================================================================
+CITIZEN records with the camera and submits .............. SA-26-18431BA8 Awaiting review
+CITIZEN is refused the clear original .................... clear button shown: 0
+SUPERVISOR plays the unblurred original .................. 1280x720 at 1.5s 00:01 / 00:04 Original recording · reviewer access logged
+SUPERVISOR writes a note ................................. Investigation note saved.
+*** FAILED SUPERVISOR asks for more evidence ............. locator.fill: Error: strict mode violation: getByLabel('Rationale') resolved to 2 elements: 1) <textarea required="" minlength="10" maxlength="500" placeholder="Record coverage, remaining identifiers, and why release is appropriat
+*** FAILED CITIZEN adds the requested recording .......... locator.click: Timeout 15000ms exceeded. Call log:  - waiting for getByRole('link', { name: 'Submit requested evidence' })
+*** FAILED SUPERVISOR escalates to the control room ...... locator.fill: Error: strict mode violation: getByLabel('Rationale') resolved to 2 elements: 1) <textarea required="" minlength="10" maxlength="500" placeholder="Record coverage, remaining identifiers, and why release is appropriat
+*** FAILED CONTROL ROOM acknowledges ..................... locator.click: Timeout 15000ms exceeded. Call log:  - waiting for locator('article.alert-row').filter({ hasText: 'Recorded in the browser 94943' }).filter({ hasText: 'Human escalation' }).getByRole('button', { name: /View resp
+*** FAILED CONTROL ROOM resolves ......................... locator.click: Timeout 15000ms exceeded. Call log:  - waiting for locator('article.alert-row').filter({ hasText: 'Recorded in the browser 94943' }).filter({ hasText: 'Human escalation' }).getByRole('button', { name: /View resp
+*** FAILED SUPERVISOR escalates again (used to do nothing)  locator.fill: Error: strict mode violation: getByLabel('Rationale') resolved to 2 elements: 1) <textarea required="" minlength="10" maxlength="500" placeholder="Record coverage, remaining identifiers, and why release is appropriat
+*** FAILED SUPERVISOR dismisses .......................... locator.fill: Error: strict mode violation: getByLabel('Rationale') resolved to 2 elements: 1) <textarea required="" minlength="10" maxlength="500" placeholder="Record coverage, remaining identifiers, and why release is appropriat
+*** FAILED CITIZEN appeals ............................... locator.fill: Timeout 15000ms exceeded. Call log:  - waiting for getByLabel('Reason for appeal')
+*** FAILED SAME supervisor tries to judge the appeal ..... locator.fill: Error: strict mode violation: getByLabel('Rationale') resolved to 2 elements: 1) <textarea required="" minlength="10" maxlength="500" placeholder="Record coverage, remaining identifiers, and why release is appropriat
+*** FAILED ANOTHER supervisor decides it ................. locator.fill: Error: strict mode violation: getByLabel('Rationale') resolved to 2 elements: 1) <textarea required="" minlength="10" maxlength="500" placeholder="Record coverage, remaining identifiers, and why release is appropriat
+ADMIN hold: 5-letter reason .............................. button disabled true, then: Retention hold updated.
+ADMIN releases the hold .................................. Retention hold updated.
+ADMIN registers and revokes a camera ..................... Capture device registered. | Device registration revoked. | Revoked
+ADMIN registers the same camera again .................... Something needs attention A device with this asset identifier is already registered.
+ADMIN changes the retention days ......................... 30 -> 45; Policy saved. Historical assessments are unchanged. deletion reason stayed ""
+ADMIN audit trail ........................................ Chain verified · 1934 entries
+REPORT download, printable ............................... 200 attachment; filename="SA-26-18431BA8.html"
+SEARCH with symbols in the queue ......................... % finds nothing; "94943" finds 1
+DASHBOARD tile matches the list it opens ................. tile 31, list 31 records
+UPLOAD real CCTV fight ................................... Possible physical conflict — human review required
+UPLOAD real CCTV fight ................................... Possible physical conflict — human review required
+UPLOAD real CCTV, no fight ............................... nothing flagged
+EVERYONE logs out ........................................ 401 after logout
+errors: none
+
+====================================================================================================
+FULL JOURNEY, SECOND RUN
+====================================================================================================
+CITIZEN records with the camera and submits .............. SA-26-3B629742 Awaiting review
+CITIZEN is refused the clear original .................... clear button shown: 0
+SUPERVISOR plays the unblurred original .................. 1280x720 at 1.5s 00:01 / 00:04 Original recording · reviewer access logged
+SUPERVISOR writes a note ................................. Investigation note saved.
+SUPERVISOR asks for more evidence ........................ Decision saved to the case history.
+CITIZEN adds the requested recording ..................... linked: Requested by: Recorded in the browser 45383
+SUPERVISOR escalates to the control room ................. Decision saved to the case history.
+CONTROL ROOM acknowledges ................................ Alert response recorded. Notification delivery is tracked separately.
+CONTROL ROOM resolves .................................... Alert response recorded. Notification delivery is tracked separately.
+SUPERVISOR escalates again (used to do nothing) .......... alert is now: Open
+SUPERVISOR dismisses ..................................... Decision saved to the case history.
+CITIZEN appeals .......................................... Decision saved to the case history.
+SAME supervisor tries to judge the appeal ................ Something needs attention An appeal must be decided by a different authorized reviewer.
+ANOTHER supervisor decides it ............................ Decision saved to the case history.
+REPORT download, printable ............................... 200 attachment; filename="SA-26-3B629742.html"
+SEARCH with symbols in the queue ......................... % finds nothing; "45383" finds 2
+DASHBOARD tile matches the list it opens ................. tile 34, list 34 records
+errors: none
+
+====================================================================================================
+LIVE CAMERA
+====================================================================================================
+PHONE camera ..................................... connected
+SUPERVISOR sees live video ....................... 640x360
+FOUND after 7s: visual_exchange .................. score 0.6697075366973877 at 10.7-12.5s of the video, shown 0.1s later
+SUPERVISOR saves the finding as a case ........... Open preserved case
+ANALYSIS ......................................... {"video":"running","exchange":"experimental","windows":2,"frames":72,"skipped":0}
+PHONE ends the session ........................... supervisor sees it ended
+NEWEST CASE ...................................... SA-26-5EC658D0 Live review: Live handover check processing
+errors: CONSOLE Failed to load resource: the server responded with a status of 409 (Conflict)
+
+====================================================================================================
+DETECTION ON 13 REAL VIDEOS
+====================================================================================================
+VIDEO  cash.mp4  (really shows: Money handed over)  22s  SA-26-893A847D
+  SCREEN: Ambiguous 30/ 100 Review priority score Based on available indicators
+  EVENTS: 00:02 Possible Bribery / Suspicious Visual Exchange – Pending Human Review [Learned exchange score 0.952 · uncalibrated]
+
+VIDEO  cash-report.mp4  (really shows: Cash and report handed over)  128s  SA-26-6F5BC2B0
+  SCREEN: Ambiguous 30/ 100 Review priority score Based on available indicators
+  EVENTS: 00:01 Torso tilted in image [Score unavailable]
+          00:06 Torso tilted in image [Score unavailable]
+          00:06 Possible Bribery / Suspicious Visual Exchange – Pending Human Review [Learned exchange score 0.962 · uncalibrated]
+          00:06 Scissors-like object [Model score 0.784 · uncalibrated]
+
+VIDEO  document.mp4  (really shows: Document handed over)  39s  SA-26-811E58DB
+  SCREEN: Ambiguous 30/ 100 Review priority score Based on available indicators
+  EVENTS: 00:02 Possible Bribery / Suspicious Visual Exchange – Pending Human Review [Learned exchange score 0.955 · uncalibrated]
+
+VIDEO  documents.mp4  (really shows: Documents handed over)  97s  SA-26-56B5123D
+  SCREEN: Ambiguous 30/ 100 Review priority score Based on available indicators
+  EVENTS: 00:00 Possible physical conflict — human review required [Model score 1.000 · uncalibrated]
+          00:00 Torso tilted in image [Score unavailable]
+          00:01 Torso tilted in image [Score unavailable]
+          00:03 Possible Bribery / Suspicious Visual Exchange – Pending Human Review [Learned exchange score 0.787 · uncalibrated]
+          00:06 Possible Bribery / Suspicious Visual Exchange – Pending Human Review [Learned exchange score 0.953 · uncalibrated]
+          00:09 Torso tilted in image [Score unavailable]
+
+VIDEO  emaro-handover.mp4  (really shows: Object handed over (lab))  17s  SA-26-13951EFF
+  SCREEN: Ambiguous 30/ 100 Review priority score Based on available indicators
+  EVENTS: 00:02 Possible Bribery / Suspicious Visual Exchange – Pending Human Review [Learned exchange score 0.861 · uncalibrated]
+
+VIDEO  paper-pickup.mp4  (really shows: Paper pickup, no handover between people)  42s  SA-26-B166968E
+  SCREEN: Ambiguous 30/ 100 Review priority score Based on available indicators
+  EVENTS: 00:09 Scissors-like object [Model score 0.839 · uncalibrated]
+
+VIDEO  handshake.mp4  (really shows: Handshake only)  42s  SA-26-0AC4559F
+  SCREEN: Ambiguous 30/ 100 Review priority score Based on available indicators
+  EVENTS: 00:00 Possible physical conflict — human review required [Model score 0.987 · uncalibrated]
+
+VIDEO  chess-handshake.mp4  (really shows: Chess handshake only)  63s  SA-26-B7BE5BD3
+  SCREEN: Ambiguous 30/ 100 Review priority score Based on available indicators
+  EVENTS: 00:00 Possible Bribery / Suspicious Visual Exchange – Pending Human Review [Learned exchange score 0.939 · uncalibrated]
+          00:03 Possible Bribery / Suspicious Visual Exchange – Pending Human Review [Learned exchange score 0.666 · uncalibrated]
+
+VIDEO  normal.mp4  (really shows: Ordinary activity)  63s  SA-26-A779B118
+  SCREEN: Unassessed —/ 100 Review priority score Based on available indicators
+  EVENTS: 00:08 Torso tilted in image [Score unavailable]
+          00:14 Both wrists above shoulders [Score unavailable]
+          00:14 Torso tilted in image [Score unavailable]
+          00:15 Torso tilted in image [Score unavailable]
+
+VIDEO  fight-punch.mp4  (really shows: People punching)  34s  SA-26-D6A44C22
+  SCREEN: Unassessed —/ 100 Review priority score Based on available indicators
+  EVENTS: 00:06 Torso tilted in image [Score unavailable]
+
+VIDEO  fight-kick.mp4  (really shows: People kicking)  51s  SA-26-51EC8AEA
+  SCREEN: Unassessed —/ 100 Review priority score Based on available indicators
+  EVENTS: none
+
+VIDEO  fight-push.mp4  (really shows: People pushing)  38s  SA-26-3A5AB3BB
+  SCREEN: Unassessed —/ 100 Review priority score Based on available indicators
+  EVENTS: 00:03 Torso tilted in image [Score unavailable]
+
+VIDEO  friendly-hug.mp4  (really shows: People hugging)  71s  SA-26-B769DFC9
+  SCREEN: Unassessed —/ 100 Review priority score Based on available indicators
+  EVENTS: none
+
+ERRORS SEEN: CONSOLE Failed to load resource: the server responded with a status of 401 (Unauthorized)
+CONSOLE Failed to load resource: the server responded with a status of 401 (Unauthorized)
+
+====================================================================================================
+FIGHT MODEL ON 60 SHORT STAGED CLIPS
+====================================================================================================
+handshake  flagged  0/10   scores [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+hug        flagged  0/10   scores [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.08]
+kick       flagged  0/10   scores [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+point      flagged  0/10   scores [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+punch      flagged  0/10   scores [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+push       flagged  0/10   scores [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+clip lengths 2.0 6.1
+
+====================================================================================================
+LOW FRAME RATES
+====================================================================================================
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+W0000 00:00:1797951237.928651   10908 gesture_recognizer_graph.cc:129] Hand Gesture Recognizer contains CPU only ops. Sets HandGestureRecognizerGraph acceleration to Xnnpack.
+I0000 00:00:1797951237.933762   10908 hand_gesture_recognizer_graph.cc:250] Custom gesture classifier is not defined.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1797951238.016757   15428 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1797951238.074381   15428 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1797951238.077103   17688 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1797951238.077549   17688 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1797951238.483870    1300 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1797951238.529274   19436 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1797951238.700776    9064 landmark_projection_calculator.cc:186] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+W0000 00:00:1797951248.614091   10908 gesture_recognizer_graph.cc:129] Hand Gesture Recognizer contains CPU only ops. Sets HandGestureRecognizerGraph acceleration to Xnnpack.
+I0000 00:00:1797951248.621838   10908 hand_gesture_recognizer_graph.cc:250] Custom gesture classifier is not defined.
+W0000 00:00:1797951248.704922   11356 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1797951248.749404    7640 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1797951248.751640   18316 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1797951248.752044   18316 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1797951249.032717   15176 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1797951249.070928    9256 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1797951261.028410   10908 gesture_recognizer_graph.cc:129] Hand Gesture Recognizer contains CPU only ops. Sets HandGestureRecognizerGraph acceleration to Xnnpack.
+I0000 00:00:1797951261.031552   10908 hand_gesture_recognizer_graph.cc:250] Custom gesture classifier is not defined.
+W0000 00:00:1797951261.075901   18884 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1797951261.118582    8268 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1797951261.120069    8268 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1797951261.120264    8268 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1797951261.456254   10524 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1797951261.511824   16168 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1797951274.615291   10908 gesture_recognizer_graph.cc:129] Hand Gesture Recognizer contains CPU only ops. Sets HandGestureRecognizerGraph acceleration to Xnnpack.
+I0000 00:00:1797951274.619126   10908 hand_gesture_recognizer_graph.cc:250] Custom gesture classifier is not defined.
+W0000 00:00:1797951274.668341    3392 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1797951274.707464    3392 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1797951274.708928   19416 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1797951274.709199   19416 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1797951274.968216    8684 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1797951274.999032   15076 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+cctv-1fps hands ok 0 completed
+cctv-1fps objects ok 0 completed
+cctv-1fps exchange ok 0 insufficient_temporal_coverage
+cctv-2fps hands ok 0 completed
+cctv-2fps objects ok 0 completed
+cctv-2fps exchange ok 0 insufficient_temporal_coverage
+cctv-5fps hands ok 0 completed
+cctv-5fps objects ok 0 completed
+cctv-5fps exchange ok 1 experimental
+half-second hands ok 0 completed
+half-second objects ok 0 completed
+half-second exchange ok 0 insufficient_temporal_coverage
+
+====================================================================================================
+AWKWARD FILES, PART 1
+====================================================================================================
+empty.mp4            refused before upload: Something needs attention This file is empty or incomplete. Choose another video.
+text-renamed.mp4     refused: Something needs attention File contents do not match a supported MP4 or WebM video container. Correct the details or choose a different video, then submit again.
+fake-header.mp4      FAILED CASE: Something needs attention The uploaded file has no decodable video track. SA-26-7226D5AE
+audio-only.mp4       FAILED CASE: Something needs attention The uploaded file has no decodable video track. SA-26-6B12440A
+too-large.mp4        FAILED CASE: Something needs attention Video exceeds 3840 × 2160. Export a smaller MP4. SA-26-91FD2C94
+too-long.mp4         FAILED CASE: Something needs attention Video must be between 0.2 and 120 seconds. SA-26-43099C43
+one-frame.mp4        processed SA-26-E2AAA75A
+half-second.mp4      processed SA-26-BA7E6C97
+errors: CONSOLE Failed to load resource: the server responded with a status of 415 (Unsupported Media Type)
+
+====================================================================================================
+AWKWARD FILES, PART 2
+====================================================================================================
+trimmed-copy.mp4     processed SA-26-E047A20D
+cut-off.mp4          processed SA-26-CCA2F3F1
+variable-rate.mp4    processed SA-26-0AE50CAF
+damaged-middle.mp4   processed SA-26-B1B8C09D
+cctv-1fps.mp4        processed SA-26-6C874C52
+rotated.mp4          processed SA-26-EFA218EF
+errors: none
+
+====================================================================================================
+AWKWARD FILES, PART 3
+====================================================================================================
+hevc.mp4             processed SA-26-6917CCB1
+black.mp4            processed SA-26-6AB9393C
+odd-size.mp4         processed SA-26-0EA804E5
+browser.webm         processed SA-26-469DAF4E
+errors: none
+
+====================================================================================================
+SCRIPT TEXT AND KEYBOARD
+====================================================================================================
+Tab once -> Upload evidence <A #>
+Enter    -> Capture & upload Preserve an authorized <MAIN #main-content> http://127.0.0.1:8020/capture
+script text ran: false | shown as text: true | page wider than window by 0 px
+phone width overflow 0 px
+errors: none
+
+====================================================================================================
+HOSTILE REQUESTS BEFORE THE FIX
+====================================================================================================
+requests by status {200: 191, 400: 21, 404: 328, 405: 56, 409: 8, 422: 607, 500: 21}
+routes tested 71
+CRASH: admin PATCH /api/admin/users/SA-26-1042 -> 500 b'Internal Server Error'
+CRASH: admin POST /api/admin/devices -> 500 b'Internal Server Error'
+CRASH: admin POST /api/admin/devices/SA-26-1042/revoke -> 500 b'Internal Server Error'
+CRASH: admin POST /api/admin/phrases -> 500 b'Internal Server Error'
+CRASH: admin POST /api/admin/phrases/SA-26-1042/toggle -> 500 b'Internal Server Error'
+CRASH: admin POST /api/admin/users -> 500 b'Internal Server Error'
+CRASH: admin POST /api/alerts/SA-26-1042/action -> 500 b'Internal Server Error'
+CRASH: admin POST /api/alerts/SA-26-1042/notify -> 500 b'Internal Server Error'
+CRASH: admin POST /api/auth/login -> 500 b'Internal Server Error'
+CRASH: admin POST /api/cases/SA-26-1042/hold -> 500 b'Internal Server Error'
+CRASH: admin POST /api/cases/SA-26-1042/notes -> 500 b'Internal Server Error'
+CRASH: admin POST /api/cases/SA-26-1042/privacy-review -> 500 b'Internal Server Error'
+CRASH: admin POST /api/cases/SA-26-1042/reading-guide -> 500 b'Internal Server Error'
+CRASH: admin POST /api/cases/SA-26-1042/review -> 500 b'Internal Server Error'
+CRASH: admin POST /api/cases/SA-26-1042/search -> 500 b'Internal Server Error'
+CRASH: admin POST /api/live -> 500 b'Internal Server Error'
+CRASH: admin POST /api/live/SA-26-1042/peers/SA-26-1042/answer -> 500 b'Internal Server Error'
+CRASH: admin POST /api/live/SA-26-1042/stop -> 500 b'Internal Server Error'
+CRASH: admin POST /api/live/SA-26-1042/watch -> 500 b'Internal Server Error'
+CRASH: admin POST /api/uploads -> 500 b'Internal Server Error'
+CRASH: admin PUT /api/admin/settings/SA-26-1042 -> 500 b'Internal Server Error'
+
+====================================================================================================
+HOSTILE REQUESTS ON THE FINAL CODE
+====================================================================================================
+requests by status {200: 191, 400: 21, 404: 328, 405: 56, 409: 8, 422: 628}
+routes tested 71
+nothing crashed, nothing wrongly allowed
+
+====================================================================================================
+EVERY CONTROL: citizen, officer
+====================================================================================================
+roles citizen, officer: 208 controls used
+NO VISIBLE EFFECT:
+  none
+ERRORS:
+  officer / [Skip to content] CLICK FAILED locator.click: Timeout 4000ms exceeded.
+  citizen / [Skip to content] CLICK FAILED locator.click: Timeout 4000ms exceeded.
+
+====================================================================================================
+EVERY CONTROL: supervisor, control room
+====================================================================================================
+roles supervisor, responder: 242 controls used
+NO VISIBLE EFFECT:
+  none
+ERRORS:
+  responder / [Skip to content] CLICK FAILED locator.click: Timeout 4000ms exceeded.
+  supervisor / [Skip to content] CLICK FAILED locator.click: Timeout 4000ms exceeded.
+
+====================================================================================================
+EVERY CONTROL: administrator
+====================================================================================================
+roles admin: 153 controls used
+NO VISIBLE EFFECT:
+  none
+ERRORS:
+  admin / [Skip to content] CLICK FAILED locator.click: Timeout 4000ms exceeded.
+
+====================================================================================================
+BACKEND TESTS
+====================================================================================================
+153 passed in 43.73s
+154 passed in 42.67s
+166 passed, 1 warning in 49.28s
+12 passed in 36.90s
+
+====================================================================================================
+FRONTEND TESTS
+====================================================================================================
+npm notice run sentinelai@1.0.0 npx
+npm notice run vitest run --no-color
+
+ RUN  v5.1.2 <project>
+
+
+ Test Files  11 passed (11)
+      Tests  49 passed (49)
+   Start at  20:46:31
+   Duration  9.18s (environment 63%, setup 16%, tests 13%, import 6%, transform 1%)
+
+Environment  jsdom was created 11 times · 31.92s total, 63% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+====================================================================================================
+BROWSER TESTS
+====================================================================================================
+npm notice run sentinelai@1.0.0 npx
+npm notice run playwright test --reporter=list
+[WebServer] INFO:     Started server process [19320]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8010 (Press CTRL+C to quit)
+
+Running 18 tests using 1 worker
+
+  ok  1 e2e\accessibility.spec.ts:3:1 › main screens meet automated WCAG A/AA checks (19.3s)
+
+  ok  2 e2e\clear-review.spec.ts:93:1 › clear originals follow submitter consent, reviewer role, access logging and policy (33.8s)
+  ok  3 e2e\evidence-search.spec.ts:4:1 › local keyword search returns persisted evidence, seeks, and remains accessible on mobile (5.0s)
+  ok  4 e2e\existing-video.spec.ts:5:1 › Android-sized existing-video selection, recovery, test download and upload (7.0s)
+  ok  5 e2e\keyboard-review.spec.ts:26:1 › a reviewer completes a case using only the keyboard (4.2s)
+  ok  6 e2e\keyboard-review.spec.ts:112:1 › the phone menu takes keyboard focus and closes with Escape (1.2s)
+  ok  7 e2e\reading-guide.spec.ts:4:1 › reading-guide transfer preview, consent, source links and mobile accessibility (provider fixture) (5.2s)
+
+  ok  8 e2e\transfer.spec.ts:17:1 › phone upload resumes lost acknowledgements and reaches the desktop queue automatically (12.6s)
+  ok  9 e2e\workflows.spec.ts:10:1 › dashboard, queue filters, evidence seeking and responsive surfaces (4.2s)
+  ok 10 e2e\workflows.spec.ts:71:1 › supervisor notes, review rationale and audit history persist (2.3s)
+  ok 11 e2e\workflows.spec.ts:97:1 › citizen sees own cases, protected exports and independent appeal (2.2s)
+  ok 12 e2e\workflows.spec.ts:123:1 › actual upload progress, processing, redacted artifacts and duplicate protection (6.5s)
+  ok 13 e2e\workflows.spec.ts:153:1 › request and submit additional evidence preserves the original investigation (3.0s)
+  ok 14 e2e\workflows.spec.ts:183:1 › alert acknowledgement and resolution report only local delivery (2.9s)
+  ok 15 e2e\workflows.spec.ts:216:1 › administrator creates account, inspects policies and verifies audit (3.1s)
+
+  ok 16 e2e\capture.spec.ts:28:1 › consented camera recording uploads and completes real privacy processing (10.1s)
+  -  17 e2e\live-benchmark.spec.ts:41:1 › sustained original-stream model benchmark
+
+  ok 18 e2e\live.spec.ts:31:1 › continuous vision-only MediaMTX video reaches an authorized reviewer without microphone access (28.1s)
+
+  1 skipped
+  17 passed (2.8m)
+
+====================================================================================================
+CODE CHECKS
+====================================================================================================
+All checks passed!
+103 files already formatted
+npm notice run sentinelai@1.0.0 npx
+npm notice run tsc -b
+tsc clean
+npm notice run sentinelai@1.0.0 npx
+npm notice run eslint src e2e
+eslint clean
+found 0 vulnerabilities

@@ -1,0 +1,576 @@
+{
+  "revision": "421841a75577b697c314e952e585aecbb1b99e17",
+  "rate": 30,
+  "windows": [
+    {
+      "name": "2018-03-15.15-30-00.15-35-00.school.G638",
+      "camera": "G638",
+      "split": "test",
+      "label": 1,
+      "category": "person_transfers_object",
+      "interval": [
+        4004,
+        4074
+      ],
+      "day": "2018-03-15",
+      "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-15/15/2018-03-15.15-30-00.15-35-00.school.G638.r13.avi",
+      "annotation": "https://gitlab.kitware.com/api/v4/projects/4078/repository/blobs/9a13705f5a76f6e98e2e2f6adf1461a8266dd09f/raw",
+      "annotation_path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-15/15/2018-03-15.15-30-00.15-35-00.school.G638.activities.yml"
+    },
+    {
+      "name": "2018-03-13.17-10-00.17-15-00.school.G638",
+      "camera": "G638",
+      "split": "test",
+      "label": 0,
+      "category": "hand_interacts_with_person",
+      "interval": [
+        6974,
+        7315
+      ],
+      "day": "2018-03-13",
+      "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-13/17/2018-03-13.17-10-00.17-15-00.school.G638.r13.avi",
+      "annotation": "https://gitlab.kitware.com/api/v4/projects/4078/repository/blobs/c175c87bb8b5c0b480c15321eff6d33e78242233/raw",
+      "annotation_path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-13/17/2018-03-13.17-10-00.17-15-00.school.G638.activities.yml"
+    },
+    {
+      "name": "2018-03-13.17-20-03.17-25-03.hospital.G436",
+      "camera": "G436",
+      "split": "test",
+      "label": 1,
+      "category": "person_transfers_object",
+      "interval": [
+        533,
+        607
+      ],
+      "day": "2018-03-13",
+      "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-13/17/2018-03-13.17-20-03.17-25-03.hospital.G436.r13.avi",
+      "annotation": "https://gitlab.kitware.com/api/v4/projects/4078/repository/blobs/c3ecf0c3cc369fc38c7a6e09d0c3c9acdbfd00b8/raw",
+      "annotation_path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-13/17/2018-03-13.17-20-03.17-25-03.hospital.G436.activities.yml"
+    },
+    {
+      "name": "2018-03-13.17-30-03.17-35-03.hospital.G436",
+      "camera": "G436",
+      "split": "test",
+      "label": 0,
+      "category": "hand_interacts_with_person",
+      "interval": [
+        342,
+        441
+      ],
+      "day": "2018-03-13",
+      "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-13/17/2018-03-13.17-30-03.17-35-03.hospital.G436.r13.avi",
+      "annotation": "https://gitlab.kitware.com/api/v4/projects/4078/repository/blobs/f198d0a1199b69599153bc33a7ac63b4ee8922a5/raw",
+      "annotation_path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-13/17/2018-03-13.17-30-03.17-35-03.hospital.G436.activities.yml"
+    },
+    {
+      "name": "2018-03-15.15-15-01.15-20-01.bus.G506",
+      "camera": "G506",
+      "split": "test",
+      "label": 1,
+      "category": "person_transfers_object",
+      "interval": [
+        5962,
+        6031
+      ],
+      "day": "2018-03-15",
+      "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-15/15/2018-03-15.15-15-01.15-20-01.bus.G506.r13.avi",
+      "annotation": "https://gitlab.kitware.com/api/v4/projects/4078/repository/blobs/9429a59747a840f08ce45f880c8173d7420ed276/raw",
+      "annotation_path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-15/15/2018-03-15.15-15-01.15-20-01.bus.G506.activities.yml"
+    },
+    {
+      "name": "2018-03-13.16-00-00.16-05-00.bus.G506",
+      "camera": "G506",
+      "split": "test",
+      "label": 0,
+      "category": "hand_interacts_with_person",
+      "interval": [
+        8731,
+        8878
+      ],
+      "day": "2018-03-13",
+      "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-13/16/2018-03-13.16-00-00.16-05-00.bus.G506.r13.avi",
+      "annotation": "https://gitlab.kitware.com/api/v4/projects/4078/repository/blobs/e72214015698ae03a903bf3d2cc92359ef157d0b/raw",
+      "annotation_path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-13/16/2018-03-13.16-00-00.16-05-00.bus.G506.activities.yml"
+    },
+    {
+      "name": "2018-03-15.15-45-00.15-50-00.bus.G508",
+      "camera": "G508",
+      "split": "test",
+      "label": 1,
+      "category": "person_transfers_object",
+      "interval": [
+        6464,
+        6534
+      ],
+      "day": "2018-03-15",
+      "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-15/15/2018-03-15.15-45-00.15-50-00.bus.G508.r13.avi",
+      "annotation": "https://gitlab.kitware.com/api/v4/projects/4078/repository/blobs/fe15f6694cc16ed62f6be19bca38ddb6af4dabd7/raw",
+      "annotation_path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-15/15/2018-03-15.15-45-00.15-50-00.bus.G508.activities.yml"
+    },
+    {
+      "name": "2018-03-13.16-10-00.16-15-00.bus.G508",
+      "camera": "G508",
+      "split": "test",
+      "label": 0,
+      "category": "hand_interacts_with_person",
+      "interval": [
+        4979,
+        5066
+      ],
+      "day": "2018-03-13",
+      "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-13/16/2018-03-13.16-10-00.16-15-00.bus.G508.r13.avi",
+      "annotation": "https://gitlab.kitware.com/api/v4/projects/4078/repository/blobs/57a63f19efd2f1ceb675d0a22ff80c508990a296/raw",
+      "annotation_path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-13/16/2018-03-13.16-10-00.16-15-00.bus.G508.activities.yml"
+    },
+    {
+      "name": "2018-03-13.17-35-00.17-40-00.school.G638",
+      "camera": "G638",
+      "split": "test",
+      "label": 1,
+      "category": "person_transfers_object",
+      "interval": [
+        3041,
+        3127
+      ],
+      "day": "2018-03-13",
+      "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-13/17/2018-03-13.17-35-00.17-40-00.school.G638.r13.avi",
+      "annotation": "https://gitlab.kitware.com/api/v4/projects/4078/repository/blobs/6d661daef9e2981afa88b539877846ea8de9c758/raw",
+      "annotation_path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-13/17/2018-03-13.17-35-00.17-40-00.school.G638.activities.yml"
+    },
+    {
+      "name": "2018-03-13.16-20-00.16-25-00.school.G638",
+      "camera": "G638",
+      "split": "test",
+      "label": 0,
+      "category": "hand_interacts_with_person",
+      "interval": [
+        4531,
+        4601
+      ],
+      "day": "2018-03-13",
+      "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-13/16/2018-03-13.16-20-00.16-25-00.school.G638.r13.avi",
+      "annotation": "https://gitlab.kitware.com/api/v4/projects/4078/repository/blobs/41db9b50ac66abb65b19f5f7da9f5c1b7c799689/raw",
+      "annotation_path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-13/16/2018-03-13.16-20-00.16-25-00.school.G638.activities.yml"
+    },
+    {
+      "name": "2018-03-13.16-05-02.16-10-02.hospital.G436",
+      "camera": "G436",
+      "split": "test",
+      "label": 1,
+      "category": "person_transfers_object",
+      "interval": [
+        882,
+        948
+      ],
+      "day": "2018-03-13",
+      "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-13/16/2018-03-13.16-05-02.16-10-02.hospital.G436.r13.avi",
+      "annotation": "https://gitlab.kitware.com/api/v4/projects/4078/repository/blobs/37a765cf5cf42e06277c29db2b453634f20a1a3a/raw",
+      "annotation_path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-13/16/2018-03-13.16-05-02.16-10-02.hospital.G436.activities.yml"
+    },
+    {
+      "name": "2018-03-13.16-15-02.16-20-02.hospital.G436",
+      "camera": "G436",
+      "split": "test",
+      "label": 0,
+      "category": "hand_interacts_with_person",
+      "interval": [
+        7823,
+        7894
+      ],
+      "day": "2018-03-13",
+      "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-13/16/2018-03-13.16-15-02.16-20-02.hospital.G436.r13.avi",
+      "annotation": "https://gitlab.kitware.com/api/v4/projects/4078/repository/blobs/3da83502c76d2ead3864627d614e9c2ed540760c/raw",
+      "annotation_path": "annotation/DIVA-phase-2/MEVA/kitware/2018-03-13/16/2018-03-13.16-15-02.16-20-02.hospital.G436.activities.yml"
+    },
+    {
+      "name": "2018-03-15.14-55-07.15-00-07.hospital.G436",
+      "camera": "G436",
+      "split": "test",
+      "label": 1,
+      "category": "person_transfers_object",
+      "interval": [
+        8490,
+        8571
+      ],
+      "day": "2018-03-15",
+      "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-15/15/2018-03-15.14-55-07.15-00-07.hospital.G436.r13.avi",
+      "annotation": "https://gitlab.kitware.com/api/v4/projects/4078/repository/blobs/7b7f5342e7f29c72fa9169e2b99496dda44342c9/raw",
+      "annotation_path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-15/15/2018-03-15.14-55-07.15-00-07.hospital.G436.activities.yml"
+    },
+    {
+      "name": "2018-03-15.15-40-07.15-45-07.hospital.G436",
+      "camera": "G436",
+      "split": "test",
+      "label": 0,
+      "category": "hand_interacts_with_person",
+      "interval": [
+        2635,
+        2731
+      ],
+      "day": "2018-03-15",
+      "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-15/15/2018-03-15.15-40-07.15-45-07.hospital.G436.r13.avi",
+      "annotation": "https://gitlab.kitware.com/api/v4/projects/4078/repository/blobs/428a39e28af48650ccbd194b5a07098ddd02cd9c/raw",
+      "annotation_path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-15/15/2018-03-15.15-40-07.15-45-07.hospital.G436.activities.yml"
+    },
+    {
+      "name": "2018-03-15.15-35-07.15-40-07.hospital.G436",
+      "camera": "G436",
+      "split": "test",
+      "label": 1,
+      "category": "person_transfers_object",
+      "interval": [
+        6259,
+        6337
+      ],
+      "day": "2018-03-15",
+      "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-15/15/2018-03-15.15-35-07.15-40-07.hospital.G436.r13.avi",
+      "annotation": "https://gitlab.kitware.com/api/v4/projects/4078/repository/blobs/7b20ddb101d0c9e6eab0ac936c576b91635d558e/raw",
+      "annotation_path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-15/15/2018-03-15.15-35-07.15-40-07.hospital.G436.activities.yml"
+    },
+    {
+      "name": "2018-03-13.15-50-02.15-55-02.hospital.G436",
+      "camera": "G436",
+      "split": "test",
+      "label": 0,
+      "category": "hand_interacts_with_person",
+      "interval": [
+        6056,
+        6698
+      ],
+      "day": "2018-03-13",
+      "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-13/15/2018-03-13.15-50-02.15-55-02.hospital.G436.r13.avi",
+      "annotation": "https://gitlab.kitware.com/api/v4/projects/4078/repository/blobs/9c5212fb555e75b624c527c29e1a698bedf153df/raw",
+      "annotation_path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-13/15/2018-03-13.15-50-02.15-55-02.hospital.G436.activities.yml"
+    },
+    {
+      "name": "2018-03-07.11-10-07.11-15-07.school.G339",
+      "camera": "G339",
+      "split": "train",
+      "label": 0,
+      "category": "hand_interacts_with_person",
+      "interval": [
+        3813,
+        4336
+      ],
+      "day": "2018-03-07",
+      "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/11/2018-03-07.11-10-07.11-15-07.school.G339.r13.avi",
+      "annotation": "https://gitlab.kitware.com/api/v4/projects/4078/repository/blobs/4390c0f028980055cc9eba8d74a86356ca9ee2c0/raw",
+      "annotation_path": "annotation/DIVA-phase-2/MEVA/kitware/2018-03-07/11/2018-03-07.11-10-07.11-15-07.school.G339.activities.yml"
+    },
+    {
+      "name": "2018-03-05.13-20-01.13-25-01.school.G328",
+      "camera": "G328",
+      "split": "train",
+      "label": 0,
+      "category": "hand_interacts_with_person",
+      "interval": [
+        7643,
+        7726
+      ],
+      "day": "2018-03-05",
+      "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-05/13/2018-03-05.13-20-01.13-25-01.school.G328.r13.avi",
+      "annotation": "https://gitlab.kitware.com/api/v4/projects/4078/repository/blobs/b1805debd01271057a53d8d70869c984269a914d/raw",
+      "annotation_path": "annotation/DIVA-phase-2/MEVA/kitware/2018-03-05/13/2018-03-05.13-20-01.13-25-01.school.G328.activities.yml"
+    },
+    {
+      "name": "2018-03-07.17-30-00.17-35-00.school.G421",
+      "camera": "G421",
+      "split": "train",
+      "label": 0,
+      "category": "hand_interacts_with_person",
+      "interval": [
+        6932,
+        7017
+      ],
+      "day": "2018-03-07",
+      "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/17/2018-03-07.17-30-00.17-35-00.school.G421.r13.avi",
+      "annotation": "https://gitlab.kitware.com/api/v4/projects/4078/repository/blobs/dfb9deba31981bf30ba7b0107fb38d391fb333eb/raw",
+      "annotation_path": "annotation/DIVA-phase-2/MEVA/kitware/2018-03-07/17/2018-03-07.17-30-00.17-35-00.school.G421.activities.yml"
+    },
+    {
+      "name": "2018-03-11.17-10-00.17-15-00.school.G639",
+      "camera": "G639",
+      "split": "train",
+      "label": 0,
+      "category": "hand_interacts_with_person",
+      "interval": [
+        2957,
+        3118
+      ],
+      "day": "2018-03-11",
+      "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-11/17/2018-03-11.17-10-00.17-15-00.school.G639.r13.avi",
+      "annotation": "https://gitlab.kitware.com/api/v4/projects/4078/repository/blobs/856d0fcb4d93d4a4539d4bccfde26c277a8a9744/raw",
+      "annotation_path": "annotation/DIVA-phase-2/MEVA/kitware/2018-03-11/17/2018-03-11.17-10-00.17-15-00.school.G639.activities.yml"
+    },
+    {
+      "name": "2018-03-09.10-10-01.10-15-01.school.G339",
+      "camera": "G339",
+      "split": "train",
+      "label": 0,
+      "category": "hand_interacts_with_person",
+      "interval": [
+        1449,
+        1820
+      ],
+      "day": "2018-03-09",
+      "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-09/10/2018-03-09.10-10-01.10-15-01.school.G339.r13.avi",
+      "annotation": "https://gitlab.kitware.com/api/v4/projects/4078/repository/blobs/c40c664e37da60f44786d0d14e25a9ccf52d02f5/raw",
+      "annotation_path": "annotation/DIVA-phase-2/MEVA/kitware/2018-03-09/10/2018-03-09.10-10-01.10-15-01.school.G339.activities.yml"
+    },
+    {
+      "name": "2018-03-07.17-35-00.17-40-00.school.G421",
+      "camera": "G421",
+      "split": "train",
+      "label": 0,
+      "category": "hand_interacts_with_person",
+      "interval": [
+        1898,
+        1981
+      ],
+      "day": "2018-03-07",
+      "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/17/2018-03-07.17-35-00.17-40-00.school.G421.r13.avi",
+      "annotation": "https://gitlab.kitware.com/api/v4/projects/4078/repository/blobs/efc539f8c4543b7e4e7b5a5bc959d8e8e0ca41c4/raw",
+      "annotation_path": "annotation/DIVA-phase-2/MEVA/kitware/2018-03-07/17/2018-03-07.17-35-00.17-40-00.school.G421.activities.yml"
+    },
+    {
+      "name": "2018-03-07.11-00-01.11-05-01.school.G328",
+      "camera": "G328",
+      "split": "train",
+      "label": 0,
+      "category": "hand_interacts_with_person",
+      "interval": [
+        4669,
+        4761
+      ],
+      "day": "2018-03-07",
+      "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/11/2018-03-07.11-00-01.11-05-01.school.G328.r13.avi",
+      "annotation": "https://gitlab.kitware.com/api/v4/projects/4078/repository/blobs/2538c9afdced4fae3f2ea331bf0846e6afd9f0ae/raw",
+      "annotation_path": "annotation/DIVA-phase-2/MEVA/kitware/2018-03-07/11/2018-03-07.11-00-01.11-05-01.school.G328.activities.yml"
+    },
+    {
+      "name": "2018-03-07.17-25-06.17-30-06.school.G339",
+      "camera": "G339",
+      "split": "train",
+      "label": 0,
+      "category": "hand_interacts_with_person",
+      "interval": [
+        3826,
+        4092
+      ],
+      "day": "2018-03-07",
+      "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/17/2018-03-07.17-25-06.17-30-06.school.G339.r13.avi",
+      "annotation": "https://gitlab.kitware.com/api/v4/projects/4078/repository/blobs/901ee1c445a50348d36e99856878282ac4946299/raw",
+      "annotation_path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-07/17/2018-03-07.17-25-06.17-30-06.school.G339.activities.yml"
+    },
+    {
+      "name": "2018-03-05.13-20-00.13-25-00.school.G336",
+      "camera": "G336",
+      "split": "train",
+      "label": 0,
+      "category": "hand_interacts_with_person",
+      "interval": [
+        891,
+        965
+      ],
+      "day": "2018-03-05",
+      "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-05/13/2018-03-05.13-20-00.13-25-00.school.G336.r13.avi",
+      "annotation": "https://gitlab.kitware.com/api/v4/projects/4078/repository/blobs/ea8f8dff6db0f3e0c39a5e9bc358eee2ea2c426b/raw",
+      "annotation_path": "annotation/DIVA-phase-2/MEVA/kitware/2018-03-05/13/2018-03-05.13-20-00.13-25-00.school.G336.activities.yml"
+    },
+    {
+      "name": "2018-03-09.10-10-00.10-15-01.school.G328",
+      "camera": "G328",
+      "split": "train",
+      "label": 0,
+      "category": "hand_interacts_with_person",
+      "interval": [
+        1319,
+        5288
+      ],
+      "day": "2018-03-09",
+      "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-09/10/2018-03-09.10-10-00.10-15-01.school.G328.r13.avi",
+      "annotation": "https://gitlab.kitware.com/api/v4/projects/4078/repository/blobs/b5b82efcd0afabbaa5f698e9f6356a6765fec9a8/raw",
+      "annotation_path": "annotation/DIVA-phase-2/MEVA/kitware/2018-03-09/10/2018-03-09.10-10-00.10-15-01.school.G328.activities.yml"
+    },
+    {
+      "name": "2018-03-11.17-10-00.17-15-00.school.G421",
+      "camera": "G421",
+      "split": "train",
+      "label": 0,
+      "category": "hand_interacts_with_person",
+      "interval": [
+        6381,
+        6487
+      ],
+      "day": "2018-03-11",
+      "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-11/17/2018-03-11.17-10-00.17-15-00.school.G421.r13.avi",
+      "annotation": "https://gitlab.kitware.com/api/v4/projects/4078/repository/blobs/e8102a4befd784cf5fe3c71329f77c954511fa2a/raw",
+      "annotation_path": "annotation/DIVA-phase-2/MEVA/kitware/2018-03-11/17/2018-03-11.17-10-00.17-15-00.school.G421.activities.yml"
+    },
+    {
+      "name": "2018-03-07.17-05-00.17-10-00.school.G336",
+      "camera": "G336",
+      "split": "train",
+      "label": 1,
+      "category": "person_transfers_object",
+      "interval": [
+        6981,
+        7089
+      ],
+      "day": "2018-03-07",
+      "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/17/2018-03-07.17-05-00.17-10-00.school.G336.r13.avi",
+      "annotation": "https://gitlab.kitware.com/api/v4/projects/4078/repository/blobs/bdc0b043eca2ce8a6c4e51575b02bdbc847b95c6/raw",
+      "annotation_path": "annotation/DIVA-phase-2/MEVA/kitware/2018-03-07/17/2018-03-07.17-05-00.17-10-00.school.G336.activities.yml"
+    },
+    {
+      "name": "2018-03-07.11-05-07.11-10-07.school.G339",
+      "camera": "G339",
+      "split": "train",
+      "label": 1,
+      "category": "person_transfers_object",
+      "interval": [
+        837,
+        906
+      ],
+      "day": "2018-03-07",
+      "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/11/2018-03-07.11-05-07.11-10-07.school.G339.r13.avi",
+      "annotation": "https://gitlab.kitware.com/api/v4/projects/4078/repository/blobs/215452054cb9ff2aa879b89ce4fc8be0f6e8c054/raw",
+      "annotation_path": "annotation/DIVA-phase-2/MEVA/kitware/2018-03-07/11/2018-03-07.11-05-07.11-10-07.school.G339.activities.yml"
+    },
+    {
+      "name": "2018-03-07.16-50-00.16-55-00.school.G421",
+      "camera": "G421",
+      "split": "train",
+      "label": 1,
+      "category": "person_transfers_object",
+      "interval": [
+        2253,
+        2320
+      ],
+      "day": "2018-03-07",
+      "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/16/2018-03-07.16-50-00.16-55-00.school.G421.r13.avi",
+      "annotation": "https://gitlab.kitware.com/api/v4/projects/4078/repository/blobs/1e7c5a1baa8a975cbe5df049b1536107da4d97eb/raw",
+      "annotation_path": "annotation/DIVA-phase-2/MEVA/kitware/2018-03-07/16/2018-03-07.16-50-00.16-55-00.school.G421.activities.yml"
+    },
+    {
+      "name": "2018-03-07.17-20-00.17-25-00.bus.G331",
+      "camera": "G331",
+      "split": "train",
+      "label": 1,
+      "category": "person_transfers_object",
+      "interval": [
+        2587,
+        2676
+      ],
+      "day": "2018-03-07",
+      "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/17/2018-03-07.17-20-00.17-25-00.bus.G331.r13.avi",
+      "annotation": "https://gitlab.kitware.com/api/v4/projects/4078/repository/blobs/38f385436fba9861cf9b4a544df92b7addba7275/raw",
+      "annotation_path": "annotation/DIVA-phase-2/MEVA/kitware/2018-03-07/17/2018-03-07.17-20-00.17-25-00.bus.G331.activities.yml"
+    },
+    {
+      "name": "2018-03-07.10-55-01.11-00-01.school.G421",
+      "camera": "G421",
+      "split": "train",
+      "label": 1,
+      "category": "person_transfers_object",
+      "interval": [
+        6558,
+        6631
+      ],
+      "day": "2018-03-07",
+      "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/11/2018-03-07.10-55-01.11-00-01.school.G421.r13.avi",
+      "annotation": "https://gitlab.kitware.com/api/v4/projects/4078/repository/blobs/09bac6d8b3e61023672ebe0ebf5e6392e2b22840/raw",
+      "annotation_path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-07/11/2018-03-07.10-55-01.11-00-01.school.G421.activities.yml"
+    },
+    {
+      "name": "2018-03-07.17-00-00.17-05-00.bus.G331",
+      "camera": "G331",
+      "split": "train",
+      "label": 1,
+      "category": "person_transfers_object",
+      "interval": [
+        8776,
+        8861
+      ],
+      "day": "2018-03-07",
+      "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/17/2018-03-07.17-00-00.17-05-00.bus.G331.r13.avi",
+      "annotation": "https://gitlab.kitware.com/api/v4/projects/4078/repository/blobs/63b7005eabcff1be2f9ce7bbcb874148f1ab6a09/raw",
+      "annotation_path": "annotation/DIVA-phase-2/MEVA/kitware/2018-03-07/17/2018-03-07.17-00-00.17-05-00.bus.G331.activities.yml"
+    },
+    {
+      "name": "2018-03-05.14-10-00.14-15-00.school.G421",
+      "camera": "G421",
+      "split": "train",
+      "label": 1,
+      "category": "person_transfers_object",
+      "interval": [
+        2887,
+        2955
+      ],
+      "day": "2018-03-05",
+      "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-05/14/2018-03-05.14-10-00.14-15-00.school.G421.r13.avi",
+      "annotation": "https://gitlab.kitware.com/api/v4/projects/4078/repository/blobs/5ae9dc4e631ba10ec815dd9017812fe82687da5f/raw",
+      "annotation_path": "annotation/DIVA-phase-2/MEVA/kitware/2018-03-05/14/2018-03-05.14-10-00.14-15-00.school.G421.activities.yml"
+    },
+    {
+      "name": "2018-03-07.17-30-06.17-35-06.school.G339",
+      "camera": "G339",
+      "split": "train",
+      "label": 1,
+      "category": "person_transfers_object",
+      "interval": [
+        387,
+        457
+      ],
+      "day": "2018-03-07",
+      "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/17/2018-03-07.17-30-06.17-35-06.school.G339.r13.avi",
+      "annotation": "https://gitlab.kitware.com/api/v4/projects/4078/repository/blobs/aa372f035461fee62ddc083def1ed2d7d17eca7e/raw",
+      "annotation_path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-07/17/2018-03-07.17-30-06.17-35-06.school.G339.activities.yml"
+    },
+    {
+      "name": "2018-03-07.11-05-00.11-10-00.bus.G331",
+      "camera": "G331",
+      "split": "train",
+      "label": 1,
+      "category": "person_transfers_object",
+      "interval": [
+        3969,
+        4049
+      ],
+      "day": "2018-03-07",
+      "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/11/2018-03-07.11-05-00.11-10-00.bus.G331.r13.avi",
+      "annotation": "https://gitlab.kitware.com/api/v4/projects/4078/repository/blobs/42bdf9fefe701831324368fa3723adb82a9bf8d7/raw",
+      "annotation_path": "annotation/DIVA-phase-2/MEVA/kitware/2018-03-07/11/2018-03-07.11-05-00.11-10-00.bus.G331.activities.yml"
+    },
+    {
+      "name": "2018-03-07.11-00-01.11-05-01.school.G421",
+      "camera": "G421",
+      "split": "train",
+      "label": 1,
+      "category": "person_transfers_object",
+      "interval": [
+        1187,
+        1267
+      ],
+      "day": "2018-03-07",
+      "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/11/2018-03-07.11-00-01.11-05-01.school.G421.r13.avi",
+      "annotation": "https://gitlab.kitware.com/api/v4/projects/4078/repository/blobs/87306fac75cabea889cc75bfe65957e0e49d3b99/raw",
+      "annotation_path": "annotation/DIVA-phase-2/MEVA/kitware/2018-03-07/11/2018-03-07.11-00-01.11-05-01.school.G421.activities.yml"
+    },
+    {
+      "name": "2018-03-07.11-10-01.11-15-01.school.G421",
+      "camera": "G421",
+      "split": "train",
+      "label": 1,
+      "category": "person_transfers_object",
+      "interval": [
+        3000,
+        3059
+      ],
+      "day": "2018-03-07",
+      "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/11/2018-03-07.11-10-01.11-15-01.school.G421.r13.avi",
+      "annotation": "https://gitlab.kitware.com/api/v4/projects/4078/repository/blobs/66b1d4bab1147756b46b1ce27a318a7c651060a3/raw",
+      "annotation_path": "annotation/DIVA-phase-2/MEVA/kitware/2018-03-07/11/2018-03-07.11-10-01.11-15-01.school.G421.activities.yml"
+    }
+  ]
+}

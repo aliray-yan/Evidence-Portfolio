@@ -1,0 +1,170 @@
+{
+  "scope": "Training-only feasibility check. Initial box supplied. No participant or intent inference.",
+  "annotations_sha256": "deb7a68f0ae1d1be418c19af565dba686d89a90fcb7f65cfd6d982ff75f0ba72",
+  "code_sha256": "e423ac5c1ee252d7709123d50fe32c25cd4803642f4a6ba02edbde07112bc2bd",
+  "records": [
+    {
+      "recording": "2018-03-07.11-05-00.11-10-00.bus.G331",
+      "seed_frame": 3983,
+      "seed_box": [
+        1508,
+        349,
+        1552,
+        381
+      ],
+      "results": [
+        {
+          "frame": 3991,
+          "holder": "A",
+          "predicted": null,
+          "iou": 0.0
+        },
+        {
+          "frame": 3998,
+          "holder": "uncertain",
+          "predicted": null,
+          "iou": 0.0
+        },
+        {
+          "frame": 4005,
+          "holder": "uncertain",
+          "predicted": null,
+          "iou": 0.0
+        },
+        {
+          "frame": 4013,
+          "holder": "B",
+          "predicted": null,
+          "iou": 0.0
+        },
+        {
+          "frame": 4021,
+          "holder": "B",
+          "predicted": null,
+          "iou": 0.0
+        },
+        {
+          "frame": 4028,
+          "holder": "B",
+          "predicted": null,
+          "iou": 0.0
+        },
+        {
+          "frame": 4035,
+          "holder": "B",
+          "predicted": null,
+          "iou": 0.0
+        }
+      ]
+    },
+    {
+      "recording": "2018-03-07.16-50-00.16-55-00.school.G421",
+      "seed_frame": 2268,
+      "seed_box": [
+        247,
+        678,
+        271,
+        703
+      ],
+      "results": [
+        {
+          "frame": 2275,
+          "holder": "A",
+          "predicted": [
+            246,
+            679,
+            270,
+            704
+          ],
+          "iou": 0.8901
+        },
+        {
+          "frame": 2282,
+          "holder": "uncertain",
+          "predicted": null,
+          "iou": 0.0
+        },
+        {
+          "frame": 2290,
+          "holder": "B",
+          "predicted": [
+            247,
+            678,
+            271,
+            703
+          ],
+          "iou": 0.0
+        },
+        {
+          "frame": 2298,
+          "holder": "B",
+          "predicted": [
+            247,
+            678,
+            271,
+            703
+          ],
+          "iou": 0.0
+        },
+        {
+          "frame": 2305,
+          "holder": "B",
+          "predicted": [
+            247,
+            678,
+            271,
+            703
+          ],
+          "iou": 0.0
+        },
+        {
+          "frame": 2312,
+          "holder": "B",
+          "predicted": [
+            247,
+            678,
+            271,
+            703
+          ],
+          "iou": 0.0
+        }
+      ]
+    },
+    {
+      "recording": "2018-03-07.11-00-01.11-05-01.school.G421",
+      "seed_frame": 1201,
+      "seed_box": [
+        390,
+        545,
+        419,
+        623
+      ],
+      "results": [
+        {
+          "frame": 1209,
+          "holder": "A",
+          "predicted": null,
+          "iou": 0.0
+        },
+        {
+          "frame": 1216,
+          "holder": "A",
+          "predicted": null,
+          "iou": 0.0
+        },
+        {
+          "frame": 1246,
+          "holder": "B",
+          "predicted": null,
+          "iou": 0.0
+        },
+        {
+          "frame": 1253,
+          "holder": "B",
+          "predicted": null,
+          "iou": 0.0
+        }
+      ]
+    }
+  ]
+}

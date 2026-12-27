@@ -2,7 +2,8 @@
 
 ## What happens to an uploaded photo
 
-1. The browser sends the file directly to the backend's `/analyze`
+1. The browser redraws the photo at up to 2048 px before sending it. That
+   also removes its metadata (location, device, time). It then sends it directly to the backend's `/analyze`
    endpoint over `multipart/form-data`. It is never sent anywhere else.
 2. The backend reads the bytes into memory (`UploadFile.read()`),
    decodes them, runs quality/classification/detection, and returns a
@@ -14,6 +15,12 @@
 3. Once the request finishes, Python garbage-collects the image data.
    There is no database, object store, or cache in this scaffold that
    an image could end up in.
+   Two defaults in the libraries used here would break this, so the
+   backend overrides them, with tests in
+   `backend/tests/test_privacy_and_errors.py`: Starlette writes uploads
+   over 1 MB to a temp file (`main.py` raises that limit), and
+   Ultralytics sends usage events to Google Analytics and can install
+   packages while running (`model_loader.py` turns both off).
 4. On the frontend, the selected file lives only in an in-memory React
    context (`frontend/lib/analysis-store.tsx`) as an `ObjectURL`.
    Nothing is written to `localStorage`, `sessionStorage`, or cookies.

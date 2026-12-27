@@ -32,7 +32,10 @@ def token_hash(token):
 def user(request: Request):
     token = request.cookies.get("sentinel_session", "")
     with request.app.state.db.connect() as con:
-        row = con.execute("SELECT u.*,s.csrf,s.expires_at FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND u.active=1", (token_hash(token),)).fetchone()
+        row = con.execute(
+            "SELECT u.*,s.csrf,s.expires_at FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND u.active=1",
+            (token_hash(token),),
+        ).fetchone()
     if not row or datetime.fromisoformat(row["expires_at"]) <= datetime.now(timezone.utc):
         raise HTTPException(401, "Your session has ended. Sign in to continue.")
     if row["demo"] and not request.app.state.config.demo:

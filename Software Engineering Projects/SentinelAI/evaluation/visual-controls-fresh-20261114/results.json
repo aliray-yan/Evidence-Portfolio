@@ -1,0 +1,4262 @@
+{
+  "schema": 1,
+  "evaluated_at": "2026-11-14T10:04:01.871796+00:00",
+  "model_manifest_sha256": "635636276804b88311157b3bcf8415f3f632d0415b73a8dd44717900c8a09586",
+  "control_manifest_sha256": "4e605eb63ec5a313fc755d1dd4bef5b7bc425c4fd354e4fda2c935837cb71f9c",
+  "threshold": 0.5999999999999999,
+  "controls": [
+    {
+      "id": "cash-report",
+      "expected_visible_transfer": true,
+      "sha256": "917fd1b390e75d1edf81671ce05c4d7dc41076649c0e6c1d1bbb481de3a3c61d",
+      "detected": true,
+      "maximum_score": 0.9619185328483582,
+      "wall_seconds": 21.065914800000428,
+      "predictions": [
+        {
+          "start": 0.0,
+          "end": 1.76,
+          "sampled_seconds": [
+            0.0,
+            0.24,
+            0.48,
+            0.76,
+            1.0,
+            1.24,
+            1.52,
+            1.76
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.2056320607662201,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.24701079999977082,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 0.24,
+          "end": 2.0,
+          "sampled_seconds": [
+            0.24,
+            0.48,
+            0.76,
+            1.0,
+            1.24,
+            1.52,
+            1.76,
+            2.0
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.17336441576480865,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.20021639999959007,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 0.48,
+          "end": 2.24,
+          "sampled_seconds": [
+            0.48,
+            0.76,
+            1.0,
+            1.24,
+            1.52,
+            1.76,
+            2.0,
+            2.24
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.19340060651302338,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.16848959999970248,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 0.76,
+          "end": 2.48,
+          "sampled_seconds": [
+            0.76,
+            1.0,
+            1.24,
+            1.52,
+            1.76,
+            2.0,
+            2.24,
+            2.48
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.15712286531925201,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.1435554999998203,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 1.0,
+          "end": 2.76,
+          "sampled_seconds": [
+            1.0,
+            1.24,
+            1.52,
+            1.76,
+            2.0,
+            2.24,
+            2.48,
+            2.76
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.5209528803825378,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.15383399999973335,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 1.24,
+          "end": 3.0,
+          "sampled_seconds": [
+            1.24,
+            1.52,
+            1.76,
+            2.0,
+            2.24,
+            2.48,
+            2.76,
+            3.0
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.19080357253551483,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.24620790000062698,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 1.52,
+          "end": 3.24,
+          "sampled_seconds": [
+            1.52,
+            1.76,
+            2.0,
+            2.24,
+            2.48,
+            2.76,
+            3.0,
+            3.24
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.043955836445093155,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.2973158999993757,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 1.76,
+          "end": 3.52,
+          "sampled_seconds": [
+            1.76,
+            2.0,
+            2.24,
+            2.48,
+            2.76,
+            3.0,
+            3.24,
+            3.52
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.02334258146584034,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.45713179999984277,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 2.0,
+          "end": 3.76,
+          "sampled_seconds": [
+            2.0,
+            2.24,
+            2.48,
+            2.76,
+            3.0,
+            3.24,
+            3.52,
+            3.76
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.0171876922249794,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.35110749999967084,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 2.24,
+          "end": 4.0,
+          "sampled_seconds": [
+            2.24,
+            2.48,
+            2.76,
+            3.0,
+            3.24,
+            3.52,
+            3.76,
+            4.0
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.03014500066637993,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.683976199999961,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 2.48,
+          "end": 4.24,
+          "sampled_seconds": [
+            2.48,
+            2.76,
+            3.0,
+            3.24,
+            3.52,
+            3.76,
+            4.0,
+            4.24
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.035207394510507584,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.21737669999947684,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 2.76,
+          "end": 4.48,
+          "sampled_seconds": [
+            2.76,
+            3.0,
+            3.24,
+            3.52,
+            3.76,
+            4.0,
+            4.24,
+            4.48
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.0205310620367527,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.2905892999997377,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 3.0,
+          "end": 4.76,
+          "sampled_seconds": [
+            3.0,
+            3.24,
+            3.52,
+            3.76,
+            4.0,
+            4.24,
+            4.48,
+            4.76
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.015565692447125912,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.19629579999946145,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 3.24,
+          "end": 5.0,
+          "sampled_seconds": [
+            3.24,
+            3.52,
+            3.76,
+            4.0,
+            4.24,
+            4.48,
+            4.76,
+            5.0
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.018154632300138474,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.2414969999999812,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 3.52,
+          "end": 5.24,
+          "sampled_seconds": [
+            3.52,
+            3.76,
+            4.0,
+            4.24,
+            4.48,
+            4.76,
+            5.0,
+            5.24
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.02186531573534012,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.2666884000000209,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 3.76,
+          "end": 5.52,
+          "sampled_seconds": [
+            3.76,
+            4.0,
+            4.24,
+            4.48,
+            4.76,
+            5.0,
+            5.24,
+            5.52
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.030902231112122536,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.16655159999936586,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 4.0,
+          "end": 5.76,
+          "sampled_seconds": [
+            4.0,
+            4.24,
+            4.48,
+            4.76,
+            5.0,
+            5.24,
+            5.52,
+            5.76
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.022570472210645676,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.16375030000017432,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 4.24,
+          "end": 6.0,
+          "sampled_seconds": [
+            4.24,
+            4.48,
+            4.76,
+            5.0,
+            5.24,
+            5.52,
+            5.76,
+            6.0
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.08650357276201248,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.11599849999947764,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 4.48,
+          "end": 6.24,
+          "sampled_seconds": [
+            4.48,
+            4.76,
+            5.0,
+            5.24,
+            5.52,
+            5.76,
+            6.0,
+            6.24
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.05629498511552811,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.11492880000059813,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 4.76,
+          "end": 6.48,
+          "sampled_seconds": [
+            4.76,
+            5.0,
+            5.24,
+            5.52,
+            5.76,
+            6.0,
+            6.24,
+            6.48
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.04869333654642105,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.12227480000001378,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 5.0,
+          "end": 6.76,
+          "sampled_seconds": [
+            5.0,
+            5.24,
+            5.52,
+            5.76,
+            6.0,
+            6.24,
+            6.48,
+            6.76
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.04850253835320473,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.1592778999993243,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 5.24,
+          "end": 7.0,
+          "sampled_seconds": [
+            5.24,
+            5.52,
+            5.76,
+            6.0,
+            6.24,
+            6.48,
+            6.76,
+            7.0
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.07289514690637589,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.13723309999932098,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 5.52,
+          "end": 7.24,
+          "sampled_seconds": [
+            5.52,
+            5.76,
+            6.0,
+            6.24,
+            6.48,
+            6.76,
+            7.0,
+            7.24
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.10580138117074966,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.14945499999976164,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 5.76,
+          "end": 7.52,
+          "sampled_seconds": [
+            5.76,
+            6.0,
+            6.24,
+            6.48,
+            6.76,
+            7.0,
+            7.24,
+            7.52
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.22584222257137299,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.12294389999988198,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 6.0,
+          "end": 7.76,
+          "sampled_seconds": [
+            6.0,
+            6.24,
+            6.48,
+            6.76,
+            7.0,
+            7.24,
+            7.52,
+            7.76
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.8790255784988403,
+          "flagged": true,
+          "boxes": [],
+          "inference_seconds": 0.12979299999915384,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 6.24,
+          "end": 8.0,
+          "sampled_seconds": [
+            6.24,
+            6.48,
+            6.76,
+            7.0,
+            7.24,
+            7.52,
+            7.76,
+            8.0
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.9619185328483582,
+          "flagged": true,
+          "boxes": [],
+          "inference_seconds": 0.14965310000025056,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 6.48,
+          "end": 8.24,
+          "sampled_seconds": [
+            6.48,
+            6.76,
+            7.0,
+            7.24,
+            7.52,
+            7.76,
+            8.0,
+            8.24
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.9157418012619019,
+          "flagged": true,
+          "boxes": [],
+          "inference_seconds": 0.1406643999998778,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 6.76,
+          "end": 8.48,
+          "sampled_seconds": [
+            6.76,
+            7.0,
+            7.24,
+            7.52,
+            7.76,
+            8.0,
+            8.24,
+            8.48
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.4699321389198303,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.12799709999944753,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 7.0,
+          "end": 8.76,
+          "sampled_seconds": [
+            7.0,
+            7.24,
+            7.52,
+            7.76,
+            8.0,
+            8.24,
+            8.48,
+            8.76
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.04235129430890083,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.1330988999998226,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 7.24,
+          "end": 9.0,
+          "sampled_seconds": [
+            7.24,
+            7.52,
+            7.76,
+            8.0,
+            8.24,
+            8.48,
+            8.76,
+            9.0
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.006350008305162191,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.13362259999939852,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 7.52,
+          "end": 9.24,
+          "sampled_seconds": [
+            7.52,
+            7.76,
+            8.0,
+            8.24,
+            8.48,
+            8.76,
+            9.0,
+            9.24
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.006355426274240017,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.14740590000019438,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 7.76,
+          "end": 9.52,
+          "sampled_seconds": [
+            7.76,
+            8.0,
+            8.24,
+            8.48,
+            8.76,
+            9.0,
+            9.24,
+            9.52
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.005150279495865107,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.16216999999960535,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        }
+      ]
+    },
+    {
+      "id": "documents",
+      "expected_visible_transfer": true,
+      "sha256": "2baae3d0279ccb4b0298eeaeff708ca611ce8b2a98841ce3c308316265d74475",
+      "detected": true,
+      "maximum_score": 0.9528101086616516,
+      "wall_seconds": 16.151034999999865,
+      "predictions": [
+        {
+          "start": 0.0,
+          "end": 1.7333333333333334,
+          "sampled_seconds": [
+            0.0,
+            0.26666666666666666,
+            0.5,
+            0.7333333333333333,
+            1.0,
+            1.2666666666666666,
+            1.5,
+            1.7333333333333334
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.5071696043014526,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.16473299999961455,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 0.26666666666666666,
+          "end": 2.0,
+          "sampled_seconds": [
+            0.26666666666666666,
+            0.5,
+            0.7333333333333333,
+            1.0,
+            1.2666666666666666,
+            1.5,
+            1.7333333333333334,
+            2.0
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.2120113968849182,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.20526879999943048,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 0.5,
+          "end": 2.2666666666666666,
+          "sampled_seconds": [
+            0.5,
+            0.7333333333333333,
+            1.0,
+            1.2666666666666666,
+            1.5,
+            1.7333333333333334,
+            2.0,
+            2.2666666666666666
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.16861046850681305,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.17526809999981197,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 0.7333333333333333,
+          "end": 2.5,
+          "sampled_seconds": [
+            0.7333333333333333,
+            1.0,
+            1.2666666666666666,
+            1.5,
+            1.7333333333333334,
+            2.0,
+            2.2666666666666666,
+            2.5
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.16001994907855988,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.14291120000052615,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 1.0,
+          "end": 2.7333333333333334,
+          "sampled_seconds": [
+            1.0,
+            1.2666666666666666,
+            1.5,
+            1.7333333333333334,
+            2.0,
+            2.2666666666666666,
+            2.5,
+            2.7333333333333334
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.19353137910366058,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.19379469999967114,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 1.2666666666666666,
+          "end": 3.0,
+          "sampled_seconds": [
+            1.2666666666666666,
+            1.5,
+            1.7333333333333334,
+            2.0,
+            2.2666666666666666,
+            2.5,
+            2.7333333333333334,
+            3.0
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.19436563551425934,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.16858210000009421,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 1.5,
+          "end": 3.2666666666666666,
+          "sampled_seconds": [
+            1.5,
+            1.7333333333333334,
+            2.0,
+            2.2666666666666666,
+            2.5,
+            2.7333333333333334,
+            3.0,
+            3.2666666666666666
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.10733843594789505,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.15557970000008936,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 1.7333333333333334,
+          "end": 3.5,
+          "sampled_seconds": [
+            1.7333333333333334,
+            2.0,
+            2.2666666666666666,
+            2.5,
+            2.7333333333333334,
+            3.0,
+            3.2666666666666666,
+            3.5
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.09403335303068161,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.1299500999994052,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 2.0,
+          "end": 3.7333333333333334,
+          "sampled_seconds": [
+            2.0,
+            2.2666666666666666,
+            2.5,
+            2.7333333333333334,
+            3.0,
+            3.2666666666666666,
+            3.5,
+            3.7333333333333334
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.10255509614944458,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.12717549999979383,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 2.2666666666666666,
+          "end": 4.0,
+          "sampled_seconds": [
+            2.2666666666666666,
+            2.5,
+            2.7333333333333334,
+            3.0,
+            3.2666666666666666,
+            3.5,
+            3.7333333333333334,
+            4.0
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.12232787162065506,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.15454550000049494,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 2.5,
+          "end": 4.266666666666667,
+          "sampled_seconds": [
+            2.5,
+            2.7333333333333334,
+            3.0,
+            3.2666666666666666,
+            3.5,
+            3.7333333333333334,
+            4.0,
+            4.266666666666667
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.12142523378133774,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.13234620000002906,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 2.7333333333333334,
+          "end": 4.5,
+          "sampled_seconds": [
+            2.7333333333333334,
+            3.0,
+            3.2666666666666666,
+            3.5,
+            3.7333333333333334,
+            4.0,
+            4.266666666666667,
+            4.5
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.12018081545829773,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.275502299999971,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 3.0,
+          "end": 4.733333333333333,
+          "sampled_seconds": [
+            3.0,
+            3.2666666666666666,
+            3.5,
+            3.7333333333333334,
+            4.0,
+            4.266666666666667,
+            4.5,
+            4.733333333333333
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.16062133014202118,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.22165320000021893,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 3.2666666666666666,
+          "end": 5.0,
+          "sampled_seconds": [
+            3.2666666666666666,
+            3.5,
+            3.7333333333333334,
+            4.0,
+            4.266666666666667,
+            4.5,
+            4.733333333333333,
+            5.0
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.5162798166275024,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.15314300000045478,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 3.5,
+          "end": 5.266666666666667,
+          "sampled_seconds": [
+            3.5,
+            3.7333333333333334,
+            4.0,
+            4.266666666666667,
+            4.5,
+            4.733333333333333,
+            5.0,
+            5.266666666666667
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.6864312291145325,
+          "flagged": true,
+          "boxes": [],
+          "inference_seconds": 0.16514379999989615,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 3.7333333333333334,
+          "end": 5.5,
+          "sampled_seconds": [
+            3.7333333333333334,
+            4.0,
+            4.266666666666667,
+            4.5,
+            4.733333333333333,
+            5.0,
+            5.266666666666667,
+            5.5
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.7870129942893982,
+          "flagged": true,
+          "boxes": [],
+          "inference_seconds": 0.509991999999329,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 4.0,
+          "end": 5.733333333333333,
+          "sampled_seconds": [
+            4.0,
+            4.266666666666667,
+            4.5,
+            4.733333333333333,
+            5.0,
+            5.266666666666667,
+            5.5,
+            5.733333333333333
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.785053551197052,
+          "flagged": true,
+          "boxes": [],
+          "inference_seconds": 0.16377039999952103,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 4.266666666666667,
+          "end": 6.0,
+          "sampled_seconds": [
+            4.266666666666667,
+            4.5,
+            4.733333333333333,
+            5.0,
+            5.266666666666667,
+            5.5,
+            5.733333333333333,
+            6.0
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.6851885318756104,
+          "flagged": true,
+          "boxes": [],
+          "inference_seconds": 0.19267980000040552,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 4.5,
+          "end": 6.266666666666667,
+          "sampled_seconds": [
+            4.5,
+            4.733333333333333,
+            5.0,
+            5.266666666666667,
+            5.5,
+            5.733333333333333,
+            6.0,
+            6.266666666666667
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.34510552883148193,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.1351752000000488,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 4.733333333333333,
+          "end": 6.5,
+          "sampled_seconds": [
+            4.733333333333333,
+            5.0,
+            5.266666666666667,
+            5.5,
+            5.733333333333333,
+            6.0,
+            6.266666666666667,
+            6.5
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.24073626101016998,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.13745420000032027,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 5.0,
+          "end": 6.733333333333333,
+          "sampled_seconds": [
+            5.0,
+            5.266666666666667,
+            5.5,
+            5.733333333333333,
+            6.0,
+            6.266666666666667,
+            6.5,
+            6.733333333333333
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.2834664583206177,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.17260950000036246,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 5.266666666666667,
+          "end": 7.0,
+          "sampled_seconds": [
+            5.266666666666667,
+            5.5,
+            5.733333333333333,
+            6.0,
+            6.266666666666667,
+            6.5,
+            6.733333333333333,
+            7.0
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.14005669951438904,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.15867230000003474,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 5.5,
+          "end": 7.266666666666667,
+          "sampled_seconds": [
+            5.5,
+            5.733333333333333,
+            6.0,
+            6.266666666666667,
+            6.5,
+            6.733333333333333,
+            7.0,
+            7.266666666666667
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.0823541060090065,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.139099900000474,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 5.733333333333333,
+          "end": 7.5,
+          "sampled_seconds": [
+            5.733333333333333,
+            6.0,
+            6.266666666666667,
+            6.5,
+            6.733333333333333,
+            7.0,
+            7.266666666666667,
+            7.5
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.0685080960392952,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.29944350000005215,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 6.0,
+          "end": 7.733333333333333,
+          "sampled_seconds": [
+            6.0,
+            6.266666666666667,
+            6.5,
+            6.733333333333333,
+            7.0,
+            7.266666666666667,
+            7.5,
+            7.733333333333333
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.0745454952120781,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.21509509999941656,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 6.266666666666667,
+          "end": 8.0,
+          "sampled_seconds": [
+            6.266666666666667,
+            6.5,
+            6.733333333333333,
+            7.0,
+            7.266666666666667,
+            7.5,
+            7.733333333333333,
+            8.0
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.11602604389190674,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.24777780000022176,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 6.5,
+          "end": 8.266666666666667,
+          "sampled_seconds": [
+            6.5,
+            6.733333333333333,
+            7.0,
+            7.266666666666667,
+            7.5,
+            7.733333333333333,
+            8.0,
+            8.266666666666667
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.7504279017448425,
+          "flagged": true,
+          "boxes": [],
+          "inference_seconds": 0.15684450000026118,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 6.733333333333333,
+          "end": 8.5,
+          "sampled_seconds": [
+            6.733333333333333,
+            7.0,
+            7.266666666666667,
+            7.5,
+            7.733333333333333,
+            8.0,
+            8.266666666666667,
+            8.5
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.9491971731185913,
+          "flagged": true,
+          "boxes": [],
+          "inference_seconds": 0.14961270000003424,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 7.0,
+          "end": 8.733333333333333,
+          "sampled_seconds": [
+            7.0,
+            7.266666666666667,
+            7.5,
+            7.733333333333333,
+            8.0,
+            8.266666666666667,
+            8.5,
+            8.733333333333333
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.9528101086616516,
+          "flagged": true,
+          "boxes": [],
+          "inference_seconds": 0.15213089999997464,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 7.266666666666667,
+          "end": 9.0,
+          "sampled_seconds": [
+            7.266666666666667,
+            7.5,
+            7.733333333333333,
+            8.0,
+            8.266666666666667,
+            8.5,
+            8.733333333333333,
+            9.0
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.9282533526420593,
+          "flagged": true,
+          "boxes": [],
+          "inference_seconds": 0.19743620000008377,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 7.5,
+          "end": 9.266666666666667,
+          "sampled_seconds": [
+            7.5,
+            7.733333333333333,
+            8.0,
+            8.266666666666667,
+            8.5,
+            8.733333333333333,
+            9.0,
+            9.266666666666667
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.8426757454872131,
+          "flagged": true,
+          "boxes": [],
+          "inference_seconds": 0.15763979999974254,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 7.733333333333333,
+          "end": 9.5,
+          "sampled_seconds": [
+            7.733333333333333,
+            8.0,
+            8.266666666666667,
+            8.5,
+            8.733333333333333,
+            9.0,
+            9.266666666666667,
+            9.5
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.8611357808113098,
+          "flagged": true,
+          "boxes": [],
+          "inference_seconds": 0.1545258999994985,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 8.0,
+          "end": 9.733333333333333,
+          "sampled_seconds": [
+            8.0,
+            8.266666666666667,
+            8.5,
+            8.733333333333333,
+            9.0,
+            9.266666666666667,
+            9.5,
+            9.733333333333333
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.9107771515846252,
+          "flagged": true,
+          "boxes": [],
+          "inference_seconds": 0.17800439999973605,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 8.266666666666667,
+          "end": 10.0,
+          "sampled_seconds": [
+            8.266666666666667,
+            8.5,
+            8.733333333333333,
+            9.0,
+            9.266666666666667,
+            9.5,
+            9.733333333333333,
+            10.0
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.9378364086151123,
+          "flagged": true,
+          "boxes": [],
+          "inference_seconds": 0.22855379999964498,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 8.5,
+          "end": 10.266666666666667,
+          "sampled_seconds": [
+            8.5,
+            8.733333333333333,
+            9.0,
+            9.266666666666667,
+            9.5,
+            9.733333333333333,
+            10.0,
+            10.266666666666667
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.9014614224433899,
+          "flagged": true,
+          "boxes": [],
+          "inference_seconds": 0.16257690000020375,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 8.733333333333333,
+          "end": 10.5,
+          "sampled_seconds": [
+            8.733333333333333,
+            9.0,
+            9.266666666666667,
+            9.5,
+            9.733333333333333,
+            10.0,
+            10.266666666666667,
+            10.5
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.8693841695785522,
+          "flagged": true,
+          "boxes": [],
+          "inference_seconds": 0.1602089000007254,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 9.0,
+          "end": 10.733333333333333,
+          "sampled_seconds": [
+            9.0,
+            9.266666666666667,
+            9.5,
+            9.733333333333333,
+            10.0,
+            10.266666666666667,
+            10.5,
+            10.733333333333333
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.7851390838623047,
+          "flagged": true,
+          "boxes": [],
+          "inference_seconds": 0.15922090000003664,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 9.266666666666667,
+          "end": 11.0,
+          "sampled_seconds": [
+            9.266666666666667,
+            9.5,
+            9.733333333333333,
+            10.0,
+            10.266666666666667,
+            10.5,
+            10.733333333333333,
+            11.0
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.6855036020278931,
+          "flagged": true,
+          "boxes": [],
+          "inference_seconds": 0.17884330000015325,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        }
+      ]
+    },
+    {
+      "id": "chess-handshake",
+      "expected_visible_transfer": false,
+      "sha256": "3d350423f869cc081d961f60d1b8a4e121ded22eb8ea8d5e0ad8616359aec5f0",
+      "detected": true,
+      "maximum_score": 0.9387770891189575,
+      "wall_seconds": 9.851836099999673,
+      "predictions": [
+        {
+          "start": 0.0,
+          "end": 1.75175,
+          "sampled_seconds": [
+            0.0,
+            0.25025,
+            0.5005,
+            0.7507499999999999,
+            1.001,
+            1.25125,
+            1.5014999999999998,
+            1.75175
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.3037137985229492,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.2229248000003281,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 0.25025,
+          "end": 2.002,
+          "sampled_seconds": [
+            0.25025,
+            0.5005,
+            0.7507499999999999,
+            1.001,
+            1.25125,
+            1.5014999999999998,
+            1.75175,
+            2.002
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.8303807973861694,
+          "flagged": true,
+          "boxes": [],
+          "inference_seconds": 0.16507410000031086,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 0.5005,
+          "end": 2.2522499999999996,
+          "sampled_seconds": [
+            0.5005,
+            0.7507499999999999,
+            1.001,
+            1.25125,
+            1.5014999999999998,
+            1.75175,
+            2.002,
+            2.2522499999999996
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.9387770891189575,
+          "flagged": true,
+          "boxes": [],
+          "inference_seconds": 0.16972189999978582,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 0.7507499999999999,
+          "end": 2.5025,
+          "sampled_seconds": [
+            0.7507499999999999,
+            1.001,
+            1.25125,
+            1.5014999999999998,
+            1.75175,
+            2.002,
+            2.2522499999999996,
+            2.5025
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.7975252866744995,
+          "flagged": true,
+          "boxes": [],
+          "inference_seconds": 0.17632940000021335,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 1.001,
+          "end": 2.75275,
+          "sampled_seconds": [
+            1.001,
+            1.25125,
+            1.5014999999999998,
+            1.75175,
+            2.002,
+            2.2522499999999996,
+            2.5025,
+            2.75275
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.14151284098625183,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.17612610000014683,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 1.25125,
+          "end": 3.0029999999999997,
+          "sampled_seconds": [
+            1.25125,
+            1.5014999999999998,
+            1.75175,
+            2.002,
+            2.2522499999999996,
+            2.5025,
+            2.75275,
+            3.0029999999999997
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.015073216520249844,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.1693639000004623,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 1.5014999999999998,
+          "end": 3.25325,
+          "sampled_seconds": [
+            1.5014999999999998,
+            1.75175,
+            2.002,
+            2.2522499999999996,
+            2.5025,
+            2.75275,
+            3.0029999999999997,
+            3.25325
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.012729202397167683,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.16474160000052507,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 1.75175,
+          "end": 3.5035,
+          "sampled_seconds": [
+            1.75175,
+            2.002,
+            2.2522499999999996,
+            2.5025,
+            2.75275,
+            3.0029999999999997,
+            3.25325,
+            3.5035
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.07899139076471329,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.20502940000005765,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 2.002,
+          "end": 3.7537499999999997,
+          "sampled_seconds": [
+            2.002,
+            2.2522499999999996,
+            2.5025,
+            2.75275,
+            3.0029999999999997,
+            3.25325,
+            3.5035,
+            3.7537499999999997
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.13916714489459991,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.2979602999994313,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 2.2522499999999996,
+          "end": 4.004,
+          "sampled_seconds": [
+            2.2522499999999996,
+            2.5025,
+            2.75275,
+            3.0029999999999997,
+            3.25325,
+            3.5035,
+            3.7537499999999997,
+            4.004
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.07460658997297287,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.1824484000007942,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 2.5025,
+          "end": 4.25425,
+          "sampled_seconds": [
+            2.5025,
+            2.75275,
+            3.0029999999999997,
+            3.25325,
+            3.5035,
+            3.7537499999999997,
+            4.004,
+            4.25425
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.03696820139884949,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.18022819999987405,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 2.75275,
+          "end": 4.504499999999999,
+          "sampled_seconds": [
+            2.75275,
+            3.0029999999999997,
+            3.25325,
+            3.5035,
+            3.7537499999999997,
+            4.004,
+            4.25425,
+            4.504499999999999
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.018972128629684448,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.17914959999961866,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 3.0029999999999997,
+          "end": 4.75475,
+          "sampled_seconds": [
+            3.0029999999999997,
+            3.25325,
+            3.5035,
+            3.7537499999999997,
+            4.004,
+            4.25425,
+            4.504499999999999,
+            4.75475
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.021605757996439934,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.1565666999995301,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 3.25325,
+          "end": 5.005,
+          "sampled_seconds": [
+            3.25325,
+            3.5035,
+            3.7537499999999997,
+            4.004,
+            4.25425,
+            4.504499999999999,
+            4.75475,
+            5.005
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.03363500535488129,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.145212100000208,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 3.5035,
+          "end": 5.255249999999999,
+          "sampled_seconds": [
+            3.5035,
+            3.7537499999999997,
+            4.004,
+            4.25425,
+            4.504499999999999,
+            4.75475,
+            5.005,
+            5.255249999999999
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.14216646552085876,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.1469241000004331,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 3.7537499999999997,
+          "end": 5.5055,
+          "sampled_seconds": [
+            3.7537499999999997,
+            4.004,
+            4.25425,
+            4.504499999999999,
+            4.75475,
+            5.005,
+            5.255249999999999,
+            5.5055
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.6347034573554993,
+          "flagged": true,
+          "boxes": [],
+          "inference_seconds": 0.14715350000005856,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 4.004,
+          "end": 5.75575,
+          "sampled_seconds": [
+            4.004,
+            4.25425,
+            4.504499999999999,
+            4.75475,
+            5.005,
+            5.255249999999999,
+            5.5055,
+            5.75575
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.6663839817047119,
+          "flagged": true,
+          "boxes": [],
+          "inference_seconds": 0.15557799999987765,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 4.25425,
+          "end": 6.005999999999999,
+          "sampled_seconds": [
+            4.25425,
+            4.504499999999999,
+            4.75475,
+            5.005,
+            5.255249999999999,
+            5.5055,
+            5.75575,
+            6.005999999999999
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.3387218415737152,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.14716560000033496,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 4.504499999999999,
+          "end": 6.25625,
+          "sampled_seconds": [
+            4.504499999999999,
+            4.75475,
+            5.005,
+            5.255249999999999,
+            5.5055,
+            5.75575,
+            6.005999999999999,
+            6.25625
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.03752223774790764,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.14716260000022885,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 4.75475,
+          "end": 6.5065,
+          "sampled_seconds": [
+            4.75475,
+            5.005,
+            5.255249999999999,
+            5.5055,
+            5.75575,
+            6.005999999999999,
+            6.25625,
+            6.5065
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.011185823939740658,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.14137399999981426,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 5.005,
+          "end": 6.756749999999999,
+          "sampled_seconds": [
+            5.005,
+            5.255249999999999,
+            5.5055,
+            5.75575,
+            6.005999999999999,
+            6.25625,
+            6.5065,
+            6.756749999999999
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.009147013537585735,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.14254499999969994,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 5.255249999999999,
+          "end": 7.007,
+          "sampled_seconds": [
+            5.255249999999999,
+            5.5055,
+            5.75575,
+            6.005999999999999,
+            6.25625,
+            6.5065,
+            6.756749999999999,
+            7.007
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.011637967079877853,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.13413020000007236,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 5.5055,
+          "end": 7.257249999999999,
+          "sampled_seconds": [
+            5.5055,
+            5.75575,
+            6.005999999999999,
+            6.25625,
+            6.5065,
+            6.756749999999999,
+            7.007,
+            7.257249999999999
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.016771063208580017,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.13936769999963872,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 5.75575,
+          "end": 7.507499999999999,
+          "sampled_seconds": [
+            5.75575,
+            6.005999999999999,
+            6.25625,
+            6.5065,
+            6.756749999999999,
+            7.007,
+            7.257249999999999,
+            7.507499999999999
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.028353335335850716,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.15250970000033703,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 6.005999999999999,
+          "end": 7.75775,
+          "sampled_seconds": [
+            6.005999999999999,
+            6.25625,
+            6.5065,
+            6.756749999999999,
+            7.007,
+            7.257249999999999,
+            7.507499999999999,
+            7.75775
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.04853042960166931,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.13939729999947303,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 6.25625,
+          "end": 8.008,
+          "sampled_seconds": [
+            6.25625,
+            6.5065,
+            6.756749999999999,
+            7.007,
+            7.257249999999999,
+            7.507499999999999,
+            7.75775,
+            8.008
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.0586373507976532,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.14098339999964082,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 6.5065,
+          "end": 8.258249999999999,
+          "sampled_seconds": [
+            6.5065,
+            6.756749999999999,
+            7.007,
+            7.257249999999999,
+            7.507499999999999,
+            7.75775,
+            8.008,
+            8.258249999999999
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.051442891359329224,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.16540949999944132,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 6.756749999999999,
+          "end": 8.5085,
+          "sampled_seconds": [
+            6.756749999999999,
+            7.007,
+            7.257249999999999,
+            7.507499999999999,
+            7.75775,
+            8.008,
+            8.258249999999999,
+            8.5085
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.024805715307593346,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.15843130000030214,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 7.007,
+          "end": 8.75875,
+          "sampled_seconds": [
+            7.007,
+            7.257249999999999,
+            7.507499999999999,
+            7.75775,
+            8.008,
+            8.258249999999999,
+            8.5085,
+            8.75875
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.01974456012248993,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.15201729999989766,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 7.257249999999999,
+          "end": 9.008999999999999,
+          "sampled_seconds": [
+            7.257249999999999,
+            7.507499999999999,
+            7.75775,
+            8.008,
+            8.258249999999999,
+            8.5085,
+            8.75875,
+            9.008999999999999
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.014333674684166908,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.14757109999936802,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 7.507499999999999,
+          "end": 9.25925,
+          "sampled_seconds": [
+            7.507499999999999,
+            7.75775,
+            8.008,
+            8.258249999999999,
+            8.5085,
+            8.75875,
+            9.008999999999999,
+            9.25925
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.03944183513522148,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.13542099999995116,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 7.75775,
+          "end": 9.5095,
+          "sampled_seconds": [
+            7.75775,
+            8.008,
+            8.258249999999999,
+            8.5085,
+            8.75875,
+            9.008999999999999,
+            9.25925,
+            9.5095
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.04105502739548683,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.14284889999998995,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 8.008,
+          "end": 9.759749999999999,
+          "sampled_seconds": [
+            8.008,
+            8.258249999999999,
+            8.5085,
+            8.75875,
+            9.008999999999999,
+            9.25925,
+            9.5095,
+            9.759749999999999
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.0769687294960022,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.14547140000013314,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 8.258249999999999,
+          "end": 10.01,
+          "sampled_seconds": [
+            8.258249999999999,
+            8.5085,
+            8.75875,
+            9.008999999999999,
+            9.25925,
+            9.5095,
+            9.759749999999999,
+            10.01
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.21416930854320526,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.15116829999988113,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 8.5085,
+          "end": 10.26025,
+          "sampled_seconds": [
+            8.5085,
+            8.75875,
+            9.008999999999999,
+            9.25925,
+            9.5095,
+            9.759749999999999,
+            10.01,
+            10.26025
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.35902997851371765,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.15537070000027597,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 8.75875,
+          "end": 10.510499999999999,
+          "sampled_seconds": [
+            8.75875,
+            9.008999999999999,
+            9.25925,
+            9.5095,
+            9.759749999999999,
+            10.01,
+            10.26025,
+            10.510499999999999
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.20494675636291504,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.15913309999996272,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 9.008999999999999,
+          "end": 10.76075,
+          "sampled_seconds": [
+            9.008999999999999,
+            9.25925,
+            9.5095,
+            9.759749999999999,
+            10.01,
+            10.26025,
+            10.510499999999999,
+            10.76075
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.06916823238134384,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.15000340000005963,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 9.25925,
+          "end": 11.011,
+          "sampled_seconds": [
+            9.25925,
+            9.5095,
+            9.759749999999999,
+            10.01,
+            10.26025,
+            10.510499999999999,
+            10.76075,
+            11.011
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.02597455494105816,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.15056320000076084,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 9.5095,
+          "end": 11.261249999999999,
+          "sampled_seconds": [
+            9.5095,
+            9.759749999999999,
+            10.01,
+            10.26025,
+            10.510499999999999,
+            10.76075,
+            11.011,
+            11.261249999999999
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.020433632656931877,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.16611400000056165,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 9.759749999999999,
+          "end": 11.5115,
+          "sampled_seconds": [
+            9.759749999999999,
+            10.01,
+            10.26025,
+            10.510499999999999,
+            10.76075,
+            11.011,
+            11.261249999999999,
+            11.5115
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.014465109445154667,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.1629994999993869,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 10.01,
+          "end": 11.76175,
+          "sampled_seconds": [
+            10.01,
+            10.26025,
+            10.510499999999999,
+            10.76075,
+            11.011,
+            11.261249999999999,
+            11.5115,
+            11.76175
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.010287106968462467,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.14437269999962155,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        }
+      ]
+    },
+    {
+      "id": "paper-pickup",
+      "expected_visible_transfer": false,
+      "sha256": "4cc5c46d490fe0ae00f1928945fc3f979289f88a4b016b5aa6205f6a60eb4c44",
+      "detected": false,
+      "maximum_score": 0.23680004477500916,
+      "wall_seconds": 6.981553600000552,
+      "predictions": [
+        {
+          "start": 0.0,
+          "end": 1.75175,
+          "sampled_seconds": [
+            0.0,
+            0.25025,
+            0.5005,
+            0.7507499999999999,
+            1.001,
+            1.25125,
+            1.5014999999999998,
+            1.75175
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.1729726940393448,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.14047059999938938,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 0.25025,
+          "end": 2.002,
+          "sampled_seconds": [
+            0.25025,
+            0.5005,
+            0.7507499999999999,
+            1.001,
+            1.25125,
+            1.5014999999999998,
+            1.75175,
+            2.002
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.07651299238204956,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.13436079999974027,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 0.5005,
+          "end": 2.2522499999999996,
+          "sampled_seconds": [
+            0.5005,
+            0.7507499999999999,
+            1.001,
+            1.25125,
+            1.5014999999999998,
+            1.75175,
+            2.002,
+            2.2522499999999996
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.06162628158926964,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.13809800000035466,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 0.7507499999999999,
+          "end": 2.5025,
+          "sampled_seconds": [
+            0.7507499999999999,
+            1.001,
+            1.25125,
+            1.5014999999999998,
+            1.75175,
+            2.002,
+            2.2522499999999996,
+            2.5025
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.029564986005425453,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.13484239999979764,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 1.001,
+          "end": 2.75275,
+          "sampled_seconds": [
+            1.001,
+            1.25125,
+            1.5014999999999998,
+            1.75175,
+            2.002,
+            2.2522499999999996,
+            2.5025,
+            2.75275
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.016170082613825798,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.13349809999999707,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 1.25125,
+          "end": 3.0029999999999997,
+          "sampled_seconds": [
+            1.25125,
+            1.5014999999999998,
+            1.75175,
+            2.002,
+            2.2522499999999996,
+            2.5025,
+            2.75275,
+            3.0029999999999997
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.014409324154257774,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.13548469999932422,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 1.5014999999999998,
+          "end": 3.25325,
+          "sampled_seconds": [
+            1.5014999999999998,
+            1.75175,
+            2.002,
+            2.2522499999999996,
+            2.5025,
+            2.75275,
+            3.0029999999999997,
+            3.25325
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.03921927511692047,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.1339248000003863,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 1.75175,
+          "end": 3.5035,
+          "sampled_seconds": [
+            1.75175,
+            2.002,
+            2.2522499999999996,
+            2.5025,
+            2.75275,
+            3.0029999999999997,
+            3.25325,
+            3.5035
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.11595621705055237,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.13887350000004517,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 2.002,
+          "end": 3.7537499999999997,
+          "sampled_seconds": [
+            2.002,
+            2.2522499999999996,
+            2.5025,
+            2.75275,
+            3.0029999999999997,
+            3.25325,
+            3.5035,
+            3.7537499999999997
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.05696890875697136,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.13951559999986785,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 2.2522499999999996,
+          "end": 4.004,
+          "sampled_seconds": [
+            2.2522499999999996,
+            2.5025,
+            2.75275,
+            3.0029999999999997,
+            3.25325,
+            3.5035,
+            3.7537499999999997,
+            4.004
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.018584109842777252,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.14662799999950948,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 2.5025,
+          "end": 4.25425,
+          "sampled_seconds": [
+            2.5025,
+            2.75275,
+            3.0029999999999997,
+            3.25325,
+            3.5035,
+            3.7537499999999997,
+            4.004,
+            4.25425
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.015555298887193203,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.13946910000049684,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 2.75275,
+          "end": 4.504499999999999,
+          "sampled_seconds": [
+            2.75275,
+            3.0029999999999997,
+            3.25325,
+            3.5035,
+            3.7537499999999997,
+            4.004,
+            4.25425,
+            4.504499999999999
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.016984226182103157,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.1298079999996844,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 3.0029999999999997,
+          "end": 4.75475,
+          "sampled_seconds": [
+            3.0029999999999997,
+            3.25325,
+            3.5035,
+            3.7537499999999997,
+            4.004,
+            4.25425,
+            4.504499999999999,
+            4.75475
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.021314246580004692,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.13409589999992022,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 3.25325,
+          "end": 5.005,
+          "sampled_seconds": [
+            3.25325,
+            3.5035,
+            3.7537499999999997,
+            4.004,
+            4.25425,
+            4.504499999999999,
+            4.75475,
+            5.005
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.02431485615670681,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.1343010000000504,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 3.5035,
+          "end": 5.255249999999999,
+          "sampled_seconds": [
+            3.5035,
+            3.7537499999999997,
+            4.004,
+            4.25425,
+            4.504499999999999,
+            4.75475,
+            5.005,
+            5.255249999999999
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.014850395731627941,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.15787249999993946,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 3.7537499999999997,
+          "end": 5.5055,
+          "sampled_seconds": [
+            3.7537499999999997,
+            4.004,
+            4.25425,
+            4.504499999999999,
+            4.75475,
+            5.005,
+            5.255249999999999,
+            5.5055
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.008471622131764889,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.15092569999978878,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 4.004,
+          "end": 5.75575,
+          "sampled_seconds": [
+            4.004,
+            4.25425,
+            4.504499999999999,
+            4.75475,
+            5.005,
+            5.255249999999999,
+            5.5055,
+            5.75575
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.007646109443157911,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.1377753999995548,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 4.25425,
+          "end": 6.005999999999999,
+          "sampled_seconds": [
+            4.25425,
+            4.504499999999999,
+            4.75475,
+            5.005,
+            5.255249999999999,
+            5.5055,
+            5.75575,
+            6.005999999999999
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.008024593815207481,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.1405046999998376,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 4.504499999999999,
+          "end": 6.25625,
+          "sampled_seconds": [
+            4.504499999999999,
+            4.75475,
+            5.005,
+            5.255249999999999,
+            5.5055,
+            5.75575,
+            6.005999999999999,
+            6.25625
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.03398783504962921,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.1360168999999587,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 4.75475,
+          "end": 6.5065,
+          "sampled_seconds": [
+            4.75475,
+            5.005,
+            5.255249999999999,
+            5.5055,
+            5.75575,
+            6.005999999999999,
+            6.25625,
+            6.5065
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.0187919232994318,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.13372119999985443,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 5.005,
+          "end": 6.756749999999999,
+          "sampled_seconds": [
+            5.005,
+            5.255249999999999,
+            5.5055,
+            5.75575,
+            6.005999999999999,
+            6.25625,
+            6.5065,
+            6.756749999999999
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.08170374482870102,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.13948170000003302,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 5.255249999999999,
+          "end": 7.007,
+          "sampled_seconds": [
+            5.255249999999999,
+            5.5055,
+            5.75575,
+            6.005999999999999,
+            6.25625,
+            6.5065,
+            6.756749999999999,
+            7.007
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.23680004477500916,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.13430379999954312,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 5.5055,
+          "end": 7.257249999999999,
+          "sampled_seconds": [
+            5.5055,
+            5.75575,
+            6.005999999999999,
+            6.25625,
+            6.5065,
+            6.756749999999999,
+            7.007,
+            7.257249999999999
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.10586374998092651,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.1451000999995813,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 5.75575,
+          "end": 7.507499999999999,
+          "sampled_seconds": [
+            5.75575,
+            6.005999999999999,
+            6.25625,
+            6.5065,
+            6.756749999999999,
+            7.007,
+            7.257249999999999,
+            7.507499999999999
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.03894917294383049,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.14173209999989922,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 6.005999999999999,
+          "end": 7.75775,
+          "sampled_seconds": [
+            6.005999999999999,
+            6.25625,
+            6.5065,
+            6.756749999999999,
+            7.007,
+            7.257249999999999,
+            7.507499999999999,
+            7.75775
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.030478844419121742,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.13524710000001505,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 6.25625,
+          "end": 8.008,
+          "sampled_seconds": [
+            6.25625,
+            6.5065,
+            6.756749999999999,
+            7.007,
+            7.257249999999999,
+            7.507499999999999,
+            7.75775,
+            8.008
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.023314382880926132,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.1303845000002184,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 6.5065,
+          "end": 8.258249999999999,
+          "sampled_seconds": [
+            6.5065,
+            6.756749999999999,
+            7.007,
+            7.257249999999999,
+            7.507499999999999,
+            7.75775,
+            8.008,
+            8.258249999999999
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.01617792248725891,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.14141530000051716,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 6.756749999999999,
+          "end": 8.5085,
+          "sampled_seconds": [
+            6.756749999999999,
+            7.007,
+            7.257249999999999,
+            7.507499999999999,
+            7.75775,
+            8.008,
+            8.258249999999999,
+            8.5085
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.020757395774126053,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.13035799999943265,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 7.007,
+          "end": 8.75875,
+          "sampled_seconds": [
+            7.007,
+            7.257249999999999,
+            7.507499999999999,
+            7.75775,
+            8.008,
+            8.258249999999999,
+            8.5085,
+            8.75875
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.024089617654681206,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.13156900000012683,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 7.257249999999999,
+          "end": 9.008999999999999,
+          "sampled_seconds": [
+            7.257249999999999,
+            7.507499999999999,
+            7.75775,
+            8.008,
+            8.258249999999999,
+            8.5085,
+            8.75875,
+            9.008999999999999
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.05520794168114662,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.1282645000001139,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 7.507499999999999,
+          "end": 9.25925,
+          "sampled_seconds": [
+            7.507499999999999,
+            7.75775,
+            8.008,
+            8.258249999999999,
+            8.5085,
+            8.75875,
+            9.008999999999999,
+            9.25925
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.19774247705936432,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.13426170000002458,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 7.75775,
+          "end": 9.5095,
+          "sampled_seconds": [
+            7.75775,
+            8.008,
+            8.258249999999999,
+            8.5085,
+            8.75875,
+            9.008999999999999,
+            9.25925,
+            9.5095
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.20921795070171356,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.13501110000015615,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 8.008,
+          "end": 9.759749999999999,
+          "sampled_seconds": [
+            8.008,
+            8.258249999999999,
+            8.5085,
+            8.75875,
+            9.008999999999999,
+            9.25925,
+            9.5095,
+            9.759749999999999
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.11811897158622742,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.14031250000061846,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        },
+        {
+          "start": 8.258249999999999,
+          "end": 10.01,
+          "sampled_seconds": [
+            8.258249999999999,
+            8.5085,
+            8.75875,
+            9.008999999999999,
+            9.25925,
+            9.5095,
+            9.759749999999999,
+            10.01
+          ],
+          "sampled_rtp": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "score": 0.09626135230064392,
+          "flagged": false,
+          "boxes": [],
+          "inference_seconds": 0.14598380000006728,
+          "detail": "Learned window classification; precise transfer onset and spatial localization are unknown."
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Small stock convenience sample; not field accuracy.",
+    "Any flagged window counts as a clip hit; no event-onset metric.",
+    "Document transfers are positives for object transfer, not bribery.",
+    "Labels were inspected by the coding agent, not independent human annotators.",
+    "No model or threshold tuning used these controls."
+  ],
+  "runtime_sha256": "9dcdef5530fa9f83074ccbb45965e7c25037ab5e63f14176b7ed58739c06d573"
+}

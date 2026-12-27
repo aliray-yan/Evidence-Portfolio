@@ -1,0 +1,151 @@
+{
+  "scope": "Local browser stream using a repeated source clip; actual installed violence model and learned exchange model. Not Android/Wi-Fi or independent accuracy validation.",
+  "started_at": "2026-12-22T13:44:06.764Z",
+  "completed": true,
+  "verification": {
+    "measurement": true,
+    "continuity": true,
+    "replay": true,
+    "preservation": true,
+    "manualInterval": true
+  },
+  "failure": null,
+  "requested_duration": 150,
+  "elapsed": 150.363,
+  "playback": 150.054,
+  "playback_ratio": 0.9979449731649409,
+  "source_rtp_samples": 464,
+  "source_rtp_matches": 464,
+  "exchange_rtp_samples": 248,
+  "exchange_rtp_matches": 240,
+  "schema": 1,
+  "raw_report": ".local/live-benchmark/abba-4-cpu-20261222/report.json",
+  "note": "Fight model on the CPU (the default). Balanced 150 s order CPU, GPU, GPU, CPU with outside load recorded; both runtimes covered nearly all footage.",
+  "quantiles": "Nearest-rank p95; resource/status values are sampled, not every call",
+  "final_counters": {
+    "decoded_frames": 2313,
+    "decode_errors": 0,
+    "bridge_dropped": 0,
+    "skipped_video_windows": 1,
+    "skipped_exchange_frames": 10,
+    "video_windows": 29,
+    "exchange_frames": 606,
+    "exchange_unsampled_slots": 0,
+    "expired_exchange_frames": 0,
+    "exchange_max_queue_seconds": 6,
+    "exchange_coverage": {
+      "sample_hz": 4,
+      "buffered_frames": 8,
+      "completed_windows": 592,
+      "gap_resets": 1,
+      "scored_source_seconds": 151.002,
+      "recent_scored_intervals": [
+        [
+          6.268,
+          155.265
+        ]
+      ],
+      "status": "scored",
+      "currency_identified": false
+    },
+    "exchange_queue_capacity": 8,
+    "cpu_scheduling": {
+      "OMP_WAIT_POLICY": "PASSIVE",
+      "KMP_BLOCKTIME": "0"
+    },
+    "vision_runtime": "torch-cpu",
+    "video_pending": 0,
+    "exchange_pending": 0,
+    "ring_bytes": 4541853,
+    "recommended_buffer_ms": 2000,
+    "exchange_latency_p95_seconds": 0.234,
+    "exchange_inference_p95_seconds": 0.219
+  },
+  "final_view": {
+    "time": 151.576,
+    "rate": 1,
+    "totalVideoFrames": 2276,
+    "droppedVideoFrames": 0
+  },
+  "all_sampled_playback_rates_one": true,
+  "violence": {
+    "results": 29,
+    "flagged": 0,
+    "inference_seconds": {
+      "count": 29,
+      "median": 0.954,
+      "p95": 1.187,
+      "maximum": 1.188
+    },
+    "result_latency_seconds": {
+      "count": 29,
+      "median": 0.969,
+      "p95": 1.187,
+      "maximum": 1.203
+    },
+    "sampling_error_seconds": {
+      "count": 29,
+      "median": 0.0324,
+      "p95": 0.0377,
+      "maximum": 0.038
+    }
+  },
+  "visual_exchange": {
+    "results": 31,
+    "flagged": 31,
+    "inference_seconds": {
+      "count": 31,
+      "median": 0.157,
+      "p95": 0.235,
+      "maximum": 0.313
+    },
+    "result_latency_seconds": {
+      "count": 31,
+      "median": 0.157,
+      "p95": 0.282,
+      "maximum": 0.422
+    },
+    "sampling_error_seconds": null
+  },
+  "receiver_receive_to_callback_seconds": {
+    "count": 2250,
+    "median": 2.4765,
+    "p95": 2.4925,
+    "maximum": 2.5121
+  },
+  "camera_capture_time_available": false,
+  "camera_capture_to_callback_seconds": null,
+  "resources": {
+    "backend_rss_mb": {
+      "count": 15,
+      "median": 757.1,
+      "p95": 785.7,
+      "maximum": 785.7
+    },
+    "backend_cpu_percent": {
+      "count": 15,
+      "median": 21.4,
+      "p95": 40.2,
+      "maximum": 40.2
+    },
+    "system_ram_percent": {
+      "count": 15,
+      "median": 73.5,
+      "p95": 75.7,
+      "maximum": 75.7
+    },
+    "system_available_mb": {
+      "count": 15,
+      "median": 2132.4,
+      "p95": 2295.9,
+      "maximum": 2295.9
+    }
+  },
+  "limits": [
+    "One local browser camera with looped input. Physical Android and field accuracy require separate testing.",
+    "Exchange result latencies describe emitted positives only; status p95 includes recent samples.",
+    "Backend RSS excludes browser/MediaMTX; system RAM includes unrelated applications.",
+    "Missing samples/temporal resets reduce coverage; absence of a finding does not prove safety.",
+    "Source RTP matches do not measure spatial localization; active classifiers supply no boxes."
+  ]
+}

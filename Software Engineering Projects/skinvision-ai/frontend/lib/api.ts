@@ -1,6 +1,7 @@
 import type { AnalyzeResponse } from "./types";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+const TIMEOUT_MS = 60_000;
 
 export class ApiError extends Error {
   status: number;
@@ -11,7 +12,20 @@ export class ApiError extends Error {
   }
 }
 
-export async function analyzeImage(file: File): Promise<AnalyzeResponse> {
+export type ServiceStatus = "ready" | "starting" | "offline";
+
+export async function getServiceStatus(): Promise<ServiceStatus> {
+  try {
+    const response = await fetch(`${API_URL}/health`, { signal: AbortSignal.timeout(5000) });
+    if (!response.ok) return "offline";
+    return (await response.json()).ready === false ? "starting" : "ready";
+  } catch {
+    return "offline";
+  }
+}
+
+/** Rejects with an AbortError if `signal` is aborted, otherwise with an ApiError. */
+export async function analyzeImage(file: File, signal: AbortSignal): Promise<AnalyzeResponse> {
   const formData = new FormData();
   formData.append("image", file);
 
@@ -20,16 +34,18 @@ export async function analyzeImage(file: File): Promise<AnalyzeResponse> {
     response = await fetch(`${API_URL}/analyze`, {
       method: "POST",
       body: formData,
+      signal: AbortSignal.any([signal, AbortSignal.timeout(TIMEOUT_MS)]),
     });
-  } catch {
-    throw new ApiError(
-      0,
-      "Couldn't reach the analysis service. Check that the backend is running and try again."
-    );
+  } catch (error) {
+    if (signal.aborted) throw error;
+    if (error instanceof DOMException && error.name === "TimeoutError") {
+      throw new ApiError(0, "The analysis took too long. Try again in a moment.");
+    }
+    throw new ApiError(0, "Couldn't reach the analysis service. Check your connection, then try again.");
   }
 
   if (!response.ok) {
-    let message = "Something went wrong while analyzing your image. Please try again.";
+    let message = "Something went wrong while analyzing your photo. Try again.";
     try {
       const body = await response.json();
       if (typeof body?.detail === "string") message = body.detail;

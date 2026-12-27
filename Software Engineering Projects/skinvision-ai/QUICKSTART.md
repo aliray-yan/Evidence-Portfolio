@@ -16,14 +16,15 @@ assumes the previous one worked.
 
 **No.** Both models are already trained and wired in:
 
-- **Classifier** (EfficientNet-B0, all 9 concern labels) — trained on
+- **Classifier** (EfficientNet-B0, 8 usable concern labels) — trained on
   Kaggle/Tesla T4, loads cleanly, verified against real sample images.
+  Its ninth label, `acne_scars`, was never learned and is left out.
 - **Detector** (YOLOv8n, 6 lesion classes) — also trained on
   Kaggle/Tesla T4, 67 epochs with early stopping. **This one is
   genuinely weak (validation mAP50 = 0.148)** — it runs and returns
   real detections, but treat its bounding boxes as illustrative, not
-  accurate. Retraining it (more epochs, more data, or a bigger base
-  model) is a good next step whenever you want to — see Part 3 — but
+  accurate. Retraining it with `ml/kaggle_detector.ipynb` is the
+  recommended next step — see 3.6 — but
   nothing is broken or missing if you skip that for now.
 
 Just follow Part 1 below to run the app as-is.
@@ -37,7 +38,7 @@ a few hours to a day or more depending on your GPU and dataset size.
 ## Prerequisites
 
 - **Python 3.11 or 3.12**
-- **Node.js 18.18+ or 20+** (for the frontend)
+- **Node.js 20.9+** (for the frontend; the unit tests need 22.18+)
 - **npm** (ships with Node)
 - A terminal, and these two project folders: `backend/` and `frontend/`
 - (Only for Part 3) A GPU — your own, or free ones via Google Colab or
@@ -83,7 +84,7 @@ curl http://localhost:8000/health
 ```
 Expected:
 ```json
-{"status":"ok","version":"0.1.0-mvp","models_are_trained":true}
+{"status":"ok","version":"0.1.0-mvp","models_are_trained":true,"ready":true}
 ```
 `models_are_trained: true` confirms the config is set correctly. This
 does **not** by itself confirm the checkpoints loaded successfully —
@@ -105,23 +106,20 @@ cp .env.local.example .env.local
 npm run dev
 ```
 
-Open **http://localhost:3000**. You should see the landing page with
-the animated face-scan illustration.
+Open **http://localhost:3000**. You should see a green landing page
+with four color pans.
 
 ### 1.3 Try it end to end
 
-1. Click **"Analyze your skin"**.
-2. Upload any clear, front-facing photo of a face (a real photo — the
+1. Click **"Choose a photo"** or **"Use the camera"**.
+2. Pick any clear, front-facing photo of a face (a real photo — the
    quality checks look for an actual detectable face; random/AI-generated
    noise images will correctly get rejected as "no face detected").
 3. Click **"Analyze this photo"**.
-4. You should land on the results page with concern cards, an
-   original/AI-findings image toggle, and general recommendations. The
-   small note under "Your results" tells you which model actually
-   produced what you're looking at — it should say the real trained
-   models are in use, plus a caveat about the detector's low
-   validation score. If it instead mentions heuristics, the trained
-   checkpoints didn't load — see Troubleshooting.
+4. You should land on the results page, with flagged concerns first. Open
+   one and the photo dims except where the model looked. If a red note
+   says the trained model isn't available, the checkpoints didn't load —
+   see Troubleshooting.
 
 If step 3 hangs or errors, check the backend terminal for logs, and
 see **Troubleshooting** below.
@@ -136,7 +134,9 @@ cd backend
 source .venv/bin/activate   # if not already active
 pytest -v
 ```
-Expected: all tests pass (20 at the time of writing). This includes
+Expected: all tests pass (42 at the time of writing). Tests that need a
+real face use a public-domain photo that ships with matplotlib, which
+comes with `requirements-ml.txt`; without it they are skipped. This includes
 tests that load the real shipped checkpoints (skipped automatically if
 you ever remove them) and tests that verify the app degrades
 gracefully to heuristic mode when a checkpoint isn't available.
@@ -144,10 +144,11 @@ gracefully to heuristic mode when a checkpoint isn't available.
 ### Frontend
 ```bash
 cd frontend
+npm test
+npm run lint
 npm run build
 ```
-This both type-checks and builds the app — a clean run with no
-`Build error` means everything compiles.
+The build also type-checks the app.
 
 ---
 
@@ -257,6 +258,14 @@ using a GPU (on Colab: Runtime → Change runtime type → GPU).
 
 ### 3.6 Prepare and train the detector
 
+**Recommended:** import `ml/kaggle_detector.ipynb` at
+https://www.kaggle.com/code (*New Notebook → File → Import Notebook*)
+and follow the three steps at its top. It trains two improved variants,
+compares them with the current checkpoint on the same images, and only
+recommends a replacement if it scores higher. `ml/README.md` explains
+what it changes and why. The rest of this section is the older manual
+route.
+
 Dataset C is YOLO-annotated. If it doesn't already include a
 `data.yaml`:
 ```bash
@@ -289,10 +298,9 @@ Ultralytics prints its own progress bars and, at the end, a
 you trained on, the backend picks them up automatically — no code
 changes needed (see Part 4, and `docs/model_card.md` for why).
 
-If you're specifically trying to beat mAP50 0.148 on the current
-detector: more epochs, more/cleaner training data, and a larger base
-model (`--base-model yolov8s.pt` or `yolov8m.pt` instead of the
-default `yolov8n.pt`) are the first things worth trying.
+This recipe is what produced mAP50 0.148, and that run had stopped
+improving after about 13 epochs, so running it for longer won't help. Use
+the notebook above instead.
 
 ### 3.7 Run the fairness check (recommended before shipping)
 
@@ -345,12 +353,13 @@ Verify:
 curl http://localhost:8000/health
 ```
 ```json
-{"status":"ok","version":"0.1.0-mvp","models_are_trained":true}
+{"status":"ok","version":"0.1.0-mvp","models_are_trained":true,"ready":true}
 ```
 
-Then run a real analysis through the frontend and check the small note
-under "Your results" — it should say *"Trained model in use..."*
-instead of mentioning heuristics. If it still says heuristics despite
+`ready` is false for the first few seconds, while the models load.
+
+Then run a real analysis through the frontend. If the results page has a
+red note saying the trained model isn't available despite
 `models_are_trained: true`, check the backend terminal logs — a
 missing checkpoint file or a failed load logs a clear warning
 explaining exactly why it fell back (see `docs/model_card.md` for how
@@ -364,10 +373,12 @@ report each one's actual source separately.
 
 If your new detector uses **different class names** than the current
 one (`blackheads`/`dark spot`/`nodules`/`papules`/`pustules`/`whiteheads`),
-you don't need to change any backend code — but for nicer colors/labels
-on the results page (instead of the generic title-cased fallback),
-add entries for the new class names to `KNOWN_CLASS_COLORS` /
-`KNOWN_CLASS_LABELS` in `frontend/components/results/image-panel.tsx`.
+you don't need to change any code. The results page outlines spots
+without relying on class names.
+
+If a new classifier has learned `acne_scars`, set
+`SKINVISION_CLASSIFIER_UNSUPPORTED_LABELS=[]` in `backend/.env` so the app
+starts reporting it, and add it to `frontend/lib/concerns.ts`.
 
 ---
 

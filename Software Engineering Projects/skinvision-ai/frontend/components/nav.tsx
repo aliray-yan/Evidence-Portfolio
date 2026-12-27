@@ -2,23 +2,18 @@ import Link from "next/link";
 
 export function Nav() {
   return (
-    <header className="sticky top-0 z-40 bg-paper/90 backdrop-blur-sm">
-      <div className="border-b border-line px-4 py-2 text-center text-xs text-ink-muted sm:px-6">
-        AI-assisted estimates for education, not a medical diagnosis.
-      </div>
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
-        <Link href="/" className="font-display text-xl italic tracking-tight text-ink">
+    <header className="bg-ink text-white on-ink print:hidden">
+      <div className="mx-auto flex min-h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:px-8">
+        <Link href="/" className="type-wide py-3 whitespace-nowrap sm:text-lg">
           SkinVision AI
         </Link>
-        <nav className="flex items-center gap-6 text-sm text-ink-muted">
-          <a href="/#how-it-works" className="hidden hover:text-ink sm:inline">
-            How it works
-          </a>
-          <Link
-            href="/analyze"
-            className="rounded-full border border-ink/20 px-4 py-2 text-ink transition-colors hover:border-ink/40"
-          >
-            Analyze your skin
+        <nav className="flex items-center gap-4 text-sm whitespace-nowrap sm:gap-8">
+          <span className="hidden text-white/75 md:inline">For information only, not a medical diagnosis</span>
+          <Link href="/#model-facts" className="hidden py-3 underline-offset-4 hover:underline min-[23rem]:inline">
+            Model facts
+          </Link>
+          <Link href="/analyze" className="py-3 font-semibold underline-offset-4 hover:underline">
+            Check a photo
           </Link>
         </nav>
       </div>

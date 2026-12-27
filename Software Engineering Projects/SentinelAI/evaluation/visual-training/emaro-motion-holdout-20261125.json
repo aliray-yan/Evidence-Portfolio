@@ -1,0 +1,109 @@
+{
+  "source": "https://github.com/EmaroLab/Handover-Dataset",
+  "revision": "df7d58fa88515be2ba481b908048ca06bcd621de",
+  "credit": "Alessandro Carfi, Francesco Foglino, Barbara Bruno, Fulvio Mastrogiovanni",
+  "terms": "Local research use, no media redistribution",
+  "annotation": "Six previously unused publisher handover trials for pairs 8/9. Contact sheets reviewed before running either model. Approximate two-second windows enclose reaching/contact. Two sufficiently long approach windows serve as ordinary controls. Other hard negatives are reported separately. Same laboratory and test pairs as the older pilot.",
+  "files": [
+    {
+      "file": "pair8-trial2.m4v",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_15_volunteer_16/volunteer_15_volunteer_16%202.M4V",
+      "split": "test",
+      "pair": 8,
+      "trial": 2,
+      "sha256": "043e9870d85e572c0887c7119ff539f8ed121165acea6aaad06a4bdf8a994cee",
+      "windows": [
+        {
+          "category": "transfer",
+          "start": 1.45,
+          "label": 1
+        }
+      ]
+    },
+    {
+      "file": "pair8-trial8.m4v",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_15_volunteer_16/volunteer_15_volunteer_16%208.M4V",
+      "split": "test",
+      "pair": 8,
+      "trial": 8,
+      "sha256": "e4a78e53849abf3d5682168ad8f1ea848d8fdcd390d4c62bd5aacb0b94a24fc1",
+      "windows": [
+        {
+          "category": "transfer",
+          "start": 1.2,
+          "label": 1
+        }
+      ]
+    },
+    {
+      "file": "pair8-trial14.m4v",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_15_volunteer_16/volunteer_15_volunteer_16%2014.M4V",
+      "split": "test",
+      "pair": 8,
+      "trial": 14,
+      "sha256": "cf425e660407c2cadc6852f46ccded0ede12decaa6c40298927c9d1be280a606",
+      "windows": [
+        {
+          "category": "transfer",
+          "start": 3.85,
+          "label": 1
+        },
+        {
+          "category": "before_contact",
+          "start": 0.5,
+          "label": 0
+        }
+      ]
+    },
+    {
+      "file": "pair9-trial2.m4v",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_17_volunteer_18/volunteer_17_volunteer_18%202.M4V",
+      "split": "test",
+      "pair": 9,
+      "trial": 2,
+      "sha256": "75acbb8c4f5c9e176d55ce756d872556dfa1de9a326b400eb052af94fac48ef3",
+      "windows": [
+        {
+          "category": "transfer",
+          "start": 2.05,
+          "label": 1
+        }
+      ]
+    },
+    {
+      "file": "pair9-trial8.m4v",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_17_volunteer_18/volunteer_17_volunteer_18%208.M4V",
+      "split": "test",
+      "pair": 9,
+      "trial": 8,
+      "sha256": "6262ed28815e67cbbea4d98934a43282833c5f1b1717d842b4a02d2585e137d4",
+      "windows": [
+        {
+          "category": "transfer",
+          "start": 2.35,
+          "label": 1
+        }
+      ]
+    },
+    {
+      "file": "pair9-trial14.m4v",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_17_volunteer_18/volunteer_17_volunteer_18%2014.M4V",
+      "split": "test",
+      "pair": 9,
+      "trial": 14,
+      "sha256": "2872e30460c1529b63a96cbb180ad2c3c0d96d60dcaa4335769ea7fd97fc368a",
+      "windows": [
+        {
+          "category": "transfer",
+          "start": 4.9,
+          "label": 1
+        },
+        {
+          "category": "before_contact",
+          "start": 0.5,
+          "label": 0
+        }
+      ]
+    }
+  ]
+}

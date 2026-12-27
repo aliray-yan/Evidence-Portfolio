@@ -128,7 +128,7 @@ def download(url, destination, maximum=MAX_FILE):
     temporary = destination.with_suffix(destination.suffix + '.part')
     for attempt in range(3):
         try:
-            with requests.get(url, stream=True, timeout=(15, 45)) as response:
+            with requests.get(url, headers={'Accept-Encoding':'identity'}, stream=True, timeout=(15, 45)) as response:
                 response.raise_for_status()
                 if int(response.headers.get('Content-Length', 0)) > maximum:
                     raise ValueError('Download exceeds configured bound')
@@ -140,7 +140,9 @@ def download(url, destination, maximum=MAX_FILE):
                         if total > maximum:
                             raise ValueError('Download exceeds configured bound')
                         stream.write(chunk)
-                if expected and total != expected:
+                # iter_content returns decompressed bytes. Content-Length counts wire bytes.
+                identity = response.headers.get('Content-Encoding', 'identity').lower() == 'identity'
+                if identity and expected and total != expected:
                     raise ValueError('Truncated source download')
             temporary.replace(destination)
             return

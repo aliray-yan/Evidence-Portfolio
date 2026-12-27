@@ -1,5 +1,42 @@
 # Executed verification
 
+**Sideways live picture and checks kept after a stop, 25 December 2026:** 551 backend, 54 frontend and 17
+browser tests passed on the final code; the opt-in stream benchmark was skipped.
+The first direction rule failed its test and was replaced. The sideways fix worked on
+a real phone; the stop fix has been tested with a recording only. See
+[Testing7](<../project info documentation.md#25-december-2026--live-test-testing7-and-lost-last-checks>) and
+[results and limits](<../project info documentation.md#25-december-2026--sideways-live-picture-turned-upright>).
+
+**People boxes, phone-video fix and retraining, 23 December 2026:** 510 backend, 53 frontend and 17 browser tests passed; the opt-in stream benchmark was skipped.
+Start the browser tests with `.local/runtime/Scripts` first on `PATH` and
+`PLAYWRIGHT_CHROMIUM_EXECUTABLE` set; otherwise the live test fails because the
+test server uses a Python without the streaming packages. See
+[results and limits](<../project info documentation.md#23-december-2026--boxes-around-people-a-retraining-attempt-and-a-phone-video-fix>).
+
+**Customer check, 22 December 2026:** the real server was used through its own
+screens as every role. 485 backend, 49 frontend and 17 browser tests passed on
+the final code; the opt-in stream benchmark was skipped. See the
+[raw output](../evaluation/customer-check-20261222/raw-output.txt) and
+[faults, changes and limits](<../project info documentation.md#22-december-2026--whole-application-used-as-a-customer-then-repaired>).
+
+**Current learned-model work, 14–16 November 2026:** 385 backend tests passed
+(no failures/skips; 117.128 seconds), 31 frontend tests and the production build
+passed. The installed learned model completed a real upload/privacy check;
+new licensed controls exposed a chess-handshake false alert. See
+[integration receipts](LEARNED_EXCHANGE_INTEGRATION.md),
+[all new control outcomes](FRESH_EXCHANGE_VALIDATION.md) and
+[current sustained-stream verification](LIVE_VERIFICATION.md).
+The 13/14 November stream attempts were incomplete and are retained as such.
+The dated speech and baseline records below are historical, not the current model.
+
+**16 November completion:** the actual-model ten-minute browser test passed
+(601.495 seconds measurement / 600.111 seconds playback, replay and preservation).
+The extended installed-model upload, review, export and audit check also passed;
+37.169 seconds processing, four protected artifacts, zero transcripts, original
+deletion, denied unauthorized review and rejected duplicate decision. Both desktop
+and narrow publisher screenshots were inspected. Skipped analysis and the new
+stock false alert remain disclosed; physical Android retesting stays last.
+
 **Vision-only revision, 5–6 November 2026:** 316 backend tests passed (one expected duplicate-archive warning); 16 focused tests subsequently passed after microphone-policy/silent-normalization changes. Frontend tests: 31 passed; production build executed. Actual installed-model stock-video upload completed in 34.909 seconds with zero transcripts, four protected artifacts, original deletion and valid audit. Earlier speech measurements below are historical. Current stock failures/attribution: [VISION_ONLY.md](VISION_ONLY.md). Live profile: [LIVE_VERIFICATION.md](LIVE_VERIFICATION.md).
 
 **Follow-up checks:** four preserved-visual-evidence tests passed, including real video reprocessing with no exchange model while retaining the original live finding. All fourteen non-benchmark browser journeys passed across the original run and focused reruns; the initial full run had ten passes and four failures, not a clean full pass. Obsolete transcript/navigation selectors were updated, and camera recording was corrected to start its timer on the real recorder start event with a video-only browser fixture. The final capture journey passed in 27.1 seconds; the final two-browser stream/late-snapshot/accessibility check passed in 1.4 minutes. The latter deliberately injects a labeled synthetic finding to verify rendering; it is not real positive detection. The production build after the two review fixes passed (417.10 kB JS, 126.24 kB gzip; 55.11 kB CSS, 12.50 kB gzip).

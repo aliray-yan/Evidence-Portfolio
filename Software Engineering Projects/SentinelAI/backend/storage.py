@@ -1,4 +1,3 @@
-from pathlib import Path
 import os
 import hashlib
 from cryptography.fernet import Fernet
@@ -35,7 +34,10 @@ class Storage:
         evidence_id, name = uid("ev_"), uid()
         self.path(name).write_bytes(self.cipher.encrypt(data))
         try:
-            con.execute("INSERT INTO evidence VALUES (?,?,?,?,?,?,?,?,?,?,?)", (evidence_id, case_id, kind, name, mime, len(data), hashlib.sha256(data).hexdigest(), source, start, end, now()))
+            con.execute(
+                "INSERT INTO evidence VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                (evidence_id, case_id, kind, name, mime, len(data), hashlib.sha256(data).hexdigest(), source, start, end, now()),
+            )
         except Exception:
             self.path(name).unlink(missing_ok=True)
             raise

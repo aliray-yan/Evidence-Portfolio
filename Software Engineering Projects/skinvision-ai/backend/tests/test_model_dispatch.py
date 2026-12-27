@@ -138,9 +138,8 @@ def test_real_classifier_checkpoint_loads(sample_face_rgb):
     try:
         concerns, source = classifier.classify(sample_face_rgb)
         assert source == "trained"
-        # All 9 canonical labels should be represented, since this
-        # checkpoint's labels.json matches CONCERN_LABELS exactly.
-        assert len(concerns) == 9
+        # Every canonical label the checkpoint actually learned.
+        assert len(concerns) == 9 - len(config.settings.classifier_unsupported_labels)
         assert all(0.0 <= c.probability <= 1.0 for c in concerns)
     finally:
         config.settings.models_are_trained = original

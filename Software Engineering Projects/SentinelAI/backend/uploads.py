@@ -1,4 +1,5 @@
 """Bounded, encrypted, resumable transfers; case creation happens only at completion."""
+
 from datetime import datetime, timedelta, timezone
 import hashlib
 import json
@@ -9,11 +10,10 @@ from pydantic import Field
 from .db import now, uid, encode
 from .schemas import Input
 from .security import user, require, case_access
-from .submission import Submission, accept_submission, submission_owner, validate_container
+from .submission import SUBMITTERS, Submission, accept_submission, submission_owner, validate_container
 
 router = APIRouter(prefix="/api/uploads")
 CHUNK_SIZE = 1024 * 1024
-UPLOAD_ROLES = {"citizen", "officer", "supervisor", "admin"}
 
 
 class UploadStart(Input):
@@ -33,7 +33,7 @@ def sweep_expired(db):
 
 
 def owned(con, actor, upload_id):
-    require(actor, UPLOAD_ROLES)
+    require(actor, SUBMITTERS)
     row = con.execute("SELECT * FROM upload_sessions WHERE id=? AND actor_id=?", (upload_id, actor["id"])).fetchone()
     if not row:
         raise HTTPException(404, "Upload session is unavailable. Select the file and submit again.")
@@ -45,12 +45,14 @@ def owned(con, actor, upload_id):
 
 
 def snapshot(row):
-    return {key: row[key] for key in ("id", "total", "received", "state", "case_id", "duplicate", "expires_at")} | {"chunk_size": CHUNK_SIZE}
+    return {key: row[key] for key in ("id", "total", "received", "state", "case_id", "duplicate", "expires_at")} | {
+        "chunk_size": CHUNK_SIZE
+    }
 
 
 @router.post("")
 def start(body: UploadStart, request: Request, actor=Depends(user)):
-    require(actor, UPLOAD_ROLES)
+    require(actor, SUBMITTERS)
     db = request.app.state.db
     if body.size > request.app.state.config.max_upload:
         raise HTTPException(413, "Video exceeds this server's upload limit.")
@@ -66,11 +68,15 @@ def start(body: UploadStart, request: Request, actor=Depends(user)):
         count = con.execute("SELECT COUNT(*) FROM upload_sessions WHERE actor_id=? AND state='open'", (actor["id"],)).fetchone()[0]
         reserved = con.execute("SELECT COALESCE(SUM(total),0) FROM upload_sessions WHERE state='open'").fetchone()[0]
         if count >= 3 or reserved + body.size > 500 * 1024**2:
-            raise HTTPException(429, "Pending upload capacity reached. Finish or discard an earlier transfer, or retry after its 24-hour expiry.")
+            raise HTTPException(
+                429, "Pending upload capacity reached. Finish or discard an earlier transfer, or retry after its 24-hour expiry."
+            )
         ident = uid("up_")
         expires = (datetime.now(timezone.utc) + timedelta(hours=24)).isoformat()
-        con.execute("INSERT INTO upload_sessions(id,actor_id,fingerprint,metadata,extension,sha256,total,created_at,expires_at) VALUES (?,?,?,?,?,?,?,?,?)",
-                    (ident, actor["id"], fingerprint, encode(body.metadata.model_dump()), body.extension, body.sha256, body.size, now(), expires))
+        con.execute(
+            "INSERT INTO upload_sessions(id,actor_id,fingerprint,metadata,extension,sha256,total,created_at,expires_at) VALUES (?,?,?,?,?,?,?,?,?)",
+            (ident, actor["id"], fingerprint, encode(body.metadata.model_dump()), body.extension, body.sha256, body.size, now(), expires),
+        )
         db.audit(con, actor["id"], "upload_session.created", ident, {"bytes": body.size})
         return snapshot(owned(con, actor, ident))
 
@@ -124,13 +130,28 @@ def complete(upload_id: str, request: Request, actor=Depends(user)):
         if row["received"] != row["total"]:
             raise HTTPException(409, "Some video data is still missing. Resume the upload first.")
         try:
-            data = b"".join(storage.cipher.decrypt(r["ciphertext"]) for r in con.execute("SELECT ciphertext FROM upload_chunks WHERE upload_id=? ORDER BY offset", (upload_id,)))
-        except InvalidToken:
-            raise HTTPException(409, "Stored upload data failed its integrity check. Discard this transfer and submit again.")
+            data = b"".join(
+                storage.cipher.decrypt(r["ciphertext"])
+                for r in con.execute("SELECT ciphertext FROM upload_chunks WHERE upload_id=? ORDER BY offset", (upload_id,))
+            )
+        except InvalidToken as exc:
+            raise HTTPException(409, "Stored upload data failed its integrity check. Discard this transfer and submit again.") from exc
         if len(data) != row["total"] or hashlib.sha256(data).hexdigest() != row["sha256"]:
             raise HTTPException(409, "The recording checksum does not match. Discard this transfer and select the original file again.")
-        result = accept_submission(con, db, storage, actor, Submission(**json.loads(row["metadata"])), data, row["extension"], force_test=request.app.state.config.test_uploads)
-        con.execute("UPDATE upload_sessions SET state='completed',case_id=?,duplicate=?,metadata='{}' WHERE id=?", (result["id"], int(result["duplicate"]), upload_id))
+        result = accept_submission(
+            con,
+            db,
+            storage,
+            actor,
+            Submission(**json.loads(row["metadata"])),
+            data,
+            row["extension"],
+            force_test=request.app.state.config.test_uploads,
+        )
+        con.execute(
+            "UPDATE upload_sessions SET state='completed',case_id=?,duplicate=?,metadata='{}' WHERE id=?",
+            (result["id"], int(result["duplicate"]), upload_id),
+        )
         con.execute("DELETE FROM upload_chunks WHERE upload_id=?", (upload_id,))
         db.audit(con, actor["id"], "upload_session.completed", upload_id, {"case_id": result["id"]})
     request.app.state.processor.wake_event.set()

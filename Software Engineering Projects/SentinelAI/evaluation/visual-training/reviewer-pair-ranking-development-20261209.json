@@ -1,0 +1,358 @@
+{
+  "head_sha256": "bf47099e08302310f71d1f13133d66dbcb5c9486bbf06b6c440f533117a2a4aa",
+  "protocol_sha256": "ab314f7851cf21abb6d04e5f714e9eb541bf1b02900830f3732aad6f2515d76a",
+  "previous_result_sha256": "4c4227f97b9e2c9b2072b48b52141178f7d22de253561d9677392c062d62a2df",
+  "training_geometry": {
+    "windows": 22,
+    "preference_pairs": 12819
+  },
+  "metrics": {
+    "transfers": 7,
+    "ordinary_contacts": 7,
+    "detected": 3,
+    "false_alerts": 1,
+    "transfer_windows_with_actor_reference": 6,
+    "located_transfers": 4,
+    "detected_and_located": 1,
+    "missing_proposal": 0,
+    "eligible_for_fresh_test": false
+  },
+  "windows": [
+    {
+      "recording": "2018-03-12.10-05-00.10-10-00.school.G330",
+      "camera": "G330",
+      "indices": [
+        86,
+        94,
+        101,
+        108,
+        116,
+        124,
+        131,
+        138
+      ],
+      "region": [
+        1449,
+        610,
+        1894,
+        1055
+      ],
+      "score": 0.31318421111292827,
+      "flag": false,
+      "publisher_transfer": false,
+      "actors_covered": false
+    },
+    {
+      "recording": "2018-03-12.10-05-00.10-10-00.school.G299",
+      "camera": "G299",
+      "indices": [
+        1387,
+        1395,
+        1402,
+        1409,
+        1417,
+        1425,
+        1432,
+        1439
+      ],
+      "region": [
+        427,
+        187,
+        1009,
+        769
+      ],
+      "score": 0.4884644708499837,
+      "flag": false,
+      "publisher_transfer": false,
+      "actors_covered": false
+    },
+    {
+      "recording": "2018-03-12.11-00-01.11-05-01.school.G423",
+      "camera": "G423",
+      "indices": [
+        1827,
+        1835,
+        1842,
+        1849,
+        1857,
+        1865,
+        1872,
+        1879
+      ],
+      "region": [
+        752,
+        324,
+        1393,
+        965
+      ],
+      "score": 0.44423984288178253,
+      "flag": false,
+      "publisher_transfer": true,
+      "actors_covered": true
+    },
+    {
+      "recording": "2018-03-12.10-50-00.10-55-00.school.G330",
+      "camera": "G330",
+      "indices": [
+        4926,
+        4934,
+        4941,
+        4948,
+        4956,
+        4964,
+        4971,
+        4978
+      ],
+      "region": [
+        58,
+        437,
+        701,
+        1080
+      ],
+      "score": 0.7333231290317126,
+      "flag": true,
+      "publisher_transfer": true,
+      "actors_covered": true
+    },
+    {
+      "recording": "2018-03-12.10-00-00.10-05-00.school.G299",
+      "camera": "G299",
+      "indices": [
+        8510,
+        8518,
+        8525,
+        8532,
+        8540,
+        8548,
+        8555,
+        8562
+      ],
+      "region": [
+        959,
+        364,
+        1283,
+        688
+      ],
+      "score": 0.29685359603086486,
+      "flag": false,
+      "publisher_transfer": false,
+      "actors_covered": true
+    },
+    {
+      "recording": "2018-03-12.10-15-04.10-20-04.school.G424",
+      "camera": "G424",
+      "indices": [
+        3539,
+        3547,
+        3554,
+        3561,
+        3569,
+        3577,
+        3584,
+        3591
+      ],
+      "region": [
+        1185,
+        175,
+        1275,
+        265
+      ],
+      "score": 0.29603678515486215,
+      "flag": false,
+      "publisher_transfer": true,
+      "actors_covered": true
+    },
+    {
+      "recording": "2018-03-12.10-25-00.10-30-00.school.G299",
+      "camera": "G299",
+      "indices": [
+        153,
+        161,
+        168,
+        175,
+        183,
+        191,
+        198,
+        205
+      ],
+      "region": [
+        1460,
+        172,
+        1788,
+        500
+      ],
+      "score": 0.17993140697653762,
+      "flag": false,
+      "publisher_transfer": false,
+      "actors_covered": false
+    },
+    {
+      "recording": "2018-03-12.10-55-00.11-00-00.school.G330",
+      "camera": "G330",
+      "indices": [
+        5039,
+        5047,
+        5054,
+        5061,
+        5069,
+        5077,
+        5084,
+        5091
+      ],
+      "region": [
+        0,
+        308,
+        643,
+        951
+      ],
+      "score": 0.8215726896065288,
+      "flag": true,
+      "publisher_transfer": true,
+      "actors_covered": false
+    },
+    {
+      "recording": "2018-03-12.11-05-00.11-10-00.school.G330",
+      "camera": "G330",
+      "indices": [
+        103,
+        111,
+        118,
+        125,
+        133,
+        141,
+        148,
+        155
+      ],
+      "region": [
+        0,
+        336,
+        643,
+        979
+      ],
+      "score": 0.65108797760317,
+      "flag": true,
+      "publisher_transfer": true,
+      "actors_covered": false
+    },
+    {
+      "recording": "2018-03-12.10-50-01.10-55-01.school.G423",
+      "camera": "G423",
+      "indices": [
+        1132,
+        1140,
+        1147,
+        1154,
+        1162,
+        1170,
+        1177,
+        1184
+      ],
+      "region": [
+        764,
+        342,
+        1405,
+        983
+      ],
+      "score": 0.3710141409211731,
+      "flag": false,
+      "publisher_transfer": true,
+      "actors_covered": true
+    },
+    {
+      "recording": "2018-03-12.10-45-00.10-50-00.school.G330",
+      "camera": "G330",
+      "indices": [
+        68,
+        76,
+        83,
+        90,
+        98,
+        106,
+        113,
+        120
+      ],
+      "region": [
+        288,
+        340,
+        931,
+        983
+      ],
+      "score": 0.5499046282465754,
+      "flag": true,
+      "publisher_transfer": false,
+      "actors_covered": false
+    },
+    {
+      "recording": "2018-03-12.11-05-01.11-10-01.school.G423",
+      "camera": "G423",
+      "indices": [
+        4414,
+        4422,
+        4429,
+        4436,
+        4444,
+        4452,
+        4459,
+        4466
+      ],
+      "region": [
+        818,
+        348,
+        1459,
+        989
+      ],
+      "score": 0.2453729345729736,
+      "flag": false,
+      "publisher_transfer": true,
+      "actors_covered": null
+    },
+    {
+      "recording": "2018-03-12.10-10-01.10-15-01.school.G423",
+      "camera": "G423",
+      "indices": [
+        246,
+        254,
+        261,
+        268,
+        276,
+        284,
+        291,
+        298
+      ],
+      "region": [
+        844,
+        367,
+        1282,
+        805
+      ],
+      "score": 0.4531613972150716,
+      "flag": false,
+      "publisher_transfer": false,
+      "actors_covered": true
+    },
+    {
+      "recording": "2018-03-12.10-00-00.10-05-00.school.G330",
+      "camera": "G330",
+      "indices": [
+        8501,
+        8509,
+        8516,
+        8523,
+        8531,
+        8539,
+        8546,
+        8553
+      ],
+      "region": [
+        1488,
+        297,
+        1887,
+        696
+      ],
+      "score": 0.32834937574397155,
+      "flag": false,
+      "publisher_transfer": false,
+      "actors_covered": true
+    }
+  ]
+}

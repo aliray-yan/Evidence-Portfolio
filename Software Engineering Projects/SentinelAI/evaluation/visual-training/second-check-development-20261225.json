@@ -1,0 +1,133 @@
+{
+ "protocol": "second-check-protocol-20261225.md",
+ "training_windows": 849,
+ "with_closer_view": 685,
+ "development_clips": 150,
+ "today": {
+  "video_handovers": 13,
+  "video_false_alerts": 7,
+  "clip_handovers": 45,
+  "clip_false_flags": 2
+ },
+ "options": [
+  {
+   "windows_in_a_row": 1,
+   "limit": 0.1,
+   "video_handovers_kept": 10,
+   "video_false_alerts": 2,
+   "clip_handovers_kept": 45,
+   "clip_false_flags": 0,
+   "allowed": false
+  },
+  {
+   "windows_in_a_row": 1,
+   "limit": 0.2,
+   "video_handovers_kept": 9,
+   "video_false_alerts": 2,
+   "clip_handovers_kept": 45,
+   "clip_false_flags": 0,
+   "allowed": false
+  },
+  {
+   "windows_in_a_row": 1,
+   "limit": 0.3,
+   "video_handovers_kept": 8,
+   "video_false_alerts": 2,
+   "clip_handovers_kept": 45,
+   "clip_false_flags": 0,
+   "allowed": false
+  },
+  {
+   "windows_in_a_row": 1,
+   "limit": 0.4,
+   "video_handovers_kept": 7,
+   "video_false_alerts": 1,
+   "clip_handovers_kept": 45,
+   "clip_false_flags": 0,
+   "allowed": false
+  },
+  {
+   "windows_in_a_row": 1,
+   "limit": 0.5,
+   "video_handovers_kept": 7,
+   "video_false_alerts": 1,
+   "clip_handovers_kept": 45,
+   "clip_false_flags": 0,
+   "allowed": false
+  },
+  {
+   "windows_in_a_row": 1,
+   "limit": 0.6,
+   "video_handovers_kept": 6,
+   "video_false_alerts": 2,
+   "clip_handovers_kept": 44,
+   "clip_false_flags": 0,
+   "allowed": false
+  },
+  {
+   "windows_in_a_row": 2,
+   "limit": 0.1,
+   "video_handovers_kept": 7,
+   "video_false_alerts": 2,
+   "clip_handovers_kept": 45,
+   "clip_false_flags": 0,
+   "allowed": false
+  },
+  {
+   "windows_in_a_row": 2,
+   "limit": 0.2,
+   "video_handovers_kept": 7,
+   "video_false_alerts": 2,
+   "clip_handovers_kept": 45,
+   "clip_false_flags": 0,
+   "allowed": false
+  },
+  {
+   "windows_in_a_row": 2,
+   "limit": 0.3,
+   "video_handovers_kept": 7,
+   "video_false_alerts": 2,
+   "clip_handovers_kept": 45,
+   "clip_false_flags": 0,
+   "allowed": false
+  },
+  {
+   "windows_in_a_row": 2,
+   "limit": 0.4,
+   "video_handovers_kept": 7,
+   "video_false_alerts": 2,
+   "clip_handovers_kept": 45,
+   "clip_false_flags": 0,
+   "allowed": false
+  },
+  {
+   "windows_in_a_row": 2,
+   "limit": 0.5,
+   "video_handovers_kept": 6,
+   "video_false_alerts": 2,
+   "clip_handovers_kept": 45,
+   "clip_false_flags": 0,
+   "allowed": false
+  },
+  {
+   "windows_in_a_row": 2,
+   "limit": 0.6,
+   "video_handovers_kept": 5,
+   "video_false_alerts": 2,
+   "clip_handovers_kept": 44,
+   "clip_false_flags": 0,
+   "allowed": false
+  }
+ ],
+ "two_in_a_row_without_second_check": {
+  "video_handovers_kept": 12,
+  "video_false_alerts": 5,
+  "note": "Measured for comparison; not one of the options, and it removes fewer than half of the false alerts."
+ },
+ "ut_interaction_all_120_clips": {
+  "windows_scored": 1019,
+  "clips_flagged": 0,
+  "note": "training footage of the installed model"
+ },
+ "decision": "rejected on development footage; no test or reserved footage was opened"
+}

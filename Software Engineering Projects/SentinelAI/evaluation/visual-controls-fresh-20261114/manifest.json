@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "created_at": "2026-11-14T10:02:53.628610+00:00",
+  "labels_frozen_before_inference": true,
+  "purpose": "Frozen-model validation only; no fitting, threshold selection, accusations or stock redistribution.",
+  "controls": [
+    {
+      "id": "cash-report",
+      "page": "https://www.pexels.com/video/handing-over-report-and-money-6693622/",
+      "media": "https://videos.pexels.com/video-files/6693622/6693622-uhd_3840_2160_25fps.mp4",
+      "credit": "Tima Miroshnichenko / Pexels",
+      "license": "https://www.pexels.com/license/",
+      "sha256": "917fd1b390e75d1edf81671ce05c4d7dc41076649c0e6c1d1bbb481de3a3c61d",
+      "bytes": 26913006,
+      "retrieved": "2026-11-13",
+      "purpose": "New frozen-model object-transfer evaluation only. No fitting, no allegation about actors.",
+      "label_status": "Six evenly spaced source snapshots inspected before inference on 2026-11-14; no human adjudication.",
+      "file": "cash-report.mp4",
+      "expected_visible_transfer": true,
+      "inspection": "Two people hand over a report, then a banknote-like object in the reverse direction. No intent or authenticity label."
+    },
+    {
+      "id": "documents",
+      "page": "https://www.pexels.com/video/person-handing-documents-7981961/",
+      "media": "https://videos.pexels.com/video-files/7981961/7981961-uhd_3840_2160_30fps.mp4",
+      "credit": "Kindel Media / Pexels",
+      "license": "https://www.pexels.com/license/",
+      "sha256": "2baae3d0279ccb4b0298eeaeff708ca611ce8b2a98841ce3c308316265d74475",
+      "bytes": 13627840,
+      "retrieved": "2026-11-13",
+      "purpose": "New frozen-model object-transfer evaluation only. No fitting, no allegation about actors.",
+      "label_status": "Six evenly spaced source snapshots inspected before inference on 2026-11-14; no human adjudication.",
+      "file": "documents.mp4",
+      "expected_visible_transfer": true,
+      "inspection": "Paper transfer near the start followed by a handshake; object transfer is positive, not a bribery example."
+    },
+    {
+      "id": "chess-handshake",
+      "page": "https://mixkit.co/free-stock-video/two-individuals-a-man-and-a-woman-perform-a-handshake-100097/",
+      "mixkit_id": 100097,
+      "credit": "Mixkit",
+      "license": "https://mixkit.co/license/modal/videoFree/",
+      "media": "https://assets.mixkit.co/active_storage/video_items/100097/1719961359/100097-video-720.mp4",
+      "sha256": "3d350423f869cc081d961f60d1b8a4e121ded22eb8ea8d5e0ad8616359aec5f0",
+      "bytes": 4413174,
+      "retrieved": "2026-11-13",
+      "purpose": "New frozen-model object-transfer evaluation only. No fitting, no allegation about actors.",
+      "label_status": "Six evenly spaced source snapshots inspected before inference on 2026-11-14; no human adjudication.",
+      "file": "chess-handshake.mp4",
+      "expected_visible_transfer": false,
+      "inspection": "Handshake followed by each person moving chess pieces; no visible person-to-person object transfer in inspected samples."
+    },
+    {
+      "id": "paper-pickup",
+      "page": "https://mixkit.co/free-stock-video/hand-of-a-person-taking-a-blank-sheet-of-paper-39849/",
+      "mixkit_id": 39849,
+      "credit": "Mixkit",
+      "license": "https://mixkit.co/license/modal/videoFree/",
+      "media": "https://assets.mixkit.co/videos/39849/39849-720.mp4",
+      "sha256": "4cc5c46d490fe0ae00f1928945fc3f979289f88a4b016b5aa6205f6a60eb4c44",
+      "bytes": 3449226,
+      "retrieved": "2026-11-13",
+      "purpose": "New frozen-model object-transfer evaluation only. No fitting, no allegation about actors.",
+      "label_status": "Six evenly spaced source snapshots inspected before inference on 2026-11-14; no human adjudication.",
+      "file": "paper-pickup.mp4",
+      "expected_visible_transfer": false,
+      "inspection": "A person picks up a sheet from a desk and writes; no second recipient visible."
+    }
+  ]
+}

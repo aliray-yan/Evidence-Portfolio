@@ -48,6 +48,7 @@ The heuristic path is deliberately conservative (returns at most
 from __future__ import annotations
 
 import logging
+import threading
 import uuid
 
 import cv2
@@ -58,6 +59,9 @@ from app.schemas import BoundingBox, Detection
 from app.services.model_loader import get_detector
 
 logger = logging.getLogger("skinvision.detector")
+
+# Loading and ultralytics' predict() both mutate shared state.
+_model_lock = threading.Lock()
 
 
 _KNOWN_LESION_CLASSES = {"blackheads", "dark spot", "nodules", "papules", "pustules", "whiteheads"}
@@ -89,7 +93,8 @@ def _detect_lesions_trained(
     original_size: tuple[int, int],
     max_detections: int,
 ) -> list[Detection] | None:
-    model = get_detector()
+    with _model_lock:
+        model = get_detector()
     if model is None:
         return None
 
@@ -97,7 +102,8 @@ def _detect_lesions_trained(
         # Ultralytics assumes BGR input (it expects images the way
         # cv2.imread produces them); our face_rgb is RGB, so convert.
         bgr = cv2.cvtColor(face_rgb, cv2.COLOR_RGB2BGR)
-        results = model.predict(bgr, verbose=False, conf=settings.detector_confidence_threshold)
+        with _model_lock:
+            results = model.predict(bgr, verbose=False, conf=settings.detector_confidence_threshold)
     except Exception:  # noqa: BLE001 - inference failure should degrade, not 500
         logger.exception("Trained detector inference failed — falling back to heuristic.")
         return None

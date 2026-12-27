@@ -1,0 +1,5122 @@
+{
+ "schema": 1,
+ "protocol": "people-zoom-protocol-20261223.md",
+ "decision": "not adopted: no extra UT attacks caught, rule needs at least 10",
+ "note": "UT clips are already cropped to the people. In 13 sampled UT clips every zoom crop was the whole frame, and all 120 UT scores were unchanged, so UT cannot show a benefit from zoom.",
+ "panels": {
+  "ut": {
+   "panel": "ut",
+   "windows": 129,
+   "windows_without_people": 0,
+   "seconds": 435,
+   "rwf-r3d18-v1 whole": {
+    "summary": {
+     "caught": [
+      0,
+      60
+     ],
+     "false_alarms": [
+      0,
+      60
+     ],
+     "by_action": {
+      "handshake": [
+       0,
+       20
+      ],
+      "hug": [
+       0,
+       20
+      ],
+      "kick": [
+       0,
+       20
+      ],
+      "point": [
+       0,
+       20
+      ],
+      "punch": [
+       0,
+       20
+      ],
+      "push": [
+       0,
+       20
+      ]
+     }
+    },
+    "rows": [
+     {
+      "name": "ut/rgb/segmented_set1/0_1_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/10_2_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/11_2_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 2e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set1/12_3_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/13_3_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/14_3_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.002392
+     },
+     {
+      "name": "ut/rgb/segmented_set1/15_3_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 3e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set1/16_3_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/17_3_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/18_4_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/19_4_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.152365
+     },
+     {
+      "name": "ut/rgb/segmented_set1/1_1_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/20_4_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.000313
+     },
+     {
+      "name": "ut/rgb/segmented_set1/21_4_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/22_4_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/23_4_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/24_5_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 6e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set1/25_5_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/26_5_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 4e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set1/27_5_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 7e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set1/28_5_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/29_5_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/2_1_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 4.5e-05
+     },
+     {
+      "name": "ut/rgb/segmented_set1/30_6_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/31_6_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 2.5e-05
+     },
+     {
+      "name": "ut/rgb/segmented_set1/32_6_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.00012
+     },
+     {
+      "name": "ut/rgb/segmented_set1/33_6_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 4e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set1/34_6_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/35_7_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/36_7_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 2e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set1/37_7_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/38_7_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/39_7_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 2e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set1/3_1_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/40_7_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 5.9e-05
+     },
+     {
+      "name": "ut/rgb/segmented_set1/41_8_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 2e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set1/42_8_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 8e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set1/43_8_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 3.6e-05
+     },
+     {
+      "name": "ut/rgb/segmented_set1/44_8_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 1.8e-05
+     },
+     {
+      "name": "ut/rgb/segmented_set1/45_8_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 7e-05
+     },
+     {
+      "name": "ut/rgb/segmented_set1/46_8_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.00013
+     },
+     {
+      "name": "ut/rgb/segmented_set1/47_8_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.080767
+     },
+     {
+      "name": "ut/rgb/segmented_set1/48_9_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 8e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set1/49_9_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/4_1_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.001825
+     },
+     {
+      "name": "ut/rgb/segmented_set1/50_9_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 5e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set1/51_9_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.000168
+     },
+     {
+      "name": "ut/rgb/segmented_set1/52_9_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/53_9_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/54_10_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/55_10_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/56_10_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/57_10_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 2.6e-05
+     },
+     {
+      "name": "ut/rgb/segmented_set1/58_10_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/59_10_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/5_1_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/6_2_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/7_2_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/8_2_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/9_2_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/0_11_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/10_12_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/11_12_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/12_13_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 1e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set2/13_13_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 3e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set2/14_13_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/15_13_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.001089
+     },
+     {
+      "name": "ut/rgb/segmented_set2/16_13_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/17_13_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/18_14_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/19_14_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/1_11_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/20_14_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.000248
+     },
+     {
+      "name": "ut/rgb/segmented_set2/21_14_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.001718
+     },
+     {
+      "name": "ut/rgb/segmented_set2/22_14_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 1e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set2/23_14_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/24_15_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 1e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set2/25_15_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/26_15_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/27_15_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/28_15_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/29_15_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/2_11_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/30_16_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/31_16_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/32_16_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/33_16_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/34_16_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/35_16_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.000691
+     },
+     {
+      "name": "ut/rgb/segmented_set2/36_17_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/37_17_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/38_17_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 6.2e-05
+     },
+     {
+      "name": "ut/rgb/segmented_set2/39_17_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/3_11_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/40_17_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 3.1e-05
+     },
+     {
+      "name": "ut/rgb/segmented_set2/41_17_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/42_18_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 1e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set2/43_18_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.000121
+     },
+     {
+      "name": "ut/rgb/segmented_set2/44_18_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.039318
+     },
+     {
+      "name": "ut/rgb/segmented_set2/45_18_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 9e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set2/46_18_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.005615
+     },
+     {
+      "name": "ut/rgb/segmented_set2/47_18_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 9e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set2/48_19_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 6e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set2/49_19_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 2e-05
+     },
+     {
+      "name": "ut/rgb/segmented_set2/4_11_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/50_19_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 1e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set2/51_19_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.000139
+     },
+     {
+      "name": "ut/rgb/segmented_set2/52_19_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.000813
+     },
+     {
+      "name": "ut/rgb/segmented_set2/53_19_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 1e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set2/54_20_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 5.1e-05
+     },
+     {
+      "name": "ut/rgb/segmented_set2/55_20_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 3e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set2/56_20_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 2e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set2/57_20_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 2.6e-05
+     },
+     {
+      "name": "ut/rgb/segmented_set2/58_20_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 1e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set2/59_20_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/5_11_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/6_12_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/7_12_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.000159
+     },
+     {
+      "name": "ut/rgb/segmented_set2/8_12_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/9_12_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.0
+     }
+    ]
+   },
+   "rwf-r3d18-v1 zoom": {
+    "summary": {
+     "caught": [
+      0,
+      60
+     ],
+     "false_alarms": [
+      0,
+      60
+     ],
+     "by_action": {
+      "handshake": [
+       0,
+       20
+      ],
+      "hug": [
+       0,
+       20
+      ],
+      "kick": [
+       0,
+       20
+      ],
+      "point": [
+       0,
+       20
+      ],
+      "punch": [
+       0,
+       20
+      ],
+      "push": [
+       0,
+       20
+      ]
+     }
+    },
+    "rows": [
+     {
+      "name": "ut/rgb/segmented_set1/0_1_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/10_2_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/11_2_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 2e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set1/12_3_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/13_3_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/14_3_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.002392
+     },
+     {
+      "name": "ut/rgb/segmented_set1/15_3_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 3e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set1/16_3_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/17_3_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/18_4_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/19_4_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.152365
+     },
+     {
+      "name": "ut/rgb/segmented_set1/1_1_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/20_4_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.000313
+     },
+     {
+      "name": "ut/rgb/segmented_set1/21_4_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/22_4_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/23_4_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/24_5_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 6e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set1/25_5_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/26_5_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 4e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set1/27_5_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 7e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set1/28_5_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/29_5_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/2_1_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 4.5e-05
+     },
+     {
+      "name": "ut/rgb/segmented_set1/30_6_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/31_6_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 2.5e-05
+     },
+     {
+      "name": "ut/rgb/segmented_set1/32_6_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.00012
+     },
+     {
+      "name": "ut/rgb/segmented_set1/33_6_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 4e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set1/34_6_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/35_7_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/36_7_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 2e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set1/37_7_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/38_7_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/39_7_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 2e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set1/3_1_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/40_7_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 5.9e-05
+     },
+     {
+      "name": "ut/rgb/segmented_set1/41_8_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 2e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set1/42_8_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 8e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set1/43_8_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 3.6e-05
+     },
+     {
+      "name": "ut/rgb/segmented_set1/44_8_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 1.8e-05
+     },
+     {
+      "name": "ut/rgb/segmented_set1/45_8_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 7e-05
+     },
+     {
+      "name": "ut/rgb/segmented_set1/46_8_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.00013
+     },
+     {
+      "name": "ut/rgb/segmented_set1/47_8_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.080767
+     },
+     {
+      "name": "ut/rgb/segmented_set1/48_9_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 8e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set1/49_9_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/4_1_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.001825
+     },
+     {
+      "name": "ut/rgb/segmented_set1/50_9_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 5e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set1/51_9_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.000168
+     },
+     {
+      "name": "ut/rgb/segmented_set1/52_9_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/53_9_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/54_10_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/55_10_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/56_10_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/57_10_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 2.6e-05
+     },
+     {
+      "name": "ut/rgb/segmented_set1/58_10_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/59_10_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/5_1_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/6_2_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/7_2_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/8_2_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set1/9_2_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/0_11_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/10_12_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/11_12_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/12_13_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 1e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set2/13_13_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 3e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set2/14_13_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/15_13_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.001089
+     },
+     {
+      "name": "ut/rgb/segmented_set2/16_13_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/17_13_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/18_14_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/19_14_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/1_11_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/20_14_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.000248
+     },
+     {
+      "name": "ut/rgb/segmented_set2/21_14_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.001718
+     },
+     {
+      "name": "ut/rgb/segmented_set2/22_14_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 1e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set2/23_14_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/24_15_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 1e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set2/25_15_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/26_15_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/27_15_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/28_15_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/29_15_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/2_11_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/30_16_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/31_16_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/32_16_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/33_16_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/34_16_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/35_16_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.000691
+     },
+     {
+      "name": "ut/rgb/segmented_set2/36_17_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/37_17_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/38_17_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 6.2e-05
+     },
+     {
+      "name": "ut/rgb/segmented_set2/39_17_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/3_11_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/40_17_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 3.1e-05
+     },
+     {
+      "name": "ut/rgb/segmented_set2/41_17_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/42_18_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 1e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set2/43_18_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.000121
+     },
+     {
+      "name": "ut/rgb/segmented_set2/44_18_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.039318
+     },
+     {
+      "name": "ut/rgb/segmented_set2/45_18_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 9e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set2/46_18_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.005615
+     },
+     {
+      "name": "ut/rgb/segmented_set2/47_18_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 9e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set2/48_19_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 6e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set2/49_19_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 2e-05
+     },
+     {
+      "name": "ut/rgb/segmented_set2/4_11_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/50_19_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 1e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set2/51_19_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.000139
+     },
+     {
+      "name": "ut/rgb/segmented_set2/52_19_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.000813
+     },
+     {
+      "name": "ut/rgb/segmented_set2/53_19_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 1e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set2/54_20_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 5.1e-05
+     },
+     {
+      "name": "ut/rgb/segmented_set2/55_20_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 3e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set2/56_20_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 2e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set2/57_20_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 2.6e-05
+     },
+     {
+      "name": "ut/rgb/segmented_set2/58_20_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 1e-06
+     },
+     {
+      "name": "ut/rgb/segmented_set2/59_20_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/5_11_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/6_12_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/7_12_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.000159
+     },
+     {
+      "name": "ut/rgb/segmented_set2/8_12_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "ut/rgb/segmented_set2/9_12_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.0
+     }
+    ]
+   },
+   "fight-r3d18-v2 whole": {
+    "summary": {
+     "caught": [
+      17,
+      60
+     ],
+     "false_alarms": [
+      11,
+      60
+     ],
+     "by_action": {
+      "handshake": [
+       1,
+       20
+      ],
+      "hug": [
+       5,
+       20
+      ],
+      "kick": [
+       4,
+       20
+      ],
+      "point": [
+       5,
+       20
+      ],
+      "punch": [
+       7,
+       20
+      ],
+      "push": [
+       6,
+       20
+      ]
+     }
+    },
+    "rows": [
+     {
+      "name": "ut/rgb/segmented_set1/0_1_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.929447
+     },
+     {
+      "name": "ut/rgb/segmented_set1/10_2_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.738418
+     },
+     {
+      "name": "ut/rgb/segmented_set1/11_2_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.463044
+     },
+     {
+      "name": "ut/rgb/segmented_set1/12_3_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.333078
+     },
+     {
+      "name": "ut/rgb/segmented_set1/13_3_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.884298
+     },
+     {
+      "name": "ut/rgb/segmented_set1/14_3_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.259302
+     },
+     {
+      "name": "ut/rgb/segmented_set1/15_3_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.306309
+     },
+     {
+      "name": "ut/rgb/segmented_set1/16_3_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.616718
+     },
+     {
+      "name": "ut/rgb/segmented_set1/17_3_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.347116
+     },
+     {
+      "name": "ut/rgb/segmented_set1/18_4_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.760542
+     },
+     {
+      "name": "ut/rgb/segmented_set1/19_4_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.802313
+     },
+     {
+      "name": "ut/rgb/segmented_set1/1_1_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.411095
+     },
+     {
+      "name": "ut/rgb/segmented_set1/20_4_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.869676
+     },
+     {
+      "name": "ut/rgb/segmented_set1/21_4_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.454509
+     },
+     {
+      "name": "ut/rgb/segmented_set1/22_4_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.070682
+     },
+     {
+      "name": "ut/rgb/segmented_set1/23_4_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.48616
+     },
+     {
+      "name": "ut/rgb/segmented_set1/24_5_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.556429
+     },
+     {
+      "name": "ut/rgb/segmented_set1/25_5_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.262601
+     },
+     {
+      "name": "ut/rgb/segmented_set1/26_5_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.474769
+     },
+     {
+      "name": "ut/rgb/segmented_set1/27_5_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.708016
+     },
+     {
+      "name": "ut/rgb/segmented_set1/28_5_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.182645
+     },
+     {
+      "name": "ut/rgb/segmented_set1/29_5_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.777716
+     },
+     {
+      "name": "ut/rgb/segmented_set1/2_1_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.850551
+     },
+     {
+      "name": "ut/rgb/segmented_set1/30_6_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.212642
+     },
+     {
+      "name": "ut/rgb/segmented_set1/31_6_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.330188
+     },
+     {
+      "name": "ut/rgb/segmented_set1/32_6_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.057724
+     },
+     {
+      "name": "ut/rgb/segmented_set1/33_6_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.263102
+     },
+     {
+      "name": "ut/rgb/segmented_set1/34_6_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.040173
+     },
+     {
+      "name": "ut/rgb/segmented_set1/35_7_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.178492
+     },
+     {
+      "name": "ut/rgb/segmented_set1/36_7_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.730925
+     },
+     {
+      "name": "ut/rgb/segmented_set1/37_7_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.926783
+     },
+     {
+      "name": "ut/rgb/segmented_set1/38_7_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.915822
+     },
+     {
+      "name": "ut/rgb/segmented_set1/39_7_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.462203
+     },
+     {
+      "name": "ut/rgb/segmented_set1/3_1_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.051901
+     },
+     {
+      "name": "ut/rgb/segmented_set1/40_7_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.634767
+     },
+     {
+      "name": "ut/rgb/segmented_set1/41_8_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.489241
+     },
+     {
+      "name": "ut/rgb/segmented_set1/42_8_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.52938
+     },
+     {
+      "name": "ut/rgb/segmented_set1/43_8_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.304616
+     },
+     {
+      "name": "ut/rgb/segmented_set1/44_8_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.156455
+     },
+     {
+      "name": "ut/rgb/segmented_set1/45_8_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.35217
+     },
+     {
+      "name": "ut/rgb/segmented_set1/46_8_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.170371
+     },
+     {
+      "name": "ut/rgb/segmented_set1/47_8_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.334528
+     },
+     {
+      "name": "ut/rgb/segmented_set1/48_9_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.154168
+     },
+     {
+      "name": "ut/rgb/segmented_set1/49_9_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.514354
+     },
+     {
+      "name": "ut/rgb/segmented_set1/4_1_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.509767
+     },
+     {
+      "name": "ut/rgb/segmented_set1/50_9_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.396454
+     },
+     {
+      "name": "ut/rgb/segmented_set1/51_9_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.604147
+     },
+     {
+      "name": "ut/rgb/segmented_set1/52_9_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.050992
+     },
+     {
+      "name": "ut/rgb/segmented_set1/53_9_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.032287
+     },
+     {
+      "name": "ut/rgb/segmented_set1/54_10_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.032304
+     },
+     {
+      "name": "ut/rgb/segmented_set1/55_10_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.079048
+     },
+     {
+      "name": "ut/rgb/segmented_set1/56_10_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.114456
+     },
+     {
+      "name": "ut/rgb/segmented_set1/57_10_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.40775
+     },
+     {
+      "name": "ut/rgb/segmented_set1/58_10_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.166764
+     },
+     {
+      "name": "ut/rgb/segmented_set1/59_10_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.008473
+     },
+     {
+      "name": "ut/rgb/segmented_set1/5_1_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.877639
+     },
+     {
+      "name": "ut/rgb/segmented_set1/6_2_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.462266
+     },
+     {
+      "name": "ut/rgb/segmented_set1/7_2_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.530832
+     },
+     {
+      "name": "ut/rgb/segmented_set1/8_2_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.08688
+     },
+     {
+      "name": "ut/rgb/segmented_set1/9_2_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.653064
+     },
+     {
+      "name": "ut/rgb/segmented_set2/0_11_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.929646
+     },
+     {
+      "name": "ut/rgb/segmented_set2/10_12_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.069428
+     },
+     {
+      "name": "ut/rgb/segmented_set2/11_12_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.092047
+     },
+     {
+      "name": "ut/rgb/segmented_set2/12_13_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.415496
+     },
+     {
+      "name": "ut/rgb/segmented_set2/13_13_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.20087
+     },
+     {
+      "name": "ut/rgb/segmented_set2/14_13_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.040054
+     },
+     {
+      "name": "ut/rgb/segmented_set2/15_13_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.428534
+     },
+     {
+      "name": "ut/rgb/segmented_set2/16_13_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.204893
+     },
+     {
+      "name": "ut/rgb/segmented_set2/17_13_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.046024
+     },
+     {
+      "name": "ut/rgb/segmented_set2/18_14_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.067826
+     },
+     {
+      "name": "ut/rgb/segmented_set2/19_14_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.108117
+     },
+     {
+      "name": "ut/rgb/segmented_set2/1_11_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.135123
+     },
+     {
+      "name": "ut/rgb/segmented_set2/20_14_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.216445
+     },
+     {
+      "name": "ut/rgb/segmented_set2/21_14_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.743811
+     },
+     {
+      "name": "ut/rgb/segmented_set2/22_14_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.049969
+     },
+     {
+      "name": "ut/rgb/segmented_set2/23_14_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.156176
+     },
+     {
+      "name": "ut/rgb/segmented_set2/24_15_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.072523
+     },
+     {
+      "name": "ut/rgb/segmented_set2/25_15_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.048403
+     },
+     {
+      "name": "ut/rgb/segmented_set2/26_15_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.570627
+     },
+     {
+      "name": "ut/rgb/segmented_set2/27_15_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.05311
+     },
+     {
+      "name": "ut/rgb/segmented_set2/28_15_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.26117
+     },
+     {
+      "name": "ut/rgb/segmented_set2/29_15_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.430094
+     },
+     {
+      "name": "ut/rgb/segmented_set2/2_11_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.520251
+     },
+     {
+      "name": "ut/rgb/segmented_set2/30_16_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.621967
+     },
+     {
+      "name": "ut/rgb/segmented_set2/31_16_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.107984
+     },
+     {
+      "name": "ut/rgb/segmented_set2/32_16_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.082882
+     },
+     {
+      "name": "ut/rgb/segmented_set2/33_16_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.060025
+     },
+     {
+      "name": "ut/rgb/segmented_set2/34_16_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.299732
+     },
+     {
+      "name": "ut/rgb/segmented_set2/35_16_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.107342
+     },
+     {
+      "name": "ut/rgb/segmented_set2/36_17_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.06508
+     },
+     {
+      "name": "ut/rgb/segmented_set2/37_17_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.07814
+     },
+     {
+      "name": "ut/rgb/segmented_set2/38_17_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.514115
+     },
+     {
+      "name": "ut/rgb/segmented_set2/39_17_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.622135
+     },
+     {
+      "name": "ut/rgb/segmented_set2/3_11_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.275941
+     },
+     {
+      "name": "ut/rgb/segmented_set2/40_17_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.616485
+     },
+     {
+      "name": "ut/rgb/segmented_set2/41_17_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.210121
+     },
+     {
+      "name": "ut/rgb/segmented_set2/42_18_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.077391
+     },
+     {
+      "name": "ut/rgb/segmented_set2/43_18_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.375478
+     },
+     {
+      "name": "ut/rgb/segmented_set2/44_18_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.30522
+     },
+     {
+      "name": "ut/rgb/segmented_set2/45_18_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.378943
+     },
+     {
+      "name": "ut/rgb/segmented_set2/46_18_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.55
+     },
+     {
+      "name": "ut/rgb/segmented_set2/47_18_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.14909
+     },
+     {
+      "name": "ut/rgb/segmented_set2/48_19_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.091843
+     },
+     {
+      "name": "ut/rgb/segmented_set2/49_19_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.088194
+     },
+     {
+      "name": "ut/rgb/segmented_set2/4_11_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.623744
+     },
+     {
+      "name": "ut/rgb/segmented_set2/50_19_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.027457
+     },
+     {
+      "name": "ut/rgb/segmented_set2/51_19_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.591333
+     },
+     {
+      "name": "ut/rgb/segmented_set2/52_19_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.389261
+     },
+     {
+      "name": "ut/rgb/segmented_set2/53_19_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.239564
+     },
+     {
+      "name": "ut/rgb/segmented_set2/54_20_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.314463
+     },
+     {
+      "name": "ut/rgb/segmented_set2/55_20_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.250713
+     },
+     {
+      "name": "ut/rgb/segmented_set2/56_20_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.446986
+     },
+     {
+      "name": "ut/rgb/segmented_set2/57_20_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.771547
+     },
+     {
+      "name": "ut/rgb/segmented_set2/58_20_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.313245
+     },
+     {
+      "name": "ut/rgb/segmented_set2/59_20_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.383393
+     },
+     {
+      "name": "ut/rgb/segmented_set2/5_11_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.082742
+     },
+     {
+      "name": "ut/rgb/segmented_set2/6_12_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.322694
+     },
+     {
+      "name": "ut/rgb/segmented_set2/7_12_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.525236
+     },
+     {
+      "name": "ut/rgb/segmented_set2/8_12_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.123999
+     },
+     {
+      "name": "ut/rgb/segmented_set2/9_12_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.180425
+     }
+    ]
+   },
+   "fight-r3d18-v2 zoom": {
+    "summary": {
+     "caught": [
+      17,
+      60
+     ],
+     "false_alarms": [
+      11,
+      60
+     ],
+     "by_action": {
+      "handshake": [
+       1,
+       20
+      ],
+      "hug": [
+       5,
+       20
+      ],
+      "kick": [
+       4,
+       20
+      ],
+      "point": [
+       5,
+       20
+      ],
+      "punch": [
+       7,
+       20
+      ],
+      "push": [
+       6,
+       20
+      ]
+     }
+    },
+    "rows": [
+     {
+      "name": "ut/rgb/segmented_set1/0_1_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.929447
+     },
+     {
+      "name": "ut/rgb/segmented_set1/10_2_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.738418
+     },
+     {
+      "name": "ut/rgb/segmented_set1/11_2_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.463044
+     },
+     {
+      "name": "ut/rgb/segmented_set1/12_3_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.333078
+     },
+     {
+      "name": "ut/rgb/segmented_set1/13_3_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.884298
+     },
+     {
+      "name": "ut/rgb/segmented_set1/14_3_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.259302
+     },
+     {
+      "name": "ut/rgb/segmented_set1/15_3_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.306309
+     },
+     {
+      "name": "ut/rgb/segmented_set1/16_3_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.616718
+     },
+     {
+      "name": "ut/rgb/segmented_set1/17_3_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.347116
+     },
+     {
+      "name": "ut/rgb/segmented_set1/18_4_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.760542
+     },
+     {
+      "name": "ut/rgb/segmented_set1/19_4_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.802313
+     },
+     {
+      "name": "ut/rgb/segmented_set1/1_1_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.411095
+     },
+     {
+      "name": "ut/rgb/segmented_set1/20_4_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.869676
+     },
+     {
+      "name": "ut/rgb/segmented_set1/21_4_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.454509
+     },
+     {
+      "name": "ut/rgb/segmented_set1/22_4_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.070682
+     },
+     {
+      "name": "ut/rgb/segmented_set1/23_4_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.48616
+     },
+     {
+      "name": "ut/rgb/segmented_set1/24_5_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.556429
+     },
+     {
+      "name": "ut/rgb/segmented_set1/25_5_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.262601
+     },
+     {
+      "name": "ut/rgb/segmented_set1/26_5_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.474769
+     },
+     {
+      "name": "ut/rgb/segmented_set1/27_5_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.708016
+     },
+     {
+      "name": "ut/rgb/segmented_set1/28_5_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.182645
+     },
+     {
+      "name": "ut/rgb/segmented_set1/29_5_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.777716
+     },
+     {
+      "name": "ut/rgb/segmented_set1/2_1_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.850551
+     },
+     {
+      "name": "ut/rgb/segmented_set1/30_6_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.212642
+     },
+     {
+      "name": "ut/rgb/segmented_set1/31_6_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.330188
+     },
+     {
+      "name": "ut/rgb/segmented_set1/32_6_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.057724
+     },
+     {
+      "name": "ut/rgb/segmented_set1/33_6_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.263102
+     },
+     {
+      "name": "ut/rgb/segmented_set1/34_6_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.040173
+     },
+     {
+      "name": "ut/rgb/segmented_set1/35_7_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.178492
+     },
+     {
+      "name": "ut/rgb/segmented_set1/36_7_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.730925
+     },
+     {
+      "name": "ut/rgb/segmented_set1/37_7_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.926783
+     },
+     {
+      "name": "ut/rgb/segmented_set1/38_7_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.915822
+     },
+     {
+      "name": "ut/rgb/segmented_set1/39_7_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.462203
+     },
+     {
+      "name": "ut/rgb/segmented_set1/3_1_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.051901
+     },
+     {
+      "name": "ut/rgb/segmented_set1/40_7_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.634767
+     },
+     {
+      "name": "ut/rgb/segmented_set1/41_8_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.489241
+     },
+     {
+      "name": "ut/rgb/segmented_set1/42_8_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.52938
+     },
+     {
+      "name": "ut/rgb/segmented_set1/43_8_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.304616
+     },
+     {
+      "name": "ut/rgb/segmented_set1/44_8_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.156455
+     },
+     {
+      "name": "ut/rgb/segmented_set1/45_8_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.35217
+     },
+     {
+      "name": "ut/rgb/segmented_set1/46_8_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.170371
+     },
+     {
+      "name": "ut/rgb/segmented_set1/47_8_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.334528
+     },
+     {
+      "name": "ut/rgb/segmented_set1/48_9_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.154168
+     },
+     {
+      "name": "ut/rgb/segmented_set1/49_9_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.514354
+     },
+     {
+      "name": "ut/rgb/segmented_set1/4_1_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.509767
+     },
+     {
+      "name": "ut/rgb/segmented_set1/50_9_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.396454
+     },
+     {
+      "name": "ut/rgb/segmented_set1/51_9_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.604147
+     },
+     {
+      "name": "ut/rgb/segmented_set1/52_9_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.050992
+     },
+     {
+      "name": "ut/rgb/segmented_set1/53_9_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.032287
+     },
+     {
+      "name": "ut/rgb/segmented_set1/54_10_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.032304
+     },
+     {
+      "name": "ut/rgb/segmented_set1/55_10_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.079048
+     },
+     {
+      "name": "ut/rgb/segmented_set1/56_10_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.114456
+     },
+     {
+      "name": "ut/rgb/segmented_set1/57_10_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.40775
+     },
+     {
+      "name": "ut/rgb/segmented_set1/58_10_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.166764
+     },
+     {
+      "name": "ut/rgb/segmented_set1/59_10_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.008473
+     },
+     {
+      "name": "ut/rgb/segmented_set1/5_1_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.877639
+     },
+     {
+      "name": "ut/rgb/segmented_set1/6_2_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.462266
+     },
+     {
+      "name": "ut/rgb/segmented_set1/7_2_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.530832
+     },
+     {
+      "name": "ut/rgb/segmented_set1/8_2_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.08688
+     },
+     {
+      "name": "ut/rgb/segmented_set1/9_2_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.653064
+     },
+     {
+      "name": "ut/rgb/segmented_set2/0_11_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.929646
+     },
+     {
+      "name": "ut/rgb/segmented_set2/10_12_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.069428
+     },
+     {
+      "name": "ut/rgb/segmented_set2/11_12_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.092047
+     },
+     {
+      "name": "ut/rgb/segmented_set2/12_13_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.415496
+     },
+     {
+      "name": "ut/rgb/segmented_set2/13_13_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.20087
+     },
+     {
+      "name": "ut/rgb/segmented_set2/14_13_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.040054
+     },
+     {
+      "name": "ut/rgb/segmented_set2/15_13_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.428534
+     },
+     {
+      "name": "ut/rgb/segmented_set2/16_13_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.204893
+     },
+     {
+      "name": "ut/rgb/segmented_set2/17_13_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.046024
+     },
+     {
+      "name": "ut/rgb/segmented_set2/18_14_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.067826
+     },
+     {
+      "name": "ut/rgb/segmented_set2/19_14_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.108117
+     },
+     {
+      "name": "ut/rgb/segmented_set2/1_11_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.135123
+     },
+     {
+      "name": "ut/rgb/segmented_set2/20_14_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.216445
+     },
+     {
+      "name": "ut/rgb/segmented_set2/21_14_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.743811
+     },
+     {
+      "name": "ut/rgb/segmented_set2/22_14_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.049969
+     },
+     {
+      "name": "ut/rgb/segmented_set2/23_14_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.156176
+     },
+     {
+      "name": "ut/rgb/segmented_set2/24_15_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.072523
+     },
+     {
+      "name": "ut/rgb/segmented_set2/25_15_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.048403
+     },
+     {
+      "name": "ut/rgb/segmented_set2/26_15_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.570627
+     },
+     {
+      "name": "ut/rgb/segmented_set2/27_15_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.05311
+     },
+     {
+      "name": "ut/rgb/segmented_set2/28_15_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.26117
+     },
+     {
+      "name": "ut/rgb/segmented_set2/29_15_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.430094
+     },
+     {
+      "name": "ut/rgb/segmented_set2/2_11_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.520251
+     },
+     {
+      "name": "ut/rgb/segmented_set2/30_16_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.621967
+     },
+     {
+      "name": "ut/rgb/segmented_set2/31_16_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.107984
+     },
+     {
+      "name": "ut/rgb/segmented_set2/32_16_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.082882
+     },
+     {
+      "name": "ut/rgb/segmented_set2/33_16_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.060025
+     },
+     {
+      "name": "ut/rgb/segmented_set2/34_16_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.299732
+     },
+     {
+      "name": "ut/rgb/segmented_set2/35_16_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.107342
+     },
+     {
+      "name": "ut/rgb/segmented_set2/36_17_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.06508
+     },
+     {
+      "name": "ut/rgb/segmented_set2/37_17_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.07814
+     },
+     {
+      "name": "ut/rgb/segmented_set2/38_17_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.514115
+     },
+     {
+      "name": "ut/rgb/segmented_set2/39_17_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.622135
+     },
+     {
+      "name": "ut/rgb/segmented_set2/3_11_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.275941
+     },
+     {
+      "name": "ut/rgb/segmented_set2/40_17_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.616485
+     },
+     {
+      "name": "ut/rgb/segmented_set2/41_17_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.210121
+     },
+     {
+      "name": "ut/rgb/segmented_set2/42_18_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.077391
+     },
+     {
+      "name": "ut/rgb/segmented_set2/43_18_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.375478
+     },
+     {
+      "name": "ut/rgb/segmented_set2/44_18_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.30522
+     },
+     {
+      "name": "ut/rgb/segmented_set2/45_18_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.378943
+     },
+     {
+      "name": "ut/rgb/segmented_set2/46_18_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.55
+     },
+     {
+      "name": "ut/rgb/segmented_set2/47_18_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.14909
+     },
+     {
+      "name": "ut/rgb/segmented_set2/48_19_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.091843
+     },
+     {
+      "name": "ut/rgb/segmented_set2/49_19_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.088194
+     },
+     {
+      "name": "ut/rgb/segmented_set2/4_11_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.623744
+     },
+     {
+      "name": "ut/rgb/segmented_set2/50_19_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.027457
+     },
+     {
+      "name": "ut/rgb/segmented_set2/51_19_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.591333
+     },
+     {
+      "name": "ut/rgb/segmented_set2/52_19_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.389261
+     },
+     {
+      "name": "ut/rgb/segmented_set2/53_19_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.239564
+     },
+     {
+      "name": "ut/rgb/segmented_set2/54_20_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.314463
+     },
+     {
+      "name": "ut/rgb/segmented_set2/55_20_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.250713
+     },
+     {
+      "name": "ut/rgb/segmented_set2/56_20_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.446986
+     },
+     {
+      "name": "ut/rgb/segmented_set2/57_20_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.771547
+     },
+     {
+      "name": "ut/rgb/segmented_set2/58_20_4.avi",
+      "action": "punch",
+      "violent": true,
+      "score": 0.313245
+     },
+     {
+      "name": "ut/rgb/segmented_set2/59_20_2.avi",
+      "action": "kick",
+      "violent": true,
+      "score": 0.383393
+     },
+     {
+      "name": "ut/rgb/segmented_set2/5_11_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.082742
+     },
+     {
+      "name": "ut/rgb/segmented_set2/6_12_0.avi",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.322694
+     },
+     {
+      "name": "ut/rgb/segmented_set2/7_12_3.avi",
+      "action": "point",
+      "violent": false,
+      "score": 0.525236
+     },
+     {
+      "name": "ut/rgb/segmented_set2/8_12_5.avi",
+      "action": "push",
+      "violent": true,
+      "score": 0.123999
+     },
+     {
+      "name": "ut/rgb/segmented_set2/9_12_1.avi",
+      "action": "hug",
+      "violent": false,
+      "score": 0.180425
+     }
+    ]
+   }
+  },
+  "sbu": {
+   "panel": "sbu",
+   "windows": 28,
+   "windows_without_people": 0,
+   "seconds": 83,
+   "rwf-r3d18-v1 whole": {
+    "summary": {
+     "caught": [
+      0,
+      12
+     ],
+     "false_alarms": [
+      0,
+      16
+     ],
+     "by_action": {
+      "approach": [
+       0,
+       4
+      ],
+      "depart": [
+       0,
+       4
+      ],
+      "handover": [
+       0,
+       4
+      ],
+      "handshake": [
+       0,
+       2
+      ],
+      "hug": [
+       0,
+       2
+      ],
+      "kick": [
+       0,
+       4
+      ],
+      "punch": [
+       0,
+       4
+      ],
+      "push": [
+       0,
+       4
+      ]
+     }
+    },
+    "rows": [
+     {
+      "name": "sbu/rgb/s04s06/01/001",
+      "action": "approach",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s04s06/01/002",
+      "action": "approach",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s04s06/02/001",
+      "action": "depart",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s04s06/02/002",
+      "action": "depart",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s04s06/03/001",
+      "action": "kick",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s04s06/03/002",
+      "action": "kick",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s04s06/04/001",
+      "action": "push",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s04s06/04/002",
+      "action": "push",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s04s06/05/001",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s04s06/06/001",
+      "action": "hug",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s04s06/07/001",
+      "action": "handover",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s04s06/07/002",
+      "action": "handover",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s04s06/08/001",
+      "action": "punch",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s04s06/08/002",
+      "action": "punch",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s06s04/01/001",
+      "action": "approach",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s06s04/01/002",
+      "action": "approach",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s06s04/02/001",
+      "action": "depart",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s06s04/02/002",
+      "action": "depart",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s06s04/03/001",
+      "action": "kick",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s06s04/03/002",
+      "action": "kick",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s06s04/04/001",
+      "action": "push",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s06s04/04/002",
+      "action": "push",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s06s04/05/001",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s06s04/06/001",
+      "action": "hug",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s06s04/07/001",
+      "action": "handover",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s06s04/07/002",
+      "action": "handover",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s06s04/08/001",
+      "action": "punch",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s06s04/08/002",
+      "action": "punch",
+      "violent": true,
+      "score": 0.0
+     }
+    ]
+   },
+   "rwf-r3d18-v1 zoom": {
+    "summary": {
+     "caught": [
+      0,
+      12
+     ],
+     "false_alarms": [
+      0,
+      16
+     ],
+     "by_action": {
+      "approach": [
+       0,
+       4
+      ],
+      "depart": [
+       0,
+       4
+      ],
+      "handover": [
+       0,
+       4
+      ],
+      "handshake": [
+       0,
+       2
+      ],
+      "hug": [
+       0,
+       2
+      ],
+      "kick": [
+       0,
+       4
+      ],
+      "punch": [
+       0,
+       4
+      ],
+      "push": [
+       0,
+       4
+      ]
+     }
+    },
+    "rows": [
+     {
+      "name": "sbu/rgb/s04s06/01/001",
+      "action": "approach",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s04s06/01/002",
+      "action": "approach",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s04s06/02/001",
+      "action": "depart",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s04s06/02/002",
+      "action": "depart",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s04s06/03/001",
+      "action": "kick",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s04s06/03/002",
+      "action": "kick",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s04s06/04/001",
+      "action": "push",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s04s06/04/002",
+      "action": "push",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s04s06/05/001",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s04s06/06/001",
+      "action": "hug",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s04s06/07/001",
+      "action": "handover",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s04s06/07/002",
+      "action": "handover",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s04s06/08/001",
+      "action": "punch",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s04s06/08/002",
+      "action": "punch",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s06s04/01/001",
+      "action": "approach",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s06s04/01/002",
+      "action": "approach",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s06s04/02/001",
+      "action": "depart",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s06s04/02/002",
+      "action": "depart",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s06s04/03/001",
+      "action": "kick",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s06s04/03/002",
+      "action": "kick",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s06s04/04/001",
+      "action": "push",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s06s04/04/002",
+      "action": "push",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s06s04/05/001",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s06s04/06/001",
+      "action": "hug",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s06s04/07/001",
+      "action": "handover",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s06s04/07/002",
+      "action": "handover",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s06s04/08/001",
+      "action": "punch",
+      "violent": true,
+      "score": 0.0
+     },
+     {
+      "name": "sbu/rgb/s06s04/08/002",
+      "action": "punch",
+      "violent": true,
+      "score": 0.0
+     }
+    ]
+   },
+   "fight-r3d18-v2 whole": {
+    "summary": {
+     "caught": [
+      11,
+      12
+     ],
+     "false_alarms": [
+      0,
+      16
+     ],
+     "by_action": {
+      "approach": [
+       0,
+       4
+      ],
+      "depart": [
+       0,
+       4
+      ],
+      "handover": [
+       0,
+       4
+      ],
+      "handshake": [
+       0,
+       2
+      ],
+      "hug": [
+       0,
+       2
+      ],
+      "kick": [
+       3,
+       4
+      ],
+      "punch": [
+       4,
+       4
+      ],
+      "push": [
+       4,
+       4
+      ]
+     }
+    },
+    "rows": [
+     {
+      "name": "sbu/rgb/s04s06/01/001",
+      "action": "approach",
+      "violent": false,
+      "score": 0.008834
+     },
+     {
+      "name": "sbu/rgb/s04s06/01/002",
+      "action": "approach",
+      "violent": false,
+      "score": 0.039139
+     },
+     {
+      "name": "sbu/rgb/s04s06/02/001",
+      "action": "depart",
+      "violent": false,
+      "score": 0.020914
+     },
+     {
+      "name": "sbu/rgb/s04s06/02/002",
+      "action": "depart",
+      "violent": false,
+      "score": 0.015476
+     },
+     {
+      "name": "sbu/rgb/s04s06/03/001",
+      "action": "kick",
+      "violent": true,
+      "score": 0.162383
+     },
+     {
+      "name": "sbu/rgb/s04s06/03/002",
+      "action": "kick",
+      "violent": true,
+      "score": 0.970471
+     },
+     {
+      "name": "sbu/rgb/s04s06/04/001",
+      "action": "push",
+      "violent": true,
+      "score": 0.786799
+     },
+     {
+      "name": "sbu/rgb/s04s06/04/002",
+      "action": "push",
+      "violent": true,
+      "score": 0.906246
+     },
+     {
+      "name": "sbu/rgb/s04s06/05/001",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.027441
+     },
+     {
+      "name": "sbu/rgb/s04s06/06/001",
+      "action": "hug",
+      "violent": false,
+      "score": 0.224773
+     },
+     {
+      "name": "sbu/rgb/s04s06/07/001",
+      "action": "handover",
+      "violent": false,
+      "score": 0.028835
+     },
+     {
+      "name": "sbu/rgb/s04s06/07/002",
+      "action": "handover",
+      "violent": false,
+      "score": 0.020303
+     },
+     {
+      "name": "sbu/rgb/s04s06/08/001",
+      "action": "punch",
+      "violent": true,
+      "score": 0.592274
+     },
+     {
+      "name": "sbu/rgb/s04s06/08/002",
+      "action": "punch",
+      "violent": true,
+      "score": 0.949404
+     },
+     {
+      "name": "sbu/rgb/s06s04/01/001",
+      "action": "approach",
+      "violent": false,
+      "score": 0.038693
+     },
+     {
+      "name": "sbu/rgb/s06s04/01/002",
+      "action": "approach",
+      "violent": false,
+      "score": 0.007956
+     },
+     {
+      "name": "sbu/rgb/s06s04/02/001",
+      "action": "depart",
+      "violent": false,
+      "score": 0.045012
+     },
+     {
+      "name": "sbu/rgb/s06s04/02/002",
+      "action": "depart",
+      "violent": false,
+      "score": 0.006572
+     },
+     {
+      "name": "sbu/rgb/s06s04/03/001",
+      "action": "kick",
+      "violent": true,
+      "score": 0.909072
+     },
+     {
+      "name": "sbu/rgb/s06s04/03/002",
+      "action": "kick",
+      "violent": true,
+      "score": 0.823177
+     },
+     {
+      "name": "sbu/rgb/s06s04/04/001",
+      "action": "push",
+      "violent": true,
+      "score": 0.825121
+     },
+     {
+      "name": "sbu/rgb/s06s04/04/002",
+      "action": "push",
+      "violent": true,
+      "score": 0.884642
+     },
+     {
+      "name": "sbu/rgb/s06s04/05/001",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.031747
+     },
+     {
+      "name": "sbu/rgb/s06s04/06/001",
+      "action": "hug",
+      "violent": false,
+      "score": 0.04787
+     },
+     {
+      "name": "sbu/rgb/s06s04/07/001",
+      "action": "handover",
+      "violent": false,
+      "score": 0.018926
+     },
+     {
+      "name": "sbu/rgb/s06s04/07/002",
+      "action": "handover",
+      "violent": false,
+      "score": 0.028855
+     },
+     {
+      "name": "sbu/rgb/s06s04/08/001",
+      "action": "punch",
+      "violent": true,
+      "score": 0.792056
+     },
+     {
+      "name": "sbu/rgb/s06s04/08/002",
+      "action": "punch",
+      "violent": true,
+      "score": 0.64724
+     }
+    ]
+   },
+   "fight-r3d18-v2 zoom": {
+    "summary": {
+     "caught": [
+      11,
+      12
+     ],
+     "false_alarms": [
+      0,
+      16
+     ],
+     "by_action": {
+      "approach": [
+       0,
+       4
+      ],
+      "depart": [
+       0,
+       4
+      ],
+      "handover": [
+       0,
+       4
+      ],
+      "handshake": [
+       0,
+       2
+      ],
+      "hug": [
+       0,
+       2
+      ],
+      "kick": [
+       3,
+       4
+      ],
+      "punch": [
+       4,
+       4
+      ],
+      "push": [
+       4,
+       4
+      ]
+     }
+    },
+    "rows": [
+     {
+      "name": "sbu/rgb/s04s06/01/001",
+      "action": "approach",
+      "violent": false,
+      "score": 0.008626
+     },
+     {
+      "name": "sbu/rgb/s04s06/01/002",
+      "action": "approach",
+      "violent": false,
+      "score": 0.042322
+     },
+     {
+      "name": "sbu/rgb/s04s06/02/001",
+      "action": "depart",
+      "violent": false,
+      "score": 0.020914
+     },
+     {
+      "name": "sbu/rgb/s04s06/02/002",
+      "action": "depart",
+      "violent": false,
+      "score": 0.015476
+     },
+     {
+      "name": "sbu/rgb/s04s06/03/001",
+      "action": "kick",
+      "violent": true,
+      "score": 0.261447
+     },
+     {
+      "name": "sbu/rgb/s04s06/03/002",
+      "action": "kick",
+      "violent": true,
+      "score": 0.961253
+     },
+     {
+      "name": "sbu/rgb/s04s06/04/001",
+      "action": "push",
+      "violent": true,
+      "score": 0.683776
+     },
+     {
+      "name": "sbu/rgb/s04s06/04/002",
+      "action": "push",
+      "violent": true,
+      "score": 0.906246
+     },
+     {
+      "name": "sbu/rgb/s04s06/05/001",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.026123
+     },
+     {
+      "name": "sbu/rgb/s04s06/06/001",
+      "action": "hug",
+      "violent": false,
+      "score": 0.170745
+     },
+     {
+      "name": "sbu/rgb/s04s06/07/001",
+      "action": "handover",
+      "violent": false,
+      "score": 0.028835
+     },
+     {
+      "name": "sbu/rgb/s04s06/07/002",
+      "action": "handover",
+      "violent": false,
+      "score": 0.020303
+     },
+     {
+      "name": "sbu/rgb/s04s06/08/001",
+      "action": "punch",
+      "violent": true,
+      "score": 0.636609
+     },
+     {
+      "name": "sbu/rgb/s04s06/08/002",
+      "action": "punch",
+      "violent": true,
+      "score": 0.950178
+     },
+     {
+      "name": "sbu/rgb/s06s04/01/001",
+      "action": "approach",
+      "violent": false,
+      "score": 0.038693
+     },
+     {
+      "name": "sbu/rgb/s06s04/01/002",
+      "action": "approach",
+      "violent": false,
+      "score": 0.009381
+     },
+     {
+      "name": "sbu/rgb/s06s04/02/001",
+      "action": "depart",
+      "violent": false,
+      "score": 0.045012
+     },
+     {
+      "name": "sbu/rgb/s06s04/02/002",
+      "action": "depart",
+      "violent": false,
+      "score": 0.006572
+     },
+     {
+      "name": "sbu/rgb/s06s04/03/001",
+      "action": "kick",
+      "violent": true,
+      "score": 0.909072
+     },
+     {
+      "name": "sbu/rgb/s06s04/03/002",
+      "action": "kick",
+      "violent": true,
+      "score": 0.619061
+     },
+     {
+      "name": "sbu/rgb/s06s04/04/001",
+      "action": "push",
+      "violent": true,
+      "score": 0.825121
+     },
+     {
+      "name": "sbu/rgb/s06s04/04/002",
+      "action": "push",
+      "violent": true,
+      "score": 0.801853
+     },
+     {
+      "name": "sbu/rgb/s06s04/05/001",
+      "action": "handshake",
+      "violent": false,
+      "score": 0.022162
+     },
+     {
+      "name": "sbu/rgb/s06s04/06/001",
+      "action": "hug",
+      "violent": false,
+      "score": 0.074117
+     },
+     {
+      "name": "sbu/rgb/s06s04/07/001",
+      "action": "handover",
+      "violent": false,
+      "score": 0.018926
+     },
+     {
+      "name": "sbu/rgb/s06s04/07/002",
+      "action": "handover",
+      "violent": false,
+      "score": 0.028855
+     },
+     {
+      "name": "sbu/rgb/s06s04/08/001",
+      "action": "punch",
+      "violent": true,
+      "score": 0.792056
+     },
+     {
+      "name": "sbu/rgb/s06s04/08/002",
+      "action": "punch",
+      "violent": true,
+      "score": 0.7169
+     }
+    ]
+   }
+  },
+  "cap": {
+   "panel": "cap",
+   "windows": 395,
+   "windows_without_people": 12,
+   "seconds": 1097,
+   "rwf-r3d18-v1 whole": {
+    "summary": {
+     "false_alarms": [
+      27,
+      47
+     ],
+     "by_action": {
+      "ordinary": [
+       27,
+       47
+      ]
+     }
+    },
+    "rows": [
+     {
+      "name": "cap/0216d709d09a6b00597175fe.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 1.0
+     },
+     {
+      "name": "cap/03a4d68f3219c794d55a4a14.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 5.7e-05
+     },
+     {
+      "name": "cap/03fb47038b859a4d3e5c71d2.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 1.0
+     },
+     {
+      "name": "cap/1b9600877b8481489ea7a51c.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.249765
+     },
+     {
+      "name": "cap/1c5eb94eaa45bee129e8d0ca.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 1.0
+     },
+     {
+      "name": "cap/1df1785cab55c2b45b0bfbd5.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.000567
+     },
+     {
+      "name": "cap/1ed0ecdd08a3a84545caf56f.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.968339
+     },
+     {
+      "name": "cap/2a4a0159a73f56280adfca9c.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 9.6e-05
+     },
+     {
+      "name": "cap/2b316642197d7559824c38b3.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 1.0
+     },
+     {
+      "name": "cap/2f833c858dbb22a8605eaafa.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 1e-05
+     },
+     {
+      "name": "cap/31143b8165eb47b13246a293.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.000116
+     },
+     {
+      "name": "cap/3591c072f921f26e0d467e00.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 1.0
+     },
+     {
+      "name": "cap/3dac2dcf8601f4e9f4858f2f.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.432569
+     },
+     {
+      "name": "cap/40efb6cebdff52f69448a9ac.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 1.0
+     },
+     {
+      "name": "cap/486b052da1bf671bf28c0b00.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 1.0
+     },
+     {
+      "name": "cap/50d9d1fe43b1cef066c0e672.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.014722
+     },
+     {
+      "name": "cap/659a8b2f7125a561123ada6a.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 1.0
+     },
+     {
+      "name": "cap/67079fda6bb6e5fed645ff08.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 1.0
+     },
+     {
+      "name": "cap/6e0d425911859d2e4801e774.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "cap/7e5f8284edae76fa0c412b42.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.999987
+     },
+     {
+      "name": "cap/855364cbe27807b11de53919.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.999992
+     },
+     {
+      "name": "cap/8a995067432d5c9a5ecb1c68.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.411831
+     },
+     {
+      "name": "cap/90c0127c72ef45bd98a07962.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.999383
+     },
+     {
+      "name": "cap/91d13320d0cc5da9b2a7039d.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.000239
+     },
+     {
+      "name": "cap/95b97560f95b3d4d037c0c41.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 1.0
+     },
+     {
+      "name": "cap/98b5928040cb8d556c4ce367.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.997118
+     },
+     {
+      "name": "cap/9ae44cdcc93ed2c7d1ad89e7.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 1.0
+     },
+     {
+      "name": "cap/9f408785e11e54fea8f3369b.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 1.0
+     },
+     {
+      "name": "cap/9f7b84a5b53fd3e4b6af4a7a.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 1.0
+     },
+     {
+      "name": "cap/a66619fdb7c72d4f6e3993dd.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.000485
+     },
+     {
+      "name": "cap/b06b3802d98cc4991172eb99.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 3.3e-05
+     },
+     {
+      "name": "cap/b13f09538c146af01b0f3461.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 1.0
+     },
+     {
+      "name": "cap/b2e1b02a7851c92d4db979d3.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 1.0
+     },
+     {
+      "name": "cap/be229ee2a23851b5f5e21df1.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.001451
+     },
+     {
+      "name": "cap/c2ea8df4f847f5ff7652eace.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 1.0
+     },
+     {
+      "name": "cap/c7928abdf04f95ff3490f22f.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 1.0
+     },
+     {
+      "name": "cap/d03e4618d69344f8c9a5af47.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.999999
+     },
+     {
+      "name": "cap/d485051e933fa722f599c5e5.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.005088
+     },
+     {
+      "name": "cap/e1f426b01e37606a62845779.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 1.0
+     },
+     {
+      "name": "cap/ec8ef15213c5ae86621dca16.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 1e-06
+     },
+     {
+      "name": "cap/ede2e56c51a001544bb9c838.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.000295
+     },
+     {
+      "name": "cap/f034105b8df1cf3e25bea57e.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 1e-06
+     },
+     {
+      "name": "cap/f1f365b6e45e9489c7bbcfe3.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.994204
+     },
+     {
+      "name": "cap/f25b14af21701b3febc01d01.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "cap/f8ac8d72a6dc2e6213637652.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.983687
+     },
+     {
+      "name": "cap/f929a661001195f6f70772c2.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.999553
+     },
+     {
+      "name": "cap/fc90aa4d2c5da0d0a3d6399c.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 3e-06
+     }
+    ]
+   },
+   "rwf-r3d18-v1 zoom": {
+    "summary": {
+     "false_alarms": [
+      21,
+      47
+     ],
+     "by_action": {
+      "ordinary": [
+       21,
+       47
+      ]
+     }
+    },
+    "rows": [
+     {
+      "name": "cap/0216d709d09a6b00597175fe.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.999999
+     },
+     {
+      "name": "cap/03a4d68f3219c794d55a4a14.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 5.7e-05
+     },
+     {
+      "name": "cap/03fb47038b859a4d3e5c71d2.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 1.0
+     },
+     {
+      "name": "cap/1b9600877b8481489ea7a51c.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.84257
+     },
+     {
+      "name": "cap/1c5eb94eaa45bee129e8d0ca.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 1.0
+     },
+     {
+      "name": "cap/1df1785cab55c2b45b0bfbd5.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.000144
+     },
+     {
+      "name": "cap/1ed0ecdd08a3a84545caf56f.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.589648
+     },
+     {
+      "name": "cap/2a4a0159a73f56280adfca9c.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 1.9e-05
+     },
+     {
+      "name": "cap/2b316642197d7559824c38b3.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 1.8e-05
+     },
+     {
+      "name": "cap/2f833c858dbb22a8605eaafa.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "cap/31143b8165eb47b13246a293.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.000116
+     },
+     {
+      "name": "cap/3591c072f921f26e0d467e00.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 1.0
+     },
+     {
+      "name": "cap/3dac2dcf8601f4e9f4858f2f.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.001777
+     },
+     {
+      "name": "cap/40efb6cebdff52f69448a9ac.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 1.0
+     },
+     {
+      "name": "cap/486b052da1bf671bf28c0b00.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 1.0
+     },
+     {
+      "name": "cap/50d9d1fe43b1cef066c0e672.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 9e-06
+     },
+     {
+      "name": "cap/659a8b2f7125a561123ada6a.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 1.0
+     },
+     {
+      "name": "cap/67079fda6bb6e5fed645ff08.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.999973
+     },
+     {
+      "name": "cap/6e0d425911859d2e4801e774.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "cap/7e5f8284edae76fa0c412b42.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.000292
+     },
+     {
+      "name": "cap/855364cbe27807b11de53919.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 3e-06
+     },
+     {
+      "name": "cap/8a995067432d5c9a5ecb1c68.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.961485
+     },
+     {
+      "name": "cap/90c0127c72ef45bd98a07962.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.736098
+     },
+     {
+      "name": "cap/91d13320d0cc5da9b2a7039d.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 2e-06
+     },
+     {
+      "name": "cap/95b97560f95b3d4d037c0c41.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 1.0
+     },
+     {
+      "name": "cap/98b5928040cb8d556c4ce367.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "cap/9ae44cdcc93ed2c7d1ad89e7.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 1.0
+     },
+     {
+      "name": "cap/9f408785e11e54fea8f3369b.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 1.0
+     },
+     {
+      "name": "cap/9f7b84a5b53fd3e4b6af4a7a.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.996377
+     },
+     {
+      "name": "cap/a66619fdb7c72d4f6e3993dd.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 4.9e-05
+     },
+     {
+      "name": "cap/b06b3802d98cc4991172eb99.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 3.3e-05
+     },
+     {
+      "name": "cap/b13f09538c146af01b0f3461.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.999733
+     },
+     {
+      "name": "cap/b2e1b02a7851c92d4db979d3.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 1.0
+     },
+     {
+      "name": "cap/be229ee2a23851b5f5e21df1.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "cap/c2ea8df4f847f5ff7652eace.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 1.0
+     },
+     {
+      "name": "cap/c7928abdf04f95ff3490f22f.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.999975
+     },
+     {
+      "name": "cap/d03e4618d69344f8c9a5af47.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.999999
+     },
+     {
+      "name": "cap/d485051e933fa722f599c5e5.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "cap/e1f426b01e37606a62845779.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 1.0
+     },
+     {
+      "name": "cap/ec8ef15213c5ae86621dca16.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 1e-06
+     },
+     {
+      "name": "cap/ede2e56c51a001544bb9c838.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "cap/f034105b8df1cf3e25bea57e.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.001151
+     },
+     {
+      "name": "cap/f1f365b6e45e9489c7bbcfe3.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.998494
+     },
+     {
+      "name": "cap/f25b14af21701b3febc01d01.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.0
+     },
+     {
+      "name": "cap/f8ac8d72a6dc2e6213637652.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.983687
+     },
+     {
+      "name": "cap/f929a661001195f6f70772c2.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.00153
+     },
+     {
+      "name": "cap/fc90aa4d2c5da0d0a3d6399c.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 1e-06
+     }
+    ]
+   },
+   "fight-r3d18-v2 whole": {
+    "summary": {
+     "false_alarms": [
+      37,
+      47
+     ],
+     "by_action": {
+      "ordinary": [
+       37,
+       47
+      ]
+     }
+    },
+    "rows": [
+     {
+      "name": "cap/0216d709d09a6b00597175fe.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.916957
+     },
+     {
+      "name": "cap/03a4d68f3219c794d55a4a14.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.591911
+     },
+     {
+      "name": "cap/03fb47038b859a4d3e5c71d2.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.929013
+     },
+     {
+      "name": "cap/1b9600877b8481489ea7a51c.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.5144
+     },
+     {
+      "name": "cap/1c5eb94eaa45bee129e8d0ca.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.906856
+     },
+     {
+      "name": "cap/1df1785cab55c2b45b0bfbd5.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.838262
+     },
+     {
+      "name": "cap/1ed0ecdd08a3a84545caf56f.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.978206
+     },
+     {
+      "name": "cap/2a4a0159a73f56280adfca9c.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.287125
+     },
+     {
+      "name": "cap/2b316642197d7559824c38b3.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.953644
+     },
+     {
+      "name": "cap/2f833c858dbb22a8605eaafa.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.054134
+     },
+     {
+      "name": "cap/31143b8165eb47b13246a293.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.819012
+     },
+     {
+      "name": "cap/3591c072f921f26e0d467e00.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.960711
+     },
+     {
+      "name": "cap/3dac2dcf8601f4e9f4858f2f.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.511846
+     },
+     {
+      "name": "cap/40efb6cebdff52f69448a9ac.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.925165
+     },
+     {
+      "name": "cap/486b052da1bf671bf28c0b00.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.996833
+     },
+     {
+      "name": "cap/50d9d1fe43b1cef066c0e672.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.414252
+     },
+     {
+      "name": "cap/659a8b2f7125a561123ada6a.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.992746
+     },
+     {
+      "name": "cap/67079fda6bb6e5fed645ff08.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.777287
+     },
+     {
+      "name": "cap/6e0d425911859d2e4801e774.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.101665
+     },
+     {
+      "name": "cap/7e5f8284edae76fa0c412b42.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.971742
+     },
+     {
+      "name": "cap/855364cbe27807b11de53919.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.853634
+     },
+     {
+      "name": "cap/8a995067432d5c9a5ecb1c68.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.625451
+     },
+     {
+      "name": "cap/90c0127c72ef45bd98a07962.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.730023
+     },
+     {
+      "name": "cap/91d13320d0cc5da9b2a7039d.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.672806
+     },
+     {
+      "name": "cap/95b97560f95b3d4d037c0c41.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.989909
+     },
+     {
+      "name": "cap/98b5928040cb8d556c4ce367.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.733272
+     },
+     {
+      "name": "cap/9ae44cdcc93ed2c7d1ad89e7.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.954377
+     },
+     {
+      "name": "cap/9f408785e11e54fea8f3369b.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.930681
+     },
+     {
+      "name": "cap/9f7b84a5b53fd3e4b6af4a7a.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.988386
+     },
+     {
+      "name": "cap/a66619fdb7c72d4f6e3993dd.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.686628
+     },
+     {
+      "name": "cap/b06b3802d98cc4991172eb99.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.823597
+     },
+     {
+      "name": "cap/b13f09538c146af01b0f3461.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.965515
+     },
+     {
+      "name": "cap/b2e1b02a7851c92d4db979d3.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.941024
+     },
+     {
+      "name": "cap/be229ee2a23851b5f5e21df1.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.509274
+     },
+     {
+      "name": "cap/c2ea8df4f847f5ff7652eace.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.955514
+     },
+     {
+      "name": "cap/c7928abdf04f95ff3490f22f.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.949438
+     },
+     {
+      "name": "cap/d03e4618d69344f8c9a5af47.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.969017
+     },
+     {
+      "name": "cap/d485051e933fa722f599c5e5.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.629844
+     },
+     {
+      "name": "cap/e1f426b01e37606a62845779.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.9395
+     },
+     {
+      "name": "cap/ec8ef15213c5ae86621dca16.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.781368
+     },
+     {
+      "name": "cap/ede2e56c51a001544bb9c838.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.122605
+     },
+     {
+      "name": "cap/f034105b8df1cf3e25bea57e.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.662935
+     },
+     {
+      "name": "cap/f1f365b6e45e9489c7bbcfe3.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.976321
+     },
+     {
+      "name": "cap/f25b14af21701b3febc01d01.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.522803
+     },
+     {
+      "name": "cap/f8ac8d72a6dc2e6213637652.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.943806
+     },
+     {
+      "name": "cap/f929a661001195f6f70772c2.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.838232
+     },
+     {
+      "name": "cap/fc90aa4d2c5da0d0a3d6399c.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.370554
+     }
+    ]
+   },
+   "fight-r3d18-v2 zoom": {
+    "summary": {
+     "false_alarms": [
+      31,
+      47
+     ],
+     "by_action": {
+      "ordinary": [
+       31,
+       47
+      ]
+     }
+    },
+    "rows": [
+     {
+      "name": "cap/0216d709d09a6b00597175fe.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.917237
+     },
+     {
+      "name": "cap/03a4d68f3219c794d55a4a14.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.612695
+     },
+     {
+      "name": "cap/03fb47038b859a4d3e5c71d2.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.733119
+     },
+     {
+      "name": "cap/1b9600877b8481489ea7a51c.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.281954
+     },
+     {
+      "name": "cap/1c5eb94eaa45bee129e8d0ca.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.905902
+     },
+     {
+      "name": "cap/1df1785cab55c2b45b0bfbd5.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.740949
+     },
+     {
+      "name": "cap/1ed0ecdd08a3a84545caf56f.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.959956
+     },
+     {
+      "name": "cap/2a4a0159a73f56280adfca9c.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.249251
+     },
+     {
+      "name": "cap/2b316642197d7559824c38b3.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.669865
+     },
+     {
+      "name": "cap/2f833c858dbb22a8605eaafa.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.289908
+     },
+     {
+      "name": "cap/31143b8165eb47b13246a293.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.819012
+     },
+     {
+      "name": "cap/3591c072f921f26e0d467e00.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.946896
+     },
+     {
+      "name": "cap/3dac2dcf8601f4e9f4858f2f.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.018541
+     },
+     {
+      "name": "cap/40efb6cebdff52f69448a9ac.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.855781
+     },
+     {
+      "name": "cap/486b052da1bf671bf28c0b00.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.980926
+     },
+     {
+      "name": "cap/50d9d1fe43b1cef066c0e672.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.367362
+     },
+     {
+      "name": "cap/659a8b2f7125a561123ada6a.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.942865
+     },
+     {
+      "name": "cap/67079fda6bb6e5fed645ff08.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.595581
+     },
+     {
+      "name": "cap/6e0d425911859d2e4801e774.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.101665
+     },
+     {
+      "name": "cap/7e5f8284edae76fa0c412b42.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.630547
+     },
+     {
+      "name": "cap/855364cbe27807b11de53919.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.111798
+     },
+     {
+      "name": "cap/8a995067432d5c9a5ecb1c68.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.848071
+     },
+     {
+      "name": "cap/90c0127c72ef45bd98a07962.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.652614
+     },
+     {
+      "name": "cap/91d13320d0cc5da9b2a7039d.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.169655
+     },
+     {
+      "name": "cap/95b97560f95b3d4d037c0c41.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.981296
+     },
+     {
+      "name": "cap/98b5928040cb8d556c4ce367.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.057556
+     },
+     {
+      "name": "cap/9ae44cdcc93ed2c7d1ad89e7.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.834705
+     },
+     {
+      "name": "cap/9f408785e11e54fea8f3369b.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.923881
+     },
+     {
+      "name": "cap/9f7b84a5b53fd3e4b6af4a7a.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.977197
+     },
+     {
+      "name": "cap/a66619fdb7c72d4f6e3993dd.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.099464
+     },
+     {
+      "name": "cap/b06b3802d98cc4991172eb99.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.823597
+     },
+     {
+      "name": "cap/b13f09538c146af01b0f3461.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.936824
+     },
+     {
+      "name": "cap/b2e1b02a7851c92d4db979d3.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.958836
+     },
+     {
+      "name": "cap/be229ee2a23851b5f5e21df1.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.103489
+     },
+     {
+      "name": "cap/c2ea8df4f847f5ff7652eace.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.914244
+     },
+     {
+      "name": "cap/c7928abdf04f95ff3490f22f.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.206398
+     },
+     {
+      "name": "cap/d03e4618d69344f8c9a5af47.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.883793
+     },
+     {
+      "name": "cap/d485051e933fa722f599c5e5.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.61148
+     },
+     {
+      "name": "cap/e1f426b01e37606a62845779.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.94535
+     },
+     {
+      "name": "cap/ec8ef15213c5ae86621dca16.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.539856
+     },
+     {
+      "name": "cap/ede2e56c51a001544bb9c838.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.159831
+     },
+     {
+      "name": "cap/f034105b8df1cf3e25bea57e.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.799513
+     },
+     {
+      "name": "cap/f1f365b6e45e9489c7bbcfe3.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.932754
+     },
+     {
+      "name": "cap/f25b14af21701b3febc01d01.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.637934
+     },
+     {
+      "name": "cap/f8ac8d72a6dc2e6213637652.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.943806
+     },
+     {
+      "name": "cap/f929a661001195f6f70772c2.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.434208
+     },
+     {
+      "name": "cap/fc90aa4d2c5da0d0a3d6399c.mp4",
+      "action": "ordinary",
+      "violent": false,
+      "score": 0.200489
+     }
+    ]
+   }
+  }
+ }
+}

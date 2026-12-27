@@ -1,0 +1,373 @@
+{
+  "source": "https://github.com/EmaroLab/Handover-Dataset",
+  "revision": "df7d58fa88515be2ba481b908048ca06bcd621de",
+  "credit": "Alessandro Carfi, Francesco Foglino, Barbara Bruno, Fulvio Mastrogiovanni",
+  "terms": "Local research use, no media redistribution",
+  "annotation": "Staged publisher handover trials. Visually selected intervals from timestamped contact sheets before training. Pairs 1\u20135 train and 6\u20137 development. Ambiguous example excluded. Pre-contact negatives only where separated for the entire window. No money or intent labels.",
+  "files": [
+    {
+      "file": "pair1-trial3.m4v",
+      "pair": 1,
+      "trial": 3,
+      "split": "train",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_1_volunteer_2/volunteer_1_volunteer_2%203.m4v",
+      "sha256": "138c3621367e2b9583ffd1868bfbf1e3fc373dea5f3ae86a36ed9044375407b7",
+      "windows": [
+        {
+          "category": "transfer",
+          "label": 1,
+          "start": 2.6
+        },
+        {
+          "category": "before_contact",
+          "label": 0,
+          "start": 0
+        }
+      ]
+    },
+    {
+      "file": "pair1-trial10.m4v",
+      "pair": 1,
+      "trial": 10,
+      "split": "train",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_1_volunteer_2/volunteer_1_volunteer_2%2010.m4v",
+      "sha256": "8e2c9cacf915c1260718187b50704e217792e462dd2bbed8ccc7986a940da350",
+      "windows": [
+        {
+          "category": "transfer",
+          "label": 1,
+          "start": 5.15
+        },
+        {
+          "category": "before_contact",
+          "label": 0,
+          "start": 1
+        }
+      ]
+    },
+    {
+      "file": "pair1-trial22.m4v",
+      "pair": 1,
+      "trial": 22,
+      "split": "train",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_1_volunteer_2/volunteer_1_volunteer_2%2022.m4v",
+      "sha256": "9296595ccc74a648f5279292811f6e677d67f6c129961a70ed0e451265c77869",
+      "windows": [
+        {
+          "category": "transfer",
+          "label": 1,
+          "start": 2.0
+        }
+      ]
+    },
+    {
+      "file": "pair2-trial3.m4v",
+      "pair": 2,
+      "trial": 3,
+      "split": "train",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_3_volunteer_4/volunteer_3_volunteer_4%203.M4V",
+      "sha256": "458a16a6f8bef18a9092bc328cf515b4618fe61a1ef4083d03638f21c33f9b57",
+      "windows": [
+        {
+          "category": "transfer",
+          "label": 1,
+          "start": 1.8
+        },
+        {
+          "category": "before_contact",
+          "label": 0,
+          "start": 0
+        }
+      ]
+    },
+    {
+      "file": "pair2-trial10.m4v",
+      "pair": 2,
+      "trial": 10,
+      "split": "train",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_3_volunteer_4/volunteer_3_volunteer_4%2010.M4V",
+      "sha256": "312841fb315fd314b0753181947551759ed37b872cd1f07a43a3db1765374b07",
+      "windows": [
+        {
+          "category": "transfer",
+          "label": 1,
+          "start": 3.45
+        },
+        {
+          "category": "before_contact",
+          "label": 0,
+          "start": 0.65
+        }
+      ]
+    },
+    {
+      "file": "pair2-trial22.m4v",
+      "pair": 2,
+      "trial": 22,
+      "split": "train",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_3_volunteer_4/volunteer_3_volunteer_4%2022.M4V",
+      "sha256": "209adbf3ebdd6ecba333f9bc97ce560c59984f4204671e386dd105d133a0af15",
+      "windows": [
+        {
+          "category": "transfer",
+          "label": 1,
+          "start": 1.95
+        }
+      ]
+    },
+    {
+      "file": "pair3-trial3.m4v",
+      "pair": 3,
+      "trial": 3,
+      "split": "train",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_5_volunteer_6/volunteer_5_volunteer_6%203.M4V",
+      "sha256": "26a26e22a80c995eec8c90b6311620472bc584eba9bcd75f0531485b8bc8e78a",
+      "windows": [
+        {
+          "category": "transfer",
+          "label": 1,
+          "start": 1.75
+        }
+      ]
+    },
+    {
+      "file": "pair3-trial10.m4v",
+      "pair": 3,
+      "trial": 10,
+      "split": "train",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_5_volunteer_6/volunteer_5_volunteer_6%2010.M4V",
+      "sha256": "772234a70c761408ca343153b8fe09ef1221b0fded089d1606d2af5a68965009",
+      "windows": [
+        {
+          "category": "transfer",
+          "label": 1,
+          "start": 4.65
+        },
+        {
+          "category": "before_contact",
+          "label": 0,
+          "start": 1
+        }
+      ]
+    },
+    {
+      "file": "pair3-trial22.m4v",
+      "pair": 3,
+      "trial": 22,
+      "split": "train",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_5_volunteer_6/volunteer_5_volunteer_6%2022.M4V",
+      "sha256": "ab2ebc018354f908e6ae39f5a83ece2237c7a8b7ff7a266cbacdb263eff6e76b",
+      "windows": [
+        {
+          "category": "transfer",
+          "label": 1,
+          "start": 1.55
+        }
+      ]
+    },
+    {
+      "file": "pair4-trial3.m4v",
+      "pair": 4,
+      "trial": 3,
+      "split": "train",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_7_volunteer_8/volunteer_7_volunteer_8%203.M4V",
+      "sha256": "0d011ac0565bb883dae65d6edeb2d2f464a13f264a11833705e92382bc85a4ca",
+      "windows": [
+        {
+          "category": "transfer",
+          "label": 1,
+          "start": 1.85
+        }
+      ]
+    },
+    {
+      "file": "pair4-trial10.m4v",
+      "pair": 4,
+      "trial": 10,
+      "split": "train",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_7_volunteer_8/volunteer_7_volunteer_8%2010.M4V",
+      "sha256": "2bb478b663465a71968ee815d0ae7e744087feb9252ed481006dba6d7b91003f",
+      "windows": [
+        {
+          "category": "transfer",
+          "label": 1,
+          "start": 4.75
+        },
+        {
+          "category": "before_contact",
+          "label": 0,
+          "start": 0.75
+        }
+      ]
+    },
+    {
+      "file": "pair4-trial22.m4v",
+      "pair": 4,
+      "trial": 22,
+      "split": "train",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_7_volunteer_8/volunteer_7_volunteer_8%2022.M4V",
+      "sha256": "56fce56e94dc54b86aa9503998309bd5425300ad0c1832d3884fbf095c86be39",
+      "windows": [
+        {
+          "category": "transfer",
+          "label": 1,
+          "start": 1.75
+        }
+      ]
+    },
+    {
+      "file": "pair5-trial3.m4v",
+      "pair": 5,
+      "trial": 3,
+      "split": "train",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_9_volunteer_10/volunteer_9_volunteer_10%203.M4V",
+      "sha256": "4784d99a8f071a410c39b5d70c3b2861e5194e9bc5c336cef331451b5e8cd8ab",
+      "windows": [
+        {
+          "category": "transfer",
+          "label": 1,
+          "start": 0.35
+        }
+      ]
+    },
+    {
+      "file": "pair5-trial10.m4v",
+      "pair": 5,
+      "trial": 10,
+      "split": "train",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_9_volunteer_10/volunteer_9_volunteer_10%2010.M4V",
+      "sha256": "e4134a36282e60d6b889174fd7c9949346bcbd87534dc5d7a4eda0fd9a66e12f",
+      "windows": [
+        {
+          "category": "transfer",
+          "label": 1,
+          "start": 4.25
+        },
+        {
+          "category": "before_contact",
+          "label": 0,
+          "start": 1
+        }
+      ]
+    },
+    {
+      "file": "pair5-trial22.m4v",
+      "pair": 5,
+      "trial": 22,
+      "split": "train",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_9_volunteer_10/volunteer_9_volunteer_10%2022.M4V",
+      "sha256": "2ed103d63e8c6ad3eaa336e769616d1b2f304d3179aa445d802b9c036e778789",
+      "windows": [
+        {
+          "category": "transfer",
+          "label": 1,
+          "start": 0.6
+        }
+      ]
+    },
+    {
+      "file": "pair6-trial3.m4v",
+      "pair": 6,
+      "trial": 3,
+      "split": "dev",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_11_volunteer_12/volunteer_11_volunteer_12%203.M4V",
+      "sha256": "bd2a7f80f57f095d64332b3116a518263e1607e03d1c0ee2be9fc001ed24f381",
+      "windows": [
+        {
+          "category": "transfer",
+          "label": 1,
+          "start": 1.85
+        },
+        {
+          "category": "before_contact",
+          "label": 0,
+          "start": 0
+        }
+      ]
+    },
+    {
+      "file": "pair6-trial10.m4v",
+      "pair": 6,
+      "trial": 10,
+      "split": "dev",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_11_volunteer_12/volunteer_11_volunteer_12%2010.M4V",
+      "sha256": "7d62d8ee00d69c75b819f79e78198e22984c07fba16e09393e46061ab6495c83",
+      "windows": [
+        {
+          "category": "transfer",
+          "label": 1,
+          "start": 3.6
+        },
+        {
+          "category": "before_contact",
+          "label": 0,
+          "start": 0.65
+        }
+      ]
+    },
+    {
+      "file": "pair6-trial22.m4v",
+      "pair": 6,
+      "trial": 22,
+      "split": "dev",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_11_volunteer_12/volunteer_11_volunteer_12%2022.M4V",
+      "sha256": "7087bcb9af4424e1b5410c52b86af401893fd43b02a4c579d0cd2ac311c4cf18",
+      "windows": [
+        {
+          "category": "transfer",
+          "label": 1,
+          "start": 2.05
+        },
+        {
+          "category": "before_contact",
+          "label": 0,
+          "start": 0
+        }
+      ]
+    },
+    {
+      "file": "pair7-trial3.m4v",
+      "pair": 7,
+      "trial": 3,
+      "split": "dev",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_13_volunteer_14/volunteer_13_volunteer_14%203.M4V",
+      "sha256": "85c9bd990881729d62256331d806e481452871eeb5e02e9d57e7c05238fa2274",
+      "windows": [
+        {
+          "category": "transfer",
+          "label": 1,
+          "start": 2.05
+        }
+      ]
+    },
+    {
+      "file": "pair7-trial10.m4v",
+      "pair": 7,
+      "trial": 10,
+      "split": "dev",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_13_volunteer_14/volunteer_13_volunteer_14%2010.M4V",
+      "sha256": "0e15afb5913b299c0829e8603db937eb75e3c9d00c3e0e4f6ba99fa9a0fd09be",
+      "windows": [
+        {
+          "category": "transfer",
+          "label": 1,
+          "start": 4.9
+        },
+        {
+          "category": "before_contact",
+          "label": 0,
+          "start": 1
+        }
+      ]
+    },
+    {
+      "file": "pair7-trial22.m4v",
+      "pair": 7,
+      "trial": 22,
+      "split": "dev",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_13_volunteer_14/volunteer_13_volunteer_14%2022.M4V",
+      "sha256": "c20ed742fc386a61b995054b8edaddfc3276ef111feddc122ebb9b4bd9d1193f",
+      "windows": []
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "scope": "Local browser stream using a repeated source clip; actual installed violence model and learned exchange model. Not Android/Wi-Fi or independent accuracy validation.",
+  "started_at": "2026-11-21T08:41:15.035Z",
+  "completed": true,
+  "verification": {
+    "measurement": true,
+    "continuity": true,
+    "replay": true,
+    "preservation": true
+  },
+  "failure": null,
+  "requested_duration": 90,
+  "elapsed": 90.472,
+  "playback": 90.15599999999999,
+  "playback_ratio": 0.9965072066495712,
+  "source_rtp_samples": 272,
+  "source_rtp_matches": 272,
+  "exchange_rtp_samples": 72,
+  "exchange_rtp_matches": 72,
+  "schema": 1,
+  "raw_report": ".local/live-benchmark/emaro-expiry-20261121/report.json",
+  "note": "Same 90-second EmaroLab protocol with a six-second queue-age limit. No concurrent offline model benchmark. Host load uncontrolled.",
+  "quantiles": "Nearest-rank p95; resource/status values are sampled, not every call",
+  "final_counters": {
+    "decoded_frames": 1423,
+    "decode_errors": 0,
+    "bridge_dropped": 0,
+    "skipped_video_windows": 1,
+    "skipped_exchange_frames": 152,
+    "video_windows": 17,
+    "exchange_frames": 224,
+    "exchange_unsampled_slots": 0,
+    "expired_exchange_frames": 9,
+    "exchange_max_queue_seconds": 6,
+    "exchange_coverage": {
+      "sample_hz": 4,
+      "buffered_frames": 8,
+      "completed_windows": 168,
+      "gap_resets": 7,
+      "scored_source_seconds": 53.999,
+      "status": "scored",
+      "currency_identified": false
+    },
+    "exchange_queue_capacity": 8,
+    "cpu_scheduling": {
+      "OMP_WAIT_POLICY": "PASSIVE",
+      "KMP_BLOCKTIME": "0"
+    },
+    "video_pending": 0,
+    "exchange_pending": 3,
+    "ring_bytes": 4603193,
+    "recommended_buffer_ms": 3615,
+    "exchange_latency_p95_seconds": 2.661,
+    "exchange_inference_p95_seconds": 0.407
+  },
+  "final_view": {
+    "time": 92.234,
+    "rate": 1,
+    "totalVideoFrames": 1360,
+    "droppedVideoFrames": 0
+  },
+  "all_sampled_playback_rates_one": true,
+  "violence": {
+    "results": 17,
+    "flagged": 0,
+    "inference_seconds": {
+      "count": 17,
+      "median": 1.938,
+      "p95": 2.5,
+      "maximum": 2.5
+    },
+    "result_latency_seconds": {
+      "count": 17,
+      "median": 2,
+      "p95": 5.453,
+      "maximum": 5.453
+    },
+    "sampling_error_seconds": {
+      "count": 17,
+      "median": 0.0325,
+      "p95": 0.0396,
+      "maximum": 0.0396
+    }
+  },
+  "visual_exchange": {
+    "results": 9,
+    "flagged": 9,
+    "inference_seconds": {
+      "count": 9,
+      "median": 0.297,
+      "p95": 0.422,
+      "maximum": 0.422
+    },
+    "result_latency_seconds": {
+      "count": 9,
+      "median": 2.079,
+      "p95": 2.906,
+      "maximum": 2.906
+    },
+    "sampling_error_seconds": null
+  },
+  "receiver_receive_to_callback_seconds": {
+    "count": 1354,
+    "median": 2.4783,
+    "p95": 2.5051,
+    "maximum": 2.5241
+  },
+  "camera_capture_time_available": false,
+  "camera_capture_to_callback_seconds": null,
+  "resources": {
+    "backend_rss_mb": {
+      "count": 9,
+      "median": 752.8,
+      "p95": 790.6,
+      "maximum": 790.6
+    },
+    "backend_cpu_percent": {
+      "count": 9,
+      "median": 36.7,
+      "p95": 44.6,
+      "maximum": 44.6
+    },
+    "system_ram_percent": {
+      "count": 9,
+      "median": 84.6,
+      "p95": 85.6,
+      "maximum": 85.6
+    },
+    "system_available_mb": {
+      "count": 9,
+      "median": 1235.9,
+      "p95": 1278.1,
+      "maximum": 1278.1
+    }
+  },
+  "limits": [
+    "One local browser camera with looped input. Physical Android and field accuracy require separate testing.",
+    "Exchange result latencies describe emitted positives only; status p95 includes recent samples.",
+    "Backend RSS excludes browser/MediaMTX; system RAM includes unrelated applications.",
+    "Missing samples/temporal resets reduce coverage; absence of a finding does not prove safety.",
+    "Source RTP matches do not measure spatial localization; active classifiers supply no boxes."
+  ]
+}

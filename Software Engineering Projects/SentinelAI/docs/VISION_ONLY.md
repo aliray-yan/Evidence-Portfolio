@@ -1,12 +1,23 @@
-# Vision-only exchange review — updated 7 November 2026
+# Vision-only exchange review — updated 16 November 2026
+
+**Current selected detector:** the learned DINOv2/GRU model is installed for local
+experimental review after CPU optimization. It uses eight consecutive RGB samples
+at 4 Hz and reports uncalibrated window scores, source timestamps and pending
+human review; it supplies no action boxes or currency/intent determination.
+The known cash/envelope controls were detected. Four new licensed controls detected
+both handovers but exposed a chess-handshake false alert. Read
+[the current integration](LEARNED_EXCHANGE_INTEGRATION.md) and
+[all fresh validation outcomes](FRESH_EXCHANGE_VALIDATION.md).
+The person/hand/geometric results below describe the earlier baseline, available
+only when no learned model is explicitly configured. They are retained as history.
 
 The supervisor's revised scope supersedes earlier speech and multimodal requirements. New uploads and live streams do **not** perform speech-to-text, Whisper, sound-event inference, speaker separation, phrase matching, conversation analysis or audio/video fusion. Camera capture requests video only; the server's permissions policy disables microphone access. Audio sent by an old streaming client is ignored. Previously recorded evidence and decisions remain historical records rather than being silently deleted. The legacy phrase library is read-only; archived research functions/tests are not application inference.
 
-## Delivered behavior and limits
+## Historical geometric baseline behavior and limits
 
 The installed YOLO26n COCO detector supplies person boxes; MediaPipe supplies hand landmarks. OpenCV proposes rectangular image regions touching a hand. A temporal tracker requires a stable first holder, two-person contact, then a stable second holder and movement over consecutive samples. Ambiguous hand ownership, missing objects, single frames, bare hand proximity and sampling gaps do not satisfy the rule. This is an **experimental heuristic**, not a trained bribery, handover or currency model. Clothing/background edges can look rectangular; documents and banknotes can look alike. Close-up hands without reliable person associations are often missed.
 
-Every emitted exchange uses **Possible Bribery / Suspicious Visual Exchange – Pending Human Review**. `currency_identified` remains false. The displayed confidence is explicitly **heuristic temporal support**, not a calibrated probability: `min(0.90, 0.50 + 0.04 × retained consecutive samples)`. It is not YOLO confidence or a measured likelihood of wrongdoing. Upload review priority uses the versioned Ambiguous threshold when there is a visual concern; no concern leaves the case Unassessed. Intent and illegality are never inferred.
+Every emitted exchange uses **Possible Handover – Pending Human Review**. `currency_identified` remains false. The displayed confidence is explicitly **heuristic temporal support**, not a calibrated probability: `min(0.90, 0.50 + 0.04 × retained consecutive samples)`. It is not YOLO confidence or a measured likelihood of wrongdoing. Upload review priority uses the versioned Ambiguous threshold when there is a visual concern; no concern leaves the case Unassessed. Intent and illegality are never inferred.
 
 Both upload processing and the existing independent live-stream worker use this interface. Live findings carry original 90 kHz video RTP timestamps, source seconds, actual normalized boxes, model provenance and an encrypted snapshot from the final supporting frame. The viewer draws boxes only when the displayed frame's RTP matches. Earlier results remain timestamped late alerts with replay; they never label unrelated current frames. Replay starts at the preceding keyframe, and preservation maps the original finding onto the replay clock, including RTP wraparound. A later reanalysis cannot erase that preserved original finding.
 

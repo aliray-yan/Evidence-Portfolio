@@ -1,11 +1,14 @@
-param([string]$Directory = '.local/mobile-test-20261102')
+param([string]$Directory)
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'scripts/mobile-directory.ps1')
+if (-not $Directory) { $Directory = Get-SentinelMobileDirectory }
 . (Join-Path $PSScriptRoot 'scripts/secret-storage.ps1')
-$path = Join-Path (Join-Path $PSScriptRoot $Directory) 'test-access.dpapi'
+$path = Join-Path ([IO.Path]::Combine($PSScriptRoot, $Directory)) 'test-access.dpapi'
+$address = (Get-Content -Raw -LiteralPath (Join-Path ([IO.Path]::Combine($PSScriptRoot, $Directory)) 'connection.json') | ConvertFrom-Json).ip
 $credentials = (Unprotect-SentinelSecret ([IO.File]::ReadAllText($path))) | ConvertFrom-Json
 try {
     Write-Host $credentials.scope
-    Write-Host ('Open on both phone and desktop: ' + $credentials.url)
+    Write-Host ('Open on both phone and desktop: ' + "https://${address}:8443")
     foreach ($account in $credentials.accounts) {
         Write-Host ("`n" + $account.role + ': ' + $account.email)
         Write-Host ('Password: ' + $account.password)

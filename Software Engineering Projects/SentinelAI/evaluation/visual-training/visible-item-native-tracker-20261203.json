@@ -1,0 +1,214 @@
+{
+  "scope": "Training-only, annotated seed. No automatic proposals or deployment.",
+  "source_sha256": "d62a19315d8ca0048de546dac16f37c0c4783d8848c0425b608f33b7ce1cdc45",
+  "annotations_sha256": "deb7a68f0ae1d1be418c19af565dba686d89a90fcb7f65cfd6d982ff75f0ba72",
+  "model_receipt_sha256": "1bf9350a83de9b39a2079b0ef05d0aaa3c79ac1d2225d49b640738e7183150dd",
+  "code_sha256": "ac16a39cd7d5003ba56211159384c680ed66bdee6fd33b9bf9630ef4cf48fe44",
+  "records": [
+    {
+      "recording": "2018-03-07.11-05-00.11-10-00.bus.G331",
+      "seed": 3983,
+      "frames": [
+        {
+          "frame": 3991,
+          "holder": "A",
+          "box": [
+            1509,
+            349,
+            1550,
+            382
+          ],
+          "iou": 0.8702
+        },
+        {
+          "frame": 3998,
+          "holder": "uncertain",
+          "box": [
+            1523,
+            348,
+            1565,
+            381
+          ],
+          "iou": 0.6862
+        },
+        {
+          "frame": 4005,
+          "holder": "uncertain",
+          "box": [
+            1521,
+            349,
+            1566,
+            379
+          ],
+          "iou": 0.7644
+        },
+        {
+          "frame": 4013,
+          "holder": "B",
+          "box": [
+            1524,
+            350,
+            1571,
+            380
+          ],
+          "iou": 0.3972
+        },
+        {
+          "frame": 4021,
+          "holder": "B",
+          "box": [
+            1538,
+            344,
+            1587,
+            376
+          ],
+          "iou": 0.7583
+        },
+        {
+          "frame": 4028,
+          "holder": "B",
+          "box": [
+            1556,
+            337,
+            1603,
+            368
+          ],
+          "iou": 0.6342
+        },
+        {
+          "frame": 4035,
+          "holder": "B",
+          "box": [
+            1568,
+            342,
+            1615,
+            370
+          ],
+          "iou": 0.6268
+        }
+      ]
+    },
+    {
+      "recording": "2018-03-07.16-50-00.16-55-00.school.G421",
+      "seed": 2268,
+      "frames": [
+        {
+          "frame": 2275,
+          "holder": "A",
+          "box": [
+            246,
+            680,
+            271,
+            704
+          ],
+          "iou": 0.8251
+        },
+        {
+          "frame": 2282,
+          "holder": "uncertain",
+          "box": [
+            241,
+            687,
+            266,
+            713
+          ],
+          "iou": 0.5371
+        },
+        {
+          "frame": 2290,
+          "holder": "B",
+          "box": [
+            247,
+            676,
+            272,
+            704
+          ],
+          "iou": 0.0
+        },
+        {
+          "frame": 2298,
+          "holder": "B",
+          "box": [
+            245,
+            677,
+            272,
+            703
+          ],
+          "iou": 0.0
+        },
+        {
+          "frame": 2305,
+          "holder": "B",
+          "box": [
+            244,
+            677,
+            270,
+            701
+          ],
+          "iou": 0.0
+        },
+        {
+          "frame": 2312,
+          "holder": "B",
+          "box": [
+            246,
+            678,
+            271,
+            701
+          ],
+          "iou": 0.0
+        }
+      ]
+    },
+    {
+      "recording": "2018-03-07.11-00-01.11-05-01.school.G421",
+      "seed": 1201,
+      "frames": [
+        {
+          "frame": 1209,
+          "holder": "A",
+          "box": [
+            387,
+            557,
+            421,
+            627
+          ],
+          "iou": 0.7664
+        },
+        {
+          "frame": 1216,
+          "holder": "A",
+          "box": [
+            378,
+            583,
+            419,
+            647
+          ],
+          "iou": 0.6304
+        },
+        {
+          "frame": 1246,
+          "holder": "B",
+          "box": [
+            251,
+            626,
+            307,
+            685
+          ],
+          "iou": 0.5194
+        },
+        {
+          "frame": 1253,
+          "holder": "B",
+          "box": [
+            244,
+            621,
+            301,
+            676
+          ],
+          "iou": 0.4135
+        }
+      ]
+    }
+  ]
+}

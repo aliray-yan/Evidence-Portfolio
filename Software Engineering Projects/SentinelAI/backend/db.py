@@ -1,11 +1,19 @@
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import hashlib
 import hmac
 import json
 import sqlite3
 import uuid
+
+
+# The interface shows Pakistan Standard Time (UTC+5, no daylight saving); rows are stored in UTC.
+LOCAL_TIME = timezone(timedelta(hours=5), "PKT")
+
+
+# Keeps page offsets inside SQLite's integer range.
+MAX_PAGE = 1_000_000
 
 
 def now():
@@ -20,18 +28,35 @@ def encode(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
 
 
+def contains(text):
+    """LIKE pattern for a literal substring. Use with ESCAPE '\\'."""
+    return "%" + text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
+
+
+def local_day_start(day):
+    """Stored UTC timestamp at which a Pakistan calendar date begins."""
+    return datetime(day.year, day.month, day.day, tzinfo=LOCAL_TIME).astimezone(timezone.utc).isoformat()
+
+
 DEFAULT_SETTINGS = {
     "maintenance": {"retention_enabled": False, "interval_hours": 24},
     "retention": {"days": 30, "quarantine_days": 1, "preserve_original": False},
-    "thresholds": {"low": 10, "ambiguous": 30, "high": 60, "emergency": 85,
-                   "weights": {"speech": .30, "gesture": .15, "body": .15, "context": .25, "temporal": .15}},
-    "categories": {"languages": ["Urdu", "Roman Urdu", "Punjabi", "Mixed", "English"],
-                   "gestures": ["money_rub", "open_palm", "pointing", "blocking", "neutral"]},
+    "thresholds": {
+        "low": 10,
+        "ambiguous": 30,
+        "high": 60,
+        "emergency": 85,
+        "weights": {"speech": 0.30, "gesture": 0.15, "body": 0.15, "context": 0.25, "temporal": 0.15},
+    },
+    "categories": {
+        "languages": ["Urdu", "Roman Urdu", "Punjabi", "Mixed", "English"],
+        "gestures": ["money_rub", "open_palm", "pointing", "blocking", "neutral"],
+    },
 }
 
 
 class Database:
-    def __init__(self, path: Path, audit_key: bytes):
+    def __init__(self, path: Path, audit_key: bytes, demo_review=False):
         self.path, self.audit_key = path, audit_key
         path.parent.mkdir(parents=True, exist_ok=True)
         with self.connect() as con:
@@ -41,7 +66,10 @@ class Database:
                 if not con.execute("SELECT 1 FROM migrations WHERE version=?", (migration.name,)).fetchone():
                     con.executescript(migration.read_text(encoding="utf-8"))
                     con.execute("INSERT INTO migrations VALUES (?,?)", (migration.name, now()))
-            for key, value in DEFAULT_SETTINGS.items():
+            defaults = dict(DEFAULT_SETTINGS)
+            if demo_review:
+                defaults["retention"] = {**defaults["retention"], "preserve_original": True}
+            for key, value in defaults.items():
                 con.execute("INSERT OR IGNORE INTO settings(key,value) VALUES (?,?)", (key, encode(value)))
 
     @contextmanager
@@ -68,11 +96,20 @@ class Database:
     def audit(self, con, actor, action, resource, metadata=None):
         # Call inside the same write transaction as the sensitive operation.
         previous = con.execute("SELECT entry_hash FROM audit ORDER BY seq DESC LIMIT 1").fetchone()
-        payload = {"id": uid("aud_"), "actor_id": actor, "action": action, "resource": resource,
-                   "metadata": encode(metadata or {}), "created_at": now(), "previous_hash": previous[0] if previous else "0" * 64}
+        payload = {
+            "id": uid("aud_"),
+            "actor_id": actor,
+            "action": action,
+            "resource": resource,
+            "metadata": encode(metadata or {}),
+            "created_at": now(),
+            "previous_hash": previous[0] if previous else "0" * 64,
+        }
         digest = hmac.new(self.audit_key, encode(payload).encode(), hashlib.sha256).hexdigest()
-        con.execute("INSERT INTO audit(id,actor_id,action,resource,metadata,created_at,previous_hash,entry_hash) VALUES (?,?,?,?,?,?,?,?)",
-                    (*payload.values(), digest))
+        con.execute(
+            "INSERT INTO audit(id,actor_id,action,resource,metadata,created_at,previous_hash,entry_hash) VALUES (?,?,?,?,?,?,?,?)",
+            (*payload.values(), digest),
+        )
 
     def verify_audit(self, con):
         previous = "0" * 64

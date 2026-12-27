@@ -1,0 +1,374 @@
+{
+ "videos": 40,
+ "upright_ever_turned": 8,
+ "sideways_wrong": [
+  2,
+  80
+ ],
+ "sideways_corrected": [
+  75,
+  78
+ ],
+ "rows": [
+  {
+   "video": "0216d709d09a6b00597175fe.mp4",
+   "looks": 59,
+   "upright_answers": 44,
+   "upright_ever_turned": true,
+   "wrong_looks": 9,
+   "turned_left": "upright",
+   "turned_right": "upright"
+  },
+  {
+   "video": "03a4d68f3219c794d55a4a14.mp4",
+   "looks": 91,
+   "upright_answers": 45,
+   "upright_ever_turned": false,
+   "wrong_looks": 0,
+   "turned_left": "upright",
+   "turned_right": "upright"
+  },
+  {
+   "video": "03fb47038b859a4d3e5c71d2.mp4",
+   "looks": 72,
+   "upright_answers": 47,
+   "upright_ever_turned": false,
+   "wrong_looks": 0,
+   "turned_left": "upright",
+   "turned_right": "upright"
+  },
+  {
+   "video": "1b9600877b8481489ea7a51c.mp4",
+   "looks": 80,
+   "upright_answers": 28,
+   "upright_ever_turned": false,
+   "wrong_looks": 0,
+   "turned_left": "upright",
+   "turned_right": "upright"
+  },
+  {
+   "video": "1c5eb94eaa45bee129e8d0ca.mp4",
+   "looks": 78,
+   "upright_answers": 58,
+   "upright_ever_turned": true,
+   "wrong_looks": 6,
+   "turned_left": "upright",
+   "turned_right": "unchanged"
+  },
+  {
+   "video": "1df1785cab55c2b45b0bfbd5.mp4",
+   "looks": 72,
+   "upright_answers": 64,
+   "upright_ever_turned": false,
+   "wrong_looks": 0,
+   "turned_left": "upright",
+   "turned_right": "upright"
+  },
+  {
+   "video": "1ed0ecdd08a3a84545caf56f.mp4",
+   "looks": 83,
+   "upright_answers": 67,
+   "upright_ever_turned": false,
+   "wrong_looks": 0,
+   "turned_left": "upright",
+   "turned_right": "upright"
+  },
+  {
+   "video": "2a4a0159a73f56280adfca9c.mp4",
+   "looks": 93,
+   "upright_answers": 88,
+   "upright_ever_turned": false,
+   "wrong_looks": 0,
+   "turned_left": "upright",
+   "turned_right": "upright"
+  },
+  {
+   "video": "2b316642197d7559824c38b3.mp4",
+   "looks": 86,
+   "upright_answers": 80,
+   "upright_ever_turned": false,
+   "wrong_looks": 0,
+   "turned_left": "upright",
+   "turned_right": "upright"
+  },
+  {
+   "video": "2f833c858dbb22a8605eaafa.mp4",
+   "looks": 59,
+   "upright_answers": 30,
+   "upright_ever_turned": false,
+   "wrong_looks": 0,
+   "turned_left": "upright",
+   "turned_right": "upright"
+  },
+  {
+   "video": "31143b8165eb47b13246a293.mp4",
+   "looks": 36,
+   "upright_answers": 33,
+   "upright_ever_turned": false,
+   "wrong_looks": 0,
+   "turned_left": "upright",
+   "turned_right": "upright"
+  },
+  {
+   "video": "3591c072f921f26e0d467e00.mp4",
+   "looks": 54,
+   "upright_answers": 40,
+   "upright_ever_turned": false,
+   "wrong_looks": 0,
+   "turned_left": "upright",
+   "turned_right": "upright"
+  },
+  {
+   "video": "3dac2dcf8601f4e9f4858f2f.mp4",
+   "looks": 91,
+   "upright_answers": 4,
+   "upright_ever_turned": true,
+   "wrong_looks": 77,
+   "turned_left": "upright",
+   "turned_right": "unchanged"
+  },
+  {
+   "video": "40efb6cebdff52f69448a9ac.mp4",
+   "looks": 90,
+   "upright_answers": 41,
+   "upright_ever_turned": false,
+   "wrong_looks": 0,
+   "turned_left": "upright",
+   "turned_right": "upright"
+  },
+  {
+   "video": "486b052da1bf671bf28c0b00.mp4",
+   "looks": 91,
+   "upright_answers": 25,
+   "upright_ever_turned": true,
+   "wrong_looks": 33,
+   "turned_left": "upright",
+   "turned_right": "unchanged"
+  },
+  {
+   "video": "50d9d1fe43b1cef066c0e672.mp4",
+   "looks": 68,
+   "upright_answers": 52,
+   "upright_ever_turned": false,
+   "wrong_looks": 0,
+   "turned_left": "upright",
+   "turned_right": "upright"
+  },
+  {
+   "video": "67079fda6bb6e5fed645ff08.mp4",
+   "looks": 73,
+   "upright_answers": 70,
+   "upright_ever_turned": false,
+   "wrong_looks": 0,
+   "turned_left": "upright",
+   "turned_right": "upright"
+  },
+  {
+   "video": "6e0d425911859d2e4801e774.mp4",
+   "looks": 76,
+   "upright_answers": 76,
+   "upright_ever_turned": false,
+   "wrong_looks": 0,
+   "turned_left": "upright",
+   "turned_right": "upright"
+  },
+  {
+   "video": "7e5f8284edae76fa0c412b42.mp4",
+   "looks": 91,
+   "upright_answers": 35,
+   "upright_ever_turned": true,
+   "wrong_looks": 58,
+   "turned_left": "upright",
+   "turned_right": "upright"
+  },
+  {
+   "video": "855364cbe27807b11de53919.mp4",
+   "looks": 91,
+   "upright_answers": 83,
+   "upright_ever_turned": false,
+   "wrong_looks": 0,
+   "turned_left": "upright",
+   "turned_right": "upright"
+  },
+  {
+   "video": "8a995067432d5c9a5ecb1c68.mp4",
+   "looks": 50,
+   "upright_answers": 36,
+   "upright_ever_turned": false,
+   "wrong_looks": 0,
+   "turned_left": "upright",
+   "turned_right": "upright"
+  },
+  {
+   "video": "90c0127c72ef45bd98a07962.mp4",
+   "looks": 93,
+   "upright_answers": 91,
+   "upright_ever_turned": false,
+   "wrong_looks": 0,
+   "turned_left": "upright",
+   "turned_right": "upright"
+  },
+  {
+   "video": "91d13320d0cc5da9b2a7039d.mp4",
+   "looks": 91,
+   "upright_answers": 77,
+   "upright_ever_turned": false,
+   "wrong_looks": 0,
+   "turned_left": "upright",
+   "turned_right": "upright"
+  },
+  {
+   "video": "95b97560f95b3d4d037c0c41.mp4",
+   "looks": 91,
+   "upright_answers": 46,
+   "upright_ever_turned": true,
+   "wrong_looks": 32,
+   "turned_left": "upright",
+   "turned_right": "upright"
+  },
+  {
+   "video": "98b5928040cb8d556c4ce367.mp4",
+   "looks": 91,
+   "upright_answers": 9,
+   "upright_ever_turned": false,
+   "wrong_looks": 0,
+   "turned_left": "upright",
+   "turned_right": "upright"
+  },
+  {
+   "video": "9ae44cdcc93ed2c7d1ad89e7.mp4",
+   "looks": 91,
+   "upright_answers": 48,
+   "upright_ever_turned": false,
+   "wrong_looks": 0,
+   "turned_left": "upright",
+   "turned_right": "upright"
+  },
+  {
+   "video": "9f7b84a5b53fd3e4b6af4a7a.mp4",
+   "looks": 55,
+   "upright_answers": 16,
+   "upright_ever_turned": true,
+   "wrong_looks": 27,
+   "turned_left": "upright",
+   "turned_right": "upright"
+  },
+  {
+   "video": "a66619fdb7c72d4f6e3993dd.mp4",
+   "looks": 40,
+   "upright_answers": 35,
+   "upright_ever_turned": false,
+   "wrong_looks": 0,
+   "turned_left": "upright",
+   "turned_right": "upright"
+  },
+  {
+   "video": "b06b3802d98cc4991172eb99.mp4",
+   "looks": 91,
+   "upright_answers": 89,
+   "upright_ever_turned": false,
+   "wrong_looks": 0,
+   "turned_left": "upright",
+   "turned_right": "upright"
+  },
+  {
+   "video": "be229ee2a23851b5f5e21df1.mp4",
+   "looks": 74,
+   "upright_answers": 37,
+   "upright_ever_turned": false,
+   "wrong_looks": 0,
+   "turned_left": "upright",
+   "turned_right": "upright"
+  },
+  {
+   "video": "c2ea8df4f847f5ff7652eace.mp4",
+   "looks": 91,
+   "upright_answers": 66,
+   "upright_ever_turned": false,
+   "wrong_looks": 0,
+   "turned_left": "upright",
+   "turned_right": "upright"
+  },
+  {
+   "video": "c7928abdf04f95ff3490f22f.mp4",
+   "looks": 91,
+   "upright_answers": 73,
+   "upright_ever_turned": false,
+   "wrong_looks": 0,
+   "turned_left": "upright",
+   "turned_right": "upright"
+  },
+  {
+   "video": "d03e4618d69344f8c9a5af47.mp4",
+   "looks": 91,
+   "upright_answers": 29,
+   "upright_ever_turned": false,
+   "wrong_looks": 0,
+   "turned_left": "upright",
+   "turned_right": "upright"
+  },
+  {
+   "video": "d485051e933fa722f599c5e5.mp4",
+   "looks": 91,
+   "upright_answers": 73,
+   "upright_ever_turned": false,
+   "wrong_looks": 0,
+   "turned_left": "upright",
+   "turned_right": "upright"
+  },
+  {
+   "video": "e1f426b01e37606a62845779.mp4",
+   "looks": 91,
+   "upright_answers": 25,
+   "upright_ever_turned": false,
+   "wrong_looks": 0,
+   "turned_left": "upright",
+   "turned_right": "upright"
+  },
+  {
+   "video": "ede2e56c51a001544bb9c838.mp4",
+   "looks": 91,
+   "upright_answers": 82,
+   "upright_ever_turned": false,
+   "wrong_looks": 0,
+   "turned_left": "upright",
+   "turned_right": "upright"
+  },
+  {
+   "video": "f1f365b6e45e9489c7bbcfe3.mp4",
+   "looks": 84,
+   "upright_answers": 65,
+   "upright_ever_turned": false,
+   "wrong_looks": 0,
+   "turned_left": "upright",
+   "turned_right": "upright"
+  },
+  {
+   "video": "f25b14af21701b3febc01d01.mp4",
+   "looks": 79,
+   "upright_answers": 78,
+   "upright_ever_turned": false,
+   "wrong_looks": 0,
+   "turned_left": "upright",
+   "turned_right": "upright"
+  },
+  {
+   "video": "f929a661001195f6f70772c2.mp4",
+   "looks": 55,
+   "upright_answers": 0,
+   "upright_ever_turned": true,
+   "wrong_looks": 22,
+   "turned_left": "wrong",
+   "turned_right": "wrong"
+  },
+  {
+   "video": "fc90aa4d2c5da0d0a3d6399c.mp4",
+   "looks": 87,
+   "upright_answers": 81,
+   "upright_ever_turned": false,
+   "wrong_looks": 0,
+   "turned_left": "upright",
+   "turned_right": "upright"
+  }
+ ]
+}

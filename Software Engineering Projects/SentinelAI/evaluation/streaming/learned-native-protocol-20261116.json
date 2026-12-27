@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "purpose": "Complete interrupted combined-model sustained verification; no model or threshold change",
+  "duration_seconds": 600,
+  "source": "Existing attributed cash stock control looped through Chromium fake camera; not Android or fresh accuracy evidence",
+  "video": {"width": 640, "height": 360, "fps": 15, "audio": false},
+  "requested_buffer_ms": 2500,
+  "exchange_queue_frames": 4,
+  "models": {"exchange": "exchange-reviewed-9dcdef5530fa", "fight": "rwf-r3d18-v1-7d13c9d32165"},
+  "output": ".local/live-benchmark/native-learned-20261116",
+  "checks": ["600 seconds continuously published", "Playback rate 1 and advance at least 94% of wall time", "Both real models run and learned transfer findings exist", "Replay plays", "Explicit preservation creates investigation link"],
+  "limits": ["Host activity uncontrolled; report measured resource pressure", "Disclose skipped analysis even on a passing run", "No spatial localization, field accuracy or physical-phone claim", "Earlier incomplete runs retained without inventing an interruption cause"]
+}

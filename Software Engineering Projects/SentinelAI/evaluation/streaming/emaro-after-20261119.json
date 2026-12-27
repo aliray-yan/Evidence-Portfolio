@@ -1,0 +1,130 @@
+{
+  "scope": "Local browser stream using a repeated source clip; actual installed violence model and learned exchange model. Not Android/Wi-Fi or independent accuracy validation.",
+  "started_at": "2026-11-19T13:16:54.263Z",
+  "completed": true,
+  "verification": {
+    "measurement": true,
+    "continuity": true,
+    "replay": true,
+    "preservation": true
+  },
+  "failure": null,
+  "requested_duration": 600,
+  "elapsed": 602.122,
+  "playback": 600.161,
+  "playback_ratio": 0.9967431849359432,
+  "source_rtp_samples": 1920,
+  "source_rtp_matches": 1855,
+  "exchange_rtp_samples": 0,
+  "exchange_rtp_matches": 0,
+  "schema": 1,
+  "raw_report": ".local/live-benchmark/emaro-burst-20261119/report.json",
+  "note": "Matched EmaroLab source and models. Eight accepted samples with drain-on-overflow and reused converter. Host load uncontrolled.",
+  "quantiles": "Nearest-rank p95; resource/status values are sampled, not every call",
+  "final_counters": {
+    "decoded_frames": 9056,
+    "decode_errors": 0,
+    "bridge_dropped": 0,
+    "skipped_video_windows": 1,
+    "skipped_exchange_frames": 896,
+    "video_windows": 120,
+    "exchange_frames": 1525,
+    "exchange_unsampled_slots": 0,
+    "exchange_coverage": {
+      "sample_hz": 4,
+      "buffered_frames": 7,
+      "completed_windows": 1063,
+      "gap_resets": 65,
+      "status": "warming_up",
+      "currency_identified": false
+    },
+    "exchange_queue_capacity": 8,
+    "cpu_scheduling": {
+      "OMP_WAIT_POLICY": "PASSIVE",
+      "KMP_BLOCKTIME": "0"
+    },
+    "video_pending": 0,
+    "exchange_pending": 7,
+    "ring_bytes": 5179903,
+    "recommended_buffer_ms": 4000,
+    "exchange_latency_p95_seconds": 4.553,
+    "exchange_inference_p95_seconds": 0.765
+  },
+  "final_view": {
+    "time": 602.607,
+    "rate": 1,
+    "totalVideoFrames": 8956,
+    "droppedVideoFrames": 0
+  },
+  "all_sampled_playback_rates_one": true,
+  "violence": {
+    "results": 120,
+    "flagged": 0,
+    "inference_seconds": {
+      "count": 120,
+      "median": 2.203,
+      "p95": 3.109,
+      "maximum": 3.485
+    },
+    "result_latency_seconds": {
+      "count": 120,
+      "median": 2.2425,
+      "p95": 3.172,
+      "maximum": 5.218
+    },
+    "sampling_error_seconds": {
+      "count": 120,
+      "median": 0.0341,
+      "p95": 0.0463,
+      "maximum": 0.0566
+    }
+  },
+  "visual_exchange": {
+    "results": 0,
+    "flagged": 0,
+    "inference_seconds": null,
+    "result_latency_seconds": null,
+    "sampling_error_seconds": null
+  },
+  "receiver_receive_to_callback_seconds": {
+    "count": 8683,
+    "median": 2.4731,
+    "p95": 2.4946,
+    "maximum": 2.5916
+  },
+  "camera_capture_time_available": false,
+  "camera_capture_to_callback_seconds": null,
+  "resources": {
+    "backend_rss_mb": {
+      "count": 54,
+      "median": 750.95,
+      "p95": 785.7,
+      "maximum": 792.9
+    },
+    "backend_cpu_percent": {
+      "count": 54,
+      "median": 27.55,
+      "p95": 44.7,
+      "maximum": 45.7
+    },
+    "system_ram_percent": {
+      "count": 54,
+      "median": 81.9,
+      "p95": 83.9,
+      "maximum": 84.1
+    },
+    "system_available_mb": {
+      "count": 54,
+      "median": 1457.3,
+      "p95": 1626,
+      "maximum": 1748.6
+    }
+  },
+  "limits": [
+    "One local browser camera with looped input. Physical Android and field accuracy require separate testing.",
+    "Exchange result latencies describe emitted positives only; status p95 includes recent samples.",
+    "Backend RSS excludes browser/MediaMTX; system RAM includes unrelated applications.",
+    "Missing samples/temporal resets reduce coverage; absence of a finding does not prove safety.",
+    "Source RTP matches do not measure spatial localization; active classifiers supply no boxes."
+  ]
+}

@@ -6,6 +6,8 @@ Checked 4 November 2026 against the official Ultralytics documentation and the a
 
 YOLO26n-pose is a separate candidate for body keypoints. Neither standard COCO checkpoint provides a bribery-intent, conversation, firearms or temporal violence class. Custom spatial/action labels and independent evaluation would be needed for those claims. Existing COCO classes include person and knife; object presence is not weapon use or misconduct.
 
+**Update, 23 December 2026:** YOLO26n now also boxes people at flagged moments for the reviewer (`backend/people.py`), at 480 pixels. The boxes carry the label "Person" only and never change a finding.
+
 ## Actual local feasibility check
 
 The official `yolo26n.pt` release was downloaded and checked against the SHA-256 digest published in the GitHub release asset metadata. Provenance is stored in `.local/models/yolo26n-evaluation/source.json`. The 4 November feasibility check did not activate it. On 5 November it was selected for experimental person/hand visual-transfer analysis; see [current evaluation](VISION_ONLY.md). No video was uploaded, and inference-time downloads and vendor telemetry were disabled.

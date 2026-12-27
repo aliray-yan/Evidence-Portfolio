@@ -1,0 +1,131 @@
+{
+  "scope": "Local browser stream using a repeated source clip; actual installed violence model and learned exchange model. Not Android/Wi-Fi or independent accuracy validation.",
+  "started_at": "2026-11-21T08:25:10.698Z",
+  "completed": false,
+  "verification": {
+    "measurement": true,
+    "continuity": false,
+    "replay": false,
+    "preservation": false
+  },
+  "failure": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+  "requested_duration": 90,
+  "elapsed": 92.017,
+  "playback": 90.811,
+  "playback_ratio": 0.9868937261592968,
+  "source_rtp_samples": 224,
+  "source_rtp_matches": 199,
+  "exchange_rtp_samples": 0,
+  "exchange_rtp_matches": 0,
+  "schema": 1,
+  "raw_report": ".local/live-benchmark/emaro-positive-20261121/report.json",
+  "note": "90-second source selected from positive training windows for end-to-end verification. The installed model emitted no exchange. Beginning of run overlapped offline evaluation. Expected-positive assertion failed.",
+  "quantiles": "Nearest-rank p95; resource/status values are sampled, not every call",
+  "final_counters": {
+    "decoded_frames": 1496,
+    "decode_errors": 0,
+    "bridge_dropped": 0,
+    "skipped_video_windows": 5,
+    "skipped_exchange_frames": 369,
+    "video_windows": 14,
+    "exchange_frames": 33,
+    "exchange_unsampled_slots": 0,
+    "exchange_coverage": {
+      "sample_hz": 4,
+      "buffered_frames": 4,
+      "completed_windows": 8,
+      "gap_resets": 3,
+      "scored_source_seconds": 6.473,
+      "status": "warming_up",
+      "currency_identified": false
+    },
+    "exchange_queue_capacity": 8,
+    "cpu_scheduling": {
+      "OMP_WAIT_POLICY": "PASSIVE",
+      "KMP_BLOCKTIME": "0"
+    },
+    "video_pending": 0,
+    "exchange_pending": 4,
+    "ring_bytes": 4572485,
+    "recommended_buffer_ms": 4000,
+    "exchange_latency_p95_seconds": 60.743,
+    "exchange_inference_p95_seconds": 2.422
+  },
+  "final_view": {
+    "time": 93.658,
+    "rate": 1,
+    "totalVideoFrames": 1297,
+    "droppedVideoFrames": 0
+  },
+  "all_sampled_playback_rates_one": true,
+  "violence": {
+    "results": 14,
+    "flagged": 0,
+    "inference_seconds": {
+      "count": 14,
+      "median": 5.5235,
+      "p95": 8.047,
+      "maximum": 8.047
+    },
+    "result_latency_seconds": {
+      "count": 14,
+      "median": 7.859,
+      "p95": 14.406,
+      "maximum": 14.406
+    },
+    "sampling_error_seconds": {
+      "count": 14,
+      "median": 0.0355,
+      "p95": 0.0817,
+      "maximum": 0.0817
+    }
+  },
+  "visual_exchange": {
+    "results": 0,
+    "flagged": 0,
+    "inference_seconds": null,
+    "result_latency_seconds": null,
+    "sampling_error_seconds": null
+  },
+  "receiver_receive_to_callback_seconds": {
+    "count": 1242,
+    "median": 2.4779,
+    "p95": 2.5504,
+    "maximum": 2.6184
+  },
+  "camera_capture_time_available": false,
+  "camera_capture_to_callback_seconds": null,
+  "resources": {
+    "backend_rss_mb": {
+      "count": 8,
+      "median": 755.6,
+      "p95": 793.3,
+      "maximum": 793.3
+    },
+    "backend_cpu_percent": {
+      "count": 8,
+      "median": 13.5,
+      "p95": 21.7,
+      "maximum": 21.7
+    },
+    "system_ram_percent": {
+      "count": 8,
+      "median": 92.2,
+      "p95": 93.2,
+      "maximum": 93.2
+    },
+    "system_available_mb": {
+      "count": 8,
+      "median": 626.1,
+      "p95": 728.5,
+      "maximum": 728.5
+    }
+  },
+  "limits": [
+    "One local browser camera with looped input. Physical Android and field accuracy require separate testing.",
+    "Exchange result latencies describe emitted positives only; status p95 includes recent samples.",
+    "Backend RSS excludes browser/MediaMTX; system RAM includes unrelated applications.",
+    "Missing samples/temporal resets reduce coverage; absence of a finding does not prove safety.",
+    "Source RTP matches do not measure spatial localization; active classifiers supply no boxes."
+  ]
+}

@@ -1,0 +1,16 @@
+# Lint and format rules for the server. The training scripts and the two sentinel_ml files that the
+# notebook bundles record their own checksums, so they are left exactly as they were when measured.
+line-length = 140
+target-version = "py311"
+extend-exclude = ["training", "sentinel_ml/video.py", "sentinel_ml/__init__.py", ".local", "node_modules"]
+
+[lint]
+select = ["F", "E7", "E9", "B", "PLE", "PLW"]
+ignore = [
+  "B008",    # FastAPI declares request parameters as default values.
+  "PLW2901", # Reassigning a loop variable while cleaning it is used deliberately.
+  "E701", "E702", "E731",
+]
+
+[lint.per-file-ignores]
+"tests/*" = ["E741", "B905", "B007", "PLW1510"]

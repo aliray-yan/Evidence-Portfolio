@@ -1,4 +1,5 @@
 """Exact-duplicate preparation must preserve provenance and holdout boundaries."""
+
 import json
 from pathlib import Path
 import shutil
@@ -35,12 +36,16 @@ def test_same_label_same_split_dedup_preserves_source_and_split(dataset, tmp_pat
     assert report["source_count"] == 13 and report["kept_count"] == 12
     assert report["excluded_count"] == 1
     assert report["kept_counts"] == {"train": 8, "test": 4}
-    assert report["excluded"] == [{
-        "kept": source.relative_to(dataset).as_posix(),
-        "excluded": duplicate.relative_to(dataset).as_posix(),
-        "sha256": sha256(source), "source_split": "train" if split == "train" else "test", "label": "fight",
-        "reason": "same_split_duplicate",
-    }]
+    assert report["excluded"] == [
+        {
+            "kept": source.relative_to(dataset).as_posix(),
+            "excluded": duplicate.relative_to(dataset).as_posix(),
+            "sha256": sha256(source),
+            "source_split": "train" if split == "train" else "test",
+            "label": "fight",
+            "reason": "same_split_duplicate",
+        }
+    ]
     assert before == {p.relative_to(dataset).as_posix(): sha256(p) for p in dataset.rglob("*.avi")}
     rows = inventory(curated)
     assert len(rows) == 12 and len({r["sha256"] for r in rows}) == 12
@@ -49,10 +54,13 @@ def test_same_label_same_split_dedup_preserves_source_and_split(dataset, tmp_pat
     assert report == json.loads((second / "curation.json").read_text())
 
 
-@pytest.mark.parametrize("destination_split,destination_label,error", [
-    ("val", "Fight", "train/holdout"),
-    ("train", "NonFight", "Conflicting labels"),
-])
+@pytest.mark.parametrize(
+    "destination_split,destination_label,error",
+    [
+        ("val", "Fight", "train/holdout"),
+        ("train", "NonFight", "Conflicting labels"),
+    ],
+)
 def test_unsafe_duplicates_stop_before_view_creation(dataset, tmp_path, destination_split, destination_label, error):
     add_copy(dataset, destination_split=destination_split, destination_label=destination_label)
     with pytest.raises(ValueError, match=error):
@@ -133,8 +141,13 @@ def test_generated_recovery_runs_in_existing_notebook_and_is_repeatable(dataset,
     assert (root / "training/curation.py").read_text(encoding="utf-8") in source
     original_mkdtemp = tempfile.mkdtemp
     monkeypatch.setattr(tempfile, "mkdtemp", lambda prefix, dir: original_mkdtemp(prefix=prefix, dir=tmp_path))
-    namespace = {"dataset": dataset, "OUTPUT": tmp_path / "model", "GROUPS_FILE": None,
-                 "DATASET_NAME": "synthetic unit fixture", "VERSION": "unit-test"}
+    namespace = {
+        "dataset": dataset,
+        "OUTPUT": tmp_path / "model",
+        "GROUPS_FILE": None,
+        "DATASET_NAME": "synthetic unit fixture",
+        "VERSION": "unit-test",
+    }
     exec(compile(source, "recovery-cell", "exec"), namespace)
     curated = namespace["dataset"]
     report_file = tmp_path / "model-curation.json"

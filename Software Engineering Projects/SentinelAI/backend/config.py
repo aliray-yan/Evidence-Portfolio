@@ -54,7 +54,9 @@ class Config:
     face_model: str = ""
     object_model: str = ""
     exchange_model: str = ""
+    person_model: str = ""
     learned_exchange_model: str = ""
+    closer_view: bool = False
     acoustic_model: str = ""
     diarization_model: str = ""
     retrieval_model: str = ""
@@ -83,18 +85,20 @@ class Config:
             face_model=selected_ai_model("face_model"),
             object_model=selected_ai_model("object_model"),
             exchange_model=selected_ai_model("exchange_model"),
+            person_model=selected_ai_model("person_model"),
             learned_exchange_model=selected_ai_model("learned_exchange_model"),
+            closer_view=os.getenv("SENTINEL_CLOSER_VIEW", "1") == "1",
             acoustic_model="",  # Legacy configuration is never activated in the vision-only application.
             diarization_model="",  # Legacy configuration is never activated in the vision-only application.
             retrieval_model=selected_ai_model("retrieval_model"),
-            test_videos=os.getenv('SENTINEL_TEST_VIDEOS','0')=='1',
-            test_uploads=os.getenv('SENTINEL_TEST_UPLOADS','0')=='1',
-            streaming=os.getenv('SENTINEL_STREAMING','1')=='1',
-            notification_url=os.getenv('SENTINEL_NOTIFICATION_URL',''),
-            notification_secret=os.getenv('SENTINEL_NOTIFICATION_SECRET',''),
-            openrouter_key=os.getenv('OPENROUTER_API_KEY', '').strip(),
-            openrouter_model=os.getenv('SENTINEL_OPENROUTER_MODEL', 'nvidia/nemotron-3.5-lightning:free'),
-            openrouter_real_cases=os.getenv('SENTINEL_OPENROUTER_REAL_CASES', '0') == '1',
+            test_videos=os.getenv("SENTINEL_TEST_VIDEOS", "0") == "1",
+            test_uploads=os.getenv("SENTINEL_TEST_UPLOADS", "0") == "1",
+            streaming=os.getenv("SENTINEL_STREAMING", "1") == "1",
+            notification_url=os.getenv("SENTINEL_NOTIFICATION_URL", ""),
+            notification_secret=os.getenv("SENTINEL_NOTIFICATION_SECRET", ""),
+            openrouter_key=os.getenv("OPENROUTER_API_KEY", "").strip(),
+            openrouter_model=os.getenv("SENTINEL_OPENROUTER_MODEL", "nvidia/nemotron-3.5-lightning:free"),
+            openrouter_real_cases=os.getenv("SENTINEL_OPENROUTER_REAL_CASES", "0") == "1",
             encryption_key=os.getenv("SENTINEL_ENCRYPTION_KEY", ""),
             allowed_hosts=tuple(os.getenv("SENTINEL_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")),
         )

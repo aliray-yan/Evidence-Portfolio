@@ -1,0 +1,1386 @@
+{
+  "method": "Seven optical-flow transitions, three temporal phases, dataset/class-weighted logistic regression",
+  "inventory_sha256": "a65ed76a42e53659f24a4d1ca5111778c5b8cde69698c397ff5661d3c71de737",
+  "fresh_manifest_sha256": "f354bf12e24a84053ec03b8e701adfac89613b2ed4a2f6bccab5571fbe755444",
+  "model_manifest_sha256": "635636276804b88311157b3bcf8415f3f632d0415b73a8dd44717900c8a09586",
+  "threshold": 0.36,
+  "train_rows": 335,
+  "development": {
+    "cap": {
+      "count": 22,
+      "threshold": 0.36,
+      "confusion_matrix": [
+        [
+          15,
+          7
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "accuracy": 0.6818181818181818,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "cornell": {
+      "count": 44,
+      "threshold": 0.36,
+      "confusion_matrix": [
+        [
+          5,
+          17
+        ],
+        [
+          5,
+          17
+        ]
+      ],
+      "accuracy": 0.5,
+      "precision": 0.5,
+      "recall": 0.7727272727272727,
+      "f1": 0.6071428571428571
+    },
+    "emaro": {
+      "count": 5,
+      "threshold": 0.36,
+      "confusion_matrix": [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "meva": {
+      "count": 14,
+      "threshold": 0.36,
+      "confusion_matrix": [
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "accuracy": 0.42857142857142855,
+      "precision": 0.4444444444444444,
+      "recall": 0.5714285714285714,
+      "f1": 0.5
+    },
+    "sbu": {
+      "count": 25,
+      "threshold": 0.36,
+      "confusion_matrix": [
+        [
+          18,
+          4
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "accuracy": 0.84,
+      "precision": 0.42857142857142855,
+      "recall": 1.0,
+      "f1": 0.6
+    }
+  },
+  "test": {
+    "cap": {
+      "count": 25,
+      "threshold": 0.36,
+      "confusion_matrix": [
+        [
+          9,
+          16
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "accuracy": 0.36,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "cornell": {
+      "count": 50,
+      "threshold": 0.36,
+      "confusion_matrix": [
+        [
+          4,
+          21
+        ],
+        [
+          6,
+          19
+        ]
+      ],
+      "accuracy": 0.46,
+      "precision": 0.475,
+      "recall": 0.76,
+      "f1": 0.5846153846153846
+    },
+    "emaro": {
+      "count": 6,
+      "threshold": 0.36,
+      "confusion_matrix": [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "meva": {
+      "count": 20,
+      "threshold": 0.36,
+      "confusion_matrix": [
+        [
+          5,
+          5
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "accuracy": 0.55,
+      "precision": 0.5454545454545454,
+      "recall": 0.6,
+      "f1": 0.5714285714285714
+    },
+    "sbu": {
+      "count": 28,
+      "threshold": 0.36,
+      "confusion_matrix": [
+        [
+          21,
+          3
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "accuracy": 0.8214285714285714,
+      "precision": 0.4,
+      "recall": 0.5,
+      "f1": 0.4444444444444444
+    }
+  },
+  "full_window_cpu_ms": {
+    "median": 91.96440000005168,
+    "p95": 171.32314500005347
+  },
+  "fresh_motion": {
+    "emaro": {
+      "count": 8,
+      "threshold": 0.36,
+      "confusion_matrix": [
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          5
+        ]
+      ],
+      "accuracy": 0.875,
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "f1": 0.9090909090909091
+    }
+  },
+  "fresh_installed": {
+    "emaro": {
+      "count": 8,
+      "threshold": 0.5999999999999999,
+      "confusion_matrix": [
+        [
+          2,
+          0
+        ],
+        [
+          6,
+          0
+        ]
+      ],
+      "accuracy": 0.25,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "installed_threshold": 0.5999999999999999,
+  "fresh_predictions": [
+    {
+      "id": "emaro/pair8-trial2/transfer",
+      "label": 1,
+      "motion": 0.5194146310072997,
+      "installed": 0.0850604772567749
+    },
+    {
+      "id": "emaro/pair8-trial8/transfer",
+      "label": 1,
+      "motion": 0.5008167737101548,
+      "installed": 0.09152150899171829
+    },
+    {
+      "id": "emaro/pair8-trial14/transfer",
+      "label": 1,
+      "motion": 0.30670249892509244,
+      "installed": 0.01941237971186638
+    },
+    {
+      "id": "emaro/pair8-trial14/before_contact",
+      "label": 0,
+      "motion": 0.3106041264534045,
+      "installed": 0.008787311613559723
+    },
+    {
+      "id": "emaro/pair9-trial2/transfer",
+      "label": 1,
+      "motion": 0.4380925190055465,
+      "installed": 0.03397069871425629
+    },
+    {
+      "id": "emaro/pair9-trial8/transfer",
+      "label": 1,
+      "motion": 0.4430480449752214,
+      "installed": 0.02342117764055729
+    },
+    {
+      "id": "emaro/pair9-trial14/transfer",
+      "label": 1,
+      "motion": 0.451530485404684,
+      "installed": 0.037099871784448624
+    },
+    {
+      "id": "emaro/pair9-trial14/before_contact",
+      "label": 0,
+      "motion": 0.3457725219441105,
+      "installed": 0.0035773571580648422
+    }
+  ],
+  "reserved_predictions": [
+    {
+      "id": "cap/1ed0ecdd08a3a84545caf56f.mp4/3f96158e/0",
+      "dataset": "cap",
+      "category": "person_puts_down_object_on_floor",
+      "label": 0,
+      "score": 0.7378239030838329
+    },
+    {
+      "id": "cap/d485051e933fa722f599c5e5.mp4/3f969477/1",
+      "dataset": "cap",
+      "category": "person_puts_object_into_bag",
+      "label": 0,
+      "score": 0.7057778625432175
+    },
+    {
+      "id": "cap/d03e4618d69344f8c9a5af47.mp4/3f92c3f3/0",
+      "dataset": "cap",
+      "category": "person_puts_object_into_backpack",
+      "label": 0,
+      "score": 0.43765637825188275
+    },
+    {
+      "id": "cap/1b9600877b8481489ea7a51c.mp4/3f911ed6/0",
+      "dataset": "cap",
+      "category": "person_interacts_with_laptop",
+      "label": 0,
+      "score": 0.5520559957290883
+    },
+    {
+      "id": "cap/6e0d425911859d2e4801e774.mp4/3f9bc02f/1",
+      "dataset": "cap",
+      "category": "person_gestures_peace",
+      "label": 0,
+      "score": 0.7966193833604187
+    },
+    {
+      "id": "cap/b06b3802d98cc4991172eb99.mp4/3f99442e/0",
+      "dataset": "cap",
+      "category": "person_takes_object_from_refrigerator",
+      "label": 0,
+      "score": 0.07003753886656218
+    },
+    {
+      "id": "cap/1c5eb94eaa45bee129e8d0ca.mp4/3f988871/0",
+      "dataset": "cap",
+      "category": "person_picks_up_object_from_table",
+      "label": 0,
+      "score": 0.1243653429811495
+    },
+    {
+      "id": "cap/03fb47038b859a4d3e5c71d2.mp4/3f925c09/1",
+      "dataset": "cap",
+      "category": "person_folds_pants",
+      "label": 0,
+      "score": 0.5891381449368734
+    },
+    {
+      "id": "cap/d03e4618d69344f8c9a5af47.mp4/3f92c3f0/2",
+      "dataset": "cap",
+      "category": "person_puts_on_jacket",
+      "label": 0,
+      "score": 0.33477900185099535
+    },
+    {
+      "id": "cap/b06b3802d98cc4991172eb99.mp4/3f994435/0",
+      "dataset": "cap",
+      "category": "person_opens_cabinet",
+      "label": 0,
+      "score": 0.215146796691478
+    },
+    {
+      "id": "cap/f25b14af21701b3febc01d01.mp4/3f9714d1/0",
+      "dataset": "cap",
+      "category": "person_gestures_raise_hand",
+      "label": 0,
+      "score": 0.4179229839565874
+    },
+    {
+      "id": "cap/b06b3802d98cc4991172eb99.mp4/3f99442f/0",
+      "dataset": "cap",
+      "category": "person_closes_refrigerator",
+      "label": 0,
+      "score": 0.5558222655318713
+    },
+    {
+      "id": "cap/f25b14af21701b3febc01d01.mp4/3f9714da/0",
+      "dataset": "cap",
+      "category": "person_gestures_cut",
+      "label": 0,
+      "score": 0.46473304656487924
+    },
+    {
+      "id": "cap/03fb47038b859a4d3e5c71d2.mp4/3f925c0a/0",
+      "dataset": "cap",
+      "category": "person_folds_shirt",
+      "label": 0,
+      "score": 0.8679190925980058
+    },
+    {
+      "id": "cap/1df1785cab55c2b45b0bfbd5.mp4/3f917e2c/1",
+      "dataset": "cap",
+      "category": "person_puts_down_object_on_shelf",
+      "label": 0,
+      "score": 0.27759282445626754
+    },
+    {
+      "id": "cap/95b97560f95b3d4d037c0c41.mp4/3f9828a1/0",
+      "dataset": "cap",
+      "category": "person_picks_up_object_from_floor",
+      "label": 0,
+      "score": 0.3958997783673833
+    },
+    {
+      "id": "cap/b06b3802d98cc4991172eb99.mp4/3f994433/0",
+      "dataset": "cap",
+      "category": "person_puts_object_into_oven",
+      "label": 0,
+      "score": 0.7870471069319221
+    },
+    {
+      "id": "cap/6e0d425911859d2e4801e774.mp4/3f9bc02f/0",
+      "dataset": "cap",
+      "category": "person_gestures_peace",
+      "label": 0,
+      "score": 0.49384305527042976
+    },
+    {
+      "id": "cap/6e0d425911859d2e4801e774.mp4/3f9bc031/0",
+      "dataset": "cap",
+      "category": "person_gestures_hang_loose",
+      "label": 0,
+      "score": 0.28385578922424964
+    },
+    {
+      "id": "cap/95b97560f95b3d4d037c0c41.mp4/3f9828a0/1",
+      "dataset": "cap",
+      "category": "person_picks_up_object_from_table",
+      "label": 0,
+      "score": 0.5835196739098263
+    },
+    {
+      "id": "cap/b06b3802d98cc4991172eb99.mp4/3f994437/0",
+      "dataset": "cap",
+      "category": "person_closes_cabinet",
+      "label": 0,
+      "score": 0.08723743895460413
+    },
+    {
+      "id": "cap/95b97560f95b3d4d037c0c41.mp4/3f9828a0/0",
+      "dataset": "cap",
+      "category": "person_picks_up_object_from_table",
+      "label": 0,
+      "score": 0.18982882192379547
+    },
+    {
+      "id": "cap/95b97560f95b3d4d037c0c41.mp4/3f98289e/0",
+      "dataset": "cap",
+      "category": "person_puts_object_into_box",
+      "label": 0,
+      "score": 0.02450495087549612
+    },
+    {
+      "id": "cap/03fb47038b859a4d3e5c71d2.mp4/3f925c07/0",
+      "dataset": "cap",
+      "category": "person_folds_towel",
+      "label": 0,
+      "score": 0.7375526258331768
+    },
+    {
+      "id": "cap/8a995067432d5c9a5ecb1c68.mp4/3f96f5a4/1",
+      "dataset": "cap",
+      "category": "person_stands_up_from_floor",
+      "label": 0,
+      "score": 0.40793120236859204
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_2/P29_P30_double_plushtoy/retreat",
+      "dataset": "cornell",
+      "category": "retreat",
+      "label": 0,
+      "score": 0.5620047658075322
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_2/P29_P30_single_plushtoy/reach",
+      "dataset": "cornell",
+      "category": "reach",
+      "label": 0,
+      "score": 0.4157820962487951
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_2/P29_P30_single_laptop/reach",
+      "dataset": "cornell",
+      "category": "reach",
+      "label": 0,
+      "score": 0.5418258737712753
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_2/P29_P30_double_laptop/retreat",
+      "dataset": "cornell",
+      "category": "retreat",
+      "label": 0,
+      "score": 0.37566086749038247
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_2/P27_P28_single_laptop/retreat",
+      "dataset": "cornell",
+      "category": "retreat",
+      "label": 0,
+      "score": 0.42914967531736103
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_1/P28_P27_double_plushtoy/retreat",
+      "dataset": "cornell",
+      "category": "retreat",
+      "label": 0,
+      "score": 0.5120111674960242
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_2/P30_P29_double_clothes/reach",
+      "dataset": "cornell",
+      "category": "reach",
+      "label": 0,
+      "score": 0.3824968115842346
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_1/P29_P30_double_dishes/retreat",
+      "dataset": "cornell",
+      "category": "retreat",
+      "label": 0,
+      "score": 0.3359036890275166
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_1/P27_P28_single_laptop/reach",
+      "dataset": "cornell",
+      "category": "reach",
+      "label": 0,
+      "score": 0.34284634965242866
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_1/P27_P28_single_laptop/retreat",
+      "dataset": "cornell",
+      "category": "retreat",
+      "label": 0,
+      "score": 0.43236543817815654
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_2/P29_P30_single_pot/retreat",
+      "dataset": "cornell",
+      "category": "retreat",
+      "label": 0,
+      "score": 0.557571641653182
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_1/P28_P27_double_lbox/retreat",
+      "dataset": "cornell",
+      "category": "retreat",
+      "label": 0,
+      "score": 0.9250280771873124
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_1/P29_P30_double_lbox/retreat",
+      "dataset": "cornell",
+      "category": "retreat",
+      "label": 0,
+      "score": 0.6240636749767272
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_2/P29_P30_double_bag/retreat",
+      "dataset": "cornell",
+      "category": "retreat",
+      "label": 0,
+      "score": 0.42650999173815507
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_2/P30_P29_double_plushtoy/retreat",
+      "dataset": "cornell",
+      "category": "retreat",
+      "label": 0,
+      "score": 0.3555650878615534
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_2/P29_P30_single_dishes/retreat",
+      "dataset": "cornell",
+      "category": "retreat",
+      "label": 0,
+      "score": 0.6562705045077859
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_2/P27_P28_double_cardboard/retreat",
+      "dataset": "cornell",
+      "category": "retreat",
+      "label": 0,
+      "score": 0.29430123091890603
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_1/P28_P27_single_laptop/retreat",
+      "dataset": "cornell",
+      "category": "retreat",
+      "label": 0,
+      "score": 0.4130980566041688
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_1/P29_P30_double_laptop/reach",
+      "dataset": "cornell",
+      "category": "reach",
+      "label": 0,
+      "score": 0.39615688850385006
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_1/P29_P30_double_dishes/reach",
+      "dataset": "cornell",
+      "category": "reach",
+      "label": 0,
+      "score": 0.4416078640028939
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_2/P30_P29_single_router/retreat",
+      "dataset": "cornell",
+      "category": "retreat",
+      "label": 0,
+      "score": 0.4715666043425729
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_2/P28_P27_double_basketball/reach",
+      "dataset": "cornell",
+      "category": "reach",
+      "label": 0,
+      "score": 0.4535167413332517
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_2/P27_P28_double_bag/retreat",
+      "dataset": "cornell",
+      "category": "retreat",
+      "label": 0,
+      "score": 0.9005330383350372
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_2/P30_P29_single_laptop/reach",
+      "dataset": "cornell",
+      "category": "reach",
+      "label": 0,
+      "score": 0.6552256917099409
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_2/P29_P30_double_plushtoy/reach",
+      "dataset": "cornell",
+      "category": "reach",
+      "label": 0,
+      "score": 0.6140169546696742
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_2/P29_P30_double_laptop/exchange",
+      "dataset": "cornell",
+      "category": "exchange",
+      "label": 1,
+      "score": 0.4209440771499215
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_1/P28_P27_double_laptop/exchange",
+      "dataset": "cornell",
+      "category": "exchange",
+      "label": 1,
+      "score": 0.4803558364491183
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_1/P27_P28_double_clothes/exchange",
+      "dataset": "cornell",
+      "category": "exchange",
+      "label": 1,
+      "score": 0.8566992411029882
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_2/P28_P27_single_dishes/exchange",
+      "dataset": "cornell",
+      "category": "exchange",
+      "label": 1,
+      "score": 0.6623625905597675
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_2/P28_P27_double_plushtoy/exchange",
+      "dataset": "cornell",
+      "category": "exchange",
+      "label": 1,
+      "score": 0.6854179471150182
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_1/P27_P28_single_router/exchange",
+      "dataset": "cornell",
+      "category": "exchange",
+      "label": 1,
+      "score": 0.43511643919785864
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_2/P28_P27_double_basketball/exchange",
+      "dataset": "cornell",
+      "category": "exchange",
+      "label": 1,
+      "score": 0.7025843667960483
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_2/P27_P28_single_laptop/exchange",
+      "dataset": "cornell",
+      "category": "exchange",
+      "label": 1,
+      "score": 0.8019478222853013
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_2/P29_P30_double_router/exchange",
+      "dataset": "cornell",
+      "category": "exchange",
+      "label": 1,
+      "score": 0.6368254025774231
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_2/P27_P28_double_pot/exchange",
+      "dataset": "cornell",
+      "category": "exchange",
+      "label": 1,
+      "score": 0.4071534592350163
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_1/P27_P28_double_dishes/exchange",
+      "dataset": "cornell",
+      "category": "exchange",
+      "label": 1,
+      "score": 0.28446334035278315
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_1/P27_P28_single_dishes/exchange",
+      "dataset": "cornell",
+      "category": "exchange",
+      "label": 1,
+      "score": 0.5309492491161456
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_1/P30_P29_single_dishes/exchange",
+      "dataset": "cornell",
+      "category": "exchange",
+      "label": 1,
+      "score": 0.5222265918664839
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_2/P30_P29_double_bag/exchange",
+      "dataset": "cornell",
+      "category": "exchange",
+      "label": 1,
+      "score": 0.3472257193336721
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_2/P28_P27_single_pot/exchange",
+      "dataset": "cornell",
+      "category": "exchange",
+      "label": 1,
+      "score": 0.32193352049875124
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_1/P30_P29_single_laptop/exchange",
+      "dataset": "cornell",
+      "category": "exchange",
+      "label": 1,
+      "score": 0.24381897306654476
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_1/P29_P30_double_laptop/exchange",
+      "dataset": "cornell",
+      "category": "exchange",
+      "label": 1,
+      "score": 0.3729114378496067
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_1/P29_P30_double_router/exchange",
+      "dataset": "cornell",
+      "category": "exchange",
+      "label": 1,
+      "score": 0.45948404598245307
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_1/P28_P27_double_cardboard/exchange",
+      "dataset": "cornell",
+      "category": "exchange",
+      "label": 1,
+      "score": 0.6143300086839804
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_2/P29_P30_double_plushtoy/exchange",
+      "dataset": "cornell",
+      "category": "exchange",
+      "label": 1,
+      "score": 0.5091515176382577
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_2/P27_P28_double_bag/exchange",
+      "dataset": "cornell",
+      "category": "exchange",
+      "label": 1,
+      "score": 0.293012181730889
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_1/P30_P29_double_cardboard/exchange",
+      "dataset": "cornell",
+      "category": "exchange",
+      "label": 1,
+      "score": 0.5446653774695317
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_1/P27_P28_double_cardboard/exchange",
+      "dataset": "cornell",
+      "category": "exchange",
+      "label": 1,
+      "score": 0.9495856727932492
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_2/P29_P30_single_dishes/exchange",
+      "dataset": "cornell",
+      "category": "exchange",
+      "label": 1,
+      "score": 0.5837774170731446
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_1/P29_P30_double_basketball/exchange",
+      "dataset": "cornell",
+      "category": "exchange",
+      "label": 1,
+      "score": 0.17209933618876425
+    },
+    {
+      "id": "emaro/pair9-trial1/before_contact",
+      "dataset": "emaro",
+      "category": "before_contact",
+      "label": 0,
+      "score": 0.3363806492546425
+    },
+    {
+      "id": "emaro/pair9-trial17/before_contact",
+      "dataset": "emaro",
+      "category": "before_contact",
+      "label": 0,
+      "score": 0.31711393540452165
+    },
+    {
+      "id": "emaro/pair8-trial1/transfer",
+      "dataset": "emaro",
+      "category": "transfer",
+      "label": 1,
+      "score": 0.3844711844667219
+    },
+    {
+      "id": "emaro/pair9-trial17/transfer",
+      "dataset": "emaro",
+      "category": "transfer",
+      "label": 1,
+      "score": 0.5322926092334054
+    },
+    {
+      "id": "emaro/pair9-trial1/transfer",
+      "dataset": "emaro",
+      "category": "transfer",
+      "label": 1,
+      "score": 0.481523917493297
+    },
+    {
+      "id": "emaro/pair8-trial17/transfer",
+      "dataset": "emaro",
+      "category": "transfer",
+      "label": 1,
+      "score": 0.4376166165386909
+    },
+    {
+      "id": "meva/2018-03-13.15-55-02.16-00-02.hospital.G436",
+      "dataset": "meva",
+      "category": "hand_interacts_with_person",
+      "label": 0,
+      "score": 0.29646908528655475
+    },
+    {
+      "id": "meva/2018-03-13.15-50-00.15-55-00.school.G638",
+      "dataset": "meva",
+      "category": "hand_interacts_with_person",
+      "label": 0,
+      "score": 0.3698853482991327
+    },
+    {
+      "id": "meva/2018-03-15.15-50-06.15-55-06.hospital.G341",
+      "dataset": "meva",
+      "category": "hand_interacts_with_person",
+      "label": 0,
+      "score": 0.3521007678084236
+    },
+    {
+      "id": "meva/2018-03-13.16-10-00.16-15-00.bus.G506",
+      "dataset": "meva",
+      "category": "hand_interacts_with_person",
+      "label": 0,
+      "score": 0.44882080374296407
+    },
+    {
+      "id": "meva/2018-03-13.17-10-03.17-15-02.hospital.G436",
+      "dataset": "meva",
+      "category": "hand_interacts_with_person",
+      "label": 0,
+      "score": 0.33698173989944863
+    },
+    {
+      "id": "meva/2018-03-15.15-30-06.15-35-06.hospital.G341",
+      "dataset": "meva",
+      "category": "hand_interacts_with_person",
+      "label": 0,
+      "score": 0.3277980894123136
+    },
+    {
+      "id": "meva/2018-03-15.14-55-00.15-00-00.school.G638",
+      "dataset": "meva",
+      "category": "hand_interacts_with_person",
+      "label": 0,
+      "score": 0.4502073991708436
+    },
+    {
+      "id": "meva/2018-03-13.16-00-02.16-05-02.hospital.G436",
+      "dataset": "meva",
+      "category": "hand_interacts_with_person",
+      "label": 0,
+      "score": 0.4347718413575084
+    },
+    {
+      "id": "meva/2018-03-13.16-05-00.16-10-00.bus.G506",
+      "dataset": "meva",
+      "category": "hand_interacts_with_person",
+      "label": 0,
+      "score": 0.328559008052393
+    },
+    {
+      "id": "meva/2018-03-15.15-45-07.15-50-07.hospital.G436",
+      "dataset": "meva",
+      "category": "hand_interacts_with_person",
+      "label": 0,
+      "score": 0.4220532023411269
+    },
+    {
+      "id": "meva/2018-03-15.15-45-01.15-50-01.bus.G506",
+      "dataset": "meva",
+      "category": "person_transfers_object",
+      "label": 1,
+      "score": 0.2825914468917558
+    },
+    {
+      "id": "meva/2018-03-13.15-55-00.16-00-00.school.G638",
+      "dataset": "meva",
+      "category": "person_transfers_object",
+      "label": 1,
+      "score": 0.35129215634093797
+    },
+    {
+      "id": "meva/2018-03-15.15-45-00.15-50-00.school.G638",
+      "dataset": "meva",
+      "category": "person_transfers_object",
+      "label": 1,
+      "score": 0.3504708611596918
+    },
+    {
+      "id": "meva/2018-03-15.14-50-04.14-55-04.bus.G340",
+      "dataset": "meva",
+      "category": "person_transfers_object",
+      "label": 1,
+      "score": 0.7568704511290808
+    },
+    {
+      "id": "meva/2018-03-13.17-25-03.17-30-03.hospital.G436",
+      "dataset": "meva",
+      "category": "person_transfers_object",
+      "label": 1,
+      "score": 0.5062654074725014
+    },
+    {
+      "id": "meva/2018-03-15.15-00-06.15-05-06.hospital.G341",
+      "dataset": "meva",
+      "category": "person_transfers_object",
+      "label": 1,
+      "score": 0.367045402269792
+    },
+    {
+      "id": "meva/2018-03-15.15-15-00.15-20-00.school.G638",
+      "dataset": "meva",
+      "category": "person_transfers_object",
+      "label": 1,
+      "score": 0.34334741116502315
+    },
+    {
+      "id": "meva/2018-03-15.15-45-00.15-50-00.bus.G505",
+      "dataset": "meva",
+      "category": "person_transfers_object",
+      "label": 1,
+      "score": 0.40335808557485364
+    },
+    {
+      "id": "meva/2018-03-15.15-30-01.15-35-01.bus.G506",
+      "dataset": "meva",
+      "category": "person_transfers_object",
+      "label": 1,
+      "score": 0.680423081607108
+    },
+    {
+      "id": "meva/2018-03-15.15-00-07.15-05-07.hospital.G436",
+      "dataset": "meva",
+      "category": "person_transfers_object",
+      "label": 1,
+      "score": 0.39206126963790655
+    },
+    {
+      "id": "sbu/s06s04/01/002",
+      "dataset": "sbu",
+      "category": "approach",
+      "label": 0,
+      "score": 0.022628338519485487
+    },
+    {
+      "id": "sbu/s04s06/03/001",
+      "dataset": "sbu",
+      "category": "kick",
+      "label": 0,
+      "score": 0.8200776000692107
+    },
+    {
+      "id": "sbu/s04s06/06/001",
+      "dataset": "sbu",
+      "category": "hug",
+      "label": 0,
+      "score": 0.13712027194731435
+    },
+    {
+      "id": "sbu/s06s04/08/002",
+      "dataset": "sbu",
+      "category": "punch",
+      "label": 0,
+      "score": 0.5709423758881529
+    },
+    {
+      "id": "sbu/s04s06/03/002",
+      "dataset": "sbu",
+      "category": "kick",
+      "label": 0,
+      "score": 0.05250535277669133
+    },
+    {
+      "id": "sbu/s06s04/06/001",
+      "dataset": "sbu",
+      "category": "hug",
+      "label": 0,
+      "score": 0.18099305294122517
+    },
+    {
+      "id": "sbu/s04s06/04/002",
+      "dataset": "sbu",
+      "category": "push",
+      "label": 0,
+      "score": 0.0059597664883134375
+    },
+    {
+      "id": "sbu/s06s04/02/002",
+      "dataset": "sbu",
+      "category": "depart",
+      "label": 0,
+      "score": 0.01648218598502752
+    },
+    {
+      "id": "sbu/s04s06/01/002",
+      "dataset": "sbu",
+      "category": "approach",
+      "label": 0,
+      "score": 0.08806980932268947
+    },
+    {
+      "id": "sbu/s04s06/05/001",
+      "dataset": "sbu",
+      "category": "handshake",
+      "label": 0,
+      "score": 0.22873247288786688
+    },
+    {
+      "id": "sbu/s04s06/01/001",
+      "dataset": "sbu",
+      "category": "approach",
+      "label": 0,
+      "score": 0.023337318702412607
+    },
+    {
+      "id": "sbu/s06s04/01/001",
+      "dataset": "sbu",
+      "category": "approach",
+      "label": 0,
+      "score": 0.07125717692301613
+    },
+    {
+      "id": "sbu/s06s04/03/002",
+      "dataset": "sbu",
+      "category": "kick",
+      "label": 0,
+      "score": 0.3419411837224582
+    },
+    {
+      "id": "sbu/s04s06/08/001",
+      "dataset": "sbu",
+      "category": "punch",
+      "label": 0,
+      "score": 0.32914003670456204
+    },
+    {
+      "id": "sbu/s06s04/02/001",
+      "dataset": "sbu",
+      "category": "depart",
+      "label": 0,
+      "score": 0.08349035429444504
+    },
+    {
+      "id": "sbu/s06s04/05/001",
+      "dataset": "sbu",
+      "category": "handshake",
+      "label": 0,
+      "score": 0.7050143769785647
+    },
+    {
+      "id": "sbu/s06s04/08/001",
+      "dataset": "sbu",
+      "category": "punch",
+      "label": 0,
+      "score": 0.009215472967677758
+    },
+    {
+      "id": "sbu/s04s06/04/001",
+      "dataset": "sbu",
+      "category": "push",
+      "label": 0,
+      "score": 0.19786872132193542
+    },
+    {
+      "id": "sbu/s04s06/02/002",
+      "dataset": "sbu",
+      "category": "depart",
+      "label": 0,
+      "score": 0.01393589732006349
+    },
+    {
+      "id": "sbu/s06s04/03/001",
+      "dataset": "sbu",
+      "category": "kick",
+      "label": 0,
+      "score": 0.020444911387840364
+    },
+    {
+      "id": "sbu/s06s04/04/002",
+      "dataset": "sbu",
+      "category": "push",
+      "label": 0,
+      "score": 0.026046330270700822
+    },
+    {
+      "id": "sbu/s06s04/04/001",
+      "dataset": "sbu",
+      "category": "push",
+      "label": 0,
+      "score": 0.012396972706658472
+    },
+    {
+      "id": "sbu/s04s06/02/001",
+      "dataset": "sbu",
+      "category": "depart",
+      "label": 0,
+      "score": 0.027092629677775957
+    },
+    {
+      "id": "sbu/s04s06/08/002",
+      "dataset": "sbu",
+      "category": "punch",
+      "label": 0,
+      "score": 0.29962017580100964
+    },
+    {
+      "id": "sbu/s06s04/07/001",
+      "dataset": "sbu",
+      "category": "exchange",
+      "label": 1,
+      "score": 0.5868533756078118
+    },
+    {
+      "id": "sbu/s04s06/07/002",
+      "dataset": "sbu",
+      "category": "exchange",
+      "label": 1,
+      "score": 0.3172704396273592
+    },
+    {
+      "id": "sbu/s04s06/07/001",
+      "dataset": "sbu",
+      "category": "exchange",
+      "label": 1,
+      "score": 0.05219886644893924
+    },
+    {
+      "id": "sbu/s06s04/07/002",
+      "dataset": "sbu",
+      "category": "exchange",
+      "label": 1,
+      "score": 0.533026330739054
+    }
+  ],
+  "linear_model": {
+    "mean": [
+      0.45702618970881276,
+      0.11648026854190019,
+      0.046673977185044756,
+      0.10820761686486476,
+      0.13266692991492746,
+      1.3390086645026993,
+      0.813380096401103,
+      -0.07451937220234431,
+      0.836068283551972,
+      2.673981026513486,
+      0.96017495551335,
+      0.5185836035417933,
+      -0.14521115038259538,
+      0.5218593538868944,
+      2.4872021377684983,
+      0.45972411435893384,
+      0.23315495032722977,
+      -0.051141691478269205,
+      0.168944137100673,
+      1.665062183341453,
+      0.4050400103010091,
+      0.1058798999836323,
+      0.037662397509040914,
+      0.10704553205545124,
+      0.13249909728286838,
+      1.1478949821934634,
+      0.6921021663653388,
+      0.0026114025260869367,
+      0.7158861946862438,
+      2.2910894523686953,
+      0.8186382795213731,
+      0.47561271971105207,
+      -0.006796087697256395,
+      0.45800380444001515,
+      2.1842133205491665,
+      0.38866652920027933,
+      0.2141710136732299,
+      -0.005364128515429029,
+      0.1479145744383474,
+      1.460384216050897,
+      0.4469416346038662,
+      0.1139144903169422,
+      0.044870332374672514,
+      0.12017598900456282,
+      0.13159562374224182,
+      1.0828582535712075,
+      0.7123780356335926,
+      0.06690926819254035,
+      0.6941727805454221,
+      2.3625726939688807,
+      0.8140005933349705,
+      0.502774039570325,
+      0.11029511568738655,
+      0.47826671618268723,
+      2.280051269933431,
+      0.42797157975269884,
+      0.24131183116873087,
+      0.04436249187122589,
+      0.17687560799666818,
+      1.5523943247273038
+    ],
+    "scale": [
+      0.5500921449042119,
+      0.13912782213849942,
+      0.07858791125012538,
+      0.07539660400432353,
+      0.08095733493211824,
+      1.5424562662958352,
+      0.9122252374840362,
+      0.35291074617785134,
+      0.8726734462384607,
+      2.3926289746150764,
+      1.2245776923287084,
+      0.5684812800626216,
+      0.4084317382996572,
+      0.6439644735137634,
+      2.4058613194647895,
+      0.6110492845059848,
+      0.25407394045920273,
+      0.16939302724334493,
+      0.22830519940094374,
+      1.977136165713252,
+      0.4695511432014174,
+      0.12794061288789504,
+      0.06564034427905485,
+      0.07624913215300215,
+      0.08335563896969873,
+      1.367137169247126,
+      0.7304043942306918,
+      0.25569557663577414,
+      0.7542581030590544,
+      2.035381583569025,
+      1.0330641176299926,
+      0.5104929497970463,
+      0.26177997098423583,
+      0.5452495613692586,
+      2.0995157856767097,
+      0.49322656535872283,
+      0.24682562514732118,
+      0.09427897645219405,
+      0.18273646147593622,
+      1.7333566390693356,
+      0.5570655412799393,
+      0.14613046367548677,
+      0.0815622672595293,
+      0.08571014017330121,
+      0.08028556952972342,
+      1.3550123829084613,
+      0.8002072643913364,
+      0.3423745110414408,
+      0.7680782030578948,
+      2.1785802355148913,
+      1.0884858240907302,
+      0.5585167731504382,
+      0.4075060644008343,
+      0.6108259124567523,
+      2.2616753321873855,
+      0.5766042860519085,
+      0.2841771822295229,
+      0.1627864459752848,
+      0.24224664045793654,
+      1.8983253194057477
+    ],
+    "coefficients": [
+      -0.3154892367433842,
+      -0.04025253346334513,
+      -0.05513491730943724,
+      0.4686314636316853,
+      -0.21532585784667188,
+      0.20166299617512698,
+      0.3700165029142503,
+      0.30445993604166804,
+      0.19856557821841478,
+      0.25604287390169,
+      0.04689553078696556,
+      -0.15720553078188979,
+      -0.20849325830257148,
+      0.01771082338571659,
+      0.09283776625244561,
+      -0.1956335606404332,
+      0.10178719792111648,
+      -0.03934032859468257,
+      -0.2882995651135281,
+      -0.09147428636943591,
+      -0.29614659795347265,
+      0.15939560704435304,
+      -0.08046403732086589,
+      -0.008978849773296332,
+      -0.08062682557414175,
+      -0.25243438245601535,
+      0.003749256862107575,
+      0.07261908201487303,
+      -0.09507837483207884,
+      -0.2081783505570267,
+      -0.16454623031370347,
+      0.13310709152047442,
+      0.043246868055586585,
+      0.07344003251521368,
+      -0.04530193390906259,
+      -0.21243577015346102,
+      0.000970637589817461,
+      -0.10067550589335825,
+      -0.18270052274658283,
+      0.06581786833562757,
+      -0.22907345668557633,
+      0.179011036457483,
+      -0.08180522940537735,
+      0.44249880320540214,
+      -0.32748697919964403,
+      0.06727381343025744,
+      0.3411561605834007,
+      -0.24050245092685082,
+      0.06245029779492087,
+      0.24474000461327888,
+      -0.1351778669141427,
+      0.04899482243672094,
+      0.0032578161448752227,
+      -0.08451522452484239,
+      0.07868915564120124,
+      -0.1750170595864868,
+      -0.039561277329724136,
+      0.1892807943037099,
+      -0.0631813523350441,
+      0.08033559652236377
+    ],
+    "intercept": -0.6276032383465119
+  },
+  "limitations": [
+    "Timing excludes decoding and concurrent live work.",
+    "Motion describes any moving object.",
+    "New trials use two previously evaluated test pairs in one study."
+  ]
+}

@@ -1,41 +1,30 @@
 @import "tailwindcss";
 
 /*
-  Design tokens for SkinVision AI.
-
-  Palette is a deliberate departure from two common AI-generated
-  defaults: the warm cream + terracotta combination, and the
-  near-black + neon-accent combination. Instead: a cool, clinical
-  "paper" neutral, a confident but calm teal for trust/primary
-  actions, and a muted clay-rust used ONLY to mark detected regions
-  on the analysis image — so that color reinforces meaning (something
-  was found) rather than decorating the whole UI.
+  The four field colors come from color-correcting makeup, where each
+  shade treats one kind of concern: green for redness, yellow for pores,
+  peach for dark spots, lavender for texture. They mean the same thing
+  everywhere in the app (see lib/concerns.ts), so don't use them as
+  general decoration.
 */
 @theme {
-  --color-paper: #eef1ec;
-  --color-paper-warm: #fbfaf7;
-  --color-ink: #171b18;
-  --color-ink-muted: #5c645c;
-  --color-line: #dee3da;
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-ink: #16201c;
+  --color-ink-soft: #4d5953;
+  --color-line: #d5dbd8;
+  --color-wash: #f1f4f2;
 
-  --color-teal: #3f6e63;
-  --color-teal-dark: #2c4f47;
-  --color-teal-tint: #dfe9e5;
+  --color-green: #86d3a2;
+  --color-yellow: #f5d44e;
+  --color-peach: #ffab84;
+  --color-lavender: #b9a9f3;
 
-  --color-clay: #b85c42;
-  --color-clay-tint: #f3ded6;
+  --color-alert: #a3241b;
+  --color-alert-wash: #fdecea;
 
-  --color-amber: #a9791f;
-  --color-amber-tint: #f1e6cd;
-
-  --color-sage: #7c9088;
-  --color-sage-tint: #e7ece9;
-
-  --color-error: #a8402e;
-  --color-error-tint: #f4ddd7;
-
-  --font-display: "Fraunces", ui-serif, Georgia, serif;
-  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
@@ -45,33 +34,95 @@
 
   html {
     color-scheme: light;
+    scroll-behavior: smooth;
   }
 
   body {
-    background-color: var(--color-paper);
+    background: var(--color-white);
     color: var(--color-ink);
     font-family: var(--font-sans);
   }
 
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
   ::selection {
-    background-color: var(--color-teal-tint);
-    color: var(--color-teal-dark);
+    background: var(--color-ink);
+    color: var(--color-white);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-teal);
-    outline-offset: 2px;
-    border-radius: 2px;
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
-    }
+  .on-ink :focus-visible,
+  .on-ink:focus-visible {
+    outline-color: var(--color-white);
+  }
+}
+
+/* Archivo's width axis: wide for headlines, narrow for the facts panel. */
+@utility type-wide {
+  font-stretch: 116%;
+  font-weight: 680;
+  letter-spacing: -0.025em;
+}
+
+@utility type-narrow {
+  font-stretch: 82%;
+}
+
+@keyframes settle {
+  from {
+    transform: scale(0.82) rotate(-14deg);
+  }
+}
+
+@keyframes sweep {
+  from {
+    top: 0%;
+  }
+  to {
+    top: 100%;
+  }
+}
+
+@utility animate-settle {
+  animation: settle 900ms var(--ease-out) backwards;
+}
+
+@utility animate-sweep {
+  animation: sweep 1.8s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
   }
 }

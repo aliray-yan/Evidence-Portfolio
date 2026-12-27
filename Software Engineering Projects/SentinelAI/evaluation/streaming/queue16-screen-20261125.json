@@ -1,0 +1,158 @@
+{
+  "scope": "Local browser stream using a repeated source clip; actual installed violence model and learned exchange model. Not Android/Wi-Fi or independent accuracy validation.",
+  "started_at": "2026-11-25T11:53:47.112Z",
+  "completed": false,
+  "verification": {
+    "measurement": true,
+    "continuity": true,
+    "replay": true,
+    "preservation": true,
+    "manualInterval": false
+  },
+  "failure": "locator.focus: Test ended.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Inspect unscored footage' })\u001b[22m\n",
+  "requested_duration": 600,
+  "elapsed": 601.209,
+  "playback": 600.1270000000001,
+  "playback_ratio": 0.9982002930761185,
+  "source_rtp_samples": 1920,
+  "source_rtp_matches": 1786,
+  "exchange_rtp_samples": 456,
+  "exchange_rtp_matches": 437,
+  "schema": 1,
+  "raw_report": ".local/live-benchmark/byte-bounded-20261125/report.json",
+  "note": "Experimental sixteen-sample ceiling at 640x360. Hosted desktop practice startup, dashboard build and other laptop use overlapped. The new manual replay control was absent in the earlier dashboard loaded for this run; its UI check timed out after the ten-minute measurement. Ceiling rejected.",
+  "quantiles": "Nearest-rank p95; resource/status values are sampled, not every call",
+  "final_counters": {
+    "decoded_frames": 8747,
+    "decode_errors": 0,
+    "bridge_dropped": 0,
+    "skipped_video_windows": 1,
+    "skipped_exchange_frames": 1019,
+    "video_windows": 120,
+    "exchange_frames": 1406,
+    "exchange_unsampled_slots": 2,
+    "expired_exchange_frames": 124,
+    "exchange_max_queue_seconds": 6,
+    "exchange_coverage": {
+      "sample_hz": 4,
+      "buffered_frames": 2,
+      "completed_windows": 1037,
+      "gap_resets": 112,
+      "scored_source_seconds": 314.517,
+      "recent_scored_intervals": [
+        [
+          549.66,
+          554.643
+        ],
+        [
+          562.864,
+          569.875
+        ],
+        [
+          577.395,
+          602.393
+        ]
+      ],
+      "status": "warming_up",
+      "currency_identified": false
+    },
+    "exchange_queue_capacity": 16,
+    "cpu_scheduling": {
+      "OMP_WAIT_POLICY": "PASSIVE",
+      "KMP_BLOCKTIME": "0"
+    },
+    "video_pending": 0,
+    "exchange_pending": 1,
+    "ring_bytes": 4601460,
+    "recommended_buffer_ms": 4000,
+    "exchange_latency_p95_seconds": 5.94,
+    "exchange_inference_p95_seconds": 0.516
+  },
+  "final_view": {
+    "time": 602.398,
+    "rate": 1,
+    "totalVideoFrames": 8459,
+    "droppedVideoFrames": 0
+  },
+  "all_sampled_playback_rates_one": true,
+  "violence": {
+    "results": 120,
+    "flagged": 0,
+    "inference_seconds": {
+      "count": 120,
+      "median": 3.109,
+      "p95": 4.703,
+      "maximum": 6.578
+    },
+    "result_latency_seconds": {
+      "count": 120,
+      "median": 3.172,
+      "p95": 6.328,
+      "maximum": 8.078
+    },
+    "sampling_error_seconds": {
+      "count": 120,
+      "median": 0.037,
+      "p95": 0.0797,
+      "maximum": 0.1126
+    }
+  },
+  "visual_exchange": {
+    "results": 57,
+    "flagged": 57,
+    "inference_seconds": {
+      "count": 57,
+      "median": 0.391,
+      "p95": 0.594,
+      "maximum": 0.704
+    },
+    "result_latency_seconds": {
+      "count": 57,
+      "median": 3.578,
+      "p95": 5.906,
+      "maximum": 6.25
+    },
+    "sampling_error_seconds": null
+  },
+  "receiver_receive_to_callback_seconds": {
+    "count": 8103,
+    "median": 2.4778,
+    "p95": 2.5034,
+    "maximum": 2.7089
+  },
+  "camera_capture_time_available": false,
+  "camera_capture_to_callback_seconds": null,
+  "resources": {
+    "backend_rss_mb": {
+      "count": 52,
+      "median": 750.7,
+      "p95": 787.1,
+      "maximum": 795.1
+    },
+    "backend_cpu_percent": {
+      "count": 52,
+      "median": 27.05,
+      "p95": 39.4,
+      "maximum": 39.5
+    },
+    "system_ram_percent": {
+      "count": 52,
+      "median": 88.05,
+      "p95": 94.1,
+      "maximum": 94.9
+    },
+    "system_available_mb": {
+      "count": 52,
+      "median": 961.2,
+      "p95": 1350.9,
+      "maximum": 1503.1
+    }
+  },
+  "limits": [
+    "One local browser camera with looped input. Physical Android and field accuracy require separate testing.",
+    "Exchange result latencies describe emitted positives only; status p95 includes recent samples.",
+    "Backend RSS excludes browser/MediaMTX; system RAM includes unrelated applications.",
+    "Missing samples/temporal resets reduce coverage; absence of a finding does not prove safety.",
+    "Source RTP matches do not measure spatial localization; active classifiers supply no boxes."
+  ]
+}

@@ -1,0 +1,9 @@
+# Development test for locating the participants in an exchange
+
+The previous classifier sometimes looked at bystanders. This experiment tests one change: how the system chooses the two people to inspect. The eight-frame action classifier and its threshold stay frozen. Neither wrist proximity nor a person's location is an exchange alert.
+
+Use the 22 labeled MEVA training windows to learn which pair of detected people corresponds to the annotated interaction. Use three observed frames per window for pose estimation and all eight original frames for action scoring. Infer pose on overlapping tiles to give small people more image pixels. Associate detections only within a single window. The model receives relative hand positions, motion and body geometry. It receives no participant identifiers, camera identifiers, labels or annotated positions at inference.
+
+Use the 14 existing development windows (seven transfers and seven ordinary contacts) for this feasibility check. Compare the published baseline crop and the new proposal on the same frames. For the localization count, two distinct detections must match two annotated participants with intersection-over-union of at least 0.35. A full-frame fallback receives no localization credit. Report proposals with missing participants and both types of classification error. Missing pose information falls back to the original action classifier.
+
+Advance to fresh-camera collection only if the proposal correctly locates at least three more interactions than the original pair selector, detects at least four of the seven development transfers and flags at most one of the seven development ordinary contacts. This is a development screen, including previously used development examples. Deployment still requires an untouched camera comparison and the staged-clip regression suite. The even-numbered LIMU videos remain reserved.

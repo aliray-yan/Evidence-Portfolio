@@ -1,0 +1,5102 @@
+{
+ "schema": 1,
+ "protocol": "fight-retraining-protocol-20261223.md",
+ "decision": "rejected: rule 2 (UT-Interaction) and rule 4 (CAP) failed; installed model unchanged",
+ "rwf_held_out": {
+  "rwf-r3d18-v1": {
+   "fights_caught": 178,
+   "false_alarms": 37,
+   "of_each": 200
+  },
+  "fight-r3d18-v2": {
+   "fights_caught": 173,
+   "false_alarms": 31,
+   "of_each": 200
+  }
+ },
+ "models": {
+  "rwf-r3d18-v1": {
+   "sha256": "7d13c9d32165e2bcb8e778e64bc7db30fb519614a579cec9bf50ea0fc10eef50",
+   "threshold": 0.92,
+   "panels": {
+    "ut": {
+     "summary": {
+      "caught": [
+       0,
+       60
+      ],
+      "false_alarms": [
+       0,
+       60
+      ],
+      "by_action": {
+       "handshake": [
+        0,
+        20
+       ],
+       "hug": [
+        0,
+        20
+       ],
+       "kick": [
+        0,
+        20
+       ],
+       "point": [
+        0,
+        20
+       ],
+       "punch": [
+        0,
+        20
+       ],
+       "push": [
+        0,
+        20
+       ]
+      }
+     },
+     "unreadable": [],
+     "rows": [
+      {
+       "name": "ut/rgb/segmented_set1/0_1_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set1/10_2_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set1/11_2_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 2e-06
+      },
+      {
+       "name": "ut/rgb/segmented_set1/12_3_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set1/13_3_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set1/14_3_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 0.002389
+      },
+      {
+       "name": "ut/rgb/segmented_set1/15_3_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 3e-06
+      },
+      {
+       "name": "ut/rgb/segmented_set1/16_3_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set1/17_3_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set1/18_4_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set1/19_4_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 0.152342
+      },
+      {
+       "name": "ut/rgb/segmented_set1/1_1_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set1/20_4_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 0.000313
+      },
+      {
+       "name": "ut/rgb/segmented_set1/21_4_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set1/22_4_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set1/23_4_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set1/24_5_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 6e-06
+      },
+      {
+       "name": "ut/rgb/segmented_set1/25_5_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set1/26_5_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 4e-06
+      },
+      {
+       "name": "ut/rgb/segmented_set1/27_5_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 7e-06
+      },
+      {
+       "name": "ut/rgb/segmented_set1/28_5_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set1/29_5_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set1/2_1_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 4.5e-05
+      },
+      {
+       "name": "ut/rgb/segmented_set1/30_6_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set1/31_6_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 2.5e-05
+      },
+      {
+       "name": "ut/rgb/segmented_set1/32_6_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 0.00012
+      },
+      {
+       "name": "ut/rgb/segmented_set1/33_6_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 4e-06
+      },
+      {
+       "name": "ut/rgb/segmented_set1/34_6_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set1/35_7_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set1/36_7_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 2e-06
+      },
+      {
+       "name": "ut/rgb/segmented_set1/37_7_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set1/38_7_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set1/39_7_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 2e-06
+      },
+      {
+       "name": "ut/rgb/segmented_set1/3_1_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set1/40_7_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 5.9e-05
+      },
+      {
+       "name": "ut/rgb/segmented_set1/41_8_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 2e-06
+      },
+      {
+       "name": "ut/rgb/segmented_set1/42_8_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 8e-06
+      },
+      {
+       "name": "ut/rgb/segmented_set1/43_8_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 3.5e-05
+      },
+      {
+       "name": "ut/rgb/segmented_set1/44_8_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 1.8e-05
+      },
+      {
+       "name": "ut/rgb/segmented_set1/45_8_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 7e-05
+      },
+      {
+       "name": "ut/rgb/segmented_set1/46_8_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 0.00013
+      },
+      {
+       "name": "ut/rgb/segmented_set1/47_8_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 0.08071
+      },
+      {
+       "name": "ut/rgb/segmented_set1/48_9_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 8e-06
+      },
+      {
+       "name": "ut/rgb/segmented_set1/49_9_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set1/4_1_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.001825
+      },
+      {
+       "name": "ut/rgb/segmented_set1/50_9_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 5e-06
+      },
+      {
+       "name": "ut/rgb/segmented_set1/51_9_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 0.000168
+      },
+      {
+       "name": "ut/rgb/segmented_set1/52_9_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set1/53_9_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set1/54_10_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set1/55_10_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set1/56_10_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set1/57_10_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 2.6e-05
+      },
+      {
+       "name": "ut/rgb/segmented_set1/58_10_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set1/59_10_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set1/5_1_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set1/6_2_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set1/7_2_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set1/8_2_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set1/9_2_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set2/0_11_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set2/10_12_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set2/11_12_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set2/12_13_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 1e-06
+      },
+      {
+       "name": "ut/rgb/segmented_set2/13_13_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 3e-06
+      },
+      {
+       "name": "ut/rgb/segmented_set2/14_13_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set2/15_13_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 0.001089
+      },
+      {
+       "name": "ut/rgb/segmented_set2/16_13_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set2/17_13_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set2/18_14_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set2/19_14_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set2/1_11_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set2/20_14_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 0.000248
+      },
+      {
+       "name": "ut/rgb/segmented_set2/21_14_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 0.00171
+      },
+      {
+       "name": "ut/rgb/segmented_set2/22_14_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 1e-06
+      },
+      {
+       "name": "ut/rgb/segmented_set2/23_14_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set2/24_15_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 1e-06
+      },
+      {
+       "name": "ut/rgb/segmented_set2/25_15_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set2/26_15_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set2/27_15_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set2/28_15_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set2/29_15_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set2/2_11_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set2/30_16_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set2/31_16_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set2/32_16_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set2/33_16_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set2/34_16_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set2/35_16_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 0.000692
+      },
+      {
+       "name": "ut/rgb/segmented_set2/36_17_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set2/37_17_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set2/38_17_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 6.3e-05
+      },
+      {
+       "name": "ut/rgb/segmented_set2/39_17_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set2/3_11_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set2/40_17_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 3.1e-05
+      },
+      {
+       "name": "ut/rgb/segmented_set2/41_17_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set2/42_18_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 1e-06
+      },
+      {
+       "name": "ut/rgb/segmented_set2/43_18_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 0.000121
+      },
+      {
+       "name": "ut/rgb/segmented_set2/44_18_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 0.039304
+      },
+      {
+       "name": "ut/rgb/segmented_set2/45_18_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 9e-06
+      },
+      {
+       "name": "ut/rgb/segmented_set2/46_18_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 0.005623
+      },
+      {
+       "name": "ut/rgb/segmented_set2/47_18_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 9e-06
+      },
+      {
+       "name": "ut/rgb/segmented_set2/48_19_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 6e-06
+      },
+      {
+       "name": "ut/rgb/segmented_set2/49_19_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 2e-05
+      },
+      {
+       "name": "ut/rgb/segmented_set2/4_11_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set2/50_19_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 1e-06
+      },
+      {
+       "name": "ut/rgb/segmented_set2/51_19_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 0.000139
+      },
+      {
+       "name": "ut/rgb/segmented_set2/52_19_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 0.000813
+      },
+      {
+       "name": "ut/rgb/segmented_set2/53_19_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 1e-06
+      },
+      {
+       "name": "ut/rgb/segmented_set2/54_20_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 5.2e-05
+      },
+      {
+       "name": "ut/rgb/segmented_set2/55_20_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 3e-06
+      },
+      {
+       "name": "ut/rgb/segmented_set2/56_20_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 2e-06
+      },
+      {
+       "name": "ut/rgb/segmented_set2/57_20_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 2.6e-05
+      },
+      {
+       "name": "ut/rgb/segmented_set2/58_20_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 1e-06
+      },
+      {
+       "name": "ut/rgb/segmented_set2/59_20_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set2/5_11_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set2/6_12_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set2/7_12_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 0.000159
+      },
+      {
+       "name": "ut/rgb/segmented_set2/8_12_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "ut/rgb/segmented_set2/9_12_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 0.0
+      }
+     ]
+    },
+    "sbu": {
+     "summary": {
+      "caught": [
+       0,
+       12
+      ],
+      "false_alarms": [
+       0,
+       16
+      ],
+      "by_action": {
+       "approach": [
+        0,
+        4
+       ],
+       "depart": [
+        0,
+        4
+       ],
+       "handover": [
+        0,
+        4
+       ],
+       "handshake": [
+        0,
+        2
+       ],
+       "hug": [
+        0,
+        2
+       ],
+       "kick": [
+        0,
+        4
+       ],
+       "punch": [
+        0,
+        4
+       ],
+       "push": [
+        0,
+        4
+       ]
+      }
+     },
+     "unreadable": [],
+     "rows": [
+      {
+       "name": "sbu/rgb/s04s06/01/001",
+       "action": "approach",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "sbu/rgb/s04s06/01/002",
+       "action": "approach",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "sbu/rgb/s04s06/02/001",
+       "action": "depart",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "sbu/rgb/s04s06/02/002",
+       "action": "depart",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "sbu/rgb/s04s06/03/001",
+       "action": "kick",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "sbu/rgb/s04s06/03/002",
+       "action": "kick",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "sbu/rgb/s04s06/04/001",
+       "action": "push",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "sbu/rgb/s04s06/04/002",
+       "action": "push",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "sbu/rgb/s04s06/05/001",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "sbu/rgb/s04s06/06/001",
+       "action": "hug",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "sbu/rgb/s04s06/07/001",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "sbu/rgb/s04s06/07/002",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "sbu/rgb/s04s06/08/001",
+       "action": "punch",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "sbu/rgb/s04s06/08/002",
+       "action": "punch",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "sbu/rgb/s06s04/01/001",
+       "action": "approach",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "sbu/rgb/s06s04/01/002",
+       "action": "approach",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "sbu/rgb/s06s04/02/001",
+       "action": "depart",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "sbu/rgb/s06s04/02/002",
+       "action": "depart",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "sbu/rgb/s06s04/03/001",
+       "action": "kick",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "sbu/rgb/s06s04/03/002",
+       "action": "kick",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "sbu/rgb/s06s04/04/001",
+       "action": "push",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "sbu/rgb/s06s04/04/002",
+       "action": "push",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "sbu/rgb/s06s04/05/001",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "sbu/rgb/s06s04/06/001",
+       "action": "hug",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "sbu/rgb/s06s04/07/001",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "sbu/rgb/s06s04/07/002",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "sbu/rgb/s06s04/08/001",
+       "action": "punch",
+       "violent": true,
+       "score": 0.0
+      },
+      {
+       "name": "sbu/rgb/s06s04/08/002",
+       "action": "punch",
+       "violent": true,
+       "score": 0.0
+      }
+     ]
+    },
+    "cornell": {
+     "summary": {
+      "false_alarms": [
+       0,
+       168
+      ],
+      "by_action": {
+       "handover": [
+        0,
+        168
+       ]
+      }
+     },
+     "unreadable": [
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P07_P08/Kinect_1/P07_P08_double_pot.mp4",
+       "reason": "The uploaded file has no decodable video track."
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P07_P08/Kinect_1/P08_P07_double_basketball.mp4",
+       "reason": "The uploaded file has no decodable video track."
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P07_P08/Kinect_1/P08_P07_double_laptop.mp4",
+       "reason": "The uploaded file has no decodable video track."
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P07_P08/Kinect_1/P08_P07_double_router.mp4",
+       "reason": "The uploaded file has no decodable video track."
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P07_P08/Kinect_1/P08_P07_single_pot.mp4",
+       "reason": "The uploaded file has no decodable video track."
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P07_P08/Kinect_2/P07_P08_double_lbox.mp4",
+       "reason": "The uploaded file has no decodable video track."
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P07_P08/Kinect_2/P07_P08_single_router.mp4",
+       "reason": "The uploaded file has no decodable video track."
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P07_P08/Kinect_2/P08_P07_double_clothes.mp4",
+       "reason": "The uploaded file has no decodable video track."
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P09_P10/Kinect_1/P09_P10_double_dishes.mp4",
+       "reason": "The uploaded file has no decodable video track."
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P09_P10/Kinect_1/P09_P10_single_plushtoy.mp4",
+       "reason": "The uploaded file has no decodable video track."
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P09_P10/Kinect_1/P10_P09_double_laptop.mp4",
+       "reason": "The uploaded file has no decodable video track."
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P09_P10/Kinect_1/P10_P09_double_router.mp4",
+       "reason": "The uploaded file has no decodable video track."
+      }
+     ],
+     "rows": [
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P07_P08/Kinect_1/P07_P08_double_bag.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P07_P08/Kinect_1/P07_P08_double_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P07_P08/Kinect_1/P07_P08_single_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P07_P08/Kinect_2/P07_P08_double_cardboard.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P07_P08/Kinect_2/P07_P08_single_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 1e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P07_P08/Kinect_2/P08_P07_double_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 1e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P07_P08/Kinect_2/P08_P07_single_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P09_P10/Kinect_1/P09_P10_double_bag.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P09_P10/Kinect_1/P09_P10_double_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P09_P10/Kinect_1/P10_P09_double_basketball.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P09_P10/Kinect_1/P10_P09_single_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P09_P10/Kinect_2/P09_P10_double_cardboard.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P09_P10/Kinect_2/P09_P10_double_lbox.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P09_P10/Kinect_2/P09_P10_single_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P09_P10/Kinect_2/P09_P10_single_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P09_P10/Kinect_2/P10_P09_double_clothes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 2e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P09_P10/Kinect_2/P10_P09_double_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P09_P10/Kinect_2/P10_P09_single_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P11_P12/Kinect_1/P11_P12_double_bag.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 8e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P11_P12/Kinect_1/P11_P12_double_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 2e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P11_P12/Kinect_1/P11_P12_double_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 2e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P11_P12/Kinect_1/P11_P12_single_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 5e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P11_P12/Kinect_1/P12_P11_double_basketball.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 1e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P11_P12/Kinect_1/P12_P11_double_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 2.7e-05
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P11_P12/Kinect_1/P12_P11_double_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 1.6e-05
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P11_P12/Kinect_1/P12_P11_single_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 1e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P11_P12/Kinect_2/P11_P12_double_cardboard.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.003836
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P11_P12/Kinect_2/P11_P12_double_lbox.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.000295
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P11_P12/Kinect_2/P11_P12_single_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 5e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P11_P12/Kinect_2/P11_P12_single_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 1e-05
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P11_P12/Kinect_2/P12_P11_double_clothes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.00023
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P11_P12/Kinect_2/P12_P11_double_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 2.6e-05
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P11_P12/Kinect_2/P12_P11_single_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 6e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P13_P14/Kinect_1/P13_P14_double_bag.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P13_P14/Kinect_1/P13_P14_double_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P13_P14/Kinect_1/P13_P14_double_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P13_P14/Kinect_1/P13_P14_single_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P13_P14/Kinect_1/P14_P13_double_basketball.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P13_P14/Kinect_1/P14_P13_double_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P13_P14/Kinect_1/P14_P13_double_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P13_P14/Kinect_1/P14_P13_single_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P13_P14/Kinect_2/P13_P14_double_cardboard.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P13_P14/Kinect_2/P13_P14_double_lbox.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P13_P14/Kinect_2/P13_P14_single_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 2e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P13_P14/Kinect_2/P13_P14_single_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 2e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P13_P14/Kinect_2/P14_P13_double_clothes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 2e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P13_P14/Kinect_2/P14_P13_double_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 4e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P13_P14/Kinect_2/P14_P13_single_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 2e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P15_P16/Kinect_1/P15_P16_double_bag.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P15_P16/Kinect_1/P15_P16_double_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P15_P16/Kinect_1/P15_P16_double_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P15_P16/Kinect_1/P15_P16_single_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P15_P16/Kinect_1/P16_P15_double_basketball.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P15_P16/Kinect_1/P16_P15_double_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P15_P16/Kinect_1/P16_P15_double_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P15_P16/Kinect_1/P16_P15_single_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P15_P16/Kinect_2/P15_P16_double_cardboard.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P15_P16/Kinect_2/P15_P16_double_lbox.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P15_P16/Kinect_2/P15_P16_single_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P15_P16/Kinect_2/P15_P16_single_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P15_P16/Kinect_2/P16_P15_double_clothes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P15_P16/Kinect_2/P16_P15_double_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P15_P16/Kinect_2/P16_P15_single_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P17_P18/Kinect_1/P17_P18_double_bag.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 1e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P17_P18/Kinect_1/P17_P18_double_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P17_P18/Kinect_1/P17_P18_double_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P17_P18/Kinect_1/P17_P18_single_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P17_P18/Kinect_1/P18_P17_double_basketball.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P17_P18/Kinect_1/P18_P17_double_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 1e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P17_P18/Kinect_1/P18_P17_double_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P17_P18/Kinect_1/P18_P17_single_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P17_P18/Kinect_2/P17_P18_double_cardboard.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 3.1e-05
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P17_P18/Kinect_2/P17_P18_double_lbox.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 3.3e-05
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P17_P18/Kinect_2/P17_P18_single_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.001626
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P17_P18/Kinect_2/P17_P18_single_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 1e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P17_P18/Kinect_2/P18_P17_double_clothes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 1.1e-05
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P17_P18/Kinect_2/P18_P17_double_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 3.5e-05
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P17_P18/Kinect_2/P18_P17_single_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P19_P20/Kinect_1/P19_P20_double_bag.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 4e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P19_P20/Kinect_1/P19_P20_double_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P19_P20/Kinect_1/P19_P20_double_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P19_P20/Kinect_1/P19_P20_single_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P19_P20/Kinect_1/P20_P19_double_basketball.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P19_P20/Kinect_1/P20_P19_double_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P19_P20/Kinect_1/P20_P19_double_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P19_P20/Kinect_1/P20_P19_single_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P19_P20/Kinect_2/P19_P20_double_cardboard.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.004484
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P19_P20/Kinect_2/P19_P20_double_lbox.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.000886
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P19_P20/Kinect_2/P19_P20_single_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 1.8e-05
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P19_P20/Kinect_2/P19_P20_single_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 6e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P19_P20/Kinect_2/P20_P19_double_clothes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.002157
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P19_P20/Kinect_2/P20_P19_double_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 1e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P19_P20/Kinect_2/P20_P19_single_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 2.4e-05
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P21_P22/Kinect_1/P21_P22_double_bag.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 1.8e-05
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P21_P22/Kinect_1/P21_P22_double_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P21_P22/Kinect_1/P21_P22_double_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P21_P22/Kinect_1/P21_P22_single_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 2e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P21_P22/Kinect_1/P22_P21_double_basketball.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P21_P22/Kinect_1/P22_P21_double_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P21_P22/Kinect_1/P22_P21_double_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P21_P22/Kinect_1/P22_P21_single_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P21_P22/Kinect_2/P21_P22_double_cardboard.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.000124
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P21_P22/Kinect_2/P21_P22_double_lbox.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.00025
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P21_P22/Kinect_2/P21_P22_single_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 2.8e-05
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P21_P22/Kinect_2/P21_P22_single_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 3e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P21_P22/Kinect_2/P22_P21_double_clothes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 1.8e-05
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P21_P22/Kinect_2/P22_P21_double_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 3.2e-05
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P21_P22/Kinect_2/P22_P21_single_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 3.1e-05
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P23_P24/Kinect_1/P23_P24_double_bag.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.005217
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P23_P24/Kinect_1/P23_P24_double_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P23_P24/Kinect_1/P23_P24_double_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P23_P24/Kinect_1/P23_P24_single_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P23_P24/Kinect_1/P24_P23_double_basketball.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P23_P24/Kinect_1/P24_P23_double_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P23_P24/Kinect_1/P24_P23_double_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P23_P24/Kinect_1/P24_P23_single_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P23_P24/Kinect_2/P23_P24_double_cardboard.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 2.8e-05
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P23_P24/Kinect_2/P23_P24_double_lbox.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 2.8e-05
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P23_P24/Kinect_2/P23_P24_single_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 4e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P23_P24/Kinect_2/P23_P24_single_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 1e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P23_P24/Kinect_2/P24_P23_double_clothes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 1.4e-05
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P23_P24/Kinect_2/P24_P23_double_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.034808
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P23_P24/Kinect_2/P24_P23_single_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 2e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P25_P26/Kinect_1/P25_P26_double_bag.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P25_P26/Kinect_1/P25_P26_double_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P25_P26/Kinect_1/P25_P26_double_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P25_P26/Kinect_1/P25_P26_single_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P25_P26/Kinect_1/P26_P25_double_basketball.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P25_P26/Kinect_1/P26_P25_double_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P25_P26/Kinect_1/P26_P25_double_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P25_P26/Kinect_1/P26_P25_single_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P25_P26/Kinect_2/P25_P26_double_cardboard.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P25_P26/Kinect_2/P25_P26_double_lbox.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P25_P26/Kinect_2/P25_P26_single_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P25_P26/Kinect_2/P25_P26_single_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P25_P26/Kinect_2/P26_P25_double_clothes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P25_P26/Kinect_2/P26_P25_double_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P25_P26/Kinect_2/P26_P25_single_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P27_P28/Kinect_1/P27_P28_double_bag.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.002931
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P27_P28/Kinect_1/P27_P28_double_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 1e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P27_P28/Kinect_1/P27_P28_double_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P27_P28/Kinect_1/P27_P28_single_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 1e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P27_P28/Kinect_1/P28_P27_double_basketball.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 1e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P27_P28/Kinect_1/P28_P27_double_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 4e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P27_P28/Kinect_1/P28_P27_double_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 1e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P27_P28/Kinect_1/P28_P27_single_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P27_P28/Kinect_2/P27_P28_double_cardboard.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 1.5e-05
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P27_P28/Kinect_2/P27_P28_double_lbox.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 7e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P27_P28/Kinect_2/P27_P28_single_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.000115
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P27_P28/Kinect_2/P27_P28_single_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 5.2e-05
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P27_P28/Kinect_2/P28_P27_double_clothes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 6.7e-05
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P27_P28/Kinect_2/P28_P27_double_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.000106
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P27_P28/Kinect_2/P28_P27_single_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 8.3e-05
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P29_P30/Kinect_1/P29_P30_double_bag.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 1e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P29_P30/Kinect_1/P29_P30_double_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 1e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P29_P30/Kinect_1/P29_P30_double_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 1e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P29_P30/Kinect_1/P29_P30_single_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P29_P30/Kinect_1/P30_P29_double_basketball.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P29_P30/Kinect_1/P30_P29_double_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P29_P30/Kinect_1/P30_P29_double_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P29_P30/Kinect_1/P30_P29_single_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 1e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P29_P30/Kinect_2/P29_P30_double_cardboard.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P29_P30/Kinect_2/P29_P30_double_lbox.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 4e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P29_P30/Kinect_2/P29_P30_single_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 1e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P29_P30/Kinect_2/P29_P30_single_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P29_P30/Kinect_2/P30_P29_double_clothes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 1e-06
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P29_P30/Kinect_2/P30_P29_double_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P29_P30/Kinect_2/P30_P29_single_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0
+      }
+     ]
+    },
+    "cap": {
+     "summary": {
+      "false_alarms": [
+       28,
+       47
+      ],
+      "by_action": {
+       "ordinary": [
+        28,
+        47
+       ]
+      }
+     },
+     "unreadable": [],
+     "rows": [
+      {
+       "name": "cap/0216d709d09a6b00597175fe.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 1.0
+      },
+      {
+       "name": "cap/03a4d68f3219c794d55a4a14.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.000118
+      },
+      {
+       "name": "cap/03fb47038b859a4d3e5c71d2.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 1.0
+      },
+      {
+       "name": "cap/1b9600877b8481489ea7a51c.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.46488
+      },
+      {
+       "name": "cap/1c5eb94eaa45bee129e8d0ca.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 1.0
+      },
+      {
+       "name": "cap/1df1785cab55c2b45b0bfbd5.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.002741
+      },
+      {
+       "name": "cap/1ed0ecdd08a3a84545caf56f.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.997947
+      },
+      {
+       "name": "cap/2a4a0159a73f56280adfca9c.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.000975
+      },
+      {
+       "name": "cap/2b316642197d7559824c38b3.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 1.0
+      },
+      {
+       "name": "cap/2f833c858dbb22a8605eaafa.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 3.1e-05
+      },
+      {
+       "name": "cap/31143b8165eb47b13246a293.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.003884
+      },
+      {
+       "name": "cap/3591c072f921f26e0d467e00.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 1.0
+      },
+      {
+       "name": "cap/3dac2dcf8601f4e9f4858f2f.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.467845
+      },
+      {
+       "name": "cap/40efb6cebdff52f69448a9ac.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 1.0
+      },
+      {
+       "name": "cap/486b052da1bf671bf28c0b00.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 1.0
+      },
+      {
+       "name": "cap/50d9d1fe43b1cef066c0e672.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.001468
+      },
+      {
+       "name": "cap/659a8b2f7125a561123ada6a.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 1.0
+      },
+      {
+       "name": "cap/67079fda6bb6e5fed645ff08.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 1.0
+      },
+      {
+       "name": "cap/6e0d425911859d2e4801e774.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.0
+      },
+      {
+       "name": "cap/7e5f8284edae76fa0c412b42.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.999995
+      },
+      {
+       "name": "cap/855364cbe27807b11de53919.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.999951
+      },
+      {
+       "name": "cap/8a995067432d5c9a5ecb1c68.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.941987
+      },
+      {
+       "name": "cap/90c0127c72ef45bd98a07962.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.99993
+      },
+      {
+       "name": "cap/91d13320d0cc5da9b2a7039d.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.017779
+      },
+      {
+       "name": "cap/95b97560f95b3d4d037c0c41.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 1.0
+      },
+      {
+       "name": "cap/98b5928040cb8d556c4ce367.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.997324
+      },
+      {
+       "name": "cap/9ae44cdcc93ed2c7d1ad89e7.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 1.0
+      },
+      {
+       "name": "cap/9f408785e11e54fea8f3369b.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 1.0
+      },
+      {
+       "name": "cap/9f7b84a5b53fd3e4b6af4a7a.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 1.0
+      },
+      {
+       "name": "cap/a66619fdb7c72d4f6e3993dd.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.183725
+      },
+      {
+       "name": "cap/b06b3802d98cc4991172eb99.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.00013
+      },
+      {
+       "name": "cap/b13f09538c146af01b0f3461.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 1.0
+      },
+      {
+       "name": "cap/b2e1b02a7851c92d4db979d3.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 1.0
+      },
+      {
+       "name": "cap/be229ee2a23851b5f5e21df1.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.000599
+      },
+      {
+       "name": "cap/c2ea8df4f847f5ff7652eace.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 1.0
+      },
+      {
+       "name": "cap/c7928abdf04f95ff3490f22f.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 1.0
+      },
+      {
+       "name": "cap/d03e4618d69344f8c9a5af47.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 1.0
+      },
+      {
+       "name": "cap/d485051e933fa722f599c5e5.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.018929
+      },
+      {
+       "name": "cap/e1f426b01e37606a62845779.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 1.0
+      },
+      {
+       "name": "cap/ec8ef15213c5ae86621dca16.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 3e-06
+      },
+      {
+       "name": "cap/ede2e56c51a001544bb9c838.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.070819
+      },
+      {
+       "name": "cap/f034105b8df1cf3e25bea57e.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 4e-06
+      },
+      {
+       "name": "cap/f1f365b6e45e9489c7bbcfe3.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.999758
+      },
+      {
+       "name": "cap/f25b14af21701b3febc01d01.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 9e-06
+      },
+      {
+       "name": "cap/f8ac8d72a6dc2e6213637652.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.999819
+      },
+      {
+       "name": "cap/f929a661001195f6f70772c2.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.999995
+      },
+      {
+       "name": "cap/fc90aa4d2c5da0d0a3d6399c.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  "fight-r3d18-v2": {
+   "sha256": "e83447c027760214478db28e9a25b63998375870b9e10dd82e1bdc50664632c4",
+   "threshold": 0.55,
+   "panels": {
+    "ut": {
+     "summary": {
+      "caught": [
+       17,
+       60
+      ],
+      "false_alarms": [
+       11,
+       60
+      ],
+      "by_action": {
+       "handshake": [
+        1,
+        20
+       ],
+       "hug": [
+        5,
+        20
+       ],
+       "kick": [
+        4,
+        20
+       ],
+       "point": [
+        5,
+        20
+       ],
+       "punch": [
+        7,
+        20
+       ],
+       "push": [
+        6,
+        20
+       ]
+      }
+     },
+     "unreadable": [],
+     "rows": [
+      {
+       "name": "ut/rgb/segmented_set1/0_1_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 0.929431
+      },
+      {
+       "name": "ut/rgb/segmented_set1/10_2_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 0.738331
+      },
+      {
+       "name": "ut/rgb/segmented_set1/11_2_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 0.463103
+      },
+      {
+       "name": "ut/rgb/segmented_set1/12_3_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 0.333039
+      },
+      {
+       "name": "ut/rgb/segmented_set1/13_3_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 0.884294
+      },
+      {
+       "name": "ut/rgb/segmented_set1/14_3_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 0.259365
+      },
+      {
+       "name": "ut/rgb/segmented_set1/15_3_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 0.306249
+      },
+      {
+       "name": "ut/rgb/segmented_set1/16_3_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 0.616723
+      },
+      {
+       "name": "ut/rgb/segmented_set1/17_3_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.346964
+      },
+      {
+       "name": "ut/rgb/segmented_set1/18_4_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 0.760543
+      },
+      {
+       "name": "ut/rgb/segmented_set1/19_4_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 0.80237
+      },
+      {
+       "name": "ut/rgb/segmented_set1/1_1_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 0.411083
+      },
+      {
+       "name": "ut/rgb/segmented_set1/20_4_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 0.869697
+      },
+      {
+       "name": "ut/rgb/segmented_set1/21_4_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.454673
+      },
+      {
+       "name": "ut/rgb/segmented_set1/22_4_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 0.070723
+      },
+      {
+       "name": "ut/rgb/segmented_set1/23_4_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 0.48621
+      },
+      {
+       "name": "ut/rgb/segmented_set1/24_5_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.556597
+      },
+      {
+       "name": "ut/rgb/segmented_set1/25_5_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 0.262533
+      },
+      {
+       "name": "ut/rgb/segmented_set1/26_5_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 0.474756
+      },
+      {
+       "name": "ut/rgb/segmented_set1/27_5_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 0.707909
+      },
+      {
+       "name": "ut/rgb/segmented_set1/28_5_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 0.182537
+      },
+      {
+       "name": "ut/rgb/segmented_set1/29_5_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 0.777558
+      },
+      {
+       "name": "ut/rgb/segmented_set1/2_1_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 0.850583
+      },
+      {
+       "name": "ut/rgb/segmented_set1/30_6_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 0.212639
+      },
+      {
+       "name": "ut/rgb/segmented_set1/31_6_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 0.330108
+      },
+      {
+       "name": "ut/rgb/segmented_set1/32_6_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 0.057717
+      },
+      {
+       "name": "ut/rgb/segmented_set1/33_6_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 0.262998
+      },
+      {
+       "name": "ut/rgb/segmented_set1/34_6_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.04019
+      },
+      {
+       "name": "ut/rgb/segmented_set1/35_7_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.178626
+      },
+      {
+       "name": "ut/rgb/segmented_set1/36_7_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 0.730812
+      },
+      {
+       "name": "ut/rgb/segmented_set1/37_7_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 0.926812
+      },
+      {
+       "name": "ut/rgb/segmented_set1/38_7_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 0.915916
+      },
+      {
+       "name": "ut/rgb/segmented_set1/39_7_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 0.462314
+      },
+      {
+       "name": "ut/rgb/segmented_set1/3_1_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 0.05191
+      },
+      {
+       "name": "ut/rgb/segmented_set1/40_7_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 0.634848
+      },
+      {
+       "name": "ut/rgb/segmented_set1/41_8_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.489276
+      },
+      {
+       "name": "ut/rgb/segmented_set1/42_8_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 0.529463
+      },
+      {
+       "name": "ut/rgb/segmented_set1/43_8_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 0.304696
+      },
+      {
+       "name": "ut/rgb/segmented_set1/44_8_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 0.156538
+      },
+      {
+       "name": "ut/rgb/segmented_set1/45_8_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 0.352292
+      },
+      {
+       "name": "ut/rgb/segmented_set1/46_8_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 0.17036
+      },
+      {
+       "name": "ut/rgb/segmented_set1/47_8_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 0.334437
+      },
+      {
+       "name": "ut/rgb/segmented_set1/48_9_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 0.154214
+      },
+      {
+       "name": "ut/rgb/segmented_set1/49_9_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 0.514643
+      },
+      {
+       "name": "ut/rgb/segmented_set1/4_1_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.509715
+      },
+      {
+       "name": "ut/rgb/segmented_set1/50_9_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 0.396862
+      },
+      {
+       "name": "ut/rgb/segmented_set1/51_9_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 0.604101
+      },
+      {
+       "name": "ut/rgb/segmented_set1/52_9_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.051001
+      },
+      {
+       "name": "ut/rgb/segmented_set1/53_9_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 0.032214
+      },
+      {
+       "name": "ut/rgb/segmented_set1/54_10_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.03229
+      },
+      {
+       "name": "ut/rgb/segmented_set1/55_10_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 0.079022
+      },
+      {
+       "name": "ut/rgb/segmented_set1/56_10_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 0.114457
+      },
+      {
+       "name": "ut/rgb/segmented_set1/57_10_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 0.407984
+      },
+      {
+       "name": "ut/rgb/segmented_set1/58_10_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 0.166856
+      },
+      {
+       "name": "ut/rgb/segmented_set1/59_10_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 0.008476
+      },
+      {
+       "name": "ut/rgb/segmented_set1/5_1_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 0.877574
+      },
+      {
+       "name": "ut/rgb/segmented_set1/6_2_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 0.462387
+      },
+      {
+       "name": "ut/rgb/segmented_set1/7_2_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 0.531042
+      },
+      {
+       "name": "ut/rgb/segmented_set1/8_2_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.086879
+      },
+      {
+       "name": "ut/rgb/segmented_set1/9_2_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 0.653235
+      },
+      {
+       "name": "ut/rgb/segmented_set2/0_11_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 0.929654
+      },
+      {
+       "name": "ut/rgb/segmented_set2/10_12_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 0.069515
+      },
+      {
+       "name": "ut/rgb/segmented_set2/11_12_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 0.092008
+      },
+      {
+       "name": "ut/rgb/segmented_set2/12_13_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 0.41545
+      },
+      {
+       "name": "ut/rgb/segmented_set2/13_13_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 0.200866
+      },
+      {
+       "name": "ut/rgb/segmented_set2/14_13_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 0.04007
+      },
+      {
+       "name": "ut/rgb/segmented_set2/15_13_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 0.428575
+      },
+      {
+       "name": "ut/rgb/segmented_set2/16_13_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 0.204912
+      },
+      {
+       "name": "ut/rgb/segmented_set2/17_13_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.046022
+      },
+      {
+       "name": "ut/rgb/segmented_set2/18_14_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.067845
+      },
+      {
+       "name": "ut/rgb/segmented_set2/19_14_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 0.108133
+      },
+      {
+       "name": "ut/rgb/segmented_set2/1_11_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 0.135064
+      },
+      {
+       "name": "ut/rgb/segmented_set2/20_14_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 0.21647
+      },
+      {
+       "name": "ut/rgb/segmented_set2/21_14_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 0.743382
+      },
+      {
+       "name": "ut/rgb/segmented_set2/22_14_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 0.049958
+      },
+      {
+       "name": "ut/rgb/segmented_set2/23_14_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 0.156111
+      },
+      {
+       "name": "ut/rgb/segmented_set2/24_15_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 0.066853
+      },
+      {
+       "name": "ut/rgb/segmented_set2/25_15_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.048401
+      },
+      {
+       "name": "ut/rgb/segmented_set2/26_15_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 0.570537
+      },
+      {
+       "name": "ut/rgb/segmented_set2/27_15_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 0.05312
+      },
+      {
+       "name": "ut/rgb/segmented_set2/28_15_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 0.261154
+      },
+      {
+       "name": "ut/rgb/segmented_set2/29_15_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 0.430307
+      },
+      {
+       "name": "ut/rgb/segmented_set2/2_11_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 0.520403
+      },
+      {
+       "name": "ut/rgb/segmented_set2/30_16_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 0.621827
+      },
+      {
+       "name": "ut/rgb/segmented_set2/31_16_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.107984
+      },
+      {
+       "name": "ut/rgb/segmented_set2/32_16_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 0.082884
+      },
+      {
+       "name": "ut/rgb/segmented_set2/33_16_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 0.060004
+      },
+      {
+       "name": "ut/rgb/segmented_set2/34_16_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 0.299522
+      },
+      {
+       "name": "ut/rgb/segmented_set2/35_16_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 0.107326
+      },
+      {
+       "name": "ut/rgb/segmented_set2/36_17_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 0.065034
+      },
+      {
+       "name": "ut/rgb/segmented_set2/37_17_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.078164
+      },
+      {
+       "name": "ut/rgb/segmented_set2/38_17_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 0.514369
+      },
+      {
+       "name": "ut/rgb/segmented_set2/39_17_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 0.622155
+      },
+      {
+       "name": "ut/rgb/segmented_set2/3_11_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.275924
+      },
+      {
+       "name": "ut/rgb/segmented_set2/40_17_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 0.616584
+      },
+      {
+       "name": "ut/rgb/segmented_set2/41_17_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 0.210033
+      },
+      {
+       "name": "ut/rgb/segmented_set2/42_18_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 0.077395
+      },
+      {
+       "name": "ut/rgb/segmented_set2/43_18_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 0.37535
+      },
+      {
+       "name": "ut/rgb/segmented_set2/44_18_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 0.305053
+      },
+      {
+       "name": "ut/rgb/segmented_set2/45_18_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 0.379334
+      },
+      {
+       "name": "ut/rgb/segmented_set2/46_18_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 0.550039
+      },
+      {
+       "name": "ut/rgb/segmented_set2/47_18_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.148974
+      },
+      {
+       "name": "ut/rgb/segmented_set2/48_19_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.091835
+      },
+      {
+       "name": "ut/rgb/segmented_set2/49_19_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 0.088173
+      },
+      {
+       "name": "ut/rgb/segmented_set2/4_11_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 0.623566
+      },
+      {
+       "name": "ut/rgb/segmented_set2/50_19_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 0.027446
+      },
+      {
+       "name": "ut/rgb/segmented_set2/51_19_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 0.591157
+      },
+      {
+       "name": "ut/rgb/segmented_set2/52_19_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 0.389241
+      },
+      {
+       "name": "ut/rgb/segmented_set2/53_19_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 0.239462
+      },
+      {
+       "name": "ut/rgb/segmented_set2/54_20_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 0.314427
+      },
+      {
+       "name": "ut/rgb/segmented_set2/55_20_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.250582
+      },
+      {
+       "name": "ut/rgb/segmented_set2/56_20_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 0.446749
+      },
+      {
+       "name": "ut/rgb/segmented_set2/57_20_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 0.771506
+      },
+      {
+       "name": "ut/rgb/segmented_set2/58_20_4.avi",
+       "action": "punch",
+       "violent": true,
+       "score": 0.313127
+      },
+      {
+       "name": "ut/rgb/segmented_set2/59_20_2.avi",
+       "action": "kick",
+       "violent": true,
+       "score": 0.383429
+      },
+      {
+       "name": "ut/rgb/segmented_set2/5_11_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 0.082699
+      },
+      {
+       "name": "ut/rgb/segmented_set2/6_12_0.avi",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.322616
+      },
+      {
+       "name": "ut/rgb/segmented_set2/7_12_3.avi",
+       "action": "point",
+       "violent": false,
+       "score": 0.525198
+      },
+      {
+       "name": "ut/rgb/segmented_set2/8_12_5.avi",
+       "action": "push",
+       "violent": true,
+       "score": 0.12408
+      },
+      {
+       "name": "ut/rgb/segmented_set2/9_12_1.avi",
+       "action": "hug",
+       "violent": false,
+       "score": 0.180321
+      }
+     ]
+    },
+    "sbu": {
+     "summary": {
+      "caught": [
+       11,
+       12
+      ],
+      "false_alarms": [
+       0,
+       16
+      ],
+      "by_action": {
+       "approach": [
+        0,
+        4
+       ],
+       "depart": [
+        0,
+        4
+       ],
+       "handover": [
+        0,
+        4
+       ],
+       "handshake": [
+        0,
+        2
+       ],
+       "hug": [
+        0,
+        2
+       ],
+       "kick": [
+        3,
+        4
+       ],
+       "punch": [
+        4,
+        4
+       ],
+       "push": [
+        4,
+        4
+       ]
+      }
+     },
+     "unreadable": [],
+     "rows": [
+      {
+       "name": "sbu/rgb/s04s06/01/001",
+       "action": "approach",
+       "violent": false,
+       "score": 0.008838
+      },
+      {
+       "name": "sbu/rgb/s04s06/01/002",
+       "action": "approach",
+       "violent": false,
+       "score": 0.039119
+      },
+      {
+       "name": "sbu/rgb/s04s06/02/001",
+       "action": "depart",
+       "violent": false,
+       "score": 0.020907
+      },
+      {
+       "name": "sbu/rgb/s04s06/02/002",
+       "action": "depart",
+       "violent": false,
+       "score": 0.01548
+      },
+      {
+       "name": "sbu/rgb/s04s06/03/001",
+       "action": "kick",
+       "violent": true,
+       "score": 0.162437
+      },
+      {
+       "name": "sbu/rgb/s04s06/03/002",
+       "action": "kick",
+       "violent": true,
+       "score": 0.97052
+      },
+      {
+       "name": "sbu/rgb/s04s06/04/001",
+       "action": "push",
+       "violent": true,
+       "score": 0.786763
+      },
+      {
+       "name": "sbu/rgb/s04s06/04/002",
+       "action": "push",
+       "violent": true,
+       "score": 0.906274
+      },
+      {
+       "name": "sbu/rgb/s04s06/05/001",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.027433
+      },
+      {
+       "name": "sbu/rgb/s04s06/06/001",
+       "action": "hug",
+       "violent": false,
+       "score": 0.2248
+      },
+      {
+       "name": "sbu/rgb/s04s06/07/001",
+       "action": "handover",
+       "violent": false,
+       "score": 0.028798
+      },
+      {
+       "name": "sbu/rgb/s04s06/07/002",
+       "action": "handover",
+       "violent": false,
+       "score": 0.020306
+      },
+      {
+       "name": "sbu/rgb/s04s06/08/001",
+       "action": "punch",
+       "violent": true,
+       "score": 0.592317
+      },
+      {
+       "name": "sbu/rgb/s04s06/08/002",
+       "action": "punch",
+       "violent": true,
+       "score": 0.949485
+      },
+      {
+       "name": "sbu/rgb/s06s04/01/001",
+       "action": "approach",
+       "violent": false,
+       "score": 0.038686
+      },
+      {
+       "name": "sbu/rgb/s06s04/01/002",
+       "action": "approach",
+       "violent": false,
+       "score": 0.007955
+      },
+      {
+       "name": "sbu/rgb/s06s04/02/001",
+       "action": "depart",
+       "violent": false,
+       "score": 0.045035
+      },
+      {
+       "name": "sbu/rgb/s06s04/02/002",
+       "action": "depart",
+       "violent": false,
+       "score": 0.006567
+      },
+      {
+       "name": "sbu/rgb/s06s04/03/001",
+       "action": "kick",
+       "violent": true,
+       "score": 0.909019
+      },
+      {
+       "name": "sbu/rgb/s06s04/03/002",
+       "action": "kick",
+       "violent": true,
+       "score": 0.823151
+      },
+      {
+       "name": "sbu/rgb/s06s04/04/001",
+       "action": "push",
+       "violent": true,
+       "score": 0.825005
+      },
+      {
+       "name": "sbu/rgb/s06s04/04/002",
+       "action": "push",
+       "violent": true,
+       "score": 0.884669
+      },
+      {
+       "name": "sbu/rgb/s06s04/05/001",
+       "action": "handshake",
+       "violent": false,
+       "score": 0.031749
+      },
+      {
+       "name": "sbu/rgb/s06s04/06/001",
+       "action": "hug",
+       "violent": false,
+       "score": 0.0479
+      },
+      {
+       "name": "sbu/rgb/s06s04/07/001",
+       "action": "handover",
+       "violent": false,
+       "score": 0.018915
+      },
+      {
+       "name": "sbu/rgb/s06s04/07/002",
+       "action": "handover",
+       "violent": false,
+       "score": 0.028854
+      },
+      {
+       "name": "sbu/rgb/s06s04/08/001",
+       "action": "punch",
+       "violent": true,
+       "score": 0.792252
+      },
+      {
+       "name": "sbu/rgb/s06s04/08/002",
+       "action": "punch",
+       "violent": true,
+       "score": 0.647491
+      }
+     ]
+    },
+    "cornell": {
+     "summary": {
+      "false_alarms": [
+       0,
+       168
+      ],
+      "by_action": {
+       "handover": [
+        0,
+        168
+       ]
+      }
+     },
+     "unreadable": [
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P07_P08/Kinect_1/P07_P08_double_pot.mp4",
+       "reason": "The uploaded file has no decodable video track."
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P07_P08/Kinect_1/P08_P07_double_basketball.mp4",
+       "reason": "The uploaded file has no decodable video track."
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P07_P08/Kinect_1/P08_P07_double_laptop.mp4",
+       "reason": "The uploaded file has no decodable video track."
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P07_P08/Kinect_1/P08_P07_double_router.mp4",
+       "reason": "The uploaded file has no decodable video track."
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P07_P08/Kinect_1/P08_P07_single_pot.mp4",
+       "reason": "The uploaded file has no decodable video track."
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P07_P08/Kinect_2/P07_P08_double_lbox.mp4",
+       "reason": "The uploaded file has no decodable video track."
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P07_P08/Kinect_2/P07_P08_single_router.mp4",
+       "reason": "The uploaded file has no decodable video track."
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P07_P08/Kinect_2/P08_P07_double_clothes.mp4",
+       "reason": "The uploaded file has no decodable video track."
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P09_P10/Kinect_1/P09_P10_double_dishes.mp4",
+       "reason": "The uploaded file has no decodable video track."
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P09_P10/Kinect_1/P09_P10_single_plushtoy.mp4",
+       "reason": "The uploaded file has no decodable video track."
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P09_P10/Kinect_1/P10_P09_double_laptop.mp4",
+       "reason": "The uploaded file has no decodable video track."
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P09_P10/Kinect_1/P10_P09_double_router.mp4",
+       "reason": "The uploaded file has no decodable video track."
+      }
+     ],
+     "rows": [
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P07_P08/Kinect_1/P07_P08_double_bag.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.075672
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P07_P08/Kinect_1/P07_P08_double_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.021192
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P07_P08/Kinect_1/P07_P08_single_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.011744
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P07_P08/Kinect_2/P07_P08_double_cardboard.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.112167
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P07_P08/Kinect_2/P07_P08_single_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.286563
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P07_P08/Kinect_2/P08_P07_double_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.207327
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P07_P08/Kinect_2/P08_P07_single_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.054431
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P09_P10/Kinect_1/P09_P10_double_bag.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.046354
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P09_P10/Kinect_1/P09_P10_double_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.04037
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P09_P10/Kinect_1/P10_P09_double_basketball.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.020687
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P09_P10/Kinect_1/P10_P09_single_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.017901
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P09_P10/Kinect_2/P09_P10_double_cardboard.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.018136
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P09_P10/Kinect_2/P09_P10_double_lbox.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.087289
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P09_P10/Kinect_2/P09_P10_single_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.031926
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P09_P10/Kinect_2/P09_P10_single_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.015569
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P09_P10/Kinect_2/P10_P09_double_clothes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.034038
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P09_P10/Kinect_2/P10_P09_double_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.130669
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P09_P10/Kinect_2/P10_P09_single_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.010436
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P11_P12/Kinect_1/P11_P12_double_bag.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.352055
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P11_P12/Kinect_1/P11_P12_double_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.116388
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P11_P12/Kinect_1/P11_P12_double_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.124336
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P11_P12/Kinect_1/P11_P12_single_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.082171
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P11_P12/Kinect_1/P12_P11_double_basketball.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.179682
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P11_P12/Kinect_1/P12_P11_double_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.175702
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P11_P12/Kinect_1/P12_P11_double_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.312476
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P11_P12/Kinect_1/P12_P11_single_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.220003
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P11_P12/Kinect_2/P11_P12_double_cardboard.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.032737
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P11_P12/Kinect_2/P11_P12_double_lbox.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.4284
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P11_P12/Kinect_2/P11_P12_single_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.199676
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P11_P12/Kinect_2/P11_P12_single_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.136638
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P11_P12/Kinect_2/P12_P11_double_clothes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.327085
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P11_P12/Kinect_2/P12_P11_double_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.287312
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P11_P12/Kinect_2/P12_P11_single_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.105732
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P13_P14/Kinect_1/P13_P14_double_bag.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.051898
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P13_P14/Kinect_1/P13_P14_double_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.063877
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P13_P14/Kinect_1/P13_P14_double_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.031331
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P13_P14/Kinect_1/P13_P14_single_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.076834
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P13_P14/Kinect_1/P14_P13_double_basketball.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.038492
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P13_P14/Kinect_1/P14_P13_double_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.055778
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P13_P14/Kinect_1/P14_P13_double_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.041082
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P13_P14/Kinect_1/P14_P13_single_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.035263
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P13_P14/Kinect_2/P13_P14_double_cardboard.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.111133
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P13_P14/Kinect_2/P13_P14_double_lbox.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.101335
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P13_P14/Kinect_2/P13_P14_single_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.033947
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P13_P14/Kinect_2/P13_P14_single_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.034253
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P13_P14/Kinect_2/P14_P13_double_clothes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.134665
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P13_P14/Kinect_2/P14_P13_double_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.217818
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P13_P14/Kinect_2/P14_P13_single_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.050772
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P15_P16/Kinect_1/P15_P16_double_bag.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.048547
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P15_P16/Kinect_1/P15_P16_double_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.03452
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P15_P16/Kinect_1/P15_P16_double_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.037813
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P15_P16/Kinect_1/P15_P16_single_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.040876
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P15_P16/Kinect_1/P16_P15_double_basketball.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.049202
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P15_P16/Kinect_1/P16_P15_double_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.090941
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P15_P16/Kinect_1/P16_P15_double_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.033007
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P15_P16/Kinect_1/P16_P15_single_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.031766
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P15_P16/Kinect_2/P15_P16_double_cardboard.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.038924
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P15_P16/Kinect_2/P15_P16_double_lbox.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.013221
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P15_P16/Kinect_2/P15_P16_single_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.019642
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P15_P16/Kinect_2/P15_P16_single_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.011718
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P15_P16/Kinect_2/P16_P15_double_clothes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.066745
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P15_P16/Kinect_2/P16_P15_double_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.022786
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P15_P16/Kinect_2/P16_P15_single_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.032391
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P17_P18/Kinect_1/P17_P18_double_bag.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.183161
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P17_P18/Kinect_1/P17_P18_double_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.074994
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P17_P18/Kinect_1/P17_P18_double_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.069407
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P17_P18/Kinect_1/P17_P18_single_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.056603
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P17_P18/Kinect_1/P18_P17_double_basketball.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.088094
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P17_P18/Kinect_1/P18_P17_double_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.030382
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P17_P18/Kinect_1/P18_P17_double_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.049038
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P17_P18/Kinect_1/P18_P17_single_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.106667
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P17_P18/Kinect_2/P17_P18_double_cardboard.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.206642
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P17_P18/Kinect_2/P17_P18_double_lbox.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.287379
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P17_P18/Kinect_2/P17_P18_single_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.271574
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P17_P18/Kinect_2/P17_P18_single_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.062283
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P17_P18/Kinect_2/P18_P17_double_clothes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.127524
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P17_P18/Kinect_2/P18_P17_double_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.440081
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P17_P18/Kinect_2/P18_P17_single_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.024461
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P19_P20/Kinect_1/P19_P20_double_bag.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.295052
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P19_P20/Kinect_1/P19_P20_double_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.049326
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P19_P20/Kinect_1/P19_P20_double_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.0891
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P19_P20/Kinect_1/P19_P20_single_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.072098
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P19_P20/Kinect_1/P20_P19_double_basketball.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.045101
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P19_P20/Kinect_1/P20_P19_double_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.073131
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P19_P20/Kinect_1/P20_P19_double_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.065765
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P19_P20/Kinect_1/P20_P19_single_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.081684
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P19_P20/Kinect_2/P19_P20_double_cardboard.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.22632
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P19_P20/Kinect_2/P19_P20_double_lbox.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.270647
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P19_P20/Kinect_2/P19_P20_single_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.065764
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P19_P20/Kinect_2/P19_P20_single_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.065664
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P19_P20/Kinect_2/P20_P19_double_clothes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.502424
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P19_P20/Kinect_2/P20_P19_double_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.12492
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P19_P20/Kinect_2/P20_P19_single_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.084203
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P21_P22/Kinect_1/P21_P22_double_bag.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.168324
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P21_P22/Kinect_1/P21_P22_double_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.058774
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P21_P22/Kinect_1/P21_P22_double_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.02491
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P21_P22/Kinect_1/P21_P22_single_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.03747
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P21_P22/Kinect_1/P22_P21_double_basketball.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.067545
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P21_P22/Kinect_1/P22_P21_double_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.034787
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P21_P22/Kinect_1/P22_P21_double_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.023853
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P21_P22/Kinect_1/P22_P21_single_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.031681
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P21_P22/Kinect_2/P21_P22_double_cardboard.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.164373
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P21_P22/Kinect_2/P21_P22_double_lbox.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.017058
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P21_P22/Kinect_2/P21_P22_single_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.164328
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P21_P22/Kinect_2/P21_P22_single_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.062346
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P21_P22/Kinect_2/P22_P21_double_clothes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.054505
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P21_P22/Kinect_2/P22_P21_double_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.255645
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P21_P22/Kinect_2/P22_P21_single_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.067472
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P23_P24/Kinect_1/P23_P24_double_bag.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.109407
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P23_P24/Kinect_1/P23_P24_double_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.028002
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P23_P24/Kinect_1/P23_P24_double_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.025874
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P23_P24/Kinect_1/P23_P24_single_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.020902
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P23_P24/Kinect_1/P24_P23_double_basketball.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.076915
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P23_P24/Kinect_1/P24_P23_double_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.044687
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P23_P24/Kinect_1/P24_P23_double_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.024222
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P23_P24/Kinect_1/P24_P23_single_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.025438
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P23_P24/Kinect_2/P23_P24_double_cardboard.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.143013
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P23_P24/Kinect_2/P23_P24_double_lbox.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.091183
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P23_P24/Kinect_2/P23_P24_single_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.058958
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P23_P24/Kinect_2/P23_P24_single_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.088216
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P23_P24/Kinect_2/P24_P23_double_clothes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.21596
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P23_P24/Kinect_2/P24_P23_double_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.549226
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P23_P24/Kinect_2/P24_P23_single_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.077849
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P25_P26/Kinect_1/P25_P26_double_bag.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.216444
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P25_P26/Kinect_1/P25_P26_double_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.026206
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P25_P26/Kinect_1/P25_P26_double_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.055161
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P25_P26/Kinect_1/P25_P26_single_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.135977
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P25_P26/Kinect_1/P26_P25_double_basketball.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.061373
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P25_P26/Kinect_1/P26_P25_double_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.032557
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P25_P26/Kinect_1/P26_P25_double_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.053157
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P25_P26/Kinect_1/P26_P25_single_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.038512
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P25_P26/Kinect_2/P25_P26_double_cardboard.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.070545
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P25_P26/Kinect_2/P25_P26_double_lbox.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.058212
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P25_P26/Kinect_2/P25_P26_single_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.071999
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P25_P26/Kinect_2/P25_P26_single_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.060735
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P25_P26/Kinect_2/P26_P25_double_clothes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.378804
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P25_P26/Kinect_2/P26_P25_double_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.226963
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P25_P26/Kinect_2/P26_P25_single_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.048985
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P27_P28/Kinect_1/P27_P28_double_bag.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.227605
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P27_P28/Kinect_1/P27_P28_double_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.02776
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P27_P28/Kinect_1/P27_P28_double_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.025484
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P27_P28/Kinect_1/P27_P28_single_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.00914
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P27_P28/Kinect_1/P28_P27_double_basketball.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.029229
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P27_P28/Kinect_1/P28_P27_double_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.049891
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P27_P28/Kinect_1/P28_P27_double_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.038951
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P27_P28/Kinect_1/P28_P27_single_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.02842
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P27_P28/Kinect_2/P27_P28_double_cardboard.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.336944
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P27_P28/Kinect_2/P27_P28_double_lbox.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.224096
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P27_P28/Kinect_2/P27_P28_single_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.114127
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P27_P28/Kinect_2/P27_P28_single_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.071183
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P27_P28/Kinect_2/P28_P27_double_clothes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.319037
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P27_P28/Kinect_2/P28_P27_double_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.341627
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P27_P28/Kinect_2/P28_P27_single_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.111174
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P29_P30/Kinect_1/P29_P30_double_bag.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.218039
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P29_P30/Kinect_1/P29_P30_double_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.187899
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P29_P30/Kinect_1/P29_P30_double_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.07368
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P29_P30/Kinect_1/P29_P30_single_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.071571
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P29_P30/Kinect_1/P30_P29_double_basketball.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.169147
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P29_P30/Kinect_1/P30_P29_double_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.085836
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P29_P30/Kinect_1/P30_P29_double_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.123152
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P29_P30/Kinect_1/P30_P29_single_pot.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.106632
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P29_P30/Kinect_2/P29_P30_double_cardboard.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.13926
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P29_P30/Kinect_2/P29_P30_double_lbox.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.087762
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P29_P30/Kinect_2/P29_P30_single_dishes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.044258
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P29_P30/Kinect_2/P29_P30_single_router.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.015248
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P29_P30/Kinect_2/P30_P29_double_clothes.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.064289
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P29_P30/Kinect_2/P30_P29_double_plushtoy.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.079421
+      },
+      {
+       "name": "cornell/raw/Bimanual Handovers Dataset/P29_P30/Kinect_2/P30_P29_single_laptop.mp4",
+       "action": "handover",
+       "violent": false,
+       "score": 0.011394
+      }
+     ]
+    },
+    "cap": {
+     "summary": {
+      "false_alarms": [
+       37,
+       47
+      ],
+      "by_action": {
+       "ordinary": [
+        37,
+        47
+       ]
+      }
+     },
+     "unreadable": [],
+     "rows": [
+      {
+       "name": "cap/0216d709d09a6b00597175fe.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.911487
+      },
+      {
+       "name": "cap/03a4d68f3219c794d55a4a14.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.837491
+      },
+      {
+       "name": "cap/03fb47038b859a4d3e5c71d2.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.938053
+      },
+      {
+       "name": "cap/1b9600877b8481489ea7a51c.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.548269
+      },
+      {
+       "name": "cap/1c5eb94eaa45bee129e8d0ca.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.921082
+      },
+      {
+       "name": "cap/1df1785cab55c2b45b0bfbd5.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.846314
+      },
+      {
+       "name": "cap/1ed0ecdd08a3a84545caf56f.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.96653
+      },
+      {
+       "name": "cap/2a4a0159a73f56280adfca9c.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.470972
+      },
+      {
+       "name": "cap/2b316642197d7559824c38b3.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.932001
+      },
+      {
+       "name": "cap/2f833c858dbb22a8605eaafa.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.073362
+      },
+      {
+       "name": "cap/31143b8165eb47b13246a293.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.871111
+      },
+      {
+       "name": "cap/3591c072f921f26e0d467e00.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.963209
+      },
+      {
+       "name": "cap/3dac2dcf8601f4e9f4858f2f.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.506108
+      },
+      {
+       "name": "cap/40efb6cebdff52f69448a9ac.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.917526
+      },
+      {
+       "name": "cap/486b052da1bf671bf28c0b00.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.998298
+      },
+      {
+       "name": "cap/50d9d1fe43b1cef066c0e672.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.245843
+      },
+      {
+       "name": "cap/659a8b2f7125a561123ada6a.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.991085
+      },
+      {
+       "name": "cap/67079fda6bb6e5fed645ff08.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.775151
+      },
+      {
+       "name": "cap/6e0d425911859d2e4801e774.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.110347
+      },
+      {
+       "name": "cap/7e5f8284edae76fa0c412b42.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.983878
+      },
+      {
+       "name": "cap/855364cbe27807b11de53919.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.857714
+      },
+      {
+       "name": "cap/8a995067432d5c9a5ecb1c68.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.643492
+      },
+      {
+       "name": "cap/90c0127c72ef45bd98a07962.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.801348
+      },
+      {
+       "name": "cap/91d13320d0cc5da9b2a7039d.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.827007
+      },
+      {
+       "name": "cap/95b97560f95b3d4d037c0c41.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.987722
+      },
+      {
+       "name": "cap/98b5928040cb8d556c4ce367.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.742766
+      },
+      {
+       "name": "cap/9ae44cdcc93ed2c7d1ad89e7.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.959141
+      },
+      {
+       "name": "cap/9f408785e11e54fea8f3369b.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.959345
+      },
+      {
+       "name": "cap/9f7b84a5b53fd3e4b6af4a7a.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.988282
+      },
+      {
+       "name": "cap/a66619fdb7c72d4f6e3993dd.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.805689
+      },
+      {
+       "name": "cap/b06b3802d98cc4991172eb99.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.870529
+      },
+      {
+       "name": "cap/b13f09538c146af01b0f3461.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.972672
+      },
+      {
+       "name": "cap/b2e1b02a7851c92d4db979d3.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.940895
+      },
+      {
+       "name": "cap/be229ee2a23851b5f5e21df1.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.510217
+      },
+      {
+       "name": "cap/c2ea8df4f847f5ff7652eace.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.939474
+      },
+      {
+       "name": "cap/c7928abdf04f95ff3490f22f.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.953379
+      },
+      {
+       "name": "cap/d03e4618d69344f8c9a5af47.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.984614
+      },
+      {
+       "name": "cap/d485051e933fa722f599c5e5.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.782242
+      },
+      {
+       "name": "cap/e1f426b01e37606a62845779.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.947432
+      },
+      {
+       "name": "cap/ec8ef15213c5ae86621dca16.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.807629
+      },
+      {
+       "name": "cap/ede2e56c51a001544bb9c838.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.136457
+      },
+      {
+       "name": "cap/f034105b8df1cf3e25bea57e.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.721946
+      },
+      {
+       "name": "cap/f1f365b6e45e9489c7bbcfe3.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.984488
+      },
+      {
+       "name": "cap/f25b14af21701b3febc01d01.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.471007
+      },
+      {
+       "name": "cap/f8ac8d72a6dc2e6213637652.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.950989
+      },
+      {
+       "name": "cap/f929a661001195f6f70772c2.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.844996
+      },
+      {
+       "name": "cap/fc90aa4d2c5da0d0a3d6399c.mp4",
+       "action": "ordinary",
+       "violent": false,
+       "score": 0.333855
+      }
+     ]
+    }
+   }
+  }
+ },
+ "installed_model_cap_before_rotation_fix": {
+  "summary": {
+   "false_alarms": [
+    34,
+    47
+   ],
+   "by_action": {
+    "ordinary": [
+     34,
+     47
+    ]
+   }
+  },
+  "rows": [
+   {
+    "name": "cap/0216d709d09a6b00597175fe.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 1.0
+   },
+   {
+    "name": "cap/03a4d68f3219c794d55a4a14.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 0.081362
+   },
+   {
+    "name": "cap/03fb47038b859a4d3e5c71d2.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 1.0
+   },
+   {
+    "name": "cap/1b9600877b8481489ea7a51c.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 0.094766
+   },
+   {
+    "name": "cap/1c5eb94eaa45bee129e8d0ca.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 1.0
+   },
+   {
+    "name": "cap/1df1785cab55c2b45b0bfbd5.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 0.002741
+   },
+   {
+    "name": "cap/1ed0ecdd08a3a84545caf56f.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 1.0
+   },
+   {
+    "name": "cap/2a4a0159a73f56280adfca9c.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 0.000975
+   },
+   {
+    "name": "cap/2b316642197d7559824c38b3.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 1.0
+   },
+   {
+    "name": "cap/2f833c858dbb22a8605eaafa.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 0.031675
+   },
+   {
+    "name": "cap/31143b8165eb47b13246a293.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 0.003884
+   },
+   {
+    "name": "cap/3591c072f921f26e0d467e00.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 1.0
+   },
+   {
+    "name": "cap/3dac2dcf8601f4e9f4858f2f.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 0.994525
+   },
+   {
+    "name": "cap/40efb6cebdff52f69448a9ac.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 1.0
+   },
+   {
+    "name": "cap/486b052da1bf671bf28c0b00.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 1.0
+   },
+   {
+    "name": "cap/50d9d1fe43b1cef066c0e672.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 0.001468
+   },
+   {
+    "name": "cap/659a8b2f7125a561123ada6a.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 1.0
+   },
+   {
+    "name": "cap/67079fda6bb6e5fed645ff08.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 1.0
+   },
+   {
+    "name": "cap/6e0d425911859d2e4801e774.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 0.998565
+   },
+   {
+    "name": "cap/7e5f8284edae76fa0c412b42.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 0.999995
+   },
+   {
+    "name": "cap/855364cbe27807b11de53919.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 0.247635
+   },
+   {
+    "name": "cap/8a995067432d5c9a5ecb1c68.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 0.941987
+   },
+   {
+    "name": "cap/90c0127c72ef45bd98a07962.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 0.99993
+   },
+   {
+    "name": "cap/91d13320d0cc5da9b2a7039d.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 1.0
+   },
+   {
+    "name": "cap/95b97560f95b3d4d037c0c41.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 1.0
+   },
+   {
+    "name": "cap/98b5928040cb8d556c4ce367.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 0.161909
+   },
+   {
+    "name": "cap/9ae44cdcc93ed2c7d1ad89e7.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 0.984186
+   },
+   {
+    "name": "cap/9f408785e11e54fea8f3369b.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 0.999996
+   },
+   {
+    "name": "cap/9f7b84a5b53fd3e4b6af4a7a.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 1.0
+   },
+   {
+    "name": "cap/a66619fdb7c72d4f6e3993dd.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 1.0
+   },
+   {
+    "name": "cap/b06b3802d98cc4991172eb99.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 0.00013
+   },
+   {
+    "name": "cap/b13f09538c146af01b0f3461.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 1.0
+   },
+   {
+    "name": "cap/b2e1b02a7851c92d4db979d3.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 1.0
+   },
+   {
+    "name": "cap/be229ee2a23851b5f5e21df1.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 0.999992
+   },
+   {
+    "name": "cap/c2ea8df4f847f5ff7652eace.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 1.0
+   },
+   {
+    "name": "cap/c7928abdf04f95ff3490f22f.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 1.0
+   },
+   {
+    "name": "cap/d03e4618d69344f8c9a5af47.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 1.0
+   },
+   {
+    "name": "cap/d485051e933fa722f599c5e5.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 0.018929
+   },
+   {
+    "name": "cap/e1f426b01e37606a62845779.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 1.0
+   },
+   {
+    "name": "cap/ec8ef15213c5ae86621dca16.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 3e-06
+   },
+   {
+    "name": "cap/ede2e56c51a001544bb9c838.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 1.0
+   },
+   {
+    "name": "cap/f034105b8df1cf3e25bea57e.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 4e-06
+   },
+   {
+    "name": "cap/f1f365b6e45e9489c7bbcfe3.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 0.999758
+   },
+   {
+    "name": "cap/f25b14af21701b3febc01d01.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 0.999999
+   },
+   {
+    "name": "cap/f8ac8d72a6dc2e6213637652.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 0.999819
+   },
+   {
+    "name": "cap/f929a661001195f6f70772c2.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 0.999995
+   },
+   {
+    "name": "cap/fc90aa4d2c5da0d0a3d6399c.mp4",
+    "action": "ordinary",
+    "violent": false,
+    "score": 0.999999
+   }
+  ]
+ },
+ "known_problem_videos_rounded_scores": {
+  "cash": {
+   "old": 0.21,
+   "new": 0.272
+  },
+  "cash_report": {
+   "old": 0.018,
+   "new": 0.308
+  },
+  "document": {
+   "old": 0.02,
+   "new": 0.642
+  },
+  "documents": {
+   "old": 1.0,
+   "new": 0.556
+  },
+  "emaro_handover": {
+   "old": 0,
+   "new": 0.016
+  },
+  "paper_pickup": {
+   "old": 0.75,
+   "new": 0.301
+  },
+  "handshake": {
+   "old": 0.987,
+   "new": 0.604
+  },
+  "chess_handshake": {
+   "old": 0,
+   "new": 0.04
+  },
+  "friendly_handshake": {
+   "old": 0,
+   "new": 0.781
+  },
+  "friendly_hug": {
+   "old": 0.166,
+   "new": 0.843
+  },
+  "fight_kick": {
+   "old": 0.003,
+   "new": 0.907
+  },
+  "fight_punch": {
+   "old": 0,
+   "new": 0.893
+  },
+  "fight_push": {
+   "old": 0,
+   "new": 0.85
+  },
+  "normal": {
+   "old": 0.0,
+   "new": 0.0182
+  },
+  "cctv-calm-3": {
+   "old": 0.0053,
+   "new": 0.051
+  },
+  "cctv-fight-1": {
+   "old": 1.0,
+   "new": 0.7561
+  },
+  "cctv-fight-2": {
+   "old": 1.0,
+   "new": 0.9755
+  }
+ },
+ "archive_sha256": "b31a444e8c4f7b51aef90df74510fc762046d86c204a98ef9619db4656557c69"
+}

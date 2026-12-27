@@ -1,0 +1,4625 @@
+{
+  "head_sha256": "708954ff9b74184dfee331ccf6b6d52beb0ac2bce68523d81a6142025c04cdc7",
+  "dataset_sha256": "e33c970034769bf25bb0b1d7c7f26f6cad037a120219d33c9605577ddc7d9f2a",
+  "installed_manifest_sha256": "635636276804b88311157b3bcf8415f3f632d0415b73a8dd44717900c8a09586",
+  "evaluator_sha256": "94944344f9736b9380775c671e24a8cd351fd88d6a8132801cd53da1b613f8d7",
+  "scoring_sha256": "b379399a8f2e0bf93c150aa3636b63ba7b218c324beb15f0178ef374e389fbe3",
+  "installed_threshold": 0.5999999999999999,
+  "candidate_threshold": 0.5199999999999998,
+  "aggregation": "Any complete window flagged. Null means no complete window.",
+  "records": [
+    {
+      "file": "handover_1.avi",
+      "sha256": "73e4ae18cc3abb85e9a570f95e228552a4c5650c629a2f60c09811303ab28f3d",
+      "label": "handover",
+      "fps": 15.0,
+      "frames": 97,
+      "windows": [
+        {
+          "start": 0.0,
+          "end": 1.7333333333333334,
+          "indices": [
+            0,
+            4,
+            8,
+            11,
+            15,
+            19,
+            22,
+            26
+          ],
+          "installed_score": 0.968998908996582,
+          "installed_flag": true,
+          "candidate_score": 0.23923958489590466,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 0.26666666666666666,
+          "end": 2.0,
+          "indices": [
+            4,
+            8,
+            11,
+            15,
+            19,
+            22,
+            26,
+            30
+          ],
+          "installed_score": 0.9897542595863342,
+          "installed_flag": true,
+          "candidate_score": 0.3210999586830496,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 0.5333333333333333,
+          "end": 2.2666666666666666,
+          "indices": [
+            8,
+            11,
+            15,
+            19,
+            22,
+            26,
+            30,
+            34
+          ],
+          "installed_score": 0.9836422204971313,
+          "installed_flag": true,
+          "candidate_score": 0.4631027363764847,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 0.7333333333333333,
+          "end": 2.533333333333333,
+          "indices": [
+            11,
+            15,
+            19,
+            22,
+            26,
+            30,
+            34,
+            38
+          ],
+          "installed_score": 0.9190202355384827,
+          "installed_flag": true,
+          "candidate_score": 0.3339701500745531,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.0,
+          "end": 2.7333333333333334,
+          "indices": [
+            15,
+            19,
+            22,
+            26,
+            30,
+            34,
+            38,
+            41
+          ],
+          "installed_score": 0.5562414526939392,
+          "installed_flag": false,
+          "candidate_score": 0.06720095114087621,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.2666666666666666,
+          "end": 3.0,
+          "indices": [
+            19,
+            22,
+            26,
+            30,
+            34,
+            38,
+            41,
+            45
+          ],
+          "installed_score": 0.1237064003944397,
+          "installed_flag": false,
+          "candidate_score": 0.21733562599413098,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.4666666666666666,
+          "end": 3.2666666666666666,
+          "indices": [
+            22,
+            26,
+            30,
+            34,
+            38,
+            41,
+            45,
+            49
+          ],
+          "installed_score": 0.023516783490777016,
+          "installed_flag": false,
+          "candidate_score": 0.17282761223860765,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.7333333333333334,
+          "end": 3.466666666666667,
+          "indices": [
+            26,
+            30,
+            34,
+            38,
+            41,
+            45,
+            49,
+            52
+          ],
+          "installed_score": 0.016895949840545654,
+          "installed_flag": false,
+          "candidate_score": 0.18498151773532934,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.0,
+          "end": 3.7333333333333334,
+          "indices": [
+            30,
+            34,
+            38,
+            41,
+            45,
+            49,
+            52,
+            56
+          ],
+          "installed_score": 0.018949683755636215,
+          "installed_flag": false,
+          "candidate_score": 0.2201673580153266,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.2666666666666666,
+          "end": 4.0,
+          "indices": [
+            34,
+            38,
+            41,
+            45,
+            49,
+            52,
+            56,
+            60
+          ],
+          "installed_score": 0.022277606651186943,
+          "installed_flag": false,
+          "candidate_score": 0.20400604862476615,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.533333333333333,
+          "end": 4.266666666666667,
+          "indices": [
+            38,
+            41,
+            45,
+            49,
+            52,
+            56,
+            60,
+            64
+          ],
+          "installed_score": 0.016355101019144058,
+          "installed_flag": false,
+          "candidate_score": 0.26484587664587916,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.7333333333333334,
+          "end": 4.533333333333333,
+          "indices": [
+            41,
+            45,
+            49,
+            52,
+            56,
+            60,
+            64,
+            68
+          ],
+          "installed_score": 0.025085465982556343,
+          "installed_flag": false,
+          "candidate_score": 0.45364525319296395,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 3.0,
+          "end": 4.733333333333333,
+          "indices": [
+            45,
+            49,
+            52,
+            56,
+            60,
+            64,
+            68,
+            71
+          ],
+          "installed_score": 0.13180610537528992,
+          "installed_flag": false,
+          "candidate_score": 0.45662639752814105,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 3.2666666666666666,
+          "end": 5.0,
+          "indices": [
+            49,
+            52,
+            56,
+            60,
+            64,
+            68,
+            71,
+            75
+          ],
+          "installed_score": 0.7390477061271667,
+          "installed_flag": true,
+          "candidate_score": 0.17340080696945162,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 3.466666666666667,
+          "end": 5.266666666666667,
+          "indices": [
+            52,
+            56,
+            60,
+            64,
+            68,
+            71,
+            75,
+            79
+          ],
+          "installed_score": 0.960967481136322,
+          "installed_flag": true,
+          "candidate_score": 0.24667363678417656,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 3.7333333333333334,
+          "end": 5.466666666666667,
+          "indices": [
+            56,
+            60,
+            64,
+            68,
+            71,
+            75,
+            79,
+            82
+          ],
+          "installed_score": 0.9916103482246399,
+          "installed_flag": true,
+          "candidate_score": 0.27276085615022233,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 4.0,
+          "end": 5.733333333333333,
+          "indices": [
+            60,
+            64,
+            68,
+            71,
+            75,
+            79,
+            82,
+            86
+          ],
+          "installed_score": 0.9802396893501282,
+          "installed_flag": true,
+          "candidate_score": 0.29899083365999224,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 4.266666666666667,
+          "end": 6.0,
+          "indices": [
+            64,
+            68,
+            71,
+            75,
+            79,
+            82,
+            86,
+            90
+          ],
+          "installed_score": 0.862675130367279,
+          "installed_flag": true,
+          "candidate_score": 0.16021087356061156,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 4.533333333333333,
+          "end": 6.266666666666667,
+          "indices": [
+            68,
+            71,
+            75,
+            79,
+            82,
+            86,
+            90,
+            94
+          ],
+          "installed_score": 0.41755083203315735,
+          "installed_flag": false,
+          "candidate_score": 0.05873188156235845,
+          "candidate_flag": false,
+          "used_installed": false
+        }
+      ],
+      "installed": true,
+      "candidate": false
+    },
+    {
+      "file": "handshake_1.avi",
+      "sha256": "426c75707e3f77757d5547d34bf235c026245ba874a47cf23813fa890d38c541",
+      "label": "handshake",
+      "fps": 15.0,
+      "frames": 76,
+      "windows": [
+        {
+          "start": 0.0,
+          "end": 1.7333333333333334,
+          "indices": [
+            0,
+            4,
+            8,
+            11,
+            15,
+            19,
+            22,
+            26
+          ],
+          "installed_score": 0.9617308378219604,
+          "installed_flag": true,
+          "candidate_score": 0.14344482677398007,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 0.26666666666666666,
+          "end": 2.0,
+          "indices": [
+            4,
+            8,
+            11,
+            15,
+            19,
+            22,
+            26,
+            30
+          ],
+          "installed_score": 0.9908618927001953,
+          "installed_flag": true,
+          "candidate_score": 0.2621744476932711,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 0.5333333333333333,
+          "end": 2.2666666666666666,
+          "indices": [
+            8,
+            11,
+            15,
+            19,
+            22,
+            26,
+            30,
+            34
+          ],
+          "installed_score": 0.9801202416419983,
+          "installed_flag": true,
+          "candidate_score": 0.1072536487194002,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 0.7333333333333333,
+          "end": 2.533333333333333,
+          "indices": [
+            11,
+            15,
+            19,
+            22,
+            26,
+            30,
+            34,
+            38
+          ],
+          "installed_score": 0.8352883458137512,
+          "installed_flag": true,
+          "candidate_score": 0.0550483770941842,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.0,
+          "end": 2.7333333333333334,
+          "indices": [
+            15,
+            19,
+            22,
+            26,
+            30,
+            34,
+            38,
+            41
+          ],
+          "installed_score": 0.3501741290092468,
+          "installed_flag": false,
+          "candidate_score": 0.047932100859443855,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.2666666666666666,
+          "end": 3.0,
+          "indices": [
+            19,
+            22,
+            26,
+            30,
+            34,
+            38,
+            41,
+            45
+          ],
+          "installed_score": 0.043592847883701324,
+          "installed_flag": false,
+          "candidate_score": 0.056198705448850056,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.4666666666666666,
+          "end": 3.2666666666666666,
+          "indices": [
+            22,
+            26,
+            30,
+            34,
+            38,
+            41,
+            45,
+            49
+          ],
+          "installed_score": 0.012833265587687492,
+          "installed_flag": false,
+          "candidate_score": 0.14888261527021948,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.7333333333333334,
+          "end": 3.466666666666667,
+          "indices": [
+            26,
+            30,
+            34,
+            38,
+            41,
+            45,
+            49,
+            52
+          ],
+          "installed_score": 0.03449215367436409,
+          "installed_flag": false,
+          "candidate_score": 0.2255731082968362,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.0,
+          "end": 3.7333333333333334,
+          "indices": [
+            30,
+            34,
+            38,
+            41,
+            45,
+            49,
+            52,
+            56
+          ],
+          "installed_score": 0.12096893787384033,
+          "installed_flag": false,
+          "candidate_score": 0.08460134477947219,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.2666666666666666,
+          "end": 4.0,
+          "indices": [
+            34,
+            38,
+            41,
+            45,
+            49,
+            52,
+            56,
+            60
+          ],
+          "installed_score": 0.2875327169895172,
+          "installed_flag": false,
+          "candidate_score": 0.1663548368330643,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.533333333333333,
+          "end": 4.266666666666667,
+          "indices": [
+            38,
+            41,
+            45,
+            49,
+            52,
+            56,
+            60,
+            64
+          ],
+          "installed_score": 0.5835573077201843,
+          "installed_flag": false,
+          "candidate_score": 0.29667529985291363,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.7333333333333334,
+          "end": 4.533333333333333,
+          "indices": [
+            41,
+            45,
+            49,
+            52,
+            56,
+            60,
+            64,
+            68
+          ],
+          "installed_score": 0.9848529100418091,
+          "installed_flag": true,
+          "candidate_score": 0.2273004649776817,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 3.0,
+          "end": 4.733333333333333,
+          "indices": [
+            45,
+            49,
+            52,
+            56,
+            60,
+            64,
+            68,
+            71
+          ],
+          "installed_score": 0.993127703666687,
+          "installed_flag": true,
+          "candidate_score": 0.1586404974127969,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 3.2666666666666666,
+          "end": 5.0,
+          "indices": [
+            49,
+            52,
+            56,
+            60,
+            64,
+            68,
+            71,
+            75
+          ],
+          "installed_score": 0.9754903316497803,
+          "installed_flag": true,
+          "candidate_score": 0.08923204023402924,
+          "candidate_flag": false,
+          "used_installed": false
+        }
+      ],
+      "installed": true,
+      "candidate": false
+    },
+    {
+      "file": "handover_3.avi",
+      "sha256": "1d5a64923235b7b5eaf7f56b4c6f9502092724954befed4d9496a7b2baba5c0c",
+      "label": "handover",
+      "fps": 15.0,
+      "frames": 172,
+      "windows": [
+        {
+          "start": 0.0,
+          "end": 1.7333333333333334,
+          "indices": [
+            0,
+            4,
+            8,
+            11,
+            15,
+            19,
+            22,
+            26
+          ],
+          "installed_score": 0.33745941519737244,
+          "installed_flag": false,
+          "candidate_score": 0.07820511434152913,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 0.26666666666666666,
+          "end": 2.0,
+          "indices": [
+            4,
+            8,
+            11,
+            15,
+            19,
+            22,
+            26,
+            30
+          ],
+          "installed_score": 0.24254044890403748,
+          "installed_flag": false,
+          "candidate_score": 0.5099144158796434,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 0.5333333333333333,
+          "end": 2.2666666666666666,
+          "indices": [
+            8,
+            11,
+            15,
+            19,
+            22,
+            26,
+            30,
+            34
+          ],
+          "installed_score": 0.15771998465061188,
+          "installed_flag": false,
+          "candidate_score": 0.40355957294148675,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 0.7333333333333333,
+          "end": 2.533333333333333,
+          "indices": [
+            11,
+            15,
+            19,
+            22,
+            26,
+            30,
+            34,
+            38
+          ],
+          "installed_score": 0.09190745651721954,
+          "installed_flag": false,
+          "candidate_score": 0.2731737245864109,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.0,
+          "end": 2.7333333333333334,
+          "indices": [
+            15,
+            19,
+            22,
+            26,
+            30,
+            34,
+            38,
+            41
+          ],
+          "installed_score": 0.12924513220787048,
+          "installed_flag": false,
+          "candidate_score": 0.2201071206892553,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.2666666666666666,
+          "end": 3.0,
+          "indices": [
+            19,
+            22,
+            26,
+            30,
+            34,
+            38,
+            41,
+            45
+          ],
+          "installed_score": 0.5693033337593079,
+          "installed_flag": false,
+          "candidate_score": 0.28747386127619295,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.4666666666666666,
+          "end": 3.2666666666666666,
+          "indices": [
+            22,
+            26,
+            30,
+            34,
+            38,
+            41,
+            45,
+            49
+          ],
+          "installed_score": 0.5781605839729309,
+          "installed_flag": false,
+          "candidate_score": 0.30467562567066253,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.7333333333333334,
+          "end": 3.466666666666667,
+          "indices": [
+            26,
+            30,
+            34,
+            38,
+            41,
+            45,
+            49,
+            52
+          ],
+          "installed_score": 0.3574124872684479,
+          "installed_flag": false,
+          "candidate_score": 0.39200651698262223,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.0,
+          "end": 3.7333333333333334,
+          "indices": [
+            30,
+            34,
+            38,
+            41,
+            45,
+            49,
+            52,
+            56
+          ],
+          "installed_score": 0.22993537783622742,
+          "installed_flag": false,
+          "candidate_score": 0.25788266379228786,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.2666666666666666,
+          "end": 4.0,
+          "indices": [
+            34,
+            38,
+            41,
+            45,
+            49,
+            52,
+            56,
+            60
+          ],
+          "installed_score": 0.6207817792892456,
+          "installed_flag": true,
+          "candidate_score": 0.20940908840168027,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.533333333333333,
+          "end": 4.266666666666667,
+          "indices": [
+            38,
+            41,
+            45,
+            49,
+            52,
+            56,
+            60,
+            64
+          ],
+          "installed_score": 0.5044844746589661,
+          "installed_flag": false,
+          "candidate_score": 0.17552099221616974,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.7333333333333334,
+          "end": 4.533333333333333,
+          "indices": [
+            41,
+            45,
+            49,
+            52,
+            56,
+            60,
+            64,
+            68
+          ],
+          "installed_score": 0.8759604692459106,
+          "installed_flag": true,
+          "candidate_score": 0.10114239540530473,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 3.0,
+          "end": 4.733333333333333,
+          "indices": [
+            45,
+            49,
+            52,
+            56,
+            60,
+            64,
+            68,
+            71
+          ],
+          "installed_score": 0.896871030330658,
+          "installed_flag": true,
+          "candidate_score": 0.060537096408033175,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 3.2666666666666666,
+          "end": 5.0,
+          "indices": [
+            49,
+            52,
+            56,
+            60,
+            64,
+            68,
+            71,
+            75
+          ],
+          "installed_score": 0.7469035983085632,
+          "installed_flag": true,
+          "candidate_score": 0.0336008416050946,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 3.466666666666667,
+          "end": 5.266666666666667,
+          "indices": [
+            52,
+            56,
+            60,
+            64,
+            68,
+            71,
+            75,
+            79
+          ],
+          "installed_score": 0.3831217288970947,
+          "installed_flag": false,
+          "candidate_score": 0.03440580269823396,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 3.7333333333333334,
+          "end": 5.466666666666667,
+          "indices": [
+            56,
+            60,
+            64,
+            68,
+            71,
+            75,
+            79,
+            82
+          ],
+          "installed_score": 0.12258113920688629,
+          "installed_flag": false,
+          "candidate_score": 0.06256448308025565,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 4.0,
+          "end": 5.733333333333333,
+          "indices": [
+            60,
+            64,
+            68,
+            71,
+            75,
+            79,
+            82,
+            86
+          ],
+          "installed_score": 0.15355511009693146,
+          "installed_flag": false,
+          "candidate_score": 0.04312290436283931,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 4.266666666666667,
+          "end": 6.0,
+          "indices": [
+            64,
+            68,
+            71,
+            75,
+            79,
+            82,
+            86,
+            90
+          ],
+          "installed_score": 0.1299852579832077,
+          "installed_flag": false,
+          "candidate_score": 0.07306837074580273,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 4.533333333333333,
+          "end": 6.266666666666667,
+          "indices": [
+            68,
+            71,
+            75,
+            79,
+            82,
+            86,
+            90,
+            94
+          ],
+          "installed_score": 0.17526261508464813,
+          "installed_flag": false,
+          "candidate_score": 0.03131766080542902,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 4.733333333333333,
+          "end": 6.533333333333333,
+          "indices": [
+            71,
+            75,
+            79,
+            82,
+            86,
+            90,
+            94,
+            98
+          ],
+          "installed_score": 0.09533257782459259,
+          "installed_flag": false,
+          "candidate_score": 0.031603366219023425,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 5.0,
+          "end": 6.733333333333333,
+          "indices": [
+            75,
+            79,
+            82,
+            86,
+            90,
+            94,
+            98,
+            101
+          ],
+          "installed_score": 0.18106701970100403,
+          "installed_flag": false,
+          "candidate_score": 0.05939235870477829,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 5.266666666666667,
+          "end": 7.0,
+          "indices": [
+            79,
+            82,
+            86,
+            90,
+            94,
+            98,
+            101,
+            105
+          ],
+          "installed_score": 0.2944570779800415,
+          "installed_flag": false,
+          "candidate_score": 0.09705703279335916,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 5.466666666666667,
+          "end": 7.266666666666667,
+          "indices": [
+            82,
+            86,
+            90,
+            94,
+            98,
+            101,
+            105,
+            109
+          ],
+          "installed_score": 0.43954914808273315,
+          "installed_flag": false,
+          "candidate_score": 0.06621277012406435,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 5.733333333333333,
+          "end": 7.466666666666667,
+          "indices": [
+            86,
+            90,
+            94,
+            98,
+            101,
+            105,
+            109,
+            112
+          ],
+          "installed_score": 0.5540291666984558,
+          "installed_flag": false,
+          "candidate_score": 0.06723069151142377,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 6.0,
+          "end": 7.733333333333333,
+          "indices": [
+            90,
+            94,
+            98,
+            101,
+            105,
+            109,
+            112,
+            116
+          ],
+          "installed_score": 0.3179037868976593,
+          "installed_flag": false,
+          "candidate_score": 0.14164549974187296,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 6.266666666666667,
+          "end": 8.0,
+          "indices": [
+            94,
+            98,
+            101,
+            105,
+            109,
+            112,
+            116,
+            120
+          ],
+          "installed_score": 0.19682040810585022,
+          "installed_flag": false,
+          "candidate_score": 0.09086130793310367,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 6.533333333333333,
+          "end": 8.266666666666667,
+          "indices": [
+            98,
+            101,
+            105,
+            109,
+            112,
+            116,
+            120,
+            124
+          ],
+          "installed_score": 0.30360251665115356,
+          "installed_flag": false,
+          "candidate_score": 0.25760763166038714,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 6.733333333333333,
+          "end": 8.533333333333333,
+          "indices": [
+            101,
+            105,
+            109,
+            112,
+            116,
+            120,
+            124,
+            128
+          ],
+          "installed_score": 0.17920008301734924,
+          "installed_flag": false,
+          "candidate_score": 0.15606530338635685,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 7.0,
+          "end": 8.733333333333333,
+          "indices": [
+            105,
+            109,
+            112,
+            116,
+            120,
+            124,
+            128,
+            131
+          ],
+          "installed_score": 0.17988063395023346,
+          "installed_flag": false,
+          "candidate_score": 0.21586269137729205,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 7.266666666666667,
+          "end": 9.0,
+          "indices": [
+            109,
+            112,
+            116,
+            120,
+            124,
+            128,
+            131,
+            135
+          ],
+          "installed_score": 0.14894749224185944,
+          "installed_flag": false,
+          "candidate_score": 0.46880655613732597,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 7.466666666666667,
+          "end": 9.266666666666667,
+          "indices": [
+            112,
+            116,
+            120,
+            124,
+            128,
+            131,
+            135,
+            139
+          ],
+          "installed_score": 0.21597795188426971,
+          "installed_flag": false,
+          "candidate_score": 0.6004881281676185,
+          "candidate_flag": true,
+          "used_installed": false
+        },
+        {
+          "start": 7.733333333333333,
+          "end": 9.466666666666667,
+          "indices": [
+            116,
+            120,
+            124,
+            128,
+            131,
+            135,
+            139,
+            142
+          ],
+          "installed_score": 0.15225069224834442,
+          "installed_flag": false,
+          "candidate_score": 0.3825989301707856,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 8.0,
+          "end": 9.733333333333333,
+          "indices": [
+            120,
+            124,
+            128,
+            131,
+            135,
+            139,
+            142,
+            146
+          ],
+          "installed_score": 0.15369583666324615,
+          "installed_flag": false,
+          "candidate_score": 0.3598351406404853,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 8.266666666666667,
+          "end": 10.0,
+          "indices": [
+            124,
+            128,
+            131,
+            135,
+            139,
+            142,
+            146,
+            150
+          ],
+          "installed_score": 0.3860277235507965,
+          "installed_flag": false,
+          "candidate_score": 0.18439497092764764,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 8.533333333333333,
+          "end": 10.266666666666667,
+          "indices": [
+            128,
+            131,
+            135,
+            139,
+            142,
+            146,
+            150,
+            154
+          ],
+          "installed_score": 0.5731195211410522,
+          "installed_flag": false,
+          "candidate_score": 0.15516564654175627,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 8.733333333333333,
+          "end": 10.533333333333333,
+          "indices": [
+            131,
+            135,
+            139,
+            142,
+            146,
+            150,
+            154,
+            158
+          ],
+          "installed_score": 0.7117244601249695,
+          "installed_flag": true,
+          "candidate_score": 0.1845221033140755,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 9.0,
+          "end": 10.733333333333333,
+          "indices": [
+            135,
+            139,
+            142,
+            146,
+            150,
+            154,
+            158,
+            161
+          ],
+          "installed_score": 0.9097195863723755,
+          "installed_flag": true,
+          "candidate_score": 0.10360695825533418,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 9.266666666666667,
+          "end": 11.0,
+          "indices": [
+            139,
+            142,
+            146,
+            150,
+            154,
+            158,
+            161,
+            165
+          ],
+          "installed_score": 0.8553329706192017,
+          "installed_flag": true,
+          "candidate_score": 0.06341019980040381,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 9.466666666666667,
+          "end": 11.266666666666667,
+          "indices": [
+            142,
+            146,
+            150,
+            154,
+            158,
+            161,
+            165,
+            169
+          ],
+          "installed_score": 0.6982522010803223,
+          "installed_flag": true,
+          "candidate_score": 0.037797629454046584,
+          "candidate_flag": false,
+          "used_installed": false
+        }
+      ],
+      "installed": true,
+      "candidate": true
+    },
+    {
+      "file": "handshake_3.avi",
+      "sha256": "496983a0919bc9f7c95f8b88293d3ea1e4b0fff26136d765ab12760c78c34bea",
+      "label": "handshake",
+      "fps": 15.0,
+      "frames": 171,
+      "windows": [
+        {
+          "start": 0.0,
+          "end": 1.7333333333333334,
+          "indices": [
+            0,
+            4,
+            8,
+            11,
+            15,
+            19,
+            22,
+            26
+          ],
+          "installed_score": 0.0212264321744442,
+          "installed_flag": false,
+          "candidate_score": 0.12146212184906198,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 0.26666666666666666,
+          "end": 2.0,
+          "indices": [
+            4,
+            8,
+            11,
+            15,
+            19,
+            22,
+            26,
+            30
+          ],
+          "installed_score": 0.04307939484715462,
+          "installed_flag": false,
+          "candidate_score": 0.12157145392528386,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 0.5333333333333333,
+          "end": 2.2666666666666666,
+          "indices": [
+            8,
+            11,
+            15,
+            19,
+            22,
+            26,
+            30,
+            34
+          ],
+          "installed_score": 0.1572936475276947,
+          "installed_flag": false,
+          "candidate_score": 0.09282960166944251,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 0.7333333333333333,
+          "end": 2.533333333333333,
+          "indices": [
+            11,
+            15,
+            19,
+            22,
+            26,
+            30,
+            34,
+            38
+          ],
+          "installed_score": 0.436413437128067,
+          "installed_flag": false,
+          "candidate_score": 0.06669864364591349,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.0,
+          "end": 2.7333333333333334,
+          "indices": [
+            15,
+            19,
+            22,
+            26,
+            30,
+            34,
+            38,
+            41
+          ],
+          "installed_score": 0.6075663566589355,
+          "installed_flag": true,
+          "candidate_score": 0.1425253128378808,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.2666666666666666,
+          "end": 3.0,
+          "indices": [
+            19,
+            22,
+            26,
+            30,
+            34,
+            38,
+            41,
+            45
+          ],
+          "installed_score": 0.32741862535476685,
+          "installed_flag": false,
+          "candidate_score": 0.3481968917974195,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.4666666666666666,
+          "end": 3.2666666666666666,
+          "indices": [
+            22,
+            26,
+            30,
+            34,
+            38,
+            41,
+            45,
+            49
+          ],
+          "installed_score": 0.1481376737356186,
+          "installed_flag": false,
+          "candidate_score": 0.2521412209857405,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.7333333333333334,
+          "end": 3.466666666666667,
+          "indices": [
+            26,
+            30,
+            34,
+            38,
+            41,
+            45,
+            49,
+            52
+          ],
+          "installed_score": 0.16110071539878845,
+          "installed_flag": false,
+          "candidate_score": 0.1967309449058829,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.0,
+          "end": 3.7333333333333334,
+          "indices": [
+            30,
+            34,
+            38,
+            41,
+            45,
+            49,
+            52,
+            56
+          ],
+          "installed_score": 0.862682044506073,
+          "installed_flag": true,
+          "candidate_score": 0.2476361467168754,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.2666666666666666,
+          "end": 4.0,
+          "indices": [
+            34,
+            38,
+            41,
+            45,
+            49,
+            52,
+            56,
+            60
+          ],
+          "installed_score": 0.9722176790237427,
+          "installed_flag": true,
+          "candidate_score": 0.1785540830543083,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.533333333333333,
+          "end": 4.266666666666667,
+          "indices": [
+            38,
+            41,
+            45,
+            49,
+            52,
+            56,
+            60,
+            64
+          ],
+          "installed_score": 0.9128785729408264,
+          "installed_flag": true,
+          "candidate_score": 0.04169477584856276,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.7333333333333334,
+          "end": 4.533333333333333,
+          "indices": [
+            41,
+            45,
+            49,
+            52,
+            56,
+            60,
+            64,
+            68
+          ],
+          "installed_score": 0.44035565853118896,
+          "installed_flag": false,
+          "candidate_score": 0.06512826694930879,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 3.0,
+          "end": 4.733333333333333,
+          "indices": [
+            45,
+            49,
+            52,
+            56,
+            60,
+            64,
+            68,
+            71
+          ],
+          "installed_score": 0.05332271009683609,
+          "installed_flag": false,
+          "candidate_score": 0.06281634608216688,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 3.2666666666666666,
+          "end": 5.0,
+          "indices": [
+            49,
+            52,
+            56,
+            60,
+            64,
+            68,
+            71,
+            75
+          ],
+          "installed_score": 0.013556811027228832,
+          "installed_flag": false,
+          "candidate_score": 0.024109465952542868,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 3.466666666666667,
+          "end": 5.266666666666667,
+          "indices": [
+            52,
+            56,
+            60,
+            64,
+            68,
+            71,
+            75,
+            79
+          ],
+          "installed_score": 0.012226160615682602,
+          "installed_flag": false,
+          "candidate_score": 0.029536100774177253,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 3.7333333333333334,
+          "end": 5.466666666666667,
+          "indices": [
+            56,
+            60,
+            64,
+            68,
+            71,
+            75,
+            79,
+            82
+          ],
+          "installed_score": 0.0205521360039711,
+          "installed_flag": false,
+          "candidate_score": 0.035905086510388644,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 4.0,
+          "end": 5.733333333333333,
+          "indices": [
+            60,
+            64,
+            68,
+            71,
+            75,
+            79,
+            82,
+            86
+          ],
+          "installed_score": 0.021757693961262703,
+          "installed_flag": false,
+          "candidate_score": 0.040355830488989254,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 4.266666666666667,
+          "end": 6.0,
+          "indices": [
+            64,
+            68,
+            71,
+            75,
+            79,
+            82,
+            86,
+            90
+          ],
+          "installed_score": 0.02262132428586483,
+          "installed_flag": false,
+          "candidate_score": 0.05264305379177834,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 4.533333333333333,
+          "end": 6.266666666666667,
+          "indices": [
+            68,
+            71,
+            75,
+            79,
+            82,
+            86,
+            90,
+            94
+          ],
+          "installed_score": 0.015880849212408066,
+          "installed_flag": false,
+          "candidate_score": 0.05817498580814564,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 4.733333333333333,
+          "end": 6.533333333333333,
+          "indices": [
+            71,
+            75,
+            79,
+            82,
+            86,
+            90,
+            94,
+            98
+          ],
+          "installed_score": 0.011128387413918972,
+          "installed_flag": false,
+          "candidate_score": 0.04265541044432869,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 5.0,
+          "end": 6.733333333333333,
+          "indices": [
+            75,
+            79,
+            82,
+            86,
+            90,
+            94,
+            98,
+            101
+          ],
+          "installed_score": 0.008877314627170563,
+          "installed_flag": false,
+          "candidate_score": 0.024040469009075336,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 5.266666666666667,
+          "end": 7.0,
+          "indices": [
+            79,
+            82,
+            86,
+            90,
+            94,
+            98,
+            101,
+            105
+          ],
+          "installed_score": 0.01047202106565237,
+          "installed_flag": false,
+          "candidate_score": 0.03593290320064683,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 5.466666666666667,
+          "end": 7.266666666666667,
+          "indices": [
+            82,
+            86,
+            90,
+            94,
+            98,
+            101,
+            105,
+            109
+          ],
+          "installed_score": 0.007947462610900402,
+          "installed_flag": false,
+          "candidate_score": 0.055468756570162564,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 5.733333333333333,
+          "end": 7.466666666666667,
+          "indices": [
+            86,
+            90,
+            94,
+            98,
+            101,
+            105,
+            109,
+            112
+          ],
+          "installed_score": 0.010655476711690426,
+          "installed_flag": false,
+          "candidate_score": 0.07684699497851255,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 6.0,
+          "end": 7.733333333333333,
+          "indices": [
+            90,
+            94,
+            98,
+            101,
+            105,
+            109,
+            112,
+            116
+          ],
+          "installed_score": 0.02795299142599106,
+          "installed_flag": false,
+          "candidate_score": 0.20354895602103965,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 6.266666666666667,
+          "end": 8.0,
+          "indices": [
+            94,
+            98,
+            101,
+            105,
+            109,
+            112,
+            116,
+            120
+          ],
+          "installed_score": 0.058180201798677444,
+          "installed_flag": false,
+          "candidate_score": 0.13119884790698913,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 6.533333333333333,
+          "end": 8.266666666666667,
+          "indices": [
+            98,
+            101,
+            105,
+            109,
+            112,
+            116,
+            120,
+            124
+          ],
+          "installed_score": 0.23383650183677673,
+          "installed_flag": false,
+          "candidate_score": 0.11661395384800728,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 6.733333333333333,
+          "end": 8.533333333333333,
+          "indices": [
+            101,
+            105,
+            109,
+            112,
+            116,
+            120,
+            124,
+            128
+          ],
+          "installed_score": 0.35629671812057495,
+          "installed_flag": false,
+          "candidate_score": 0.26148694991782656,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 7.0,
+          "end": 8.733333333333333,
+          "indices": [
+            105,
+            109,
+            112,
+            116,
+            120,
+            124,
+            128,
+            131
+          ],
+          "installed_score": 0.3568515479564667,
+          "installed_flag": false,
+          "candidate_score": 0.5129370971371813,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 7.266666666666667,
+          "end": 9.0,
+          "indices": [
+            109,
+            112,
+            116,
+            120,
+            124,
+            128,
+            131,
+            135
+          ],
+          "installed_score": 0.21102896332740784,
+          "installed_flag": false,
+          "candidate_score": 0.3946876848834342,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 7.466666666666667,
+          "end": 9.266666666666667,
+          "indices": [
+            112,
+            116,
+            120,
+            124,
+            128,
+            131,
+            135,
+            139
+          ],
+          "installed_score": 0.2012094259262085,
+          "installed_flag": false,
+          "candidate_score": 0.30336281443137053,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 7.733333333333333,
+          "end": 9.466666666666667,
+          "indices": [
+            116,
+            120,
+            124,
+            128,
+            131,
+            135,
+            139,
+            142
+          ],
+          "installed_score": 0.3903220593929291,
+          "installed_flag": false,
+          "candidate_score": 0.3211526703415782,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 8.0,
+          "end": 9.733333333333333,
+          "indices": [
+            120,
+            124,
+            128,
+            131,
+            135,
+            139,
+            142,
+            146
+          ],
+          "installed_score": 0.19977980852127075,
+          "installed_flag": false,
+          "candidate_score": 0.45488911788502623,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 8.266666666666667,
+          "end": 10.0,
+          "indices": [
+            124,
+            128,
+            131,
+            135,
+            139,
+            142,
+            146,
+            150
+          ],
+          "installed_score": 0.2004982978105545,
+          "installed_flag": false,
+          "candidate_score": 0.4307269903775544,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 8.533333333333333,
+          "end": 10.266666666666667,
+          "indices": [
+            128,
+            131,
+            135,
+            139,
+            142,
+            146,
+            150,
+            154
+          ],
+          "installed_score": 0.15626272559165955,
+          "installed_flag": false,
+          "candidate_score": 0.423446587388013,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 8.733333333333333,
+          "end": 10.533333333333333,
+          "indices": [
+            131,
+            135,
+            139,
+            142,
+            146,
+            150,
+            154,
+            158
+          ],
+          "installed_score": 0.31294816732406616,
+          "installed_flag": false,
+          "candidate_score": 0.24040406321721647,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 9.0,
+          "end": 10.733333333333333,
+          "indices": [
+            135,
+            139,
+            142,
+            146,
+            150,
+            154,
+            158,
+            161
+          ],
+          "installed_score": 0.9332380294799805,
+          "installed_flag": true,
+          "candidate_score": 0.2582452797885124,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 9.266666666666667,
+          "end": 11.0,
+          "indices": [
+            139,
+            142,
+            146,
+            150,
+            154,
+            158,
+            161,
+            165
+          ],
+          "installed_score": 0.9745888710021973,
+          "installed_flag": true,
+          "candidate_score": 0.15705623783530936,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 9.466666666666667,
+          "end": 11.266666666666667,
+          "indices": [
+            142,
+            146,
+            150,
+            154,
+            158,
+            161,
+            165,
+            169
+          ],
+          "installed_score": 0.9257182478904724,
+          "installed_flag": true,
+          "candidate_score": 0.07106938021201684,
+          "candidate_flag": false,
+          "used_installed": false
+        }
+      ],
+      "installed": true,
+      "candidate": false
+    },
+    {
+      "file": "handover_5.avi",
+      "sha256": "b559809247fcbdc75ee2c83fc6859cfbb270ec9bc5aa3bac6cb08f156e9f2118",
+      "label": "handover",
+      "fps": 15.0,
+      "frames": 145,
+      "windows": [
+        {
+          "start": 0.0,
+          "end": 1.7333333333333334,
+          "indices": [
+            0,
+            4,
+            8,
+            11,
+            15,
+            19,
+            22,
+            26
+          ],
+          "installed_score": 0.048507820814847946,
+          "installed_flag": false,
+          "candidate_score": 0.35817375309305877,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 0.26666666666666666,
+          "end": 2.0,
+          "indices": [
+            4,
+            8,
+            11,
+            15,
+            19,
+            22,
+            26,
+            30
+          ],
+          "installed_score": 0.12378428131341934,
+          "installed_flag": false,
+          "candidate_score": 0.4362292239874074,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 0.5333333333333333,
+          "end": 2.2666666666666666,
+          "indices": [
+            8,
+            11,
+            15,
+            19,
+            22,
+            26,
+            30,
+            34
+          ],
+          "installed_score": 0.27091607451438904,
+          "installed_flag": false,
+          "candidate_score": 0.3244775685205392,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 0.7333333333333333,
+          "end": 2.533333333333333,
+          "indices": [
+            11,
+            15,
+            19,
+            22,
+            26,
+            30,
+            34,
+            38
+          ],
+          "installed_score": 0.6867331266403198,
+          "installed_flag": true,
+          "candidate_score": 0.4531264326480301,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.0,
+          "end": 2.7333333333333334,
+          "indices": [
+            15,
+            19,
+            22,
+            26,
+            30,
+            34,
+            38,
+            41
+          ],
+          "installed_score": 0.9842520356178284,
+          "installed_flag": true,
+          "candidate_score": 0.30916752711511997,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.2666666666666666,
+          "end": 3.0,
+          "indices": [
+            19,
+            22,
+            26,
+            30,
+            34,
+            38,
+            41,
+            45
+          ],
+          "installed_score": 0.9952154159545898,
+          "installed_flag": true,
+          "candidate_score": 0.37900819086842297,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.4666666666666666,
+          "end": 3.2666666666666666,
+          "indices": [
+            22,
+            26,
+            30,
+            34,
+            38,
+            41,
+            45,
+            49
+          ],
+          "installed_score": 0.99058598279953,
+          "installed_flag": true,
+          "candidate_score": 0.2713766977583184,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.7333333333333334,
+          "end": 3.466666666666667,
+          "indices": [
+            26,
+            30,
+            34,
+            38,
+            41,
+            45,
+            49,
+            52
+          ],
+          "installed_score": 0.9488052129745483,
+          "installed_flag": true,
+          "candidate_score": 0.3984942320596549,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.0,
+          "end": 3.7333333333333334,
+          "indices": [
+            30,
+            34,
+            38,
+            41,
+            45,
+            49,
+            52,
+            56
+          ],
+          "installed_score": 0.642379879951477,
+          "installed_flag": true,
+          "candidate_score": 0.27011220607274394,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.2666666666666666,
+          "end": 4.0,
+          "indices": [
+            34,
+            38,
+            41,
+            45,
+            49,
+            52,
+            56,
+            60
+          ],
+          "installed_score": 0.10573321580886841,
+          "installed_flag": false,
+          "candidate_score": 0.24804966759649563,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.533333333333333,
+          "end": 4.266666666666667,
+          "indices": [
+            38,
+            41,
+            45,
+            49,
+            52,
+            56,
+            60,
+            64
+          ],
+          "installed_score": 0.01766982302069664,
+          "installed_flag": false,
+          "candidate_score": 0.3113779525586761,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.7333333333333334,
+          "end": 4.533333333333333,
+          "indices": [
+            41,
+            45,
+            49,
+            52,
+            56,
+            60,
+            64,
+            68
+          ],
+          "installed_score": 0.027655398473143578,
+          "installed_flag": false,
+          "candidate_score": 0.08582480240307251,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 3.0,
+          "end": 4.733333333333333,
+          "indices": [
+            45,
+            49,
+            52,
+            56,
+            60,
+            64,
+            68,
+            71
+          ],
+          "installed_score": 0.03431860730051994,
+          "installed_flag": false,
+          "candidate_score": 0.06978139378787684,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 3.2666666666666666,
+          "end": 5.0,
+          "indices": [
+            49,
+            52,
+            56,
+            60,
+            64,
+            68,
+            71,
+            75
+          ],
+          "installed_score": 0.031843800097703934,
+          "installed_flag": false,
+          "candidate_score": 0.2008299365672109,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 3.466666666666667,
+          "end": 5.266666666666667,
+          "indices": [
+            52,
+            56,
+            60,
+            64,
+            68,
+            71,
+            75,
+            79
+          ],
+          "installed_score": 0.04538533464074135,
+          "installed_flag": false,
+          "candidate_score": 0.4088767486191652,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 3.7333333333333334,
+          "end": 5.466666666666667,
+          "indices": [
+            56,
+            60,
+            64,
+            68,
+            71,
+            75,
+            79,
+            82
+          ],
+          "installed_score": 0.0711456686258316,
+          "installed_flag": false,
+          "candidate_score": 0.6221784408917298,
+          "candidate_flag": true,
+          "used_installed": false
+        },
+        {
+          "start": 4.0,
+          "end": 5.733333333333333,
+          "indices": [
+            60,
+            64,
+            68,
+            71,
+            75,
+            79,
+            82,
+            86
+          ],
+          "installed_score": 0.12515504658222198,
+          "installed_flag": false,
+          "candidate_score": 0.621851834468987,
+          "candidate_flag": true,
+          "used_installed": false
+        },
+        {
+          "start": 4.266666666666667,
+          "end": 6.0,
+          "indices": [
+            64,
+            68,
+            71,
+            75,
+            79,
+            82,
+            86,
+            90
+          ],
+          "installed_score": 0.11360746622085571,
+          "installed_flag": false,
+          "candidate_score": 0.5035594131791119,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 4.533333333333333,
+          "end": 6.266666666666667,
+          "indices": [
+            68,
+            71,
+            75,
+            79,
+            82,
+            86,
+            90,
+            94
+          ],
+          "installed_score": 0.06550730019807816,
+          "installed_flag": false,
+          "candidate_score": 0.5593549578151509,
+          "candidate_flag": true,
+          "used_installed": false
+        },
+        {
+          "start": 4.733333333333333,
+          "end": 6.533333333333333,
+          "indices": [
+            71,
+            75,
+            79,
+            82,
+            86,
+            90,
+            94,
+            98
+          ],
+          "installed_score": 0.03787989541888237,
+          "installed_flag": false,
+          "candidate_score": 0.4357874502781809,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 5.0,
+          "end": 6.733333333333333,
+          "indices": [
+            75,
+            79,
+            82,
+            86,
+            90,
+            94,
+            98,
+            101
+          ],
+          "installed_score": 0.03427089750766754,
+          "installed_flag": false,
+          "candidate_score": 0.3309844455348741,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 5.266666666666667,
+          "end": 7.0,
+          "indices": [
+            79,
+            82,
+            86,
+            90,
+            94,
+            98,
+            101,
+            105
+          ],
+          "installed_score": 0.03447525203227997,
+          "installed_flag": false,
+          "candidate_score": 0.4408400768785084,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 5.466666666666667,
+          "end": 7.266666666666667,
+          "indices": [
+            82,
+            86,
+            90,
+            94,
+            98,
+            101,
+            105,
+            109
+          ],
+          "installed_score": 0.06519083678722382,
+          "installed_flag": false,
+          "candidate_score": 0.7717464974852196,
+          "candidate_flag": true,
+          "used_installed": false
+        },
+        {
+          "start": 5.733333333333333,
+          "end": 7.466666666666667,
+          "indices": [
+            86,
+            90,
+            94,
+            98,
+            101,
+            105,
+            109,
+            112
+          ],
+          "installed_score": 0.10653610527515411,
+          "installed_flag": false,
+          "candidate_score": 0.5514280386882076,
+          "candidate_flag": true,
+          "used_installed": false
+        },
+        {
+          "start": 6.0,
+          "end": 7.733333333333333,
+          "indices": [
+            90,
+            94,
+            98,
+            101,
+            105,
+            109,
+            112,
+            116
+          ],
+          "installed_score": 0.22762446105480194,
+          "installed_flag": false,
+          "candidate_score": 0.22799718867620605,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 6.266666666666667,
+          "end": 8.0,
+          "indices": [
+            94,
+            98,
+            101,
+            105,
+            109,
+            112,
+            116,
+            120
+          ],
+          "installed_score": 0.3362327218055725,
+          "installed_flag": false,
+          "candidate_score": 0.21342757600747353,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 6.533333333333333,
+          "end": 8.266666666666667,
+          "indices": [
+            98,
+            101,
+            105,
+            109,
+            112,
+            116,
+            120,
+            124
+          ],
+          "installed_score": 0.6231377124786377,
+          "installed_flag": true,
+          "candidate_score": 0.4143431378795003,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 6.733333333333333,
+          "end": 8.533333333333333,
+          "indices": [
+            101,
+            105,
+            109,
+            112,
+            116,
+            120,
+            124,
+            128
+          ],
+          "installed_score": 0.9724159836769104,
+          "installed_flag": true,
+          "candidate_score": 0.56238860158954,
+          "candidate_flag": true,
+          "used_installed": false
+        },
+        {
+          "start": 7.0,
+          "end": 8.733333333333333,
+          "indices": [
+            105,
+            109,
+            112,
+            116,
+            120,
+            124,
+            128,
+            131
+          ],
+          "installed_score": 0.9936605095863342,
+          "installed_flag": true,
+          "candidate_score": 0.6893537521093165,
+          "candidate_flag": true,
+          "used_installed": false
+        },
+        {
+          "start": 7.266666666666667,
+          "end": 9.0,
+          "indices": [
+            109,
+            112,
+            116,
+            120,
+            124,
+            128,
+            131,
+            135
+          ],
+          "installed_score": 0.992071807384491,
+          "installed_flag": true,
+          "candidate_score": 0.5991165802337548,
+          "candidate_flag": true,
+          "used_installed": false
+        },
+        {
+          "start": 7.466666666666667,
+          "end": 9.266666666666667,
+          "indices": [
+            112,
+            116,
+            120,
+            124,
+            128,
+            131,
+            135,
+            139
+          ],
+          "installed_score": 0.9660066962242126,
+          "installed_flag": true,
+          "candidate_score": 0.5678264486476359,
+          "candidate_flag": true,
+          "used_installed": false
+        },
+        {
+          "start": 7.733333333333333,
+          "end": 9.466666666666667,
+          "indices": [
+            116,
+            120,
+            124,
+            128,
+            131,
+            135,
+            139,
+            142
+          ],
+          "installed_score": 0.7319517135620117,
+          "installed_flag": true,
+          "candidate_score": 0.4462288823684681,
+          "candidate_flag": false,
+          "used_installed": false
+        }
+      ],
+      "installed": true,
+      "candidate": true
+    },
+    {
+      "file": "handshake_5.avi",
+      "sha256": "9eac8d4f0e915ff621407b40418c58e8e9b9c59df88fe89b4b99319085bc1344",
+      "label": "handshake",
+      "fps": 15.0,
+      "frames": 124,
+      "windows": [
+        {
+          "start": 0.0,
+          "end": 1.7333333333333334,
+          "indices": [
+            0,
+            4,
+            8,
+            11,
+            15,
+            19,
+            22,
+            26
+          ],
+          "installed_score": 0.0177141223102808,
+          "installed_flag": false,
+          "candidate_score": 0.059630888313779794,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 0.26666666666666666,
+          "end": 2.0,
+          "indices": [
+            4,
+            8,
+            11,
+            15,
+            19,
+            22,
+            26,
+            30
+          ],
+          "installed_score": 0.07065115123987198,
+          "installed_flag": false,
+          "candidate_score": 0.11094255981461754,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 0.5333333333333333,
+          "end": 2.2666666666666666,
+          "indices": [
+            8,
+            11,
+            15,
+            19,
+            22,
+            26,
+            30,
+            34
+          ],
+          "installed_score": 0.2528603672981262,
+          "installed_flag": false,
+          "candidate_score": 0.11717603522305314,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 0.7333333333333333,
+          "end": 2.533333333333333,
+          "indices": [
+            11,
+            15,
+            19,
+            22,
+            26,
+            30,
+            34,
+            38
+          ],
+          "installed_score": 0.45962774753570557,
+          "installed_flag": false,
+          "candidate_score": 0.09825152151107097,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.0,
+          "end": 2.7333333333333334,
+          "indices": [
+            15,
+            19,
+            22,
+            26,
+            30,
+            34,
+            38,
+            41
+          ],
+          "installed_score": 0.44853970408439636,
+          "installed_flag": false,
+          "candidate_score": 0.10965968904644909,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.2666666666666666,
+          "end": 3.0,
+          "indices": [
+            19,
+            22,
+            26,
+            30,
+            34,
+            38,
+            41,
+            45
+          ],
+          "installed_score": 0.3953566253185272,
+          "installed_flag": false,
+          "candidate_score": 0.06489202963219842,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.4666666666666666,
+          "end": 3.2666666666666666,
+          "indices": [
+            22,
+            26,
+            30,
+            34,
+            38,
+            41,
+            45,
+            49
+          ],
+          "installed_score": 0.9515255093574524,
+          "installed_flag": true,
+          "candidate_score": 0.03289682380985912,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.7333333333333334,
+          "end": 3.466666666666667,
+          "indices": [
+            26,
+            30,
+            34,
+            38,
+            41,
+            45,
+            49,
+            52
+          ],
+          "installed_score": 0.9877356886863708,
+          "installed_flag": true,
+          "candidate_score": 0.08142756740847068,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.0,
+          "end": 3.7333333333333334,
+          "indices": [
+            30,
+            34,
+            38,
+            41,
+            45,
+            49,
+            52,
+            56
+          ],
+          "installed_score": 0.9824199676513672,
+          "installed_flag": true,
+          "candidate_score": 0.05079251078863247,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.2666666666666666,
+          "end": 4.0,
+          "indices": [
+            34,
+            38,
+            41,
+            45,
+            49,
+            52,
+            56,
+            60
+          ],
+          "installed_score": 0.9124853014945984,
+          "installed_flag": true,
+          "candidate_score": 0.03984879205127318,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.533333333333333,
+          "end": 4.266666666666667,
+          "indices": [
+            38,
+            41,
+            45,
+            49,
+            52,
+            56,
+            60,
+            64
+          ],
+          "installed_score": 0.4582087993621826,
+          "installed_flag": false,
+          "candidate_score": 0.027405469627887622,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.7333333333333334,
+          "end": 4.533333333333333,
+          "indices": [
+            41,
+            45,
+            49,
+            52,
+            56,
+            60,
+            64,
+            68
+          ],
+          "installed_score": 0.07370098680257797,
+          "installed_flag": false,
+          "candidate_score": 0.03213658199082002,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 3.0,
+          "end": 4.733333333333333,
+          "indices": [
+            45,
+            49,
+            52,
+            56,
+            60,
+            64,
+            68,
+            71
+          ],
+          "installed_score": 0.018612541258335114,
+          "installed_flag": false,
+          "candidate_score": 0.03411703550551452,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 3.2666666666666666,
+          "end": 5.0,
+          "indices": [
+            49,
+            52,
+            56,
+            60,
+            64,
+            68,
+            71,
+            75
+          ],
+          "installed_score": 0.026188736781477928,
+          "installed_flag": false,
+          "candidate_score": 0.0392734116298428,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 3.466666666666667,
+          "end": 5.266666666666667,
+          "indices": [
+            52,
+            56,
+            60,
+            64,
+            68,
+            71,
+            75,
+            79
+          ],
+          "installed_score": 0.025455079972743988,
+          "installed_flag": false,
+          "candidate_score": 0.026227916116742953,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 3.7333333333333334,
+          "end": 5.466666666666667,
+          "indices": [
+            56,
+            60,
+            64,
+            68,
+            71,
+            75,
+            79,
+            82
+          ],
+          "installed_score": 0.01615217514336109,
+          "installed_flag": false,
+          "candidate_score": 0.04956343140241984,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 4.0,
+          "end": 5.733333333333333,
+          "indices": [
+            60,
+            64,
+            68,
+            71,
+            75,
+            79,
+            82,
+            86
+          ],
+          "installed_score": 0.009088467806577682,
+          "installed_flag": false,
+          "candidate_score": 0.12396840477385389,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 4.266666666666667,
+          "end": 6.0,
+          "indices": [
+            64,
+            68,
+            71,
+            75,
+            79,
+            82,
+            86,
+            90
+          ],
+          "installed_score": 0.019391220062971115,
+          "installed_flag": false,
+          "candidate_score": 0.19373218744611176,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 4.533333333333333,
+          "end": 6.266666666666667,
+          "indices": [
+            68,
+            71,
+            75,
+            79,
+            82,
+            86,
+            90,
+            94
+          ],
+          "installed_score": 0.10044608265161514,
+          "installed_flag": false,
+          "candidate_score": 0.11223659431122371,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 4.733333333333333,
+          "end": 6.533333333333333,
+          "indices": [
+            71,
+            75,
+            79,
+            82,
+            86,
+            90,
+            94,
+            98
+          ],
+          "installed_score": 0.1864067167043686,
+          "installed_flag": false,
+          "candidate_score": 0.12311584311992851,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 5.0,
+          "end": 6.733333333333333,
+          "indices": [
+            75,
+            79,
+            82,
+            86,
+            90,
+            94,
+            98,
+            101
+          ],
+          "installed_score": 0.42811208963394165,
+          "installed_flag": false,
+          "candidate_score": 0.22630970622616695,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 5.266666666666667,
+          "end": 7.0,
+          "indices": [
+            79,
+            82,
+            86,
+            90,
+            94,
+            98,
+            101,
+            105
+          ],
+          "installed_score": 0.6679655909538269,
+          "installed_flag": true,
+          "candidate_score": 0.2852140854335588,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 5.466666666666667,
+          "end": 7.266666666666667,
+          "indices": [
+            82,
+            86,
+            90,
+            94,
+            98,
+            101,
+            105,
+            109
+          ],
+          "installed_score": 0.701953113079071,
+          "installed_flag": true,
+          "candidate_score": 0.12461768120322274,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 5.733333333333333,
+          "end": 7.466666666666667,
+          "indices": [
+            86,
+            90,
+            94,
+            98,
+            101,
+            105,
+            109,
+            112
+          ],
+          "installed_score": 0.35509735345840454,
+          "installed_flag": false,
+          "candidate_score": 0.05958863907291949,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 6.0,
+          "end": 7.733333333333333,
+          "indices": [
+            90,
+            94,
+            98,
+            101,
+            105,
+            109,
+            112,
+            116
+          ],
+          "installed_score": 0.8623128533363342,
+          "installed_flag": true,
+          "candidate_score": 0.05507100725545866,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 6.266666666666667,
+          "end": 8.0,
+          "indices": [
+            94,
+            98,
+            101,
+            105,
+            109,
+            112,
+            116,
+            120
+          ],
+          "installed_score": 0.9787640571594238,
+          "installed_flag": true,
+          "candidate_score": 0.052626275449981025,
+          "candidate_flag": false,
+          "used_installed": false
+        }
+      ],
+      "installed": true,
+      "candidate": false
+    },
+    {
+      "file": "handover_7.avi",
+      "sha256": "7f4a5c40f70203da87f0838b76094cd22d8f540244cec2ae36cbecd45926b7ac",
+      "label": "handover",
+      "fps": 15.0,
+      "frames": 91,
+      "windows": [
+        {
+          "start": 0.0,
+          "end": 1.7333333333333334,
+          "indices": [
+            0,
+            4,
+            8,
+            11,
+            15,
+            19,
+            22,
+            26
+          ],
+          "installed_score": 0.6384792923927307,
+          "installed_flag": true,
+          "candidate_score": 0.12167358808568585,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 0.26666666666666666,
+          "end": 2.0,
+          "indices": [
+            4,
+            8,
+            11,
+            15,
+            19,
+            22,
+            26,
+            30
+          ],
+          "installed_score": 0.9526423215866089,
+          "installed_flag": true,
+          "candidate_score": 0.2803343558309271,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 0.5333333333333333,
+          "end": 2.2666666666666666,
+          "indices": [
+            8,
+            11,
+            15,
+            19,
+            22,
+            26,
+            30,
+            34
+          ],
+          "installed_score": 0.9791312217712402,
+          "installed_flag": true,
+          "candidate_score": 0.13622124867607277,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 0.7333333333333333,
+          "end": 2.533333333333333,
+          "indices": [
+            11,
+            15,
+            19,
+            22,
+            26,
+            30,
+            34,
+            38
+          ],
+          "installed_score": 0.9265924096107483,
+          "installed_flag": true,
+          "candidate_score": 0.09352705101876974,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.0,
+          "end": 2.7333333333333334,
+          "indices": [
+            15,
+            19,
+            22,
+            26,
+            30,
+            34,
+            38,
+            41
+          ],
+          "installed_score": 0.3516893684864044,
+          "installed_flag": false,
+          "candidate_score": 0.03494379919830519,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.2666666666666666,
+          "end": 3.0,
+          "indices": [
+            19,
+            22,
+            26,
+            30,
+            34,
+            38,
+            41,
+            45
+          ],
+          "installed_score": 0.06446529924869537,
+          "installed_flag": false,
+          "candidate_score": 0.08879501461294402,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.4666666666666666,
+          "end": 3.2666666666666666,
+          "indices": [
+            22,
+            26,
+            30,
+            34,
+            38,
+            41,
+            45,
+            49
+          ],
+          "installed_score": 0.03137175738811493,
+          "installed_flag": false,
+          "candidate_score": 0.0840800251394965,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.7333333333333334,
+          "end": 3.466666666666667,
+          "indices": [
+            26,
+            30,
+            34,
+            38,
+            41,
+            45,
+            49,
+            52
+          ],
+          "installed_score": 0.05299296975135803,
+          "installed_flag": false,
+          "candidate_score": 0.1541042903217974,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.0,
+          "end": 3.7333333333333334,
+          "indices": [
+            30,
+            34,
+            38,
+            41,
+            45,
+            49,
+            52,
+            56
+          ],
+          "installed_score": 0.25411030650138855,
+          "installed_flag": false,
+          "candidate_score": 0.15256207952461961,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.2666666666666666,
+          "end": 4.0,
+          "indices": [
+            34,
+            38,
+            41,
+            45,
+            49,
+            52,
+            56,
+            60
+          ],
+          "installed_score": 0.13513362407684326,
+          "installed_flag": false,
+          "candidate_score": 0.45284239908363316,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.533333333333333,
+          "end": 4.266666666666667,
+          "indices": [
+            38,
+            41,
+            45,
+            49,
+            52,
+            56,
+            60,
+            64
+          ],
+          "installed_score": 0.0875292494893074,
+          "installed_flag": false,
+          "candidate_score": 0.20116192629677937,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.7333333333333334,
+          "end": 4.533333333333333,
+          "indices": [
+            41,
+            45,
+            49,
+            52,
+            56,
+            60,
+            64,
+            68
+          ],
+          "installed_score": 0.14367328584194183,
+          "installed_flag": false,
+          "candidate_score": 0.2458751762676762,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 3.0,
+          "end": 4.733333333333333,
+          "indices": [
+            45,
+            49,
+            52,
+            56,
+            60,
+            64,
+            68,
+            71
+          ],
+          "installed_score": 0.2059062123298645,
+          "installed_flag": false,
+          "candidate_score": 0.2723390859114967,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 3.2666666666666666,
+          "end": 5.0,
+          "indices": [
+            49,
+            52,
+            56,
+            60,
+            64,
+            68,
+            71,
+            75
+          ],
+          "installed_score": 0.2831757366657257,
+          "installed_flag": false,
+          "candidate_score": 0.37506572195150084,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 3.466666666666667,
+          "end": 5.266666666666667,
+          "indices": [
+            52,
+            56,
+            60,
+            64,
+            68,
+            71,
+            75,
+            79
+          ],
+          "installed_score": 0.963498055934906,
+          "installed_flag": true,
+          "candidate_score": 0.21869252286231688,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 3.7333333333333334,
+          "end": 5.466666666666667,
+          "indices": [
+            56,
+            60,
+            64,
+            68,
+            71,
+            75,
+            79,
+            82
+          ],
+          "installed_score": 0.9893669486045837,
+          "installed_flag": true,
+          "candidate_score": 0.18751473023062834,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 4.0,
+          "end": 5.733333333333333,
+          "indices": [
+            60,
+            64,
+            68,
+            71,
+            75,
+            79,
+            82,
+            86
+          ],
+          "installed_score": 0.9756871461868286,
+          "installed_flag": true,
+          "candidate_score": 0.09266373025228897,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 4.266666666666667,
+          "end": 6.0,
+          "indices": [
+            64,
+            68,
+            71,
+            75,
+            79,
+            82,
+            86,
+            90
+          ],
+          "installed_score": 0.8287482261657715,
+          "installed_flag": true,
+          "candidate_score": 0.047506226733597764,
+          "candidate_flag": false,
+          "used_installed": false
+        }
+      ],
+      "installed": true,
+      "candidate": false
+    },
+    {
+      "file": "handshake_7.avi",
+      "sha256": "1e9394a34a4d6d7836308ffd9b308e0324d1ec803287f107145da3c1dec143ff",
+      "label": "handshake",
+      "fps": 15.0,
+      "frames": 95,
+      "windows": [
+        {
+          "start": 0.0,
+          "end": 1.7333333333333334,
+          "indices": [
+            0,
+            4,
+            8,
+            11,
+            15,
+            19,
+            22,
+            26
+          ],
+          "installed_score": 0.17672574520111084,
+          "installed_flag": false,
+          "candidate_score": 0.14152304392869608,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 0.26666666666666666,
+          "end": 2.0,
+          "indices": [
+            4,
+            8,
+            11,
+            15,
+            19,
+            22,
+            26,
+            30
+          ],
+          "installed_score": 0.30958133935928345,
+          "installed_flag": false,
+          "candidate_score": 0.14762307366492136,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 0.5333333333333333,
+          "end": 2.2666666666666666,
+          "indices": [
+            8,
+            11,
+            15,
+            19,
+            22,
+            26,
+            30,
+            34
+          ],
+          "installed_score": 0.3039296269416809,
+          "installed_flag": false,
+          "candidate_score": 0.23066155129143284,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 0.7333333333333333,
+          "end": 2.533333333333333,
+          "indices": [
+            11,
+            15,
+            19,
+            22,
+            26,
+            30,
+            34,
+            38
+          ],
+          "installed_score": 0.6327915787696838,
+          "installed_flag": true,
+          "candidate_score": 0.11304874893997184,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.0,
+          "end": 2.7333333333333334,
+          "indices": [
+            15,
+            19,
+            22,
+            26,
+            30,
+            34,
+            38,
+            41
+          ],
+          "installed_score": 0.9489281177520752,
+          "installed_flag": true,
+          "candidate_score": 0.07120903644654789,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.2666666666666666,
+          "end": 3.0,
+          "indices": [
+            19,
+            22,
+            26,
+            30,
+            34,
+            38,
+            41,
+            45
+          ],
+          "installed_score": 0.9516699314117432,
+          "installed_flag": true,
+          "candidate_score": 0.03340376594000554,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.4666666666666666,
+          "end": 3.2666666666666666,
+          "indices": [
+            22,
+            26,
+            30,
+            34,
+            38,
+            41,
+            45,
+            49
+          ],
+          "installed_score": 0.9186081886291504,
+          "installed_flag": true,
+          "candidate_score": 0.03415537926366877,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.7333333333333334,
+          "end": 3.466666666666667,
+          "indices": [
+            26,
+            30,
+            34,
+            38,
+            41,
+            45,
+            49,
+            52
+          ],
+          "installed_score": 0.55901038646698,
+          "installed_flag": false,
+          "candidate_score": 0.05651197522992653,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.0,
+          "end": 3.7333333333333334,
+          "indices": [
+            30,
+            34,
+            38,
+            41,
+            45,
+            49,
+            52,
+            56
+          ],
+          "installed_score": 0.07653583586215973,
+          "installed_flag": false,
+          "candidate_score": 0.04220289034428573,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.2666666666666666,
+          "end": 4.0,
+          "indices": [
+            34,
+            38,
+            41,
+            45,
+            49,
+            52,
+            56,
+            60
+          ],
+          "installed_score": 0.016845528036355972,
+          "installed_flag": false,
+          "candidate_score": 0.08136876000323012,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.533333333333333,
+          "end": 4.266666666666667,
+          "indices": [
+            38,
+            41,
+            45,
+            49,
+            52,
+            56,
+            60,
+            64
+          ],
+          "installed_score": 0.007590053137391806,
+          "installed_flag": false,
+          "candidate_score": 0.21139889518008892,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.7333333333333334,
+          "end": 4.533333333333333,
+          "indices": [
+            41,
+            45,
+            49,
+            52,
+            56,
+            60,
+            64,
+            68
+          ],
+          "installed_score": 0.012622012756764889,
+          "installed_flag": false,
+          "candidate_score": 0.17569277214746068,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 3.0,
+          "end": 4.733333333333333,
+          "indices": [
+            45,
+            49,
+            52,
+            56,
+            60,
+            64,
+            68,
+            71
+          ],
+          "installed_score": 0.03376603126525879,
+          "installed_flag": false,
+          "candidate_score": 0.265448303329645,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 3.2666666666666666,
+          "end": 5.0,
+          "indices": [
+            49,
+            52,
+            56,
+            60,
+            64,
+            68,
+            71,
+            75
+          ],
+          "installed_score": 0.22227881848812103,
+          "installed_flag": false,
+          "candidate_score": 0.21517853314650964,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 3.466666666666667,
+          "end": 5.266666666666667,
+          "indices": [
+            52,
+            56,
+            60,
+            64,
+            68,
+            71,
+            75,
+            79
+          ],
+          "installed_score": 0.46987536549568176,
+          "installed_flag": false,
+          "candidate_score": 0.2220141515847767,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 3.7333333333333334,
+          "end": 5.466666666666667,
+          "indices": [
+            56,
+            60,
+            64,
+            68,
+            71,
+            75,
+            79,
+            82
+          ],
+          "installed_score": 0.7147233486175537,
+          "installed_flag": true,
+          "candidate_score": 0.21174318017254382,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 4.0,
+          "end": 5.733333333333333,
+          "indices": [
+            60,
+            64,
+            68,
+            71,
+            75,
+            79,
+            82,
+            86
+          ],
+          "installed_score": 0.907926082611084,
+          "installed_flag": true,
+          "candidate_score": 0.09468402413406322,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 4.266666666666667,
+          "end": 6.0,
+          "indices": [
+            64,
+            68,
+            71,
+            75,
+            79,
+            82,
+            86,
+            90
+          ],
+          "installed_score": 0.9571214914321899,
+          "installed_flag": true,
+          "candidate_score": 0.08035691478081904,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 4.533333333333333,
+          "end": 6.266666666666667,
+          "indices": [
+            68,
+            71,
+            75,
+            79,
+            82,
+            86,
+            90,
+            94
+          ],
+          "installed_score": 0.8832039833068848,
+          "installed_flag": true,
+          "candidate_score": 0.04053083986307069,
+          "candidate_flag": false,
+          "used_installed": false
+        }
+      ],
+      "installed": true,
+      "candidate": false
+    },
+    {
+      "file": "handover_9.avi",
+      "sha256": "5da6783cc17a2ff2bbd24d7ce6ad75d517dd3df2caca3920b506f63b534fdd4c",
+      "label": "handover",
+      "fps": 15.0,
+      "frames": 100,
+      "windows": [
+        {
+          "start": 0.0,
+          "end": 1.7333333333333334,
+          "indices": [
+            0,
+            4,
+            8,
+            11,
+            15,
+            19,
+            22,
+            26
+          ],
+          "installed_score": 0.15776480734348297,
+          "installed_flag": false,
+          "candidate_score": 0.1382365386189559,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 0.26666666666666666,
+          "end": 2.0,
+          "indices": [
+            4,
+            8,
+            11,
+            15,
+            19,
+            22,
+            26,
+            30
+          ],
+          "installed_score": 0.49335968494415283,
+          "installed_flag": false,
+          "candidate_score": 0.16031410182689068,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 0.5333333333333333,
+          "end": 2.2666666666666666,
+          "indices": [
+            8,
+            11,
+            15,
+            19,
+            22,
+            26,
+            30,
+            34
+          ],
+          "installed_score": 0.8912349343299866,
+          "installed_flag": true,
+          "candidate_score": 0.20530663424507636,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 0.7333333333333333,
+          "end": 2.533333333333333,
+          "indices": [
+            11,
+            15,
+            19,
+            22,
+            26,
+            30,
+            34,
+            38
+          ],
+          "installed_score": 0.951331377029419,
+          "installed_flag": true,
+          "candidate_score": 0.3320188984232256,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.0,
+          "end": 2.7333333333333334,
+          "indices": [
+            15,
+            19,
+            22,
+            26,
+            30,
+            34,
+            38,
+            41
+          ],
+          "installed_score": 0.9553416967391968,
+          "installed_flag": true,
+          "candidate_score": 0.11345456235836483,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.2666666666666666,
+          "end": 3.0,
+          "indices": [
+            19,
+            22,
+            26,
+            30,
+            34,
+            38,
+            41,
+            45
+          ],
+          "installed_score": 0.9213941097259521,
+          "installed_flag": true,
+          "candidate_score": 0.04308716925278186,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.4666666666666666,
+          "end": 3.2666666666666666,
+          "indices": [
+            22,
+            26,
+            30,
+            34,
+            38,
+            41,
+            45,
+            49
+          ],
+          "installed_score": 0.5793991088867188,
+          "installed_flag": false,
+          "candidate_score": 0.060655049970027866,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.7333333333333334,
+          "end": 3.466666666666667,
+          "indices": [
+            26,
+            30,
+            34,
+            38,
+            41,
+            45,
+            49,
+            52
+          ],
+          "installed_score": 0.10858915001153946,
+          "installed_flag": false,
+          "candidate_score": 0.07162867920257011,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.0,
+          "end": 3.7333333333333334,
+          "indices": [
+            30,
+            34,
+            38,
+            41,
+            45,
+            49,
+            52,
+            56
+          ],
+          "installed_score": 0.028595605865120888,
+          "installed_flag": false,
+          "candidate_score": 0.09797542636164508,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.2666666666666666,
+          "end": 4.0,
+          "indices": [
+            34,
+            38,
+            41,
+            45,
+            49,
+            52,
+            56,
+            60
+          ],
+          "installed_score": 0.015452022664248943,
+          "installed_flag": false,
+          "candidate_score": 0.09159924092990064,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.533333333333333,
+          "end": 4.266666666666667,
+          "indices": [
+            38,
+            41,
+            45,
+            49,
+            52,
+            56,
+            60,
+            64
+          ],
+          "installed_score": 0.0645119845867157,
+          "installed_flag": false,
+          "candidate_score": 0.21878527942075573,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.7333333333333334,
+          "end": 4.533333333333333,
+          "indices": [
+            41,
+            45,
+            49,
+            52,
+            56,
+            60,
+            64,
+            68
+          ],
+          "installed_score": 0.026609405875205994,
+          "installed_flag": false,
+          "candidate_score": 0.3396625844196838,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 3.0,
+          "end": 4.733333333333333,
+          "indices": [
+            45,
+            49,
+            52,
+            56,
+            60,
+            64,
+            68,
+            71
+          ],
+          "installed_score": 0.01727546751499176,
+          "installed_flag": false,
+          "candidate_score": 0.3804393419638232,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 3.2666666666666666,
+          "end": 5.0,
+          "indices": [
+            49,
+            52,
+            56,
+            60,
+            64,
+            68,
+            71,
+            75
+          ],
+          "installed_score": 0.027735650539398193,
+          "installed_flag": false,
+          "candidate_score": 0.35014940708089975,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 3.466666666666667,
+          "end": 5.266666666666667,
+          "indices": [
+            52,
+            56,
+            60,
+            64,
+            68,
+            71,
+            75,
+            79
+          ],
+          "installed_score": 0.04439093917608261,
+          "installed_flag": false,
+          "candidate_score": 0.12285841214977578,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 3.7333333333333334,
+          "end": 5.466666666666667,
+          "indices": [
+            56,
+            60,
+            64,
+            68,
+            71,
+            75,
+            79,
+            82
+          ],
+          "installed_score": 0.07894550263881683,
+          "installed_flag": false,
+          "candidate_score": 0.09901150075920949,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 4.0,
+          "end": 5.733333333333333,
+          "indices": [
+            60,
+            64,
+            68,
+            71,
+            75,
+            79,
+            82,
+            86
+          ],
+          "installed_score": 0.20906400680541992,
+          "installed_flag": false,
+          "candidate_score": 0.15170958348005795,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 4.266666666666667,
+          "end": 6.0,
+          "indices": [
+            64,
+            68,
+            71,
+            75,
+            79,
+            82,
+            86,
+            90
+          ],
+          "installed_score": 0.94000643491745,
+          "installed_flag": true,
+          "candidate_score": 0.19456204782177494,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 4.533333333333333,
+          "end": 6.266666666666667,
+          "indices": [
+            68,
+            71,
+            75,
+            79,
+            82,
+            86,
+            90,
+            94
+          ],
+          "installed_score": 0.9856374859809875,
+          "installed_flag": true,
+          "candidate_score": 0.3026341978958616,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 4.733333333333333,
+          "end": 6.533333333333333,
+          "indices": [
+            71,
+            75,
+            79,
+            82,
+            86,
+            90,
+            94,
+            98
+          ],
+          "installed_score": 0.976203203201294,
+          "installed_flag": true,
+          "candidate_score": 0.038113891062289025,
+          "candidate_flag": false,
+          "used_installed": false
+        }
+      ],
+      "installed": true,
+      "candidate": false
+    },
+    {
+      "file": "handshake_9.avi",
+      "sha256": "b6934855e458f2ad1bd9835e24120f34fa08df6f86deb160c97af7a2d70bc027",
+      "label": "handshake",
+      "fps": 15.0,
+      "frames": 67,
+      "windows": [
+        {
+          "start": 0.0,
+          "end": 1.7333333333333334,
+          "indices": [
+            0,
+            4,
+            8,
+            11,
+            15,
+            19,
+            22,
+            26
+          ],
+          "installed_score": 0.9646220207214355,
+          "installed_flag": true,
+          "candidate_score": 0.3086296953462541,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 0.26666666666666666,
+          "end": 2.0,
+          "indices": [
+            4,
+            8,
+            11,
+            15,
+            19,
+            22,
+            26,
+            30
+          ],
+          "installed_score": 0.986876368522644,
+          "installed_flag": true,
+          "candidate_score": 0.23606832972704936,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 0.5333333333333333,
+          "end": 2.2666666666666666,
+          "indices": [
+            8,
+            11,
+            15,
+            19,
+            22,
+            26,
+            30,
+            34
+          ],
+          "installed_score": 0.936590850353241,
+          "installed_flag": true,
+          "candidate_score": 0.09870127875568743,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 0.7333333333333333,
+          "end": 2.533333333333333,
+          "indices": [
+            11,
+            15,
+            19,
+            22,
+            26,
+            30,
+            34,
+            38
+          ],
+          "installed_score": 0.6902264952659607,
+          "installed_flag": true,
+          "candidate_score": 0.05884507971622905,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.0,
+          "end": 2.7333333333333334,
+          "indices": [
+            15,
+            19,
+            22,
+            26,
+            30,
+            34,
+            38,
+            41
+          ],
+          "installed_score": 0.15262289345264435,
+          "installed_flag": false,
+          "candidate_score": 0.05761788852386368,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.2666666666666666,
+          "end": 3.0,
+          "indices": [
+            19,
+            22,
+            26,
+            30,
+            34,
+            38,
+            41,
+            45
+          ],
+          "installed_score": 0.012597243301570415,
+          "installed_flag": false,
+          "candidate_score": 0.246729372449095,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.4666666666666666,
+          "end": 3.2666666666666666,
+          "indices": [
+            22,
+            26,
+            30,
+            34,
+            38,
+            41,
+            45,
+            49
+          ],
+          "installed_score": 0.007522298488765955,
+          "installed_flag": false,
+          "candidate_score": 0.39351723300057784,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 1.7333333333333334,
+          "end": 3.466666666666667,
+          "indices": [
+            26,
+            30,
+            34,
+            38,
+            41,
+            45,
+            49,
+            52
+          ],
+          "installed_score": 0.02173871174454689,
+          "installed_flag": false,
+          "candidate_score": 0.4420220212423964,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.0,
+          "end": 3.7333333333333334,
+          "indices": [
+            30,
+            34,
+            38,
+            41,
+            45,
+            49,
+            52,
+            56
+          ],
+          "installed_score": 0.0426144078373909,
+          "installed_flag": false,
+          "candidate_score": 0.15400764541072273,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.2666666666666666,
+          "end": 4.0,
+          "indices": [
+            34,
+            38,
+            41,
+            45,
+            49,
+            52,
+            56,
+            60
+          ],
+          "installed_score": 0.10156775265932083,
+          "installed_flag": false,
+          "candidate_score": 0.45560804078945866,
+          "candidate_flag": false,
+          "used_installed": false
+        },
+        {
+          "start": 2.533333333333333,
+          "end": 4.266666666666667,
+          "indices": [
+            38,
+            41,
+            45,
+            49,
+            52,
+            56,
+            60,
+            64
+          ],
+          "installed_score": 0.9073655605316162,
+          "installed_flag": true,
+          "candidate_score": 0.30868140039019387,
+          "candidate_flag": false,
+          "used_installed": false
+        }
+      ],
+      "installed": true,
+      "candidate": false
+    }
+  ]
+}

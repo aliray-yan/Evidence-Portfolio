@@ -24,12 +24,20 @@ def transfer_client(application, login):
 def content(size=CHUNK_SIZE + 43):
     # Container signature only; tests of actual decode/processing are separate.
     import os
+
     return b"\x00\x00\x00\x18ftypisom" + os.urandom(size - 12)
 
 
 def start(client, data, **metadata):
-    response = client.post("/api/uploads", json={"metadata": {"title": "Resumable authorized fixture", "consent": True, **metadata},
-                                                "extension": ".mp4", "size": len(data), "sha256": hashlib.sha256(data).hexdigest()})
+    response = client.post(
+        "/api/uploads",
+        json={
+            "metadata": {"title": "Resumable authorized fixture", "consent": True, **metadata},
+            "extension": ".mp4",
+            "size": len(data),
+            "sha256": hashlib.sha256(data).hexdigest(),
+        },
+    )
     assert response.status_code == 200, response.text
     return response.json()
 
@@ -73,15 +81,15 @@ def test_resume_after_server_restart_creates_one_encrypted_case(application, tra
         assert application.state.db.verify_audit(con)["valid"]
 
 
-def test_private_mobile_environment_labels_even_changed_test_bytes(application,transfer_client,monkeypatch):
-    monkeypatch.setattr(application.state.config,'test_uploads',True)
-    data=content(100)
-    session=start(transfer_client,data,test_recording=False)
-    assert send(transfer_client,session,data).status_code==200
-    response=transfer_client.post(f"/api/uploads/{session['id']}/complete")
-    assert response.status_code==200,response.text
-    record=transfer_client.get('/api/cases/'+response.json()['id']).json()
-    assert record['test_recording']==1 and record['synthetic']==0
+def test_private_mobile_environment_labels_even_changed_test_bytes(application, transfer_client, monkeypatch):
+    monkeypatch.setattr(application.state.config, "test_uploads", True)
+    data = content(100)
+    session = start(transfer_client, data, test_recording=False)
+    assert send(transfer_client, session, data).status_code == 200
+    response = transfer_client.post(f"/api/uploads/{session['id']}/complete")
+    assert response.status_code == 200, response.text
+    record = transfer_client.get("/api/cases/" + response.json()["id"]).json()
+    assert record["test_recording"] == 1 and record["synthetic"] == 0
 
 
 @pytest.mark.parametrize("role", ["officer", "supervisor", "admin", "responder"])
@@ -90,8 +98,12 @@ def test_upload_sessions_are_private_to_initiating_account(transfer_client, logi
     session = start(transfer_client, data)
     other = login(role)
     expected = 403 if role == "responder" else 404
-    for response in (other.get("/api/uploads/" + session["id"]), send(other, session, data),
-                     other.post(f"/api/uploads/{session['id']}/complete"), other.delete("/api/uploads/" + session["id"])):
+    for response in (
+        other.get("/api/uploads/" + session["id"]),
+        send(other, session, data),
+        other.post(f"/api/uploads/{session['id']}/complete"),
+        other.delete("/api/uploads/" + session["id"]),
+    ):
         assert response.status_code == expected
 
 
@@ -102,7 +114,7 @@ def test_chunk_validation_and_incomplete_completion(transfer_client):
     assert client.post(f"/api/uploads/{session['id']}/complete").status_code == 409
     assert send(client, session, data[CHUNK_SIZE:], CHUNK_SIZE).status_code == 409
     assert send(client, session, data[:100]).status_code == 409
-    assert send(client, session, data[:CHUNK_SIZE + 1]).status_code == 413
+    assert send(client, session, data[: CHUNK_SIZE + 1]).status_code == 413
     assert send(client, session, data[:CHUNK_SIZE]).status_code == 200
     assert send(client, session, b"different data").status_code == 409
 
@@ -128,7 +140,10 @@ def test_discard_and_expiry_remove_parts_and_metadata(application, transfer_clie
     session = start(transfer_client, data)
     send(transfer_client, session, data[:CHUNK_SIZE])
     with application.state.db.transaction() as con:
-        con.execute("UPDATE upload_sessions SET expires_at=? WHERE id=?", ((datetime.now(timezone.utc) - timedelta(seconds=1)).isoformat(), session["id"]))
+        con.execute(
+            "UPDATE upload_sessions SET expires_at=? WHERE id=?",
+            ((datetime.now(timezone.utc) - timedelta(seconds=1)).isoformat(), session["id"]),
+        )
     assert transfer_client.get("/api/uploads/" + session["id"]).status_code == 410
     assert sweep_expired(application.state.db) == 1
     with application.state.db.connect() as con:
@@ -140,7 +155,12 @@ def test_capacity_and_metadata_validation(transfer_client):
     data = content(100)
     for index in range(3):
         start(transfer_client, data, title=f"Pending transfer {index}")
-    payload = {"metadata": {"title": "Fourth pending transfer", "consent": True}, "extension": ".mp4", "size": 100, "sha256": hashlib.sha256(data).hexdigest()}
+    payload = {
+        "metadata": {"title": "Fourth pending transfer", "consent": True},
+        "extension": ".mp4",
+        "size": 100,
+        "sha256": hashlib.sha256(data).hexdigest(),
+    }
     assert transfer_client.post("/api/uploads", json=payload).status_code == 429
     payload["metadata"]["consent"] = False
     assert transfer_client.post("/api/uploads", json=payload).status_code == 422
@@ -155,11 +175,13 @@ def test_concurrent_finalization_is_idempotent(transfer_client, application):
     data = content(100)
     session = start(transfer_client, data)
     send(transfer_client, session, data)
+
     def finish(_):
         with TestClient(application) as other:
             other.cookies.update(transfer_client.cookies)
             other.headers["X-CSRF-Token"] = transfer_client.headers["X-CSRF-Token"]
             return other.post(f"/api/uploads/{session['id']}/complete")
+
     with ThreadPoolExecutor(max_workers=2) as pool:
         results = list(pool.map(finish, range(2)))
     assert all(r.status_code == 200 for r in results)

@@ -3,6 +3,7 @@
 Fixtures are public MediaPipe test images only.
 These checks establish plumbing only, never Pakistani-domain accuracy.
 """
+
 import argparse
 import json
 from pathlib import Path
@@ -22,35 +23,58 @@ FIXTURES = {
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--download-fixtures', action='store_true')
+    parser.add_argument("--download-fixtures", action="store_true")
     args = parser.parse_args()
     config = Config.from_env()
-    directory = ROOT/'.local/ai-verification'
-    directory.mkdir(parents=True,exist_ok=True)
+    directory = ROOT / ".local/ai-verification"
+    directory.mkdir(parents=True, exist_ok=True)
     if args.download_fixtures:
-        for name,(generation,digest) in FIXTURES.items():
-            download(f'https://storage.googleapis.com/mediapipe-assets/tasks/testdata/vision/{name}?generation={generation}',directory/name,5_000_000,digest)
-    report={'purpose':'Smoke checks on public test images; not domain validation.', 'fixtures':FIXTURES}
+        for name, (generation, digest) in FIXTURES.items():
+            download(
+                f"https://storage.googleapis.com/mediapipe-assets/tasks/testdata/vision/{name}?generation={generation}",
+                directory / name,
+                5_000_000,
+                digest,
+            )
+    report = {"purpose": "Smoke checks on public test images; not domain validation.", "fixtures": FIXTURES}
     with tempfile.TemporaryDirectory(dir=directory) as tmp:
         for name in FIXTURES:
-            if not (directory/name).exists():
-                raise ValueError('Download the official test fixtures explicitly with --download-fixtures first.')
-            video=Path(tmp)/(Path(name).stem+'.mp4')
-            run_ffmpeg(['-loop','1','-i',str(directory/name),'-t','2','-vf','scale=640:-2','-r','15','-pix_fmt','yuv420p','-c:v','libx264',str(video)])
-            if name=='portrait.jpg':
-                report['privacy']=face_review_copy(video,directory/'portrait-masked.mp4',config.face_model,tmp)
-                assert report['privacy']['face_boxes']>0,'The face fixture produced no face boxes.'
+            if not (directory / name).exists():
+                raise ValueError("Download the official test fixtures explicitly with --download-fixtures first.")
+            video = Path(tmp) / (Path(name).stem + ".mp4")
+            run_ffmpeg(
+                [
+                    "-loop",
+                    "1",
+                    "-i",
+                    str(directory / name),
+                    "-t",
+                    "2",
+                    "-vf",
+                    "scale=640:-2",
+                    "-r",
+                    "15",
+                    "-pix_fmt",
+                    "yuv420p",
+                    "-c:v",
+                    "libx264",
+                    str(video),
+                ]
+            )
+            if name == "portrait.jpg":
+                report["privacy"] = face_review_copy(video, directory / "portrait-masked.mp4", config.face_model, tmp)
+                assert report["privacy"]["face_boxes"] > 0, "The face fixture produced no face boxes."
             else:
-                analyzer=LocalPerception(config.gesture_model,config.pose_model)
-                events=analyzer.analyze(video)
-                report[name]={'report':analyzer.last_report,'events':events}
-                if name=='thumb_up.jpg':
-                    assert any(e['title']=='Thumb up' for e in events),'The gesture fixture did not produce Thumb up.'
+                analyzer = LocalPerception(config.gesture_model, config.pose_model)
+                events = analyzer.analyze(video)
+                report[name] = {"report": analyzer.last_report, "events": events}
+                if name == "thumb_up.jpg":
+                    assert any(e["title"] == "Thumb up" for e in events), "The gesture fixture did not produce Thumb up."
                 else:
-                    assert analyzer.last_report['frames_with_poses']>0,'The pose fixture produced no landmarks.'
-    (directory/'verification.json').write_text(json.dumps(report,indent=2,ensure_ascii=False),encoding='utf-8')
-    print(json.dumps({k:('passed' if k not in ('purpose','fixtures') else v) for k,v in report.items()}),flush=True)
+                    assert analyzer.last_report["frames_with_poses"] > 0, "The pose fixture produced no landmarks."
+    (directory / "verification.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(json.dumps({k: ("passed" if k not in ("purpose", "fixtures") else v) for k, v in report.items()}), flush=True)
 
 
-if __name__=='__main__':
+if __name__ == "__main__":
     main()

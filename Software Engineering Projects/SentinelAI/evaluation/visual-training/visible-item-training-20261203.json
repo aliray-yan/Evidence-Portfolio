@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "scope": "Training-only initial annotation. One visually distinguishable item per recording. Boxes cover visible portions approximately. Local holder A is visible holding the item early and B late. Contact may obscure the object.",
+  "annotator": "Agent inspection of source RGB crops. Independent human verification outstanding.",
+  "source": "https://mevadata.org/",
+  "revision": "421841a75577b697c314e952e585aecbb1b99e17",
+  "coordinates": "Native source pixels [left, top, right, bottom], exclusive right and bottom. Rows contain original frame index, local holder state, and visible box or null. Omitted frames have no annotation.",
+  "records": [
+    {
+      "recording": "2018-03-07.11-05-00.11-10-00.bus.G331",
+      "appearance": "Light-edged rectangular item with a dark face",
+      "frames": [
+        [3983, "A", [1508, 349, 1552, 381]],
+        [3991, "A", [1510, 348, 1551, 380]],
+        [3998, "uncertain", [1521, 353, 1564, 377]],
+        [4005, "uncertain", [1523, 354, 1566, 378]],
+        [4013, "B", [1528, 358, 1568, 372]],
+        [4021, "B", [1542, 344, 1583, 373]],
+        [4028, "B", [1557, 339, 1599, 361]],
+        [4035, "B", [1569, 339, 1610, 364]]
+      ]
+    },
+    {
+      "recording": "2018-03-07.16-50-00.16-55-00.school.G421",
+      "appearance": "Small blue rectangular item, briefly overlapping a dark round fixture",
+      "frames": [
+        [2260, "uncertain", null],
+        [2268, "A", [247, 678, 271, 703]],
+        [2275, "A", [247, 679, 270, 706]],
+        [2282, "uncertain", [245, 693, 269, 716]],
+        [2290, "B", [216, 687, 240, 717]],
+        [2298, "B", [139, 692, 158, 736]],
+        [2305, "B", [127, 707, 145, 751]],
+        [2312, "B", [121, 710, 137, 748]]
+      ]
+    },
+    {
+      "recording": "2018-03-07.11-00-01.11-05-01.school.G421",
+      "appearance": "Dark bottle-shaped item. A second stationary bottle on the counter is excluded.",
+      "frames": [
+        [1201, "A", [390, 545, 419, 623]],
+        [1209, "A", [389, 551, 419, 633]],
+        [1216, "A", [383, 565, 416, 651]],
+        [1223, "uncertain", null],
+        [1231, "uncertain", null],
+        [1239, "uncertain", null],
+        [1246, "B", [267, 633, 300, 685]],
+        [1253, "B", [267, 633, 300, 685]]
+      ]
+    }
+  ]
+}

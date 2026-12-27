@@ -24,6 +24,11 @@ test('local keyword search returns persisted evidence, seeks, and remains access
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.screenshot({ path: '.impeccable/review/screenshots/search-mobile.png' });
   await search.locator('.reading-excerpts button').first().click();
-  await expect(page.getByRole('tab', { name: 'Historical transcript', exact: true })).toHaveAttribute('aria-selected', 'true');
-  await expect.poll(() => page.locator('video').evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThanOrEqual(segment.start);
+  await expect(page.getByRole('tab', { name: 'Historical transcript', exact: true })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
+  await expect
+    .poll(() => page.locator('video').evaluate((v: HTMLVideoElement) => v.currentTime))
+    .toBeGreaterThanOrEqual(segment.start);
 });

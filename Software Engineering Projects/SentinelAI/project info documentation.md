@@ -1,13 +1,566 @@
 # SentinelAI — complete project information and AI-agent handover
 
-**Snapshot: 13 November 2026.** This is the central handover requested by the project owner: requirements, architecture, files, downloads, completed work, verification and remaining limits. Current evidence takes precedence over historical checkpoints.
+## Start here · updated 25 December 2026
 
-**Latest continuation:** [learned-model integration and measured results](docs/LEARNED_EXCHANGE_INTEGRATION.md). Original DINOv2/GRU execution now passes all three CPU screening rounds after sequential single-thread decoding: p95 **147.67 / 147.30 / 141.61 ms**. All 138 known-control predictions per run retain identical scores/timestamps. It is installed at `.local/models/exchange-reviewed-9dcdef5530fa` and selected for application startup. The separately calibrated INT8 candidate passed its own 460-window detection evaluation but failed CPU timing; it remains unselected. No training job is running.
+SentinelAI is a local FYP web application. People upload video or stream it from a phone; models flag possible fights and possible hand-to-hand exchanges; a human reviewer checks the video and decides. No model decides guilt, intent or whether money changed hands.
 
-**Current conclusion:** learned exchange upload/live adapters, strict installation, model-score/coverage labels, temporal sampling and evidence provenance are implemented. Actual learned-model upload passed in30.186s with four protected artifacts, no transcript, original deletion and valid audit. **384 Python tests,31 frontend tests and the production build passed.** The current combined sustained-stream measurement is documented in the integration note; inspect its report for completion. Physical Android retesting remains last. Independent field generalization, currency recognition and production deployment are not established; this is a local decision-support FYP, not a validated bribery classifier.
+### Where things stand
+
+- **Working:** sign-in and roles, uploads, live video from one Android phone, alerts, review, reports and administration. Phone uploads and live streaming were used on a real phone on 24 December.
+- **Detection:** on the real phone, held sideways, "Testing8" flagged all six handovers and "Testing9" flagged the pretend punches and kicks. **False handover alerts are now the main weakness:** a handshake in Testing8, and three alerts in Testing9, where nothing was handed over. These are short tests with two people.
+- **Tests:** on 25 December, 551 backend, 54 frontend and 17 browser tests passed; the opt-in stream benchmark was skipped.
+- **Nothing is committed.** The last commit is `366896f`, and about 160 changed files plus many new ones exist only in this folder. The owner asked for no commits. Do not reset, clean or check out files.
+- **Phone-test server:** running since 25 December, 16:34, with the stop fix. It must be restarted to use the new handover title in its saved records. After any backend change, close its window and start it again. No training job is running.
+
+### Next work, in order
+
+1. **False handover alerts: waiting for videos of other people.** Set A arrived and a model trained on it learned that scene, but handshakes between other people still raise alerts, so it is not switched on. Next: videos with other people and rooms, as in the [filming plan](docs/FILMING_PLAN.md). After that: false fight alerts while the phone is being moved. See [set A results](#25-december-2026--set-a-phone-videos-learned-but-not-enough-variety).
+2. **Several cameras at once: wait for the owner.** The owner wants several phones to stream together like CCTV cameras, but said on 24 December not to start until they say so. [What limits it today](#several-cameras-what-limits-it-today)
+3. **Tighter closer view.** The crop reaches to the knees, so hands stay small. A tighter one caught more of the cap handovers in Testing4 when chosen by hand. Compare it on development clips with pass marks written first, then test it once on new footage.
+4. **Phone videos from the owner:** set A is in `.local/filmed-clips/set-a`. Still needed: more pairs of people for training (set C) and set B, which stays closed until the final test. See the [filming plan](docs/FILMING_PLAN.md).
+5. **Remaining phone check:** a Wi-Fi interruption.
+6. **Slow processing.** Testing4 (44.6 s) took 4 min 51 s, against 71 s for the earlier 25 s video. The cause is unknown.
+
+**Waiting for the owner's supervisor:** whether to add matching of wanted people's faces. It looks feasible with the free YuNet and SFace models supported by the installed OpenCV, but nothing is built and the current scope excludes it. The advice given was to add it rather than replace exchange detection, and to test only with volunteers who agree. Using a paid AI service for detection was considered and dropped.
+
+### Working rules from the owner
+
+- Decide technical questions yourself, do one task at a time, report after each, and keep this file current.
+- No commits unless asked. Any online service must be free.
+- The box that allows clear video for reviewers stays ticked by default. Reviewers must see unblurred video.
+- Explain things in plain words. The owner uses Command Prompt, not PowerShell.
+- Never ask for passwords in chat. Never share `server.key`, `encryption.key` or `test-access.dpapi`. The owner makes certificate, firewall and network changes.
+- Delete working copies of the owner's recordings after a diagnosis.
+- Do not tune on reserved footage. The ten even-numbered LIMU recordings are still unused. Testing3 and Testing4 now count as development footage.
+- Do not edit existing `training/*.py` files or `sentinel_ml/video.py` and `sentinel_ml/__init__.py` without checking first: experiment scripts record hashes of their own source.
+
+### Start the phone test
+
+1. Plug in the laptop and connect it to the same Wi-Fi as the phone.
+2. Double-click `start-mobile-test.cmd`. It uses `.local/mobile-test-20261224` and prints the address, last `https://192.168.1.3:8443`. The certificate covers 192.168.1.1–254 and expires on 7 January 2027.
+3. Sign in on the phone as `uploader@sentinel.test` and on the laptop as `reviewer@sentinel.test`. `show-mobile-test-access.cmd` shows the passwords on this laptop only.
+4. The phone may be held upright or sideways. Keep one or two people in view from head to knees for the first few seconds, so that the direction can be found.
+
+After a live session, the `stream.coverage` entry in the audit history shows how much was checked, the highest handover score, how often the closer view was used, the picture size and when the picture was turned (`picture_turns`: seconds and quarter turns to the left). Live video itself is not stored.
+
+### Where to read more
+
+The dated sections below run from newest to oldest. Sections 1 to 11 are the reference part: requirements, architecture, assets, setup, checks and file catalog. When an older section disagrees with this page, this page is right.
+
+## 25 December 2026 · Set A phone videos: learned, but not enough variety
+
+The owner filmed seven videos of one pair of people in one room, with 31 handovers. They are private and stay in `.local/filmed-clips/set-a`.
+
+**Today's live code on set A.** It found 19 of 20 money handovers and 0 of 11 bottle handovers. It gave 29 false alerts: 10 on handshakes, 10 on pretend punches and 9 while both people used their own items. Waving gave none.
+
+**Training on set A.** A small model trained on the research clips plus set A was compared with marks written first. None of the 36 options passed. The closest kept 12 of 13 handovers in the development videos but left 5 of 7 false alerts, where 3 were allowed. All five were handshakes between people it had not seen. Within set A, tested in halves, it left 1 of 29 false alerts and kept the same 19 handovers. That is the same pair and room, so it does not show that it works elsewhere. **Nothing was switched on and no reserved clip was opened.** [Protocol and result](<evaluation/visual-training/phone-footage-protocol-20261225.md>) · [Numbers](<evaluation/visual-training/phone-footage-development-20261225.json>)
+
+**Money.** The object finder named money in 0 of 30 pictures at 2 metres and 3 of 30 at 1 metre. At 2 metres the fingers hide the note, even at full picture quality. A "money seen" note is therefore not planned for a camera at room distance.
+
+The features, scripts and trained heads are in `.local/closer-view/phone-footage`.
+
+## 25 December 2026 · False handover alerts: second check failed, title changed
+
+**New title.** Handover alerts now say "Possible Handover – Pending Human Review". They said "Possible Bribery" for any item, although the model does not know what the item is. Case records saved earlier keep the old words.
+
+**Why false alerts happen.** The model was trained on whole pictures and live video shows it a closer view of two people. With the live code, the 120 UT-Interaction clips (handshakes, hugs, kicks, pointing, punches, pushes) give no alert, but the model was trained on those. On footage it did not train on, it flags 3 of 5 LIMU handshake clips, and a handshake and hand movements in Testing3.
+
+**What was tried.** A second small model, trained on 849 closer-view windows from the research footage, had to agree before an alert. The marks were written first: lose at most 1 of the 13 handovers found today in the development videos and remove at least half of the 7 false alerts.
+
+| | Handovers kept | False alerts |
+|---|---:|---:|
+| Today | 13 | 7 |
+| Best option of the second check | 10 | 2 |
+| Two passing windows in a row, no second model (comparison only) | 12 | 5 |
+
+**Rejected.** It lost all three handovers in Testing3, so it did not learn to recognise phone footage. Nothing was switched on, and neither the test clips nor the ten reserved LIMU clips were opened. [Protocol and result](<evaluation/visual-training/second-check-protocol-20261225.md>) · [Numbers](<evaluation/visual-training/second-check-development-20261225.json>). The prepared features and the scripts are in `.local/closer-view/second-check` for the next training.
+
+**Money or another item?** The owner asked for this. At 2 to 3 metres a banknote is about 31 × 13 pixels in the 640 × 360 live picture and a folded one about 15 wide, so it needs a closer camera and real examples. The object finder tried on 8 December followed the item between two people in 0 of 3 handovers. A result could only add a "money seen" note for the reviewer. It must not hide other alerts, and it does not show bribery, because lawful payments look the same.
+
+## 25 December 2026 · Live test Testing9: punches flagged
+
+A short test of pretend punches and a few kicks in the middle of the session, with no handovers (confirmed by the owner), with the server running the stop fix. The phone was sideways; the session lasted 43.9 seconds.
+
+| Check | Result |
+|---|---|
+| Punches | **Flagged twice**, at 15 to 20 seconds (score 0.93, just above the 0.92 threshold) and 20 to 25 seconds (1.00). Both pictures show the punches |
+| False fight alerts | None in the other five checked windows (highest 0.22). The first five seconds were not checked |
+| Handover alerts | **Three, all false:** at 12, 29 and 35 seconds, scores 0.87 to 0.92. No object is visible in the pictures; two show people standing or walking with empty hands. |
+| Coverage | 160 handover windows, no samples skipped |
+| Picture direction | Turned upright after 2.4 seconds |
+
+**The stop fix was active but not needed.** No check was unfinished when the session ended, so the fix itself is still tested only with a recording and the automated tests.
+
+## 25 December 2026 · Live test Testing8: six of six handovers
+
+The owner counted six handovers of a bottle (each pass there or back is one), one handshake and a few pretend punches at the end. The phone was sideways; the session lasted 80.6 seconds.
+
+| Check | Result |
+|---|---|
+| Handovers | **6 of 6 flagged**, scores 0.66 to 0.95. In the alert pictures the bottle changes hands in the counted order |
+| Handshake | **Wrongly flagged** as a possible handover at 58 seconds, score 0.96. The score is as high as for real handovers, so a higher threshold would not remove it |
+| False fight alerts | **None.** The highest score outside the end was 0.74, at 15 to 20 seconds (threshold 0.92). The first five seconds were not checked |
+| Punches | **No alert.** 70 to 75 seconds scored 0.41; 75 to 80 seconds was received but its result was lost |
+| Picture direction | Turned upright after 2.0 seconds |
+
+**The stop fix was not active.** The server had been started at 13:49 and the fix was saved at 13:59, so the test ran the old code and lost its last window again. Testing8 therefore says nothing about the fix. Where the punches were in the video is unknown, because live video is not stored.
+
+**Overlapping windows: not adopted.** To see whether punches split over two windows are missed, the window was moved through Testing4. Its punches scored at least 0.97 for nearly every start from 31 to 38 seconds, so a split is not the likely cause. Windows starting at 17 and 19 seconds, before any punches, scored 0.93 and 0.99 and would have been extra false alerts.
+
+## 25 December 2026 · Live test Testing7 and lost last checks
+
+The owner held the phone sideways, passed a shampoo bottle and threw some pretend punches at the end. The session lasted 120.8 seconds.
+
+| Check | Result |
+|---|---|
+| Sideways picture | **Turned upright on a real phone.** All eight handover alert pictures show people upright. The turn came at 31.3 seconds; what the camera saw before that is not stored |
+| Handover alerts | **Eight**, between 51 and 100 seconds, scores 0.64 to 0.92. The bottle can be seen in seven of the eight pictures. The owner does not remember the real number of handovers and no video was stored, so misses and false alerts are unknown |
+| Fight alerts | **One false alert** in the first five seconds (score 0.999), when the picture was blurred by the phone being moved. The next 22 windows were all below the threshold |
+| Punches at the end | **No alert** |
+| Coverage | 23 fight windows (0 to 115 seconds), 353 handover windows over 100.2 seconds, 65 handover samples skipped |
+
+**Why the punches had no alert.** The fight model checks five seconds at a time and needs about two more seconds to finish. The window from 115 to 120 seconds was complete, but the session was stopped about 0.7 seconds after it closed. The server threw away every check that was waiting or running at that moment. This is a confirmed fault. Whether it hid these punches cannot be proved, because live video is not stored: if they came before 115 seconds, the model missed them (the window from 110 to 115 seconds scored 0.016).
+
+**Fix.** After a stop, `StreamAnalysis` now finishes the video it already received, for fights and handovers, then saves the alerts and the coverage record. It waits at most 20 seconds for each model. The reviewer's page keeps loading alerts after the session ends. When the whole server is closed, unfinished checks are still dropped.
+
+**Check with the real code.** Testing4 has pretend punches between 35 and 40 seconds. It was sent sideways at normal speed and stopped at 40.7 seconds. Before the fix the window was scored but its alert was lost; after the fix the alert was saved.
+
+**Limits.** An alert that arrives after the stop has a picture but no replay. The last part of a session that does not fill five seconds is still not checked for fights, so wait at least five seconds after an action before stopping. Moving the phone still causes false fight alerts.
+
+## 25 December 2026 · Sideways live picture turned upright
+
+**The cause is confirmed.** All seven Testing6 alert pictures show people lying on their side. Turning two upright recordings on purpose gave the same two faults with the installed models:
+
+| Recording, whole five-second windows | False fight alerts | Handover alerts |
+|---|---:|---:|
+| Testing4 upright | 0 of 7 (the eighth window has the pretend punches and was flagged) | 5 |
+| Testing4 turned left / right | 5 of 7 / 4 of 7 | 0 / 0 |
+| Testing3 upright | 0 of 4 | 5 |
+| Testing3 turned left / right | 2 of 4 / 2 of 4 | 0 / 0 |
+
+So the sideways picture causes false fight alerts as well as missed handovers. It is not the only cause: the first phone test was upright and also had false fight alerts while the phone moved. That auto-rotate was off is still an assumption.
+
+**How the fix works.** `backend/picture_direction.py` looks at shoulders, hips and ankles with the installed MediaPipe pose model, twice a second at first and every two seconds once it is certain. The picture is turned when four more looks agree on another direction. The pose model only turns the picture; it never raises or removes an alert. The person detector, suggested earlier for this, was not used because it scored upright and upside-down people almost equally on Testing3.
+
+**Tests of the direction rule.** Pass marks were written first. [Protocol and results](<evaluation/visual-training/picture-direction-protocol-20261225.md>)
+
+- **First rule: failed.** It wrongly turned 8 of 40 upright phone videos (limit 5%), mostly when someone bent over, sat far away or lay down. It was never switched on.
+- **Second rule: passed.** It also checks the legs. On 141 other videos it turned 2 upright ones (1.4%), corrected 259 of 264 sideways copies and turned none the wrong way. This footage is easier than the first set because most people stand. The 40 harder videos were used to choose the rule, where it made no such mistake.
+
+**The real live code at normal speed**, with only the phone and network replaced:
+
+| Recording sent sideways | False fight alerts | Handover alerts | Punches |
+|---|---:|---:|---|
+| Testing3, before | 2 | 0 | |
+| Testing3, turned left / right, with the fix | 0 / 0 | 5 / 5 | |
+| Testing4, before | 5 | 0 | Flagged |
+| Testing4, turned left / right, with the fix | 0 / 0 | 5 / 4 | Flagged |
+
+Handover alerts are counted, not checked one by one against the real handovers; Testing3 also raises alerts where no handover is confirmed. The picture was turned after 1.8 seconds. **The fix costs a little speed.** Testing4 was run twice each way on mains power. Upright without the fix, 28 and 18 exchange samples were skipped, with a median delay of 0.88 and 0.80 seconds. Upright with the fix it was 30 and 23 skipped, 1.18 and 1.23 seconds. Sideways with the fix it was 36 and 30 skipped, 1.75 and 0.92 seconds, again with no false fight alert and with 5 and 4 handover alerts. Two earlier upright runs with the fix skipped none, so results vary from run to run. No fight window was skipped. Both recordings are development footage, so this shows that the fault is gone and not how accurate the models are.
+
+**Limits.**
+
+- Turning the phone during a session takes about 3.5 to 6.5 seconds to follow. In one run a false fight alert came at that moment.
+- People must be visible from the shoulders to the hips. With nobody in view, or only hands, the last direction is kept. Two of eight close-ups of hands were turned wrongly.
+- Someone lying down alone for several seconds can turn the picture until a standing person is seen.
+- A window that closed before the direction was found is scored as it arrived.
+- It works only while the handover model is running.
+
+### Steps for a live test
+
+1. Start the phone test as described under [Start the phone test](#start-the-phone-test). Leave auto-rotate as it was in Testing6. Give the session a new name. Make sure that the server was started after the last backend change.
+2. Hold or prop the phone sideways, still, about 2 to 3 metres away, with both people in view from head to knees. Stand still for 5 seconds.
+3. Do 5 handovers with about 5 seconds between them, then stand and talk for 10 seconds, then 5 seconds of pretend punches. **Wait 5 seconds before ending the session.**
+4. On the laptop, check that people stand upright in the live view and in the alert pictures. Count the real handovers and write the number down, or film the test with a second phone: live video is not stored.
+
+## 24 December 2026 · First physical Android test: connection works, detection failed
+
+| Check | Result |
+|---|---|
+| Live camera from the phone, held upright (360 × 640) | Connected and shown on the laptop. The seven fight windows from 5 to 40 seconds were all scored |
+| Live handovers | **All three missed.** How much of the video the exchange model scored was not saved at that time |
+| Live fight alerts | **Three false alerts** in seven windows; there was no conflict |
+| 36-second 1080p gallery upload | Processed, in 7 min 48 s. A diagnostic script was running at the same time for part of it, so this is not a clean timing |
+| Handovers in the upload | **All six missed**, although all 137 exchange windows were scored. The score was 0.00 at each one, also with the sideways half turned upright |
+| Fight alerts in the upload | **One false alert** (0.948 at 25–30 s) |
+
+The uploaded handovers were filmed by one of the two people exchanging, so only that person's hand is visible. The model was trained on footage that shows both people from outside. Fixed-camera tests followed later that day and are described below. Turning the phone during a recording leaves the rest of that recording on its side.
+
+A separate check on four stock handovers found that shrinking the same scene into an upright picture reduced detection from four of four to two of four. Film with the phone sideways.
+
+**Changes.** Upright phone video up to 720 × 1280 is accepted live. The phone screen stays on while the camera runs. Phone-test servers allow clear review from the start, as the owner decided. Each live session now records how much video was scored (`stream.coverage` in the audit history). The phone-test shortcuts use the newest prepared folder and explain a changed Wi-Fi address.
+
+### Fixed-camera upload: the handover model needs a closer view
+
+A 25-second 1280 × 720 upload, held sideways with both people in view, processed in 71 seconds. The application gave no alert. It contains three clear exchanges at about 2, 5 and 8 seconds, a handshake, and staged punches in the last seconds.
+
+| Check on the same video | Exchange score near 3 / 6 / 9 s (alert at 0.60) | Highest score near the handshake |
+|---|---|---|
+| Whole picture, as the application does now | 0.24 / 0.11 / 0.24 | 0.04 |
+| Middle 60% × 70% of the picture | **0.96 / 0.95 / 0.90** | 0.17 |
+
+The closer view also passed the threshold at about 18 and 20–21.5 seconds (highest 0.92), where no clear handover was seen in one-second stills. The crop was chosen by hand after looking at the video, so this shows the cause and is not a measured improvement. The existing people-zoom setting did nothing here because full-height people already fill the frame. An automatic crop around the upper bodies needs a written rule and tests on other footage, including ordinary contact, before it is used.
+
+| Staged punches at 20–25 s | Score | Threshold | Highest score elsewhere in this video |
+|---|---|---|---|
+| Installed fight model | 0.000 | 0.92 | 0.000 |
+| Rejected retrained model `fight-r3d18-v2` | 0.908 | 0.55 | 0.080 |
+
+On the earlier 36-second upload the retrained model still raised one false alert (0.738), as the installed model did (0.948). One video does not overturn its failed release rules, so the installed model stays. These recordings are now development footage and cannot serve as an independent test.
+
+### Automatic closer view: passed its test and is switched on
+
+`backend/closer_view.py` finds people with YOLO26n in every second sample, picks the two nearest people of similar height, and shows the unchanged handover model the area from their shoulders to about their knees. The crop is held until the people move clearly. With no such pair the whole picture is used. The rule and the pass marks were written before scoring, and the option was chosen on 243 development clips. [Protocol](<evaluation/visual-training/closer-view-protocol-20261224.md>)
+
+| Test clips, scored once | Whole picture | Closer view | Pass mark |
+|---|---:|---:|---|
+| EmaroLab handovers | 0/10 | 7/10 | 5 more across these two rows: met |
+| Surveillance handovers (MEVA, challenge) | 0/18 | 0/18 | |
+| Cornell and SBU handovers | 36/39 | 36/39 | At most 1 lost: met |
+| Ordinary windows falsely flagged | 3/116 | 5/116 | At most 3 more: met |
+| Complete ordinary CAP phone videos with an extra alert | | 2/47 | At most 2: met, exactly at the limit |
+
+**Limits.** It does not help with distant cameras: 0 of 18 surveillance handovers, and 1 of 36 in development. The camera must be close enough to see both people clearly. All seven gains come from one laboratory. The whole picture was scored on CAP only where the closer view alerted. [Clip results](<evaluation/visual-training/closer-view-test-20261224.json>) · [Video results](<evaluation/visual-training/closer-view-videos-test-20261224.json>)
+
+**On the fixed-camera upload** the finished code now covers all three handovers with two alerts (1.0–6.5 s and 6.8–9.5 s, highest 0.90). It also alerts at 12.8–14.8 s (0.61), as a handshake ends, and at 18.3–22.0 s (0.85), where the event is not confirmed. This video suggested the idea, so it is not test evidence.
+
+**Speed on this laptop, on mains power.** With the fight model running every five seconds, one simulated live camera skipped 0 of 144 samples in both modes. The median delay was 0.59 s with the closer view and 0.25 s without. People stood still in that clip; movement costs more. On battery one sample took 0.32 s on average against a 0.25 s budget, so live analysis should run on the charger. Set `SENTINEL_CLOSER_VIEW=0` to switch it off.
+
+### Phone address changes
+
+The router gave the laptop a new address after a power cut, and the certificate fitted only the old one. New certificates cover the whole home range (such as 192.168.1.1–254), and the server now follows an address change within it. `python -m backend.mobile --directory FOLDER renew --ip ADDRESS` replaces the certificates for another Wi-Fi or after expiry. It keeps accounts, evidence and the evidence key, and moves the old certificates to a subfolder. Phones must trust the new `phone-trust.crt` once.
+
+### Second live phone test: punches flagged, handovers missed
+
+A handheld phone sent about 41 s and then 66 s of live video. The user reports several cap handovers followed by punches.
+
+- **Handovers: none flagged.** In the second part 212 windows covering 60 of 66 s were scored, so speed was not the cause. Live video is not stored and near misses were not recorded, so the scores are unknown.
+- **Fight:** three alerts at 40–55 s of the second part. Two alert pictures show the two people raising arms at each other; the third shows only a wall. Seven earlier windows there scored 0.00.
+- **First part:** the picture arrived at 180 × 320 as unreadable blocks. Two fight alerts there (25–35 s) were false: the user confirmed that punches came only later. Handover windows covered 21 of 41 s.
+- **Picture quality is not a sufficient explanation.** The fixed-camera upload, reduced to 480 × 270 at 250 kbit/s and to 320 × 180 at 80 kbit/s, still gave alerts covering its three handovers.
+- **Tried and removed:** asking the browser for a higher starting bitrate changed nothing in a local measurement.
+
+Each live session now also records its highest handover score and when it occurred, how many windows used the closer view, the smallest and largest picture received, and decoding errors (`stream.coverage` in the audit log).
+
+### Phone upload "Testing4": five of eight handovers and the punches found
+
+A 44.6 s upright video from a phone standing still, 720 × 1280. One of the two people was mostly outside the picture during the handovers. Times were read from two pictures per second.
+
+| What happened | Found |
+|---|---:|
+| Cap handed over at about 9, 13, 17 and 19.5 s | 1 of 4 |
+| Flat object handed over at about 23, 26, 29 and 32 s | 4 of 4 |
+| Pretend punches, about 34–39.5 s | Yes: 35–40 s, score 1.00 |
+| Alerts where nothing happened | 0 |
+
+On the whole picture the four cap handovers scored at most 0.01, so the closer view is what found the last one. The three missed ones reached 0.01, 0.15 and 0.22. A tighter area around the hands, chosen by hand after seeing the video, scored 0.43, 0.97, 0.79 and 0.97: the current crop reaches to the knees and leaves the hands small.
+
+**Next detection step, not done:** compare a tighter crop on the development clips, with pass marks written first, then test it once on new footage. The existing test clips have already been opened, and this video now counts as development footage.
+
+Processing took 4 min 51 s for 44.6 s of video (85 s for handovers, 203 s for the fight model, blurring and review copy), against 71 s for the earlier 25 s one. The cause of the slower second stage is not known yet.
+
+### Closer view becomes the second check
+
+The user asked for the normal view first and the closer view only when that raises nothing. **Uploads now work this way.** The rule was applied to the saved clip scores, so these clips are not fresh evidence for it:
+
+| Test clips | Handovers caught, of 67 | Ordinary windows flagged, of 116 |
+|---|---:|---:|
+| Whole picture only | 36 | 3 |
+| Closer view when a pair is found | 43 | 5 |
+| Whole picture, then closer view | 44 | 6 |
+
+This still meets the three clip marks. The fourth counts alerts that only the closer view raised, so it stays at 2 of 47. How often the whole picture alone flags those CAP videos was not measured. Testing4 gave the same five alerts and took 89 s for this stage.
+
+**Live video uses one view per window:** the closer view when two people are found, otherwise the whole picture. Both views need about 0.30 s per sample against a 0.25 s budget. In a real-time simulation with the fight model they scored only 36 of 113 windows. One view scored 89 of 89 with a 1.2 s median delay, but 73 of 89 in a run straight after heavy work. Using more processor threads did not help. This is close to the laptop's limit for one camera.
+
+### Live test "Testing5": not a valid test of detection
+
+The alert pictures show a screen playing what looks like the Testing4 recording, turned on its side. The closer view was used in 0 of 122 windows because the person detector did not find two people lying sideways. There was one handover alert (0.604, near a cap handover) and three fight alerts; the two at 5–10 and 15–20 s show no fight in their pictures, and the third picture is too blocky to read.
+
+Testing4 was then passed through the live handover method at 360 × 640 and 400 kbit/s. Upright, it gave alerts at three of the eight handovers (25.3–27.0, 28.3–30.0 and 30.8–32.5 s). Its 16–34 s part turned on its side gave none, with a highest score of 0.04. At that time filming had to be upright in the picture; [sideways pictures are now turned](#25-december-2026--sideways-live-picture-turned-upright).
+
+### Live test "Testing6": the picture arrives on its side
+
+The phone was held sideways and only handovers were done. **None was flagged, and there were seven false fight alerts** in eleven scored windows.
+
+| | First connection, 17 s | Second connection, 51 s |
+|---|---:|---:|
+| Handover windows scored | 63 | 162 |
+| Of these with the closer view | 0 | 19 |
+| Highest handover score | 0.008 | 0.012 |
+| False fight alerts | 1 of 3 | 6 of 8 |
+
+**Cause of the missed handovers.** The video arrived as 360 × 640 with the people lying on their side. The likely reason is that auto-rotate was off, so the browser did not turn the picture; this was not checked on the phone. The person detector then rarely finds two people. Turning part of Testing4 on its side had the same effect: 0 of 66 windows used the closer view and nothing was flagged, although the upright version gave alerts there. Testing5 may have had the same fault.
+
+**Cause of the false fight alerts:** the sideways picture produces them, as [confirmed on 25 December](#25-december-2026--sideways-live-picture-turned-upright). The phone was also moving, which can add to them.
+
+**Fixed on 25 December**, see [the section above](#25-december-2026--sideways-live-picture-turned-upright).
+
+### Several cameras: what limits it today
+
+Not started. These places allow only one camera now:
+
+- `connect()` in `backend/stream_transport.py` refuses a second camera, and allows three viewers per session (`maxReaders` is 4).
+- `start()` in `backend/live.py` allows one active session per account and three in total.
+- `StreamAnalysis.stop()` clears `processor.live_active` even if another camera is still streaming.
+- `src/pages/Live.tsx` says "One camera at a time" and has no view with several cameras. `LiveConnection` in `src/live.ts` can be reused for one.
+
+One camera already uses nearly all of this laptop's capacity, so the cameras would have to share the models in turn. Measure how many it can handle before promising a number.
+
+## 23 December 2026 · Boxes around people, a retraining attempt and a phone-video fix
+
+### Boxes around people
+
+At moments flagged as a possible fight or exchange, the reviewer now sees a box around each person that the detector finds: red for a possible fight, amber for a possible exchange.
+
+- **Uploaded video:** boxes follow people while the clear original plays. "Show boxes around people at flagged moments" turns them off.
+- **Live camera:** a fight alert now carries a still from the middle of the flagged window with boxes. Exchange stills have them too.
+- **What they mean:** boxes show where people were. They do not say who did what, never change a score or finding, and can miss people, especially in crowded or blurry CCTV: the saved live picture boxes two of five people, and one CCTV clip gave only 9 boxes in 25 sampled frames. They do not appear in full screen or on the blurred copy.
+- **How it works:** `backend/people.py` runs the installed YOLO26n detector about five times per second of flagged video, at most 100 frames per case. If it fails, the case still completes and records the failure. `python -m backend.setup_people` selects the detector; an empty `SENTINEL_PERSON_MODEL` turns it off.
+
+Checked in the running application with a CCTV fight, a banknote handover, a documents handover, a portrait handshake and a fight clip played as a live camera. [Screenshots](evaluation/people-boxes-20261223/)
+
+### Two faults found and corrected
+
+| Fault | Change |
+|---|---|
+| Phone videos with a rotation tag reached every detector lying on their side | `prepare_media` in `backend/pipeline.py` turns them upright first. The installed fight model's false alarms on 47 ordinary phone videos fell from 34 to 28 |
+| Live streaming did not start when `SENTINEL_DATA_DIR` was a relative path | `backend/stream_transport.py` uses the full path |
+
+### Fight model retraining: rejected
+
+A new model was trained on Kaggle's free GPU with RWF-2000, AIRTLab and SBU footage. The rules were written before training. It failed two of them, so **the installed model stays**.
+
+| Test footage, not used in training | Installed | Retrained | Rule | Result |
+|---|---|---|---|---|
+| RWF-2000 fights caught | 178/200 | 173/200 | at least 172 | pass |
+| RWF-2000 false alarms | 37/200 | 31/200 | at most 37 | pass |
+| UT-Interaction kicks, punches, pushes caught | 0/60 | 17/60 | at least 30 | **fail** |
+| UT-Interaction false alarms | 0/60 | 11/60 | at most 6 | **fail** |
+| SBU kicks, punches, pushes caught, new people | 0/12 | 11/12 | at least 8 | pass |
+| SBU false alarms | 0/16 | 0/16 | at most 2 | pass |
+| Cornell handovers, false alarms | 0/168 | 0/168 | no more than installed | pass |
+| CAP ordinary phone videos, false alarms | 28/47 | 37/47 | fewer than installed | **fail** |
+
+It learned staged fights filmed like its training footage, and it does not carry over to other cameras. It is imported at `.local/models/fight-r3d18-v2-e83447c02776` for research and is not selected. These panels have now been used once, so a later model needs fresh test footage as well. The ten reserved LIMU clips were not opened. [Protocol](evaluation/visual-training/fight-retraining-protocol-20261223.md) · [Every score](evaluation/visual-training/fight-retraining-results-20261223.json)
+
+### YOLO zoom before the fight model: not adopted
+
+One fixed setting, written down before scoring, cropped each window to the people YOLO26n found.
+
+| Clips | Installed, whole → zoom | Retrained, whole → zoom |
+|---|---|---|
+| UT-Interaction attacks caught | 0 → 0 of 60 | 17 → 17 of 60 |
+| UT-Interaction false alarms | 0 → 0 of 60 | 11 → 11 of 60 |
+| SBU attacks caught | 0 → 0 of 12 | 11 → 11 of 12 |
+| SBU false alarms | 0 → 0 of 16 | 0 → 0 of 16 |
+| CAP phone videos, false alarms | 27 → 21 of 47 | 37 → 31 of 47 |
+
+The rule needed at least 10 more UT attacks, so zoom is not in the application. UT clips are already cropped to the people and none of their scores changed, so this test could not show whether zoom helps to catch distant fights. Zoom did reduce false alarms on phone videos. Whether it also loses real fights was not measured. The whole-frame CAP score for the installed model is 27 here and 28 in the retraining table because the frames were prepared differently. [Rules](evaluation/visual-training/people-zoom-protocol-20261223.md) · [Every score](evaluation/visual-training/people-zoom-results-20261223.json)
+
+**Tests.** 510 backend, 53 frontend and 17 browser tests passed; the opt-in stream benchmark was skipped.
+
+**Next action.** More varied, consented footage recorded by the owner (20–30 short clips for each action, with different people, places and distances) before another training run. The physical Android test stays last.
+
+## 22 December 2026 · Whole application used as a customer, then repaired
+
+The real server was used through its own screens as every role, with separate data. Raw output and screenshots are in [evaluation/customer-check-20261222](evaluation/customer-check-20261222/raw-output.txt).
+
+| Check | Result on the final code |
+|---|---|
+| Every visible control, five roles | 603 used, none without an effect. "Skip to content" appears only on keyboard focus, so the mouse run could not click it |
+| Full journey: record, review, request evidence, escalate, respond, appeal, hold, device, policy, audit, report | Every step completed |
+| Empty workspace with a new administrator | Every page showed a usable empty state |
+| Offline and stopped server | Typed text was kept, a paused upload resumed, open pages recovered, and two interrupted cases finished after restart |
+| Double clicks and two reviewers on one case | One copy saved; the slower reviewer was told that the case had changed |
+| Hostile or wrong-role requests | 1,232 requests to 71 routes: no crash and nothing wrongly allowed |
+| Awkward files | Empty, renamed, audio-only, oversized and overlong files are refused with a reason. Trimmed, cut-off, damaged, variable-rate, one-frame, rotated, HEVC and WebM files are processed |
+
+### Faults corrected
+
+| Fault | Change |
+|---|---|
+| Trimmed, cut-off, damaged and one-frame videos failed with a misleading message | `prepare_media` in `backend/pipeline.py` rebuilds an unreliable timeline at 30 fps |
+| Event times in variable-rate video were wrong by up to 1.443 seconds | Same change |
+| Escalating a case again after its alert was resolved did nothing | The alert reopens |
+| Broken Unicode in a request crashed 21 routes, and validation replies repeated what was typed, including passwords | One handler returns the field and reason only |
+| Dashboard days followed UTC instead of Pakistan time | Local-day grouping |
+| `%` and `_` in search matched everything; huge page numbers crashed | Escaped search text; bounded pages |
+| The printable report was raw JSON | A readable HTML report in `backend/report.py` |
+| "Awaiting review" opened a list with a different count | The tile and list use the same filter |
+| A refused file offered "Resume", which could never work | The form unlocks and asks for another video |
+| The privacy notice contradicted the clear-video choice | The notice follows the choice |
+| Holds and device revocation used a browser prompt | A labelled dialog that requires a reason |
+| One reason field was shared by policy changes and deletion | Separate fields |
+| A missing case or restricted page had no heading or way back; an empty queue blamed filters | Clear headings, links and messages |
+| A duplicate email or device gave a vague message | The message names the duplicate |
+| A half-built interface stopped the server from starting | The API starts and logs a warning |
+| Eight known vulnerabilities in development packages | Updated; `npm audit` reports none |
+
+### Code review
+
+`backend/main.py` had grown to 749 lines. It now assembles the application, and the routes live in `auth.py`, `cases.py`, `alerts.py` and `administration.py`. The long processing function is split into named steps. Frontend responses have real types. Unused code was removed. `ruff`, `eslint` and `prettier` are configured. Formatting was checked by comparing syntax trees, and `training/` and the notebook-bundled files were not touched.
+
+### Detection: what works and what does not
+
+Thirteen real videos were uploaded through the form:
+
+- **Handovers:** all five were flagged (money, money with a report, a document, documents, a lab object).
+- **Live camera:** a looped money handover was flagged about seven seconds after the reviewer saw video, with a score of 0.670.
+- **False exchange alarm:** the chess handshake was flagged at 0.939 and 0.666.
+- **False fight alarms:** the ordinary handshake (0.987) and the documents handover (1.000).
+- **False scissors candidates:** two videos.
+- **Missed fights:** the staged punch, kick and push clips were not flagged. In a separate run on 60 short staged clips the fight model flagged none, including 0 of 30 kicks, punches and pushes.
+- **Low frame rates:** exchange detection needs about 5 frames per second. At 1–2 the case reports insufficient coverage.
+
+The fight software runs the model correctly. On 30 held-out RWF-2000 clips whose checksums matched, local scores equalled the scores saved during training to within 0.000002. It flagged 11 of 15 fights and 2 of 15 calm clips. The model learned real CCTV brawls and does not transfer to short staged actions. The threshold was not changed, no model was retrained, and the ten reserved LIMU clips were not opened.
+
+**Tests on the final code:** 485 backend, 49 frontend and 17 browser tests passed; the opt-in stream benchmark was skipped. `tests/test_customer_checks.py` and `src/customer-fixes.test.tsx` cover the faults above. When the first 17 of those backend tests were run on the old code, 14 failed.
+
+**Next action.** The physical Android test with the owner's phone. For a demonstration of fight detection use CCTV-style footage.
+
+## 22 December 2026 · Keyboard, screen-reader structure and timestamp navigation
+
+**Owner decision.** Reviewers must be able to see the unblurred video to decide a case, so the clear-review authorization stays ticked by default on the upload and live forms. A submitter can still untick it. Keep this default.
+
+`e2e/keyboard-review.spec.ts` completes a case with the keyboard alone: sign in, open the queue and a case, jump to an event, save a note, cancel a decision with Escape, then record it. Every tab stop on the case page had a name and a visible focus indicator and was on screen.
+
+| Fault found | Change |
+|---|---|
+| Saving a note or decision rebuilt the case page, returned the video to 00:00 and lost keyboard focus | `useResource` in `src/components.tsx` keeps the current records on screen while the same path reloads |
+| Switching between the clear and protected copies restarted the video | The player keeps the same moment and continues if it was playing |
+| Event timestamp buttons announced only a time, and nothing announced the jump | Buttons name the event; a status message reports the new video time |
+| Every page had the same browser title | Each page has its own title. Case and live-session titles written by users are left out because browsers store them in history |
+| The phone menu was skipped by Tab and ignored Escape | Focus moves into the menu; Escape closes it and returns focus |
+| Saved-message notices were added together with their container, which some screen readers miss | The status region is always present |
+| Tab-style buttons did not state which was selected | They expose their pressed state |
+| A source with no matching record moved the video to the start | A message explains that it has no position |
+
+An axe best-practice and WCAG 2.2 AA scan of eleven pages found no violations. Seven main pages had no sideways scrolling at widths of 720 and 320 pixels.
+
+**Checks on the final code:** 464 backend, 39 frontend and 17 browser tests passed. The opt-in stream benchmark was skipped.
+
+**Not executed.** No screen reader was run, and nobody who uses assistive technology has tried the application. Automated structure checks cannot show whether the announcements are understood. Independent participants are still needed.
+
+**Next action.** The physical Android test with the owner's phone. The exchange-recognition action still waits for a second reviewer and new footage.
+
+## 22 December 2026 · Clear reviewer playback verified in the browser
+
+`e2e/clear-review.spec.ts` runs the complete flow in Chromium with synthetic clips. **Executed and passed:**
+
+- With the submitter's authorization, a supervisor and an administrator play the original, and the served file is byte-for-byte the submitted recording. Both can switch to the blurred copy and back with the keyboard.
+- The submitter sees only the blurred copy. Direct requests for the original by citizen, officer and responder accounts are refused.
+- When authorization is declined, the original is not offered to reviewers.
+- Each reviewer's access appears in the case history.
+- When an administrator turns the policy off, direct requests are refused at once, the case page shows the blurred copy after a refresh, and the capture form no longer offers the option. Turning it back on restores access.
+- The reviewer's case page passes the automated WCAG A/AA check.
+
+Four new cases in `tests/test_live.py` confirm that a clip saved from a live finding or a reviewer-selected interval keeps the live session's authorization choice.
+
+Two faults were found and fixed. The amber text for an unavailable analysis stage had a contrast of 4.21:1 and now meets 4.5:1. The invalid-policy message said originals could not be preserved, which stopped being true with migration 012.
+
+**Known limits.** A browser page that is already open keeps any video it has loaded until it is refreshed. The authorization box for clear review is ticked by default on the capture form, so the submitter must untick it to decline. Physical phones were not tested.
+
+**Checks on the final code:** 464 backend, 37 frontend and 15 browser tests passed. The opt-in stream benchmark was skipped.
+
+## 22 December 2026 · Desktop live coverage
+
+`Processor.prewarm_live()` in `backend/pipeline.py` loads the exchange and fight models in the background. `POST /api/live` calls it when streaming is available, and `StreamAnalysis.start()` calls it again as a safeguard. `sentinel_ml/fight_gpu.py` is an optional OpenVINO GPU runtime for the installed fight weights, stored in `gpu-runtime` inside the fight bundle. It is **implemented, measured and off by default**; set `SENTINEL_FIGHT_GPU=1` to use it. `LocalViolence` falls back to the CPU model if verification or inference fails.
+
+| Run | Complete exchange score |
+|---|---|
+| Ten minutes, CPU default | 585.7 of 600.7 s |
+| Ten minutes, GPU, overlapped by an unrelated build | 457.5 of 600.8 s |
+| 150 s balanced, CPU | 142.2 s and 151.0 s |
+| 150 s balanced, GPU | 152.3 s and 150.8 s |
+
+The GPU gave no coverage benefit in the balanced runs and used about 265 MB more memory. November's runs covered 412.4 and 419.9 seconds with fight inference about twice as slow. That slowdown was not explained, so do not credit the improvement to the code change alone. Repeat the measurement with outside load recorded if coverage drops again. [Full table](docs/LIVE_VERIFICATION.md#22-december-2026)
+
+**Checks on 22 December:** 460 backend tests and 37 frontend tests passed. The full browser run passed 13 tests, skipped the opt-in benchmark and failed one. That failure was an ambiguous test selector: the clear-playback consent box added on 25 November appears after the page loads, so "the only checkbox" sometimes matched two. The selectors in `e2e/workflows.spec.ts` and `e2e/transfer.spec.ts` now name the recording consent box, and the affected tests passed when rerun.
+
+## 22 December 2026 · Pair-ranking follow-up recorded
+
+`training/reviewer_pair_ranking.py` is the second 9 December experiment. It keeps the proposals, encoder and reviewer decisions of the first study and replaces the region selector with one that prefers crops containing both participants. Its frozen head is `.local/models/exchange-reviewer-pair-20261209/head.json`, and its protocol and result are `evaluation/visual-training/reviewer-pair-ranking-protocol-20261209.md` and `reviewer-pair-ranking-development-20261209.json` in the same folder. `tests/test_reviewer_pair_ranking.py` covers preference learning, camera separation and missing proposals.
+
+It flagged 3/7 development transfers and 1/7 ordinary contacts. The crop covered both participants in 4/6 transfers with reference positions, and one flagged transfer had verified coverage. All four alerts came from camera G330. It failed the screen, so it is **experimental/rejected** and must not be installed or taken to a fresh camera panel. Hashes, metrics and all 14 predictions were reproduced on 22 December. [Result and camera breakdown](docs/EXCHANGE_CAMERA_RELIABILITY.md#follow-up-result-ranking-crops-by-participant-pair)
+
+**Next action, replacing the 8 December entry below.** One review of the 22 training windows is complete. Obtain a second independent review, measure how often the item is visible, and collect positive examples from more cameras before fitting another candidate. Fix the test and release criteria before opening new camera footage. Keep the ten even-numbered LIMU clips reserved. The order of the remaining work is unchanged.
+
+## 9 December 2026 · Completed reviewer export and fitted region classifier
+
+The requested review has been supplied, validated and imported. The project participant annotated all 176 frames. The export hash starts with `8dfba6ee`; the validated record with native pixel boxes is in `.local/exchange-research/item-label-review/completed`. The review supplies seven visible transfers, eleven windows with no visible transfer and four indeterminate windows. Five of the seven positive examples are from a single camera. A view-by-view inspection showed that several boxes frame a person or an interaction. Use these as spatial guidance. Tight item annotations would require different evidence.
+
+`training/reviewer_exchange_regions.py` fits a selector guided by the reviewed boxes and a transfer classifier using a frozen R3D-18 encoder. The selector chooses the training crop for each camera without learning from that camera. The head trained on 18 decisive windows. Its saved coefficients are in `.local/models/exchange-reviewer-region-20261209/head.json`. It flagged 2/7 transfers and 0/7 ordinary contacts on 14 development windows. Both participant centers fell inside the selected region in 0/6 transfer windows with reference positions. One transfer window lacked a reference pair. This candidate did not qualify for another camera test or dashboard installation. `training/diagnose_reviewer_regions.py` checks all proposed areas against publisher geometry after scoring. `tests/test_reviewer_exchange_regions.py` covers crop bounds, camera separation, missing evidence and acceptance criteria. [Full study and reproduction](docs/EXCHANGE_CAMERA_RELIABILITY.md#independent-reviewer-annotations-and-training-on-9-december-2026)
+
+## 8 December 2026 · Exchange research and next action
+
+Priority one remains recognition of visible handovers on an unfamiliar camera. The installed visual-exchange model and trained violence model still serve the application. On the first ten Kyushu LIMU clips, the installed exchange model flagged five of five transfers and five of five handshakes. The newer action model flagged two of five transfers and zero handshakes. The pose experiment located the intended participants in one of fourteen development windows. A tracker initialized with a labeled item recovered four of ten receiver-side boxes at native frame rate. A further experiment removed that human starting point. It located four of twenty visible boxes and emitted zero alerts across seven transfers and seven ordinary contacts. It failed development screening. All results describe staged research footage. [Protocols, per-window findings, attribution and next steps](docs/EXCHANGE_CAMERA_RELIABILITY.md)
+
+| Location | Role in the research |
+| --- | --- |
+| `training/exchange_pose_localization.py` | Fits and checks the participant-pair selector with pose and wrist observations. |
+| `training/exchange_visible_item.py`, `exchange_seeded_tracker.py`, `exchange_item_cadence.py` in the same folder | Test item tracking from a labeled starting box and compare four samples per second with native 30 Hz video. |
+| `training/automatic_exchange_items.py` | Searches source pixels for portable objects, links candidate observations over time and evaluates changes of holder. Research only. |
+| `.local/models/exchange-yoloe-20261208/yoloe-11s-seg-pf.pt` | Official Ultralytics YOLOE small prompt-free model used in this experiment. Source, checksum and size are in `evaluation/visual-training/yoloe-source-20261208.json`. |
+| `training/review_exchange_training_pixels.py` | Verifies training frames and prepares the private mapping from numbered review windows to source recordings and crop origins. |
+| `training/exchange_label_review.py` and `training/exchange_label_review.html` | Generate the local browser review and validate completed annotations against the original images and coordinate mapping. |
+| `.local/exchange-research/item-label-review/review.html` | Open directly on the laptop. A reviewer sees 22 training windows with eight frames each. The page can export work in progress. Completed imports go under `completed` in this folder. |
+| `tests/test_automatic_exchange_items.py`, `tests/test_exchange_label_review.py`, `scripts/check_exchange_label_review.mjs` | Check temporal evidence rules, import integrity and the offline browser workflow. Browser QA entries are temporary and excluded from research annotations. |
+
+**Next action.** Ask an independent reviewer to mark the item, its holder and intervals of uncertainty in the prepared training views. Instructions, building and import commands are in the [research report](docs/EXCHANGE_CAMERA_RELIABILITY.md#offline-independent-review). Inspect label coverage before fitting a new candidate. Keep the ten unused LIMU clips and future unseen-camera footage out of training and threshold selection. Obtain user confirmation before progressing to sustained desktop live coverage, then final clear-playback verification. Physical Android streaming and reconnection are last.
+
+## 1 December 2026 exchange reliability
+
+The current release still uses the previously screened DINOv2/GRU visual-exchange model. The new R3D-18 candidate went through training, development selection and a four-camera comparison. It recovered six of six previously missed lab handovers and flagged one of eight transfers on the new surveillance panel, with two false alerts among eight ordinary contacts. It failed the release criteria. Its head is research-only in `.local/models/exchange-action-20261130/head.json`. The installed model and the application’s violence detector were not replaced. [Method, source credits, reproduction and results](docs/EXCHANGE_CAMERA_RELIABILITY.md)
+
+The research entry points are `training/exchange_camera_challenge.py` for camera selection and restoration, `training/exchange_action_features.py` for video features, `training/exchange_action_study.py` for fitting and promotion checks, and `training/exchange_result_file.py` for publishing finished artifacts. `training/limu_exchange.py` verifies the Kyushu handover and handshake recordings. `training/evaluate_limu_exchange.py` compares frozen models on the first external panel. `training/exchange_camera_visibility.py` checks whether the crop included the annotated actors after evaluation. New manifests, image checksums and reports are under `evaluation/visual-training`. Raw media stays under `.local/datasets/exchange`. [Frozen criteria](evaluation/visual-training/camera-reliability-protocol-20261130.md)
+
+Continue in priority order. Improve unfamiliar-camera exchange recognition first, then obtain authorization to start sustained desktop live-analysis coverage, followed by the final browser verification of clear reviewer playback. Keep physical Android streaming and reconnection last.
+
+## 26 November 2026 scope checkpoint
+
+The current product is a vision-only local FYP system for evidence submission, one live phone camera, real-time review indicators, investigation and accountable human decisions. Speech recognition and language-based bribery scoring were removed by user direction. The score concerns a possible visible transfer. Violence and exchange classifiers operate on temporal windows without precise action boxes. Field detection reliability, complete live scoring and final physical Android verification remain open. [Current status](STATUS.md)
+
+New research files are `training/exchange_motion.py` and `training/exchange_motion_controls.py`. The six new videos are pair 8/9 trials 2, 8 and 14 under the ignored `.local/datasets/exchange/emaro/`. Source links, labels and checksums are in `evaluation/visual-training/emaro-motion-holdout-20261125.json`. The fitted research baseline and its negative-control failures are recorded in the two `exchange-motion-*-20261125.json` reports. It is not installed. [Experiment](docs/EXCHANGE_COVERAGE_PILOT.md#motion-experiment-on-25-november-2026)
+
+`src/pages/IntervalReview.tsx` and `backend/stream_transport.py` support source-clock replay and case preservation from a reviewer-selected interval. `scripts/desktop_practice.py` serves a separately attributed clear comparison on the isolated local practice server. `scripts/check_desktop_practice.cjs` verifies its access restrictions and playback. Two reviewer accounts of the exercise and its limitations are documented in the [participant record](docs/DESKTOP_REVIEW_TEST.md).
+
+Migration 011 clears stale conversion errors for recovered cases. Migration 012 adds case and live-session consent for clear originals. Capture, submission, processing, retention, administration and the investigation player now support encrypted, reviewer-only clear playback. The existing local demonstration and saved-practice retention settings were explicitly enabled. New submissions still need authorization. The consent and access regression in `tests/test_media.py` passed on 26 November. Confirm the complete browser release flow and repeat the sustained desktop benchmark before the Android retest.
+
+## 24 November 2026 handover
+
+- **Desktop exercise.** `open-desktop-review.cmd` opens the isolated saved case on this workstation. `scripts/desktop_practice.py` can restart its loopback server after a reboot. The exercise is documented in [Desktop review test](docs/DESKTOP_REVIEW_TEST.md), including the first guided participant observation. The user reported a visible handover with undetermined purpose. No human case decision was submitted by the agent. The primary local practice record is `.local/hci-saved-review`, separate from the application database.
+- **Evidence viewing.** A preserved clip reached the end of a limited-range H.264 recording, where the MJPEG conversion failed. `backend/pipeline.py` now extracts the nearest decoded frame from the privacy-protected constant-rate derivative, records its actual timestamp and encodes it as JPEG. `src/pages/PreservedFrame.tsx` lets a supervisor explicitly inspect and close the original still already present in encrypted `live_finding` evidence. The existing audited media endpoint enforces the role. Ended live sessions provide saved-case links to reviewers. The original staged research video is a separate local comparison, with its own timeline.
+- **Exchange training.** `training/extend_camera_cohort.py` selects and verifies additional MEVA sequences. The 40 new recordings yielded 320 exact RGB frames, with 20 training, eight development and twelve held-out windows. The completed bundle is `.local/models/exchange-meva-extended-20261124`. The `20261123` extension folder is an incomplete earlier run. `training/train_exchange.py --meva --meva-extension` reproduces the expanded cohort with the baseline inventory and settings in the [pilot report](docs/EXCHANGE_COVERAGE_PILOT.md). `training/compare_camera_cohort.py --extension --previous-camera` evaluates only the new holdout. The installed model remains selected. [Fresh comparison](evaluation/visual-training/meva-extension-results-20261124.json)
+- **Live coverage.** `FightFrameWindow` in `backend/stream_timing.py` keeps the original timestamp selection and defers unnecessary RGB conversion. The latest local ten-minute exercise covered 419.886 unique seconds and preserved a finding with both models active. Replay, coverage, latency, remaining gaps and the CPU layout experiment are recorded in [live verification](docs/LIVE_VERIFICATION.md#24-november-2026).
+- **Open work.** Accurate camera-based handover recognition and consistent full-session analysis coverage remain open. Study results currently cover one guided project participant. Independent participants and assistive-technology users are still needed. Continuous physical Android Wi-Fi publishing and reconnection remain the final device checks.
+- **Verification.** The 24 November run passed 397 backend tests and 36 frontend tests. The production build passed. The ordinary browser suite passed 14 workflows and skipped the separately executed ten-minute benchmark, which passed. A further browser run verified that the review form opens without a preselected decision and saves an explicitly chosen action. The practice case was checked separately with authenticated sign-in, timestamp seeking, video playback and opt-in display of the original still. At verification it was awaiting review and contained zero submitted review decisions.
+
+**Snapshot updated 23 November 2026.** This handover covers requirements, active models, application files, downloaded assets, test evidence and remaining work. The [editable HCI assignment](<docs/SentinelAI HCI Assignment.docx>) accompanies the [HCI project evidence](docs/HCI_PROGRESS.md) and [vision-only exchange and live coverage report](docs/EXCHANGE_COVERAGE_PILOT.md).
+
+The 23 November build passed 391 backend tests, 34 frontend tests and the production frontend build. `backend/learned_exchange.py` records the covered source intervals. `src/live.ts` and `src/pages/Live.tsx` use them to display the past minute of scored and unscored footage. `e2e/live-benchmark.spec.ts` exercises keyboard access to the interval list, accessibility rules and replay and preservation of a selected exchange finding. The investigation, alert center and live viewer use `evidenceScore` in `src/types.ts` to distinguish learned scores from heuristic support. Old records without a known method get a neutral score label. `src/evidence-score.test.tsx` covers these cases.
+
+The selected exchange model is in `.local/models/exchange-reviewed-9dcdef5530fa`. The completed EmaroLab candidate is in `.local/models/exchange-emaro-20261119`. Both use eight RGB samples at 4 Hz. The revised receiver preserves consecutive samples under CPU load. In two ten-minute runs with the installed model on the same handover clip, complete windows increased from 110 to 1,063, gap resets fell from 563 to 65 and both runs missed the handover. Playback, replay and preservation passed. The revised receiver still skipped 896 samples and its recent p95 exchange delay reached 4.553 seconds. See [before](evaluation/streaming/emaro-before-20261119.json) and [after](evaluation/streaming/emaro-after-20261119.json).
+
+**Latest model decision, 23 November.** CCTV-specific training finished after 17 epochs. On four transfers and four ordinary hand interactions from five reserved cameras, the new model detected one transfer, missed three and falsely flagged two ordinary interactions. The two earlier models flagged none of the eight windows. The new weights stay at `.local/models/exchange-meva-20261123` for research. The 21 November folder with the same model family contains only the interrupted run's inventory. No model training is running. [Camera comparison and all source metrics](evaluation/visual-training/meva-cohort-results-20261123.json)
+
+**Ten-minute desktop verification, 23 November.** The original-stream viewer played 600.113 seconds in 601.588 elapsed seconds. The installed exchange model scored 412.373 distinct source seconds and emitted 75 findings on a looped handover. The test verified keyboard access to the coverage list, automated accessibility of that panel, and replay and preservation of the same selected finding. The 588/600 exchange timestamp matches leave 12 samples without a matching viewer callback. There was no camera capture clock for direct end-to-end latency. The full browser regression also passed 14 workflows in 3.6 minutes. It skipped the separately executed ten-minute test by design. See the [human-readable results](docs/LIVE_VERIFICATION.md#23-november-2026) and [compact measurements](evaluation/streaming/coverage-review-20261123.json). Continue with wider camera-separated validation, coverage on the laptop, participant usability tests, then the physical Android session last.
+
+The new CCTV cohort uses 30 recordings with disjoint days and camera IDs across fitting, development and holdout. The extracted frames and local receipts are under `.local/datasets/exchange/meva/`. `training/meva_cohort.py` discovers the source labels and restores verified frames. `training/compare_camera_cohort.py` compares all three frozen models. The Git revision, source intervals and 240 PNG checksums are under `evaluation/visual-training/meva-cohort*`. [Sources, commands and limitations](docs/EXCHANGE_COVERAGE_PILOT.md)
+
+The pilot adds source acquisition and checksums in `training/emaro_data.py` and `training/fetch_meva_windows.py`, matched model evaluation in `training/compare_exchange_pilot.py`, a person-crop diagnostic in `training/diagnose_meva_exchange.py`, and timing summaries in `training/summarize_stream_benchmark.py`. The EmaroLab videos remain under `.local/datasets/exchange/emaro/` and the MEVA source intervals under `.local/exchange-research/meva/`. Repeatable manifests are in `evaluation/visual-training/`. The live backend's CPU defaults are in `backend/cpu_runtime.py`. Each new upload links a merged finding to the frames of its highest scoring window.
+
+**Model decision on 21 November.** The new head caught 4/4 held-out EmaroLab handovers and falsely flagged 1/2 pre-contact windows. The installed head caught 0/4 with 0/2 false alerts. Both missed all three transfers on the six separate original MEVA CCTV sequences. Keep the candidate as a research bundle. Future camera-specific training needs a fresh evaluation set. [Per-window predictions](evaluation/visual-training/exchange-pilot-comparison-20261121.json)
+
+The 21 November streaming build passed 389 Python tests, 31 frontend tests and the production build. A short loaded stream failed its expected-alert check. After introducing a six-second maximum wait before exchange inference, the 90-second repeat produced nine findings on the loop, matched all 72 source timestamps, and replayed and preserved the same selected finding. The covered source time was 53.999 seconds and the viewer dropped zero frames. Host load differed across the runs. [Short live verification](evaluation/streaming/emaro-expiry-20261121.json)
+
+Earlier verification covered actual-model upload, reviewer dismissal, JSON/HTML export, audit, denied unauthorized review and duplicate decisions. Physical Android retesting remains last. Currency identification, field reliability and production deployment remain open.
+
+Historical stock-control results include a chess-handshake false alert (score 0.9388). New development and evaluation use the attributed research datasets. [Earlier measured results](docs/FRESH_EXCHANGE_VALIDATION.md)
 
 ## 1. Read this first
 
+- Read [Start here](#start-here--updated-25-december-2026) before this part.
 - Project directory: `C:\Users\Ali Rayyan\Desktop\Evidence-Portfolio\Software Engineering Projects\SentinelAI`.
 - Installed project Python: `.local/runtime/Scripts/python.exe` (Python 3.11). Use this environment for the existing workstation, not an arbitrary system Python.
 - Start the application: `powershell -ExecutionPolicy Bypass -File .\start.ps1`, then open `http://127.0.0.1:8000`. This command starts the application, not training.
@@ -43,9 +596,9 @@ The owner wants a genuinely working, polished FYP product for fair review of pol
 
 The owner reported the supervisor's direction to omit audio/context from bribery detection. The later explicit request removes speech-to-text, Whisper, multilingual recognition, keywords, conversation analysis and audio/video classification from new encounter processing. New camera/live capture does not request the microphone. Legacy audio configuration cannot re-enable processing through `Config.from_env()`.
 
-The intended observable event is a possible hand-to-hand object transfer across consecutive frames. If currency is not identifiable, say **suspicious visual exchange**, not that money was exchanged. The required alert label is:
+The intended observable event is a possible hand-to-hand object transfer across consecutive frames. The model does not know what the item is, so an alert must not say that money or a bribe was exchanged. On 25 December the owner asked to remove "Possible Bribery" from the earlier label. The alert label is now:
 
-> Possible Bribery / Suspicious Visual Exchange – Pending Human Review
+> Possible Handover – Pending Human Review
 
 A legitimate purchase, document handover or ordinary exchange can look similar. No model result determines illegality, intent, guilt or an officer's identity. A gesture, handshake or raised hand alone must not establish misconduct. Actual boxes may be shown only when supported by a detector and associated with the correct frame.
 
@@ -56,7 +609,7 @@ Historical transcripts, synthetic scenarios, old decisions and research tests ar
 - Download appropriate public models/datasets and use them for development/evaluation with source attribution. This is not permission to ignore source licenses, redistribute restricted footage or use private recordings without consent.
 - Continue locally after the laptop was shut down; reuse saved work. Do not wait for another Kaggle output for the current exchange experiment.
 - Earlier Kaggle violence training is complete and its export was supplied. The new experiment concerns exchanges, not replacement of that existing fight model.
-- Android is on the same Wi-Fi. Earlier file upload and a short camera recording were verified. Physical continuous WebRTC retesting is explicitly postponed until the model work is ready.
+- Android is on the same Wi-Fi. Earlier file upload and a short camera recording were verified. Continuous live video from the phone was tested on 24 December.
 - No authorization to send messages to dataset authors, contact emergency services, publish private data or deploy publicly is implied.
 
 ## 3. Requirement-to-status map
@@ -72,9 +625,9 @@ Historical transcripts, synthetic scenarios, old decisions and research tests ar
 | Alerts | Local acknowledgement, assignment, escalation, resolution and response history. Optional manual signed webhook exists; no SMS/push account or real emergency dispatch is configured. |
 | Reports/search | Audited JSON and printable HTML exports, local keyword/optional semantic evidence search, exact excerpts and source IDs. Optional cloud reading guide is separate from detection. |
 | Administration | Users, roles, registered-device inventory, policies, audit, health, retention/legal holds. Phrase library is historical/read-only. A device record is not camera pairing/authentication. |
-| Fight model | Installed RWF R3D-18 clip classifier, shared training/serving preprocessing, real CPU inference. No spatial action localization or police-domain quality validation. |
-| Exchange detection | Screened native DINOv2/GRU is selected; learned upload/live integration, source timestamps and model-score disclosure exist. Reused detection checks and three CPU runs passed. Baseline remains optional. Independent field evaluation and currency recognition are not established. |
-| Live video | Same-stream MediaMTX transport, source timing, bounded queues/ring, requested 0–4s buffer, late alerts, replay and preservation. Current learned/fight combined measurement is in the integration note; physical Android retest remains postponed. |
+| Fight model | Installed RWF R3D-18 clip classifier, shared training/serving preprocessing, real CPU inference. No spatial action localization or police-domain quality validation. A separate YOLO26n detector boxes people at flagged moments as a viewing aid. Live phone tests on 24 December gave several false alerts. The 23 December retraining failed its release rules. |
+| Exchange detection | Screened native DINOv2/GRU is selected; learned upload/live integration, source timestamps and model-score disclosure exist. Reused detection checks and three CPU runs passed. Since 24 December a closer view of the two nearest people is a second check for uploads and the preferred view for live video. Baseline remains optional. Independent field evaluation and currency recognition are not established. |
+| Live video | Same-stream MediaMTX transport, source timing, bounded queues/ring, requested 0–4s buffer, late alerts, replay and preservation. Tested on a physical Android phone on 24 December: streaming works, detection was poor. One camera at a time. |
 | Privacy/security | Encrypted persisted media/results, audited protected access, default full-frame blur, controlled face-mask release, retention and backup/restore. Host-disk encryption, production HTTPS and external immutable audit storage remain deployment work. |
 | Validation | Software and limited actual-model integration tests executed. Independent staged/policing-domain model evaluation, false alarms/hour, fairness and reviewer agreement remain incomplete. |
 
@@ -86,7 +639,7 @@ Historical transcripts, synthetic scenarios, old decisions and research tests ar
 - FR-11/12: labels and history exist; current automatic visual review priority intentionally abstains from Normal/Low Risk clearance and high-risk guilt implications. See calculation below.
 - FR-13/14/15/18/19/20: evidence-linked review, dashboard, authorization, decisions and appeals implemented; new evidence is visual, so no generated transcript attachment.
 - FR-16: append protection and keyed integrity checks are implemented, not infrastructure-level immutability. FR-17: full-frame blur is default; selective face masking is controlled and imperfect.
-- FR-21 was originally a later feature, but the owner promoted continuous mobile live streaming to a must-have; implementation exists, physical retest pending.
+- FR-21 was originally a later feature, but the owner promoted continuous mobile live streaming to a must-have; implementation exists and was tested on a phone on 24 December; detection there was poor.
 - FR-22: local alerts and optional webhook only; SMS/push/dispatch not integrated. FR-23 offline synchronization is not implemented.
 - NFR-04's two-minute video within 60 seconds is an **unmet/unverified performance target**, not established by a shorter 34.909-second pipeline check. PRD quality targets (75% bribe F1, 80% violence F1, 85% officer-danger recall, etc.) are targets, not product measurements.
 - TC-01–34 mix speech, gesture, safety and contextual scenarios. [PRD_COVERAGE.md](docs/PRD_COVERAGE.md) preserves historical rule/workflow coverage. These tests are not real-vision accuracy validation, and superseded audio scenarios should not be claimed as current functionality.
@@ -126,11 +679,12 @@ The Go bridge preserves source RTP/SSRC and RTCP timing. Video uses a 90 kHz clo
 
 - Requested browser viewing buffer: configurable 0–4 seconds; 2–3 seconds is a starting experiment, not a guaranteed inference deadline. Browser support and measured behavior matter.
 - R3D-18 input: 16 uniformly selected RGB frames over a complete five-second window. Gaps/insufficient coverage abstain. It yields a window score, **no action box**.
-- Integrated exchange baseline: approximately 2 Hz; requires before/contact/after observations and resets incomplete hypotheses on large gaps. Actual proposal boxes are not currency localization.
-- Learned research contract: eight ordered samples at approximately 4 Hz; gaps over 0.4 seconds reset. This differs from the active baseline; operational integration must deliberately change the sampler and benchmark it.
+- Optional older exchange baseline, not the selected model: approximately 2 Hz; requires before/contact/after observations and resets incomplete hypotheses on large gaps. Actual proposal boxes are not currency localization.
+- Selected exchange model: eight ordered samples at 4 Hz; gaps over 0.4 seconds reset. Live video scores one view per window: the closer view when two people are found, otherwise the whole picture.
+- Picture direction: the pose model finds which way is up, and both models receive an upright picture. The original stream is unchanged; replays carry a rotation mark and the dashboard turns the live view.
 - Pending analysis is bounded to one queued window per lane plus in-flight work. Overload drops/replaces pending work and counts skipped coverage rather than stretching playback.
 - Encoded adapter queue: 256 units / 8 MiB. Replay ring: at most 60 seconds / 24 MiB, possibly shorter under byte pressure. Frontend results and decode windows are bounded.
-- Current profile: one publisher, up to three reviewer connections; target 640 × 360 at 15 fps, maximum 1280 × 720. This is not measured multi-camera capacity.
+- Current profile: one publisher, up to three reviewer connections; target 640 × 360 at 15 fps, maximum 1280 × 720. Upright video up to 720 × 1280 is accepted. This is not measured multi-camera capacity.
 - Reviewer-only clear replay uses original retained packets in memory. Explicit preservation routes a finding into an encrypted case with default redacted derivatives and original timestamp mapping. Stopping a session does not save every minute automatically.
 
 Five seconds of temporal context plus inference can exceed a 2.5-second display buffer. Late results remain necessary even if average inference is fast. Never repeat/slow video so a ten-minute session takes twenty minutes, and never draw an old box over an unrelated current frame.
@@ -164,7 +718,7 @@ Models/datasets are outside source control in `.local/`. A fresh clone does not 
 | --- | --- |
 | `.local/models/exchange-reviewed-9dcdef5530fa` | Selected native DINOv2/GRU visual-transfer model, source datasets below; three CPU screening runs and actual upload passed. Uncalibrated windows, no currency/intent/action boxes. Pinned-library and artifact verification; research/FYP use only. |
 | `.local/models/rwf-r3d18-v1-7d13c9d32165` | User-trained Kaggle R3D-18 fight/nonfight bundle, selected by `.local/model-selection.json`. Imported from `Downloads/sentinel-rwf-r3d18-v1.zip`; supplied notebook was inspected, not executed locally. |
-| `.local/models/yolo26n-evaluation/yolo26n.pt` | [Official Ultralytics asset](https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26n.pt), person boxes for experimental transfer rules. AGPL-3.0/Enterprise terms recorded; no currency/bribery class. |
+| `.local/models/yolo26n-evaluation/yolo26n.pt` | [Official Ultralytics asset](https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26n.pt), person boxes for reviewers, the closer view for the exchange model, and experimental transfer rules. AGPL-3.0/Enterprise terms recorded; no currency/bribery class. |
 | `.local/models/pretrained/gesture_recognizer.task` | [Google MediaPipe gesture model](https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task); landmarks/neutral shapes, not money intent. |
 | `.local/models/pretrained/pose_landmarker_lite.task` | [Google MediaPipe pose model](https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task); neutral pose observations. |
 | `.local/models/pretrained/blaze_face_short_range.tflite` | [Google face model](https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite); restricted selective-mask preview. Default remains full-frame blur. |
@@ -197,6 +751,20 @@ Local files: `.local/visual-exchange-evaluation/`. Attribution and SHA receipts:
 | `normal.mp4` | [Mixkit conversation 51638](https://mixkit.co/free-stock-video/a-young-couple-engages-in-conversation-at-a-romantic-adorned-51638/) | Ordinary interaction, no target transfer. |
 
 These clips have been inspected repeatedly. They are regression controls, **not a fresh independent test** for subsequent model design. Four clips cannot estimate field accuracy or false alarms per hour.
+
+### Four additional stock controls — first evaluated 14 November
+
+`.local/visual-exchange-fresh-20261113/` contains Pexels report/cash-like handover
+6693622 (Tima Miroshnichenko), Pexels documents 7981961 (Kindel Media), Mixkit chess
+handshake 100097 and Mixkit paper pickup 39849. Used only for frozen-model
+evaluation, with no accusations, training, threshold tuning or stock redistribution.
+Licenses, source/download URLs, SHA-256 and pre-inference labels are preserved in
+`evaluation/visual-controls-fresh-20261114/manifest.json`; all scores/windows are
+in `results.json` beside it. [Source links and measured outcomes](docs/FRESH_EXCHANGE_VALIDATION.md).
+The chess-handshake clip is a false alert; both handovers were flagged and paper
+pickup was not. Labels came from coding-agent snapshot inspection, not blinded
+human temporal annotation. These exposed clips must not become a future held-out
+set after using their outcomes to change the model.
 
 ### Research encoders, runtimes and retired assets
 
@@ -296,11 +864,13 @@ Demo mode seeds ten archived synthetic scenarios and a silent title-card fixture
 
 Windows credential helpers (`setup-openrouter.ps1`, `scripts/secret-storage.ps1`) use protected local storage. `check-openrouter.ps1` sends an explicitly fictional probe when requested; provider acceptance/availability can change. The configured free model name is a stored setting, not a current availability promise. The hosted guide is not required to train or run the vision detectors.
 
-### Mobile testing when resumed
+### Mobile testing
+
+The current steps are in [Start the phone test](#start-the-phone-test). For another Wi-Fi or an expired certificate, use the `renew` command described under [Phone address changes](#phone-address-changes).
 
 Use `start-mobile-test.cmd` / `.ps1`, `check-mobile-test.ps1` and the local access-display helper. The helper uses an isolated password-only test instance, test recording flags and temporary private-LAN TLS. It does not install Android certificates or silently open firewall ports. Certificate/private-key/password files must remain private; only the public trust certificate goes to the phone.
 
-The old certificate named `192.168.1.9`; a later8Nov check found `192.168.1.30`. Neither is asserted as today's address. Determine the current Wi-Fi address and prepare the corresponding certificate before testing. Page reachability proves HTTPS, not WebRTC UDP reachability. Use the same non-guest network, current browser, camera permission and tightly scoped private-network firewall access. No public tunnel/TURN deployment is supplied. Follow `docs/ANDROID_QUICK_TEST.md`, not stale IP/password messages in chat.
+Page reachability proves HTTPS, not WebRTC UDP reachability. Use the same non-guest network, current browser, camera permission and tightly scoped private-network firewall access. No public tunnel/TURN deployment is supplied. Follow `docs/ANDROID_QUICK_TEST.md`, not stale IP/password messages in chat.
 
 ### Common recovery cases
 
@@ -320,6 +890,8 @@ The old certificate named `192.168.1.9`; a later8Nov check found `192.168.1.30`.
 
 | Check | Recorded result and interpretation |
 | --- | --- |
+| Full suites, 25 December | **551 backend**, **54 frontend** and **17 browser** tests passed; one opt-in benchmark skipped. |
+| Full suites, 24 December | **532 backend** (256 and 276, run in two parts), **53 frontend** and **17 browser** tests passed; one opt-in benchmark skipped. The browser and frontend tests ran before the final change to `backend/closer_view.py`, which changed no frontend file. |
 | Full backend/training suite,11Nov | **348 passed**, one expected duplicate-ZIP-member warning,111.11s; `.local/exchange-research/full-tests-20261111.log`. Software behavior, not348 accuracy scenarios. |
 | Full backend/training/runtime suite,12Nov | **365 passed**, one expected duplicate-ZIP-member warning,80.17s; `.local/exchange-research/full-tests-20261112.log` and matching JUnit XML. Includes actual pinned OpenVINO import with network/consent-write/prompt traps. No model-quality or new browser/hardware claim. |
 | Frontend checks,12Nov | **31 passed** in8 files; TypeScript and Vite production build passed. Initial sandbox denied esbuild parent-folder reads; approved rerun passed. Logs: `.local/exchange-research/frontend-tests-20261112-approved.log`, `frontend-build-20261112.log`. |
@@ -331,7 +903,7 @@ The old certificate named `192.168.1.9`; a later8Nov check found `192.168.1.30`.
 | Sustained vision-only stream | **600.111s playback /601.580s wall time**, violence median2.938s, p954.6015s; skipped25 violence windows and317 exchange samples. Synthetic local stream, not physical Android or full coverage. See `evaluation/streaming/vision-only-20261107.json` and live verification. |
 | Model quality | RWF exported predictions checked; baseline and four learned exchange screenings executed. DINO passed all detection checks, including all four stock clips, but failed CPU p95 (281.10 ms vs 250 ms). No overall screening pass or field-accuracy claim. |
 | Server startup,8Nov | Page/public config200, unauthenticated cases401 using normal launcher. Historical smoke check; not a claim the server is currently running. |
-| Physical phone | Earlier Android existing-video upload EN-02 and short camera recording were user-confirmed and verified in storage. Continuous WebRTC after vision-only changes, disconnect recovery and sustained physical-device performance remain unverified. |
+| Physical phone | Earlier Android existing-video upload EN-02 and short camera recording were user-confirmed and verified in storage. Continuous WebRTC was tested on 24 December. Disconnect recovery and sustained physical-device performance remain unverified. |
 | Handover documentation,12Nov | All **255 files returned by `rg --files`** are named in the handover; hidden/generated/private directories are described separately. Relative links in the six updated documents resolve and code fences balance; tracked changes pass `git diff --check`. This current enumeration differs from earlier catalog totals that included selected hidden files. These are documentation checks, not model-quality measurements. |
 | Installed FP32 runtime,12Nov | Eight actual control frames executed after hardening; finite score, correct 0–1.75s source timestamps, isolated fork state and no fabricated boxes. `.local/exchange-research/runtime-smoke-20261112.json`. No operational activation or new performance claim. |
 
@@ -344,6 +916,8 @@ From the project directory, with the installed Python environment on PATH for br
 ```powershell
 .\.local\runtime\Scripts\python.exe -m pytest
 .\.local\runtime\Scripts\python.exe -m pytest tests/test_exchange_training.py -o addopts= -q
+.\.local\runtime\Scripts\python.exe -m ruff check backend sentinel_ml tests
+npm.cmd run lint
 npm.cmd test
 npm.cmd run build
 $env:PATH = (Join-Path $PWD '.local/runtime/Scripts') + ';' + $env:PATH
@@ -354,14 +928,16 @@ Playwright needs compatible Chromium; install with `npx.cmd playwright install c
 
 ## 9. What remains and what the next agent should do
 
-1. **Read the latest [integration note](docs/LEARNED_EXCHANGE_INTEGRATION.md) and current stream report.** Training, CPU optimization/screening and installation are complete. Do not restart training or replace the selected native model with the slower INT8 candidate. The old job-status viewer describes the original failed pre-optimization speed check.
-2. **Complete/review combined streaming acceptance.** Reports compare one-frame immediate replacement with a four-frame, one-source-second learned queue. Both retain real4Hz samples, eight-frame windows, bounded memory, gap resets and normal playback. Record actual outcomes, CPU/RAM, latency and gaps; do not infer success from a running process.
-3. **Independent visual evaluation remains research work.** Use fresh source-separated, consented cash/document/handshake/normal/occluded examples with temporal labels. Measure transfer errors, false alerts/hour and reviewer agreement. The reused laboratory scores and four known clips are not independent field validation. Never retune against those tests or equate ordinary legitimate transfers with bribery.
-4. **Physical Android retest stays last**, at the owner's request: current Wi-Fi certificate/address, live camera, upload/recording, reconnect/loss, clear-review authorization, late replay, preservation and a sustained session. Existing browser fake-camera tests are not phone results.
-5. **Final FYP acceptance/maintenance:** verify real evidence through review/report/audit and failure paths, keep documentation and screenshots current, preserve prior failures and source licenses. New-model software regression receipts are in the integration note.
+The current order of work is in [Next work, in order](#next-work-in-order). The points below are the longer-term background.
+
+1. **Model selection.** The native v4 DINOv2/GRU bundle is selected for application startup. Inspect the newer [camera and laboratory research results](docs/EXCHANGE_COVERAGE_PILOT.md) before proposing a replacement. Candidate training and a software test pass alone cannot establish reliability at a new camera.
+2. **Live coverage.** On 22 December the default configuration scored 585.7 of 600.7 seconds with no other heavy program running. Coverage falls when memory is short. Earlier, two ten-minute desktop tests measured throughput. A subsequent 90-second positive test verified the six-second queue deadline, matching source timestamps, replay and case preservation. Time with a complete score can still be much shorter than playback time under load. [Run evidence](docs/LIVE_VERIFICATION.md)
+3. **Field evaluation.** Collect consented, independently labeled source locations with visible transfer, ordinary documents, handshakes and normal periods. Measure event-level recall, false alerts per hour and annotator agreement before making reliability claims for a field setting. Keep published test scenes out of future blind tests.
+4. **Physical Android test:** started on 24 December. Connection, live video, uploads and clear review work. Reconnection after lost Wi-Fi, late replay, preservation from a phone session and a long session are still to be checked. Browser tests with a simulated camera are not phone results.
+5. **Final FYP acceptance/maintenance:** the installed-model isolated upload/review/report/audit check passed on 16 November (37.169 seconds processing, four protected artifacts, no transcript, original deletion, required rationale, duplicate rejection). Keep the current documentation/screenshots, prior failures and licenses. New-model receipts are in the integration note. No training or benchmark job needs to be left running after these checks.
 6. **Separate production work:** hosting/TLS, host-disk encryption, independent security review, MFA/SSO/tenant isolation, external notification receipts, retention assurance, broader accessibility/load work and multi-camera capacity remain outside the verified local FYP.
 
-Do not claim that only Android testing remains for a reliable real-world system: independent generalization and deployment validation remain. The learned detector can support local FYP review without currency, intent or guilt claims.
+Do not claim that the detector is ready for real-world use: independent generalization and deployment validation remain. The learned detector can support local FYP review without currency, intent or guilt claims.
 
 ## 10. Directory structure and complete maintained-file catalog
 
@@ -402,6 +978,8 @@ SentinelAI/
 | `index.html` | Vite application HTML entry. |
 | `vite.config.ts` | React/Vite build, development proxy and Vitest configuration. |
 | `tsconfig.json` | TypeScript compiler/build settings. |
+| `eslint.config.js`, `.prettierrc.json` | Frontend lint and formatting rules. |
+| `ruff.toml` | Python lint and formatting rules. Excludes files whose exact source is hashed or bundled for training. |
 | `playwright.config.ts` | Isolated browser test server, browser options and opt-in actual-model benchmark configuration. |
 | `pytest.ini` | Python test discovery/options. |
 | `requirements.txt` | Base API/media/security/test environment. |
@@ -414,6 +992,7 @@ SentinelAI/
 | `requirements-exchange-runtime.txt` | Optional pinned OpenVINO FP32 research runtime and telemetry compatibility version. |
 | `requirements-exchange-quantization.txt` | Offline NNCF2.18.0 calibration dependencies; NumPy1.26.4 retained for MediaPipe compatibility. |
 | `start.ps1` | Starts existing local API/frontend with project runtime and optional server-side credential loading. |
+| `scripts/mobile-directory.ps1` | Finds the newest prepared phone-test folder for the phone scripts. |
 | `start-mobile-test.ps1` | Prepares/starts private-LAN HTTPS test instance and current address configuration. |
 | `start-mobile-test.cmd` | Double-click wrapper for mobile test launcher. |
 | `check-mobile-test.ps1` | Checks mobile-test service/access conditions. |
@@ -430,7 +1009,12 @@ SentinelAI/
 | File | Responsibility |
 | --- | --- |
 | `backend/__init__.py` | Python package marker. |
-| `backend/main.py` | App lifecycle, middleware, core routes, auth, dashboard/cases/reviews/reports/admin and specialized router wiring. |
+| `backend/main.py` | App assembly: startup recovery, expiry loop, security headers, validation replies, health, page serving and router wiring. |
+| `backend/auth.py` | Sign-in, session, sign-out and demo persona routes. |
+| `backend/cases.py` | Dashboard, queue, upload, case detail, notes, reviews, retry, privacy review, evidence and report routes. |
+| `backend/alerts.py` | Alert queue and response routes. |
+| `backend/administration.py` | Accounts, devices, policy and audit routes. |
+| `backend/report.py` | Readable, printable HTML case report. |
 | `backend/config.py` | Environment/local model selection, bounds and vision-only configuration; legacy audio disabled. |
 | `backend/db.py` | SQLite connections/transactions/migrations, IDs/time helpers, settings and keyed audit chain. |
 | `backend/schemas.py` | Validated API request models and supported actions/settings. |
@@ -442,7 +1026,7 @@ SentinelAI/
 | `backend/pipeline.py` | Durable processing/stages, normalization, visual adapters, protected derivatives and current visual priority. |
 | `backend/ai_models.py` | Installed local asset provenance and verification helpers. |
 | `backend/vision.py` | Real CPU adapter for strict imported RWF fight bundle. |
-| `backend/visual_exchange.py` | Active experimental person/hand/geometric consecutive-frame transfer rules and exact pending-review label. |
+| `backend/visual_exchange.py` | Experimental person/hand/geometric fallback when no learned model is selected; shared exact pending-review label. |
 | `backend/perception.py` | MediaPipe hand shapes/pose and neutral geometric observations, not intent. |
 | `backend/objects.py` | Local SSDLite limited COCO knife/scissors candidates. |
 | `backend/redaction.py` | Restricted selective-face preview generation/review support. |
@@ -470,6 +1054,10 @@ SentinelAI/
 | `backend/test_videos.py` | Authenticated authored fixture downloads, separate from case media. |
 | `backend/setup_models.py` | Explicit visual-model downloads and receipt/selection setup. |
 | `backend/setup_language_models.py` | Explicit historical-evidence retrieval install; no new diarization installation option. |
+| `backend/picture_direction.py` | Finds which way is up in live video, turns pictures and marks replays so that they play upright. |
+| `backend/closer_view.py` | Second, closer look at the two nearest people for the handover model; the only look in live video when a pair is found. |
+| `backend/people.py` | Boxes around people at flagged moments for the reviewer. Never changes a finding. |
+| `backend/setup_people.py` | Verifies and selects the person detector used for the boxes. |
 | `backend/setup_exchange.py` | Explicit verified YOLO baseline download/selection. |
 | `backend/setup_streaming.py` | Pinned/checksummed MediaMTX install and Go bridge build. |
 | `backend/setup_visual_controls.py` | Attributed four-stock-control downloads with checksums. |
@@ -479,7 +1067,7 @@ SentinelAI/
 | `backend/evaluate_exchange.py` | Actual baseline inference on attributed controls and measured outputs. |
 | `backend/evaluate_yolo.py` | Isolated official YOLO feasibility evaluation; not implicit activation. |
 | `backend/verify_ai.py` | Actual installed-model checks on public visual fixtures. |
-| `backend/verify_pipeline.py` | Isolated real visual upload/pipeline/privacy/audit verification. |
+| `backend/verify_pipeline.py` | Isolated actual-model upload/privacy, unauthorized-review denial, reviewer note/dismissal, stale-decision rejection, JSON/HTML reports and audit verification. |
 | `backend/verify_mobile.py` | Private HTTPS API verification; credentials via stdin, not command arguments. |
 | `backend/verify_language.py` | Local existing-text retrieval verification; not current speech analysis. |
 
@@ -491,12 +1079,19 @@ SentinelAI/
 | `backend/exchange_adapter.py` | Common selected detector interface; no silent fallback from a broken learned selection. |
 | `backend/learned_exchange.py` | Independent eight-frame trackers, actual source times, gap reset, bounded alert emission and upload aggregation. |
 | `training/register_native_exchange.py` | Register unchanged native execution and original exact reserved predictions, without claiming fresh inference. |
+| `training/evaluate_fresh_exchange.py` | Hash-check pre-labeled new clips, run frozen actual-video inference, retain every window and outcome; no fitting or activation. |
+| `training/summarize_stream_benchmark.py` | Compact measured streaming JSON without media/case identifiers; preserves incomplete status, gaps and resource limits. |
+| `evaluation/visual-controls-fresh-20261114/` | Frozen four-clip attribution/hash/label manifest and complete actual inference report, including the chess-handshake false alert. |
+| `docs/FRESH_EXCHANGE_VALIDATION.md` | New source licenses, label method, all outcomes, reproduction and generalization limits. |
 | `training/evaluate_exchange_runtime.py` | Runtime-bound reserved evaluation/resume; exact IDs, labels, finite scores and recomputed metrics. |
 | `training/screen_exchange_runtime.py` | Three distinct actual-video controls/timing rounds and per-source detection gates; no automatic activation. |
 | `tests/test_learned_exchange.py` | Cadence, temporal coverage, native provenance, denied activation and decoder sample equivalence. |
 | `docs/LEARNED_EXCHANGE_INTEGRATION.md` | Current installation, measurements, executed checks, limitations and commands. |
 | `evaluation/visual-training/cpu-*-protocol-20261113.json` | Declared power/decoder/native measurements; failed candidates retained. |
 | `evaluation/streaming/learned-native-protocol-20261113.json` | Combined actual-model stock-control stream and bounded queue comparison. |
+| `evaluation/streaming/learned-native-protocol-20261116.json` | Declared ten-minute rerun after interruptions, unchanged models and bounded four-sample queue. |
+| `evaluation/streaming/learned-native-20261116.json` | Completed combined-model stream, normal playback, replay/preservation, timing/RTP/resource data and skipped coverage; no media. |
+| `evaluation/streaming/learned-native-interrupted-*.json` | Compact incomplete 13/14 November measurements; original local reports remain unchanged. |
 
 ### Database migrations
 
@@ -512,6 +1107,8 @@ SentinelAI/
 | `backend/migrations/008_live_sessions.sql` | Live sessions and ordered captured segments. |
 | `backend/migrations/009_live_analysis.sql` | Live-segment lane metadata; legacy context lane is not current audio inference. |
 | `backend/migrations/010_stream_results.sql` | Persisted protected same-stream analysis results. |
+| `backend/migrations/011_recovered_processing_errors.sql` | Clears old conversion errors on cases that later recovered. |
+| `backend/migrations/012_clear_review_consent.sql` | Stores permission for clear video review on cases and live sessions. |
 
 ### Frontend files
 
@@ -547,6 +1144,9 @@ SentinelAI/
 | `src/components.test.tsx` | Shared accessible controls and feedback behavior. |
 | `src/analysis.test.tsx` | Analysis provenance/capability disclosure. |
 | `src/live.test.tsx` | Live client/timing/late-result behavior. |
+| `src/PeopleBoxes.tsx` | Draws the person boxes over the clear original during playback. |
+| `src/people-boxes.test.tsx` | Box timing, colours and switch. |
+| `src/customer-fixes.test.tsx` | Interface faults found while using the application as a customer. |
 
 ### Shared machine-learning contracts and training
 
@@ -559,6 +1159,7 @@ SentinelAI/
 | `sentinel_ml/exchange_dino.py` | Optional fixed DINOv2 Small CLS/mean-patch encoder and compatible head. |
 | `sentinel_ml/exchange_profiles.py` | Closed allowlist of supported exchange architectures/contracts. |
 | `sentinel_ml/exchange_bundle.py` | Strict research bundle loading, time-gap handling and offline/live-like sampling; operational activation refused. |
+| `sentinel_ml/fight_gpu.py` | Optional verified integrated-GPU runtime for the fight model, its preparation command and CPU agreement record. Tests: `tests/test_fight_gpu.py`; early loading: `tests/test_live_prewarm.py`. |
 | `sentinel_ml/exchange_runtime.py` | Verified native/FP32/INT8 execution identities, source/artifact/library checks, finite outputs, training-only calibration provenance and private vendor import. Native is selected; converted candidates remain research alternatives. |
 | `training/__init__.py` | Research package separated from app records. |
 | `training/README.md` | Kaggle/RWF training and import workflow. |
@@ -569,6 +1170,12 @@ SentinelAI/
 | `training/curation.py` | Linked curated data view, within/cross-split duplicate exclusion report without deleting originals. |
 | `training/data.py` | RWF root/inventory/group split, duplicate checks and binary/development metrics. |
 | `training/train_violence.py` | GPU R3D-18 transfer training, development threshold, held-out prediction and bundle export. |
+| `training/retrain_fight.py` | Trains and chooses the 23 December fight candidates on a GPU. |
+| `training/pack_fight_retraining.py` | Builds the private footage package for Kaggle. |
+| `training/build_retraining_notebook.py`, `training/SentinelAI_Fight_Retraining_Kaggle.ipynb` | Generate and hold the retraining notebook. |
+| `training/fight_panels.py` | Scores a fight model on the UT, SBU, Cornell and CAP test footage. |
+| `training/closer_view.py` | Compares handover scores with and without the closer view. |
+| `training/people_zoom.py` | Compares fight scores with and without zooming on people. |
 | `training/smoke.py` | Synthetic plumbing training/export; test-only bundles are not deployable accuracy results. |
 | `training/exchange_sources.py` | Safe bounded SBU/Cornell acquisition and receipts. |
 | `training/exchange_data.py` | RGB temporal inventory/labels, source/actor partitions, decoding and exclusions. |
@@ -592,6 +1199,10 @@ SentinelAI/
 | --- | --- |
 | `tests/conftest.py` | Isolated app/data fixtures. |
 | `tests/test_security_and_workflows.py` | Auth, roles, protected cases/media, reviews, audit and core journeys. |
+| `tests/test_picture_direction.py` | Finding and changing the picture direction, upright model input, stills and replays, and failure of the pose model. |
+| `tests/test_people.py` | Person boxes for uploads and live alerts, including failures. |
+| `tests/test_fight_retraining.py` | Retraining package, split and release-rule checks. |
+| `tests/test_customer_checks.py` | Server faults found while using the application as a customer. |
 | `tests/test_media.py` | Real container validation, processing, protection and media edge cases. |
 | `tests/test_resumable_uploads.py` | Chunk ownership, limits, corruption, resume/finalize/idempotency. |
 | `tests/test_supplementary_evidence.py` | Requested-evidence linking, scope and stale-version behavior. |
@@ -633,6 +1244,8 @@ SentinelAI/
 
 ### Evaluation artifacts, transport and helper scripts
 
+Dated result files (`evaluation/visual-training/*.json`, `*.md`, `evaluation/streaming/*.json`) and picture folders (`evaluation/customer-check-20261222/`, `evaluation/people-boxes-20261223/`) are not all listed one by one. The dated sections and the reports in `docs/` link the ones that support a conclusion.
+
 | File | Responsibility |
 | --- | --- |
 | `evaluation/__init__.py` | Measured evaluation package. |
@@ -648,6 +1261,9 @@ SentinelAI/
 | `evaluation/visual-controls/handshake.source.json` | Handshake clip source/license/checksum receipt. |
 | `evaluation/visual-controls/normal.source.json` | Conversation clip source/license/checksum receipt. |
 | `evaluation/visual-controls/results-20261107.json` | Measured active-baseline outcomes, including missed transfers. |
+| `evaluation/visual-training/fight-retraining-*-20261223.*` | Retraining rules, training history and every test score; rejected. |
+| `evaluation/visual-training/people-zoom-*-20261223.*` | Zoom experiment rules and scores. |
+| `evaluation/people-boxes-20261223/` | Screenshots of the person boxes. |
 | `evaluation/visual-training/screening-20261110.json` | First learned-model failed screening. |
 | `evaluation/visual-training/screening-v2-upright-20261110.json` | Corrected upright second-model failed screening. |
 | `evaluation/visual-training/screening-v3-ut-20261111.json` | Third-model failed screening. |
@@ -715,6 +1331,7 @@ SentinelAI/
 | `.local/exchange-features/`, `.local/exchange-dino-features/` | Derived cache keyed by source/window/preprocessing/encoder identity. Preserve valid caches across interruption. |
 | `.local/exchange-research/` | Training/monitor logs, state, external-control predictions and software verification logs. Public summary reports live under evaluation; raw/private metadata does not. |
 | `.local/visual-exchange-evaluation/` | The four attributed evaluation MP4s; never add to training. |
+| `.local/visual-exchange-fresh-20261113/` | Four additional Pexels/Mixkit videos, source receipts and inspection sheets; evaluation only, not operational evidence or training. |
 | `.local/ai-verification/`, `.local/live-benchmark/`, `.local/e2e-*/`, other verification run directories | Isolated check artifacts/results; not the production/demo database. |
 | `.local/tools/`, `.local/runtime/`, `.local/go-*` | Downloaded tools, Python libraries and compiler caches, not authored file-by-file application source. |
 | `node_modules/`, `dist/` | Installed npm dependencies / generated frontend build. Regenerate using lockfile/build. |

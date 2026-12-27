@@ -1,0 +1,98 @@
+{
+  "2018-03-15.15-30-00.15-35-00.school.G638": {
+    "path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-15/15/2018-03-15.15-30-00.15-35-00.school.G638.geom.yml",
+    "revision": "421841a75577b697c314e952e585aecbb1b99e17",
+    "blob": "bc67706e026e9b27ab14cef2792b380691ed3869",
+    "sha256": "c3a3a74fee918554ae1742e8656edbe575e1110f119a025fc5cd692f426ca7d5"
+  },
+  "2018-03-13.17-10-00.17-15-00.school.G638": {
+    "path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-13/17/2018-03-13.17-10-00.17-15-00.school.G638.geom.yml",
+    "revision": "421841a75577b697c314e952e585aecbb1b99e17",
+    "blob": "86bbcfbbe93c0e5c084428e46391e5333c9735be",
+    "sha256": "8856eb7923733c6c09ac883e29ce65a13c3b1ef003921a7c1cf72021a8a3e3b7"
+  },
+  "2018-03-13.17-20-03.17-25-03.hospital.G436": {
+    "path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-13/17/2018-03-13.17-20-03.17-25-03.hospital.G436.geom.yml",
+    "revision": "421841a75577b697c314e952e585aecbb1b99e17",
+    "blob": "f7f18ab51c52c9af45c40a082e808e4300cd0c07",
+    "sha256": "6a054b3af40d80b1ce0a61c2997925927281e1d983ee946280cac1f367a189c2"
+  },
+  "2018-03-13.17-30-03.17-35-03.hospital.G436": {
+    "path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-13/17/2018-03-13.17-30-03.17-35-03.hospital.G436.geom.yml",
+    "revision": "421841a75577b697c314e952e585aecbb1b99e17",
+    "blob": "4cfc0cddb74de448f72efaed76efebb15e322d21",
+    "sha256": "65abd579b4f979d1f18d3a8b6f0cece8e95cfb6226454a1098811b43e3f66675"
+  },
+  "2018-03-15.15-15-01.15-20-01.bus.G506": {
+    "path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-15/15/2018-03-15.15-15-01.15-20-01.bus.G506.geom.yml",
+    "revision": "421841a75577b697c314e952e585aecbb1b99e17",
+    "blob": "bf560ab812f8284207d24dfeb515493a36a063db",
+    "sha256": "63861e42daba2ec0254273634ab333c4d2b4cc87c79417fead9d88e3a251a96d"
+  },
+  "2018-03-13.16-00-00.16-05-00.bus.G506": {
+    "path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-13/16/2018-03-13.16-00-00.16-05-00.bus.G506.geom.yml",
+    "revision": "421841a75577b697c314e952e585aecbb1b99e17",
+    "blob": "11e1d9206a8251013bb347b09985cc06ffea673b",
+    "sha256": "e8f23d35d994b435d9badc7deb8f06a1a1d1a4763806542dd9d7cbe2e6e7a26e"
+  },
+  "2018-03-15.15-45-00.15-50-00.bus.G508": {
+    "path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-15/15/2018-03-15.15-45-00.15-50-00.bus.G508.geom.yml",
+    "revision": "421841a75577b697c314e952e585aecbb1b99e17",
+    "blob": "528ca0dbad7dfd4f2bf2a8512e76a997cbb0aadc",
+    "sha256": "35031a36a40091657788ec8a9e6225eb776cdaae59feb1d6750f99563b4ca9c3"
+  },
+  "2018-03-13.16-10-00.16-15-00.bus.G508": {
+    "path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-13/16/2018-03-13.16-10-00.16-15-00.bus.G508.geom.yml",
+    "revision": "421841a75577b697c314e952e585aecbb1b99e17",
+    "blob": "922457b99adc9fa99bada416eb79024d7eab6882",
+    "sha256": "a8eaa706301f57f3ebbdea3d479472e15da853e09aeadf35a3dfa8870f7fd7ad"
+  },
+  "2018-03-13.17-35-00.17-40-00.school.G638": {
+    "path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-13/17/2018-03-13.17-35-00.17-40-00.school.G638.geom.yml",
+    "revision": "421841a75577b697c314e952e585aecbb1b99e17",
+    "blob": "1641dfda9a643e7ce091ed6cc672906b89e52597",
+    "sha256": "8360e0d3c15146407f2fc29b1e0d3942725bdf20f971bd47c62a67128a9a4d62"
+  },
+  "2018-03-13.16-20-00.16-25-00.school.G638": {
+    "path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-13/16/2018-03-13.16-20-00.16-25-00.school.G638.geom.yml",
+    "revision": "421841a75577b697c314e952e585aecbb1b99e17",
+    "blob": "c9db7f45a19c751191ec587a3b01b66c17d9c8ad",
+    "sha256": "09b1da0760fcf506c0abd7a84f2776d14a59559a34d6e50527d67af4e3d050bd"
+  },
+  "2018-03-13.16-05-02.16-10-02.hospital.G436": {
+    "path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-13/16/2018-03-13.16-05-02.16-10-02.hospital.G436.geom.yml",
+    "revision": "421841a75577b697c314e952e585aecbb1b99e17",
+    "blob": "a665013eef1929059dc1f3e1e841dcb592d93c89",
+    "sha256": "2ac9a5e7fdb9dc49c241c1d1c438818fe4568c9ee2113d9a6a8fb967d59d565e"
+  },
+  "2018-03-13.16-15-02.16-20-02.hospital.G436": {
+    "path": "annotation/DIVA-phase-2/MEVA/kitware/2018-03-13/16/2018-03-13.16-15-02.16-20-02.hospital.G436.geom.yml",
+    "revision": "421841a75577b697c314e952e585aecbb1b99e17",
+    "blob": "0ab0273b178e21bb0f4abc41010904a88277dd05",
+    "sha256": "6feee296d9e8673257abe9f26f43a4f71c04ad208fac811047a7f0ff6f7ebe03"
+  },
+  "2018-03-15.14-55-07.15-00-07.hospital.G436": {
+    "path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-15/15/2018-03-15.14-55-07.15-00-07.hospital.G436.geom.yml",
+    "revision": "421841a75577b697c314e952e585aecbb1b99e17",
+    "blob": "2947293477afb5613e58333fafc1ccecb2dac379",
+    "sha256": "5e021154012392e3968d17c23b5174443ba97a190adcf12950e5b6d7b145af7d"
+  },
+  "2018-03-15.15-40-07.15-45-07.hospital.G436": {
+    "path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-15/15/2018-03-15.15-40-07.15-45-07.hospital.G436.geom.yml",
+    "revision": "421841a75577b697c314e952e585aecbb1b99e17",
+    "blob": "e765b2d3ce28e1e360e8edf6c23a46b02ed700e8",
+    "sha256": "19109d9a8eb0de209a3c86e9d5a9f91cd955cad3424e1b23a86b3fab013d3b91"
+  },
+  "2018-03-15.15-35-07.15-40-07.hospital.G436": {
+    "path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-15/15/2018-03-15.15-35-07.15-40-07.hospital.G436.geom.yml",
+    "revision": "421841a75577b697c314e952e585aecbb1b99e17",
+    "blob": "da593ee04de859c2fb1b7ee1e81e577817cd1b9c",
+    "sha256": "fd7d29995a9b548b23432747370950ef21e79c73c2ef743874b6706b2678ff09"
+  },
+  "2018-03-13.15-50-02.15-55-02.hospital.G436": {
+    "path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-13/15/2018-03-13.15-50-02.15-55-02.hospital.G436.geom.yml",
+    "revision": "421841a75577b697c314e952e585aecbb1b99e17",
+    "blob": "ae83967831fd66c7dc569e9fd23a6d74fec06f2b",
+    "sha256": "6325ad79f3a76007a0fe893e34bb9b08386a00cd5e3d55e85274bd25cb53d064"
+  }
+}

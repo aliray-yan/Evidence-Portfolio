@@ -7,6 +7,12 @@ currency identity, intent or guilt. No audio is used. The installed application'
 original experimental rules remain separate; a failed learned model is not
 automatically installed.
 
+**14 November fresh validation:** the selected frozen model flagged both new
+handovers and left paper pickup unflagged, but produced a false alert on a new
+chess-handshake clip. [All four results and source licenses](FRESH_EXCHANGE_VALIDATION.md)
+are retained; no threshold tuning used them. The original screening pass must
+not be described as reliable behavior on unseen real-world interactions.
+
 ## Experiment 1: completed, rejected for activation
 
 Bundle: `.local/models/exchange-mnv3-gru-v1-20261110`.

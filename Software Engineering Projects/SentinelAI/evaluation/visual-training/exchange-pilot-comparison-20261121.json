@@ -1,0 +1,262 @@
+{
+  "scope": "Research windows, eight measured RGB samples per example. Source views may be correlated.",
+  "source_manifest_sha256": "5be8d1744c85bba5624c20293e4c30cf95e9e9c8042e8837bf5460579733c57a",
+  "models": {
+    "installed": {
+      "manifest_sha256": "635636276804b88311157b3bcf8415f3f632d0415b73a8dd44717900c8a09586",
+      "threshold": 0.5999999999999999,
+      "metrics": {
+        "emaro": {
+          "count": 6,
+          "threshold": 0.5999999999999999,
+          "confusion_matrix": [
+            [
+              2,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "accuracy": 0.3333333333333333,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "meva": {
+          "count": 6,
+          "threshold": 0.5999999999999999,
+          "confusion_matrix": [
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "accuracy": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "predictions": [
+        {
+          "id": "emaro/pair8-trial1/transfer",
+          "dataset": "emaro",
+          "label": 1,
+          "score": 0.05038720741868019,
+          "flagged": false
+        },
+        {
+          "id": "emaro/pair8-trial17/transfer",
+          "dataset": "emaro",
+          "label": 1,
+          "score": 0.03488478809595108,
+          "flagged": false
+        },
+        {
+          "id": "emaro/pair9-trial1/transfer",
+          "dataset": "emaro",
+          "label": 1,
+          "score": 0.09246870130300522,
+          "flagged": false
+        },
+        {
+          "id": "emaro/pair9-trial1/before_contact",
+          "dataset": "emaro",
+          "label": 0,
+          "score": 0.009851242415606976,
+          "flagged": false
+        },
+        {
+          "id": "emaro/pair9-trial17/transfer",
+          "dataset": "emaro",
+          "label": 1,
+          "score": 0.5310531258583069,
+          "flagged": false
+        },
+        {
+          "id": "emaro/pair9-trial17/before_contact",
+          "dataset": "emaro",
+          "label": 0,
+          "score": 0.008292398415505886,
+          "flagged": false
+        },
+        {
+          "id": "2018-03-07.16-50-00.16-55-00.bus.G331",
+          "dataset": "meva",
+          "label": 1,
+          "score": 0.0012700204970315099,
+          "flagged": false
+        },
+        {
+          "id": "2018-03-11.13-50-00.13-54-59.school.G330",
+          "dataset": "meva",
+          "label": 0,
+          "score": 0.014436476863920689,
+          "flagged": false
+        },
+        {
+          "id": "2018-03-11.13-50-00.13-55-00.school.G299",
+          "dataset": "meva",
+          "label": 0,
+          "score": 0.00224618474021554,
+          "flagged": false
+        },
+        {
+          "id": "2018-03-12.10-00-01.10-05-01.school.G423",
+          "dataset": "meva",
+          "label": 1,
+          "score": 0.0012493683025240898,
+          "flagged": false
+        },
+        {
+          "id": "2018-03-13.17-05-00.17-10-00.school.G421",
+          "dataset": "meva",
+          "label": 1,
+          "score": 0.0007749333744868636,
+          "flagged": false
+        },
+        {
+          "id": "2018-03-13.17-25-03.17-30-03.school.G336",
+          "dataset": "meva",
+          "label": 0,
+          "score": 0.0002380371151957661,
+          "flagged": false
+        }
+      ]
+    },
+    "candidate": {
+      "manifest_sha256": "d9c7cb76e200eea447edab65c2ce7a171bb0afc29014bad7ef7a54976c6c9d01",
+      "threshold": 0.8749999999999998,
+      "metrics": {
+        "emaro": {
+          "count": 6,
+          "threshold": 0.8749999999999998,
+          "confusion_matrix": [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "accuracy": 0.8333333333333334,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "meva": {
+          "count": 6,
+          "threshold": 0.8749999999999998,
+          "confusion_matrix": [
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "accuracy": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "predictions": [
+        {
+          "id": "emaro/pair8-trial1/transfer",
+          "dataset": "emaro",
+          "label": 1,
+          "score": 0.9955142140388489,
+          "flagged": true
+        },
+        {
+          "id": "emaro/pair8-trial17/transfer",
+          "dataset": "emaro",
+          "label": 1,
+          "score": 0.991536021232605,
+          "flagged": true
+        },
+        {
+          "id": "emaro/pair9-trial1/transfer",
+          "dataset": "emaro",
+          "label": 1,
+          "score": 0.9912330508232117,
+          "flagged": true
+        },
+        {
+          "id": "emaro/pair9-trial1/before_contact",
+          "dataset": "emaro",
+          "label": 0,
+          "score": 0.9045751094818115,
+          "flagged": true
+        },
+        {
+          "id": "emaro/pair9-trial17/transfer",
+          "dataset": "emaro",
+          "label": 1,
+          "score": 0.9934074878692627,
+          "flagged": true
+        },
+        {
+          "id": "emaro/pair9-trial17/before_contact",
+          "dataset": "emaro",
+          "label": 0,
+          "score": 0.006851881742477417,
+          "flagged": false
+        },
+        {
+          "id": "2018-03-07.16-50-00.16-55-00.bus.G331",
+          "dataset": "meva",
+          "label": 1,
+          "score": 0.0022272621281445026,
+          "flagged": false
+        },
+        {
+          "id": "2018-03-11.13-50-00.13-54-59.school.G330",
+          "dataset": "meva",
+          "label": 0,
+          "score": 0.4803532361984253,
+          "flagged": false
+        },
+        {
+          "id": "2018-03-11.13-50-00.13-55-00.school.G299",
+          "dataset": "meva",
+          "label": 0,
+          "score": 0.003903023200109601,
+          "flagged": false
+        },
+        {
+          "id": "2018-03-12.10-00-01.10-05-01.school.G423",
+          "dataset": "meva",
+          "label": 1,
+          "score": 0.0016557525377720594,
+          "flagged": false
+        },
+        {
+          "id": "2018-03-13.17-05-00.17-10-00.school.G421",
+          "dataset": "meva",
+          "label": 1,
+          "score": 0.0017595087410882115,
+          "flagged": false
+        },
+        {
+          "id": "2018-03-13.17-25-03.17-30-03.school.G336",
+          "dataset": "meva",
+          "label": 0,
+          "score": 0.00041769625386223197,
+          "flagged": false
+        }
+      ]
+    }
+  }
+}

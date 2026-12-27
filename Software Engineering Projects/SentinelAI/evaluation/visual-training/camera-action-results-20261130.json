@@ -1,0 +1,2022 @@
+{
+  "protocol_sha256": "9444d959dec6d822e561fb606d684bc75eeb5725bd1b07e79702f72ed8e10067",
+  "head_sha256": "708954ff9b74184dfee331ccf6b6d52beb0ac2bce68523d81a6142025c04cdc7",
+  "installed_manifest_sha256": "635636276804b88311157b3bcf8415f3f632d0415b73a8dd44717900c8a09586",
+  "dataset_manifest_sha256": "55783b33c6792e4de6dc22127d1454870f5782791439ea9c747282053a1c75e5",
+  "verified_pixels_sha256": "6c2ba02d3736f56b9a3d5bc1e91e5d6861d092efdb154a23b3ec0bfd0d3f286e",
+  "threshold": 0.5199999999999998,
+  "installed_threshold": 0.5999999999999999,
+  "variant": "local",
+  "family": "rbf",
+  "c": 50,
+  "route": "all_views",
+  "train_count": 526,
+  "development_count": 150,
+  "development": {
+    "cap": {
+      "tn": 27,
+      "fp": 0,
+      "fn": 0,
+      "tp": 0
+    },
+    "cornell": {
+      "tn": 29,
+      "fp": 6,
+      "fn": 0,
+      "tp": 35
+    },
+    "emaro": {
+      "tn": 6,
+      "fp": 0,
+      "fn": 0,
+      "tp": 8
+    },
+    "meva": {
+      "tn": 6,
+      "fp": 1,
+      "fn": 2,
+      "tp": 5
+    },
+    "sbu": {
+      "tn": 22,
+      "fp": 0,
+      "fn": 0,
+      "tp": 3
+    }
+  },
+  "installed": {
+    "cap": {
+      "tn": 35,
+      "fp": 0,
+      "fn": 0,
+      "tp": 0
+    },
+    "cornell": {
+      "tn": 32,
+      "fp": 3,
+      "fn": 2,
+      "tp": 33
+    },
+    "emaro": {
+      "tn": 2,
+      "fp": 0,
+      "fn": 4,
+      "tp": 0
+    },
+    "meva": {
+      "tn": 10,
+      "fp": 0,
+      "fn": 10,
+      "tp": 0
+    },
+    "sbu": {
+      "tn": 24,
+      "fp": 0,
+      "fn": 1,
+      "tp": 3
+    },
+    "challenge": {
+      "tn": 8,
+      "fp": 0,
+      "fn": 8,
+      "tp": 0
+    },
+    "emaro_repeat": {
+      "tn": 2,
+      "fp": 0,
+      "fn": 6,
+      "tp": 0
+    }
+  },
+  "candidate": {
+    "cap": {
+      "tn": 35,
+      "fp": 0,
+      "fn": 0,
+      "tp": 0
+    },
+    "cornell": {
+      "tn": 32,
+      "fp": 3,
+      "fn": 2,
+      "tp": 33
+    },
+    "emaro": {
+      "tn": 2,
+      "fp": 0,
+      "fn": 0,
+      "tp": 4
+    },
+    "meva": {
+      "tn": 8,
+      "fp": 2,
+      "fn": 10,
+      "tp": 0
+    },
+    "sbu": {
+      "tn": 24,
+      "fp": 0,
+      "fn": 0,
+      "tp": 4
+    },
+    "challenge": {
+      "tn": 6,
+      "fp": 2,
+      "fn": 7,
+      "tp": 1
+    },
+    "emaro_repeat": {
+      "tn": 2,
+      "fp": 0,
+      "fn": 0,
+      "tp": 6
+    }
+  },
+  "staged_controls": [
+    {
+      "control": "cash",
+      "expected": true,
+      "sha256": "6f323d5e944abe56ace1284379a8b9ffc151b5702d6b86ffc5fa4a109c948067",
+      "installed": true,
+      "candidate": true,
+      "flagged_windows": 10,
+      "windows": 18
+    },
+    {
+      "control": "document",
+      "expected": true,
+      "sha256": "459c3a7ac2bb5d12b902487988d87ed5da4b758187004f1e4b29ba385925e74b",
+      "installed": true,
+      "candidate": true,
+      "flagged_windows": 1,
+      "windows": 33
+    },
+    {
+      "control": "handshake",
+      "expected": false,
+      "sha256": "050a323e629fcde22c3a078ff394ebb465d29b34335f4bf525e246efffab456e",
+      "installed": false,
+      "candidate": true,
+      "flagged_windows": 13,
+      "windows": 30
+    },
+    {
+      "control": "normal",
+      "expected": false,
+      "sha256": "84d93098f5fb4540fdb69ed8a65ef6c230dd86619df0d2dd6c697558c6d8f231",
+      "installed": false,
+      "candidate": false,
+      "flagged_windows": 0,
+      "windows": 57
+    }
+  ],
+  "covered_positive_cameras": [
+    "G436"
+  ],
+  "installed_reference_check": {
+    "matched_windows": 133,
+    "max_absolute_difference": 1.7881393432617188e-07
+  },
+  "gates": {
+    "gain_two": false,
+    "detect_four": false,
+    "three_cameras": false,
+    "max_one_false": false,
+    "known_controls": false,
+    "cap_negatives": true,
+    "lab_transfers": true
+  },
+  "eligible": false,
+  "predictions": [
+    {
+      "id": "cap/1ed0ecdd08a3a84545caf56f.mp4/3f96158e/0",
+      "dataset": "cap",
+      "label": 0,
+      "installed": 0.0002817545610014349,
+      "candidate": 0.05387650303856475,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "cap/d485051e933fa722f599c5e5.mp4/3f969477/1",
+      "dataset": "cap",
+      "label": 0,
+      "installed": 0.000327746121911332,
+      "candidate": 0.074313279616183,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "cap/d03e4618d69344f8c9a5af47.mp4/3f92c3f3/0",
+      "dataset": "cap",
+      "label": 0,
+      "installed": 0.000271896569756791,
+      "candidate": 0.08290617546128791,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "cap/1b9600877b8481489ea7a51c.mp4/3f911ed6/0",
+      "dataset": "cap",
+      "label": 0,
+      "installed": 0.0005046413280069828,
+      "candidate": 0.129894112370751,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "cap/6e0d425911859d2e4801e774.mp4/3f9bc02f/1",
+      "dataset": "cap",
+      "label": 0,
+      "installed": 0.0006869069184176624,
+      "candidate": 0.07890013568610935,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "cap/b06b3802d98cc4991172eb99.mp4/3f99442e/0",
+      "dataset": "cap",
+      "label": 0,
+      "installed": 0.0003687064745463431,
+      "candidate": 0.1421336954318267,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "cap/1c5eb94eaa45bee129e8d0ca.mp4/3f988871/0",
+      "dataset": "cap",
+      "label": 0,
+      "installed": 0.00021079900034237653,
+      "candidate": 0.15965307681300084,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "cap/03fb47038b859a4d3e5c71d2.mp4/3f925c09/1",
+      "dataset": "cap",
+      "label": 0,
+      "installed": 0.00039747654227539897,
+      "candidate": 0.09695542771684305,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "cap/d03e4618d69344f8c9a5af47.mp4/3f92c3f0/2",
+      "dataset": "cap",
+      "label": 0,
+      "installed": 0.00025103692314587533,
+      "candidate": 0.14897593753680172,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "cap/b06b3802d98cc4991172eb99.mp4/3f994435/0",
+      "dataset": "cap",
+      "label": 0,
+      "installed": 0.0002460589457768947,
+      "candidate": 0.1497319589878939,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "cap/f25b14af21701b3febc01d01.mp4/3f9714d1/0",
+      "dataset": "cap",
+      "label": 0,
+      "installed": 0.00019779060676228255,
+      "candidate": 0.2768983907769739,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "cap/b06b3802d98cc4991172eb99.mp4/3f99442f/0",
+      "dataset": "cap",
+      "label": 0,
+      "installed": 0.0004878250474575907,
+      "candidate": 0.09527929093507873,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "cap/f25b14af21701b3febc01d01.mp4/3f9714da/0",
+      "dataset": "cap",
+      "label": 0,
+      "installed": 0.0002369093126617372,
+      "candidate": 0.06595361951794834,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "cap/03fb47038b859a4d3e5c71d2.mp4/3f925c0a/0",
+      "dataset": "cap",
+      "label": 0,
+      "installed": 0.000411739747505635,
+      "candidate": 0.17378328826223363,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "cap/1df1785cab55c2b45b0bfbd5.mp4/3f917e2c/1",
+      "dataset": "cap",
+      "label": 0,
+      "installed": 0.000344851054251194,
+      "candidate": 0.03993741141495995,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "cap/95b97560f95b3d4d037c0c41.mp4/3f9828a1/0",
+      "dataset": "cap",
+      "label": 0,
+      "installed": 0.0002937251701951027,
+      "candidate": 0.10066278978257373,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "cap/b06b3802d98cc4991172eb99.mp4/3f994433/0",
+      "dataset": "cap",
+      "label": 0,
+      "installed": 0.00023953996424097568,
+      "candidate": 0.10829794066795984,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "cap/6e0d425911859d2e4801e774.mp4/3f9bc02f/0",
+      "dataset": "cap",
+      "label": 0,
+      "installed": 0.0006194479647092521,
+      "candidate": 0.04703569841853913,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "cap/6e0d425911859d2e4801e774.mp4/3f9bc031/0",
+      "dataset": "cap",
+      "label": 0,
+      "installed": 0.0007152055040933192,
+      "candidate": 0.05672956422485115,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "cap/95b97560f95b3d4d037c0c41.mp4/3f9828a0/1",
+      "dataset": "cap",
+      "label": 0,
+      "installed": 0.00036576431011781096,
+      "candidate": 0.03186299400572972,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "cap/b06b3802d98cc4991172eb99.mp4/3f994437/0",
+      "dataset": "cap",
+      "label": 0,
+      "installed": 0.00019880782929249108,
+      "candidate": 0.20561854164781349,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "cap/95b97560f95b3d4d037c0c41.mp4/3f9828a0/0",
+      "dataset": "cap",
+      "label": 0,
+      "installed": 0.00029136615921743214,
+      "candidate": 0.08118089455581944,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "cap/95b97560f95b3d4d037c0c41.mp4/3f98289e/0",
+      "dataset": "cap",
+      "label": 0,
+      "installed": 0.00028406502678990364,
+      "candidate": 0.036456251459872316,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "cap/03fb47038b859a4d3e5c71d2.mp4/3f925c07/0",
+      "dataset": "cap",
+      "label": 0,
+      "installed": 0.0003464314213488251,
+      "candidate": 0.11636095820641974,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "cap/8a995067432d5c9a5ecb1c68.mp4/3f96f5a4/1",
+      "dataset": "cap",
+      "label": 0,
+      "installed": 0.0015481351874768734,
+      "candidate": 0.143235610938679,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "cap/b06b3802d98cc4991172eb99.mp4/3f994431/0",
+      "dataset": "cap",
+      "label": 0,
+      "installed": 0.00022176752099767327,
+      "candidate": 0.10548569717554822,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "cap/f25b14af21701b3febc01d01.mp4/3f9714d7/0",
+      "dataset": "cap",
+      "label": 0,
+      "installed": 0.0002656724245753139,
+      "candidate": 0.08861314413115198,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "cap/1df1785cab55c2b45b0bfbd5.mp4/3f917e24/0",
+      "dataset": "cap",
+      "label": 0,
+      "installed": 0.00023325304209720343,
+      "candidate": 0.03567714417474545,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "cap/95b97560f95b3d4d037c0c41.mp4/3f98289e/1",
+      "dataset": "cap",
+      "label": 0,
+      "installed": 0.0004507048870436847,
+      "candidate": 0.10848175595878073,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "cap/f25b14af21701b3febc01d01.mp4/3f9714d4/0",
+      "dataset": "cap",
+      "label": 0,
+      "installed": 0.00017806522373575717,
+      "candidate": 0.17772547089162888,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "cap/b06b3802d98cc4991172eb99.mp4/3f994438/0",
+      "dataset": "cap",
+      "label": 0,
+      "installed": 0.00025474154972471297,
+      "candidate": 0.15484265119723892,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "cap/03fb47038b859a4d3e5c71d2.mp4/3f925c07/2",
+      "dataset": "cap",
+      "label": 0,
+      "installed": 0.0003705179551616311,
+      "candidate": 0.11933572951522299,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "cap/03fb47038b859a4d3e5c71d2.mp4/3f925c05/0",
+      "dataset": "cap",
+      "label": 0,
+      "installed": 0.0003159823245368898,
+      "candidate": 0.05428475996372682,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "cap/d485051e933fa722f599c5e5.mp4/3f969477/0",
+      "dataset": "cap",
+      "label": 0,
+      "installed": 0.0002613985852804035,
+      "candidate": 0.34216248656567044,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "cap/03a4d68f3219c794d55a4a14.mp4/3f962dfb/0",
+      "dataset": "cap",
+      "label": 0,
+      "installed": 0.00018105139315593988,
+      "candidate": 0.4372548658212278,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_2/P29_P30_double_plushtoy/retreat",
+      "dataset": "cornell",
+      "label": 0,
+      "installed": 0.009031010791659355,
+      "candidate": 0.15991099054455912,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_2/P29_P30_single_plushtoy/reach",
+      "dataset": "cornell",
+      "label": 0,
+      "installed": 0.03120492398738861,
+      "candidate": 0.24916472614737986,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_2/P29_P30_single_laptop/reach",
+      "dataset": "cornell",
+      "label": 0,
+      "installed": 0.040353864431381226,
+      "candidate": 0.2295122486210637,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_2/P29_P30_double_laptop/retreat",
+      "dataset": "cornell",
+      "label": 0,
+      "installed": 0.4302687644958496,
+      "candidate": 0.2792949772204757,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_2/P27_P28_single_laptop/retreat",
+      "dataset": "cornell",
+      "label": 0,
+      "installed": 0.38759154081344604,
+      "candidate": 0.33169253073935656,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_1/P28_P27_double_plushtoy/retreat",
+      "dataset": "cornell",
+      "label": 0,
+      "installed": 0.008022680878639221,
+      "candidate": 0.06052771690455469,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_2/P30_P29_double_clothes/reach",
+      "dataset": "cornell",
+      "label": 0,
+      "installed": 0.0227060504257679,
+      "candidate": 0.2889317718528184,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_1/P29_P30_double_dishes/retreat",
+      "dataset": "cornell",
+      "label": 0,
+      "installed": 0.008649409748613834,
+      "candidate": 0.14990056262820614,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_1/P27_P28_single_laptop/reach",
+      "dataset": "cornell",
+      "label": 0,
+      "installed": 0.03564194217324257,
+      "candidate": 0.095867660276025,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_1/P27_P28_single_laptop/retreat",
+      "dataset": "cornell",
+      "label": 0,
+      "installed": 0.007513925898820162,
+      "candidate": 0.05858117927382169,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_2/P29_P30_single_pot/retreat",
+      "dataset": "cornell",
+      "label": 0,
+      "installed": 0.016827784478664398,
+      "candidate": 0.32885735988454484,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_1/P28_P27_double_lbox/retreat",
+      "dataset": "cornell",
+      "label": 0,
+      "installed": 0.9691572189331055,
+      "candidate": 0.615117306784554,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_1/P29_P30_double_lbox/retreat",
+      "dataset": "cornell",
+      "label": 0,
+      "installed": 0.007711930200457573,
+      "candidate": 0.08658938874730691,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_2/P29_P30_double_bag/retreat",
+      "dataset": "cornell",
+      "label": 0,
+      "installed": 0.2636813521385193,
+      "candidate": 0.07593509085343542,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_2/P30_P29_double_plushtoy/retreat",
+      "dataset": "cornell",
+      "label": 0,
+      "installed": 0.028503164649009705,
+      "candidate": 0.28923840657743893,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_2/P29_P30_single_dishes/retreat",
+      "dataset": "cornell",
+      "label": 0,
+      "installed": 0.01955353282392025,
+      "candidate": 0.20859592456063097,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_2/P27_P28_double_cardboard/retreat",
+      "dataset": "cornell",
+      "label": 0,
+      "installed": 0.03856481611728668,
+      "candidate": 0.11063370150898151,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_1/P28_P27_single_laptop/retreat",
+      "dataset": "cornell",
+      "label": 0,
+      "installed": 0.008825846947729588,
+      "candidate": 0.04370879383879688,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_1/P29_P30_double_laptop/reach",
+      "dataset": "cornell",
+      "label": 0,
+      "installed": 0.015184013172984123,
+      "candidate": 0.2985116206647061,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_1/P29_P30_double_dishes/reach",
+      "dataset": "cornell",
+      "label": 0,
+      "installed": 0.029688609763979912,
+      "candidate": 0.3661180085563241,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_2/P30_P29_single_router/retreat",
+      "dataset": "cornell",
+      "label": 0,
+      "installed": 0.09600909799337387,
+      "candidate": 0.4159693846723526,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_2/P28_P27_double_basketball/reach",
+      "dataset": "cornell",
+      "label": 0,
+      "installed": 0.029230467975139618,
+      "candidate": 0.4148096429906916,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_2/P27_P28_double_bag/retreat",
+      "dataset": "cornell",
+      "label": 0,
+      "installed": 0.9913800358772278,
+      "candidate": 0.9615417140847213,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_2/P30_P29_single_laptop/reach",
+      "dataset": "cornell",
+      "label": 0,
+      "installed": 0.047985002398490906,
+      "candidate": 0.1795902990148968,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_2/P29_P30_double_plushtoy/reach",
+      "dataset": "cornell",
+      "label": 0,
+      "installed": 0.08405356854200363,
+      "candidate": 0.3143954716613928,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_1/P27_P28_double_router/reach",
+      "dataset": "cornell",
+      "label": 0,
+      "installed": 0.022590359672904015,
+      "candidate": 0.25815190950742267,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_1/P29_P30_double_plushtoy/retreat",
+      "dataset": "cornell",
+      "label": 0,
+      "installed": 0.008638573810458183,
+      "candidate": 0.2698457731667297,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_2/P27_P28_single_router/retreat",
+      "dataset": "cornell",
+      "label": 0,
+      "installed": 0.028424706310033798,
+      "candidate": 0.21202529886112625,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_1/P27_P28_double_laptop/retreat",
+      "dataset": "cornell",
+      "label": 0,
+      "installed": 0.0071758427657186985,
+      "candidate": 0.03531869507216843,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_2/P30_P29_double_cardboard/reach",
+      "dataset": "cornell",
+      "label": 0,
+      "installed": 0.01935691572725773,
+      "candidate": 0.10240884287205633,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_1/P28_P27_double_router/retreat",
+      "dataset": "cornell",
+      "label": 0,
+      "installed": 0.030076665803790092,
+      "candidate": 0.21221464898689715,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_1/P30_P29_single_pot/reach",
+      "dataset": "cornell",
+      "label": 0,
+      "installed": 0.02513558603823185,
+      "candidate": 0.21530464300574031,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_1/P27_P28_single_pot/retreat",
+      "dataset": "cornell",
+      "label": 0,
+      "installed": 0.008028367534279823,
+      "candidate": 0.0842735255918599,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_1/P28_P27_double_bag/retreat",
+      "dataset": "cornell",
+      "label": 0,
+      "installed": 0.9901735782623291,
+      "candidate": 0.9143855180160594,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_1/P28_P27_double_cardboard/reach",
+      "dataset": "cornell",
+      "label": 0,
+      "installed": 0.020614568144083023,
+      "candidate": 0.20345748375365758,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_2/P29_P30_double_laptop/exchange",
+      "dataset": "cornell",
+      "label": 1,
+      "installed": 0.991820216178894,
+      "candidate": 0.8218459220750409,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_1/P28_P27_double_laptop/exchange",
+      "dataset": "cornell",
+      "label": 1,
+      "installed": 0.9907441735267639,
+      "candidate": 0.9473553572298764,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_1/P27_P28_double_clothes/exchange",
+      "dataset": "cornell",
+      "label": 1,
+      "installed": 0.9267501831054688,
+      "candidate": 0.891254941637165,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_2/P28_P27_single_dishes/exchange",
+      "dataset": "cornell",
+      "label": 1,
+      "installed": 0.9689480662345886,
+      "candidate": 0.9420056027428481,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_2/P28_P27_double_plushtoy/exchange",
+      "dataset": "cornell",
+      "label": 1,
+      "installed": 0.9910591244697571,
+      "candidate": 0.9745825311797063,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_1/P27_P28_single_router/exchange",
+      "dataset": "cornell",
+      "label": 1,
+      "installed": 0.9920114874839783,
+      "candidate": 0.9160413828346273,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_2/P28_P27_double_basketball/exchange",
+      "dataset": "cornell",
+      "label": 1,
+      "installed": 0.9929760694503784,
+      "candidate": 0.9761837203308315,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_2/P27_P28_single_laptop/exchange",
+      "dataset": "cornell",
+      "label": 1,
+      "installed": 0.9596426486968994,
+      "candidate": 0.9142006809929036,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_2/P29_P30_double_router/exchange",
+      "dataset": "cornell",
+      "label": 1,
+      "installed": 0.9918816685676575,
+      "candidate": 0.82697934365088,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_2/P27_P28_double_pot/exchange",
+      "dataset": "cornell",
+      "label": 1,
+      "installed": 0.9932889342308044,
+      "candidate": 0.9466183918422301,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_1/P27_P28_double_dishes/exchange",
+      "dataset": "cornell",
+      "label": 1,
+      "installed": 0.9914291501045227,
+      "candidate": 0.9675805814003942,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_1/P27_P28_single_dishes/exchange",
+      "dataset": "cornell",
+      "label": 1,
+      "installed": 0.991384744644165,
+      "candidate": 0.918494167945741,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_1/P30_P29_single_dishes/exchange",
+      "dataset": "cornell",
+      "label": 1,
+      "installed": 0.988610029220581,
+      "candidate": 0.8426730072935423,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_2/P30_P29_double_bag/exchange",
+      "dataset": "cornell",
+      "label": 1,
+      "installed": 0.9878103733062744,
+      "candidate": 0.7906135947874996,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_2/P28_P27_single_pot/exchange",
+      "dataset": "cornell",
+      "label": 1,
+      "installed": 0.9833486676216125,
+      "candidate": 0.9412198748994757,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_1/P30_P29_single_laptop/exchange",
+      "dataset": "cornell",
+      "label": 1,
+      "installed": 0.9854400753974915,
+      "candidate": 0.8474306508432943,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_1/P29_P30_double_laptop/exchange",
+      "dataset": "cornell",
+      "label": 1,
+      "installed": 0.9915204644203186,
+      "candidate": 0.9352729238250072,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_1/P29_P30_double_router/exchange",
+      "dataset": "cornell",
+      "label": 1,
+      "installed": 0.9887539148330688,
+      "candidate": 0.938009090773017,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_1/P28_P27_double_cardboard/exchange",
+      "dataset": "cornell",
+      "label": 1,
+      "installed": 0.9926517605781555,
+      "candidate": 0.8474439364028533,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_2/P29_P30_double_plushtoy/exchange",
+      "dataset": "cornell",
+      "label": 1,
+      "installed": 0.9823822379112244,
+      "candidate": 0.5991741203857494,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_2/P27_P28_double_bag/exchange",
+      "dataset": "cornell",
+      "label": 1,
+      "installed": 0.030901547521352768,
+      "candidate": 0.3260442094070426,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_1/P30_P29_double_cardboard/exchange",
+      "dataset": "cornell",
+      "label": 1,
+      "installed": 0.9864199757575989,
+      "candidate": 0.8471462223547412,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_1/P27_P28_double_cardboard/exchange",
+      "dataset": "cornell",
+      "label": 1,
+      "installed": 0.9922112226486206,
+      "candidate": 0.9286408269531482,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_2/P29_P30_single_dishes/exchange",
+      "dataset": "cornell",
+      "label": 1,
+      "installed": 0.9920266270637512,
+      "candidate": 0.8313530902543639,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_1/P29_P30_double_basketball/exchange",
+      "dataset": "cornell",
+      "label": 1,
+      "installed": 0.9929889440536499,
+      "candidate": 0.9363111983096378,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_2/P28_P27_double_pot/exchange",
+      "dataset": "cornell",
+      "label": 1,
+      "installed": 0.9921959638595581,
+      "candidate": 0.9434580288769578,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_1/P28_P27_double_clothes/exchange",
+      "dataset": "cornell",
+      "label": 1,
+      "installed": 0.9698922634124756,
+      "candidate": 0.895444483388864,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_1/P28_P27_double_dishes/exchange",
+      "dataset": "cornell",
+      "label": 1,
+      "installed": 0.9918708801269531,
+      "candidate": 0.9669672568998575,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_1/P30_P29_double_lbox/exchange",
+      "dataset": "cornell",
+      "label": 1,
+      "installed": 0.9888787269592285,
+      "candidate": 0.8153252424075719,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_2/P29_P30_single_plushtoy/exchange",
+      "dataset": "cornell",
+      "label": 1,
+      "installed": 0.9875549674034119,
+      "candidate": 0.8994169630850485,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_2/P27_P28_double_dishes/exchange",
+      "dataset": "cornell",
+      "label": 1,
+      "installed": 0.9922100305557251,
+      "candidate": 0.9564340219185017,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_1/P29_P30_double_cardboard/exchange",
+      "dataset": "cornell",
+      "label": 1,
+      "installed": 0.9754505157470703,
+      "candidate": 0.8036624435362602,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_2/P30_P29_double_pot/exchange",
+      "dataset": "cornell",
+      "label": 1,
+      "installed": 0.994415283203125,
+      "candidate": 0.8880546184307996,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "cornell/P27_P28/Kinect_1/P28_P27_double_lbox/exchange",
+      "dataset": "cornell",
+      "label": 1,
+      "installed": 0.16585823893547058,
+      "candidate": 0.30297353552944395,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "cornell/P29_P30/Kinect_1/P29_P30_single_laptop/exchange",
+      "dataset": "cornell",
+      "label": 1,
+      "installed": 0.9844375848770142,
+      "candidate": 0.9343962812311534,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "emaro/pair9-trial1/before_contact",
+      "dataset": "emaro",
+      "label": 0,
+      "installed": 0.009851242415606976,
+      "candidate": 0.1125217397983294,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "emaro/pair9-trial17/before_contact",
+      "dataset": "emaro",
+      "label": 0,
+      "installed": 0.008292398415505886,
+      "candidate": 0.279426106396319,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "emaro/pair8-trial1/transfer",
+      "dataset": "emaro",
+      "label": 1,
+      "installed": 0.05038720741868019,
+      "candidate": 0.9951351558508992,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "emaro/pair9-trial17/transfer",
+      "dataset": "emaro",
+      "label": 1,
+      "installed": 0.5310531854629517,
+      "candidate": 0.9941110198726903,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "emaro/pair9-trial1/transfer",
+      "dataset": "emaro",
+      "label": 1,
+      "installed": 0.09246870130300522,
+      "candidate": 0.9919799644986569,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "emaro/pair8-trial17/transfer",
+      "dataset": "emaro",
+      "label": 1,
+      "installed": 0.034884773194789886,
+      "candidate": 0.9659968689860138,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "meva/2018-03-13.15-55-02.16-00-02.hospital.G436",
+      "dataset": "meva",
+      "label": 0,
+      "installed": 0.000316133868182078,
+      "candidate": 0.24793421113438877,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "meva/2018-03-13.15-50-00.15-55-00.school.G638",
+      "dataset": "meva",
+      "label": 0,
+      "installed": 0.0036724007222801447,
+      "candidate": 0.23868922171002074,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "meva/2018-03-15.15-50-06.15-55-06.hospital.G341",
+      "dataset": "meva",
+      "label": 0,
+      "installed": 0.00033637043088674545,
+      "candidate": 0.3811703291100334,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "meva/2018-03-13.16-10-00.16-15-00.bus.G506",
+      "dataset": "meva",
+      "label": 0,
+      "installed": 0.00047623933642171323,
+      "candidate": 0.43256229034391286,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "meva/2018-03-13.17-10-03.17-15-02.hospital.G436",
+      "dataset": "meva",
+      "label": 0,
+      "installed": 0.0003405497409403324,
+      "candidate": 0.5377805912920839,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": true
+    },
+    {
+      "id": "meva/2018-03-15.15-30-06.15-35-06.hospital.G341",
+      "dataset": "meva",
+      "label": 0,
+      "installed": 0.0003042072639800608,
+      "candidate": 0.40405788299335393,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "meva/2018-03-15.14-55-00.15-00-00.school.G638",
+      "dataset": "meva",
+      "label": 0,
+      "installed": 0.010653923265635967,
+      "candidate": 0.4045770402013043,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "meva/2018-03-13.16-00-02.16-05-02.hospital.G436",
+      "dataset": "meva",
+      "label": 0,
+      "installed": 0.0003471028176136315,
+      "candidate": 0.2651936772695347,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "meva/2018-03-13.16-05-00.16-10-00.bus.G506",
+      "dataset": "meva",
+      "label": 0,
+      "installed": 0.0005627093487419188,
+      "candidate": 0.3300704692260461,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "meva/2018-03-15.15-45-07.15-50-07.hospital.G436",
+      "dataset": "meva",
+      "label": 0,
+      "installed": 0.0002915945660788566,
+      "candidate": 0.5550314577342914,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": true
+    },
+    {
+      "id": "meva/2018-03-15.15-45-01.15-50-01.bus.G506",
+      "dataset": "meva",
+      "label": 1,
+      "installed": 0.0014433600008487701,
+      "candidate": 0.15246359898829043,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "meva/2018-03-13.15-55-00.16-00-00.school.G638",
+      "dataset": "meva",
+      "label": 1,
+      "installed": 0.01601359434425831,
+      "candidate": 0.2021178050054738,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "meva/2018-03-15.15-45-00.15-50-00.school.G638",
+      "dataset": "meva",
+      "label": 1,
+      "installed": 0.13549785315990448,
+      "candidate": 0.25938946915937366,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "meva/2018-03-15.14-50-04.14-55-04.bus.G340",
+      "dataset": "meva",
+      "label": 1,
+      "installed": 0.0002174291294068098,
+      "candidate": 0.18374334901811618,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "meva/2018-03-13.17-25-03.17-30-03.hospital.G436",
+      "dataset": "meva",
+      "label": 1,
+      "installed": 0.0003710821329150349,
+      "candidate": 0.3849219185591211,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "meva/2018-03-15.15-00-06.15-05-06.hospital.G341",
+      "dataset": "meva",
+      "label": 1,
+      "installed": 0.00033042856375686824,
+      "candidate": 0.17416294709436733,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "meva/2018-03-15.15-15-00.15-20-00.school.G638",
+      "dataset": "meva",
+      "label": 1,
+      "installed": 0.0469304695725441,
+      "candidate": 0.26160444585658615,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "meva/2018-03-15.15-45-00.15-50-00.bus.G505",
+      "dataset": "meva",
+      "label": 1,
+      "installed": 0.0003829495399259031,
+      "candidate": 0.505898335354002,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "meva/2018-03-15.15-30-01.15-35-01.bus.G506",
+      "dataset": "meva",
+      "label": 1,
+      "installed": 0.0008453545742668211,
+      "candidate": 0.1008538948793236,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "meva/2018-03-15.15-00-07.15-05-07.hospital.G436",
+      "dataset": "meva",
+      "label": 1,
+      "installed": 0.00025416535208933055,
+      "candidate": 0.07995752636267812,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "sbu/s06s04/01/002",
+      "dataset": "sbu",
+      "label": 0,
+      "installed": 0.0005721760680899024,
+      "candidate": 0.07498091737808218,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "sbu/s04s06/03/001",
+      "dataset": "sbu",
+      "label": 0,
+      "installed": 0.0004555757623165846,
+      "candidate": 0.02302648149569941,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "sbu/s04s06/06/001",
+      "dataset": "sbu",
+      "label": 0,
+      "installed": 0.0003134185972157866,
+      "candidate": 0.14458038751404365,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "sbu/s06s04/08/002",
+      "dataset": "sbu",
+      "label": 0,
+      "installed": 0.00045580879668705165,
+      "candidate": 0.0736825689344924,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "sbu/s04s06/03/002",
+      "dataset": "sbu",
+      "label": 0,
+      "installed": 0.00039198240847326815,
+      "candidate": 0.008554709226242425,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "sbu/s06s04/06/001",
+      "dataset": "sbu",
+      "label": 0,
+      "installed": 0.00038746188511140645,
+      "candidate": 0.2366432076085683,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "sbu/s04s06/04/002",
+      "dataset": "sbu",
+      "label": 0,
+      "installed": 0.00034146723919548094,
+      "candidate": 0.017062036258595207,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "sbu/s06s04/02/002",
+      "dataset": "sbu",
+      "label": 0,
+      "installed": 0.0009618899202905595,
+      "candidate": 0.0009711662006398327,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "sbu/s04s06/01/002",
+      "dataset": "sbu",
+      "label": 0,
+      "installed": 0.0004328521608840674,
+      "candidate": 0.03669490125504606,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "sbu/s04s06/05/001",
+      "dataset": "sbu",
+      "label": 0,
+      "installed": 0.013365337625145912,
+      "candidate": 0.1845401877044819,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "sbu/s04s06/01/001",
+      "dataset": "sbu",
+      "label": 0,
+      "installed": 0.0004250227357260883,
+      "candidate": 0.00513097796737258,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "sbu/s06s04/01/001",
+      "dataset": "sbu",
+      "label": 0,
+      "installed": 0.00044921415974386036,
+      "candidate": 0.004562191957112517,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "sbu/s06s04/03/002",
+      "dataset": "sbu",
+      "label": 0,
+      "installed": 0.0003949497186113149,
+      "candidate": 0.0022300959823592535,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "sbu/s04s06/08/001",
+      "dataset": "sbu",
+      "label": 0,
+      "installed": 0.0004486702673602849,
+      "candidate": 0.067654833465877,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "sbu/s06s04/02/001",
+      "dataset": "sbu",
+      "label": 0,
+      "installed": 0.0007183706620708108,
+      "candidate": 0.003208408440828775,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "sbu/s06s04/05/001",
+      "dataset": "sbu",
+      "label": 0,
+      "installed": 0.009256294928491116,
+      "candidate": 0.08422742005336242,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "sbu/s06s04/08/001",
+      "dataset": "sbu",
+      "label": 0,
+      "installed": 0.00035015458706766367,
+      "candidate": 0.10457064173024921,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "sbu/s04s06/04/001",
+      "dataset": "sbu",
+      "label": 0,
+      "installed": 0.0004928301787003875,
+      "candidate": 0.076107986293515,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "sbu/s04s06/02/002",
+      "dataset": "sbu",
+      "label": 0,
+      "installed": 0.0006763957208022475,
+      "candidate": 0.009958709946196716,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "sbu/s06s04/03/001",
+      "dataset": "sbu",
+      "label": 0,
+      "installed": 0.0003764460270758718,
+      "candidate": 0.0443865371208803,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "sbu/s06s04/04/002",
+      "dataset": "sbu",
+      "label": 0,
+      "installed": 0.00038302861503325403,
+      "candidate": 0.0109843203575615,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "sbu/s06s04/04/001",
+      "dataset": "sbu",
+      "label": 0,
+      "installed": 0.00047633194481022656,
+      "candidate": 0.02051637433005711,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "sbu/s04s06/02/001",
+      "dataset": "sbu",
+      "label": 0,
+      "installed": 0.0005848896107636392,
+      "candidate": 0.011092377329093473,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "sbu/s04s06/08/002",
+      "dataset": "sbu",
+      "label": 0,
+      "installed": 0.00039828219451010227,
+      "candidate": 0.015697633449584792,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "sbu/s06s04/07/001",
+      "dataset": "sbu",
+      "label": 1,
+      "installed": 0.9146074056625366,
+      "candidate": 0.7327967424596028,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "sbu/s04s06/07/002",
+      "dataset": "sbu",
+      "label": 1,
+      "installed": 0.9691665172576904,
+      "candidate": 0.5603325468090214,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "sbu/s04s06/07/001",
+      "dataset": "sbu",
+      "label": 1,
+      "installed": 0.04165373742580414,
+      "candidate": 0.5210937965171205,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "sbu/s06s04/07/002",
+      "dataset": "sbu",
+      "label": 1,
+      "installed": 0.9946409463882446,
+      "candidate": 0.9002803709260437,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "meva/2018-03-15.15-30-00.15-35-00.school.G638",
+      "dataset": "challenge",
+      "label": 1,
+      "installed": 0.06705278158187866,
+      "candidate": 0.1049080162921119,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "meva/2018-03-13.17-10-00.17-15-00.school.G638",
+      "dataset": "challenge",
+      "label": 0,
+      "installed": 0.0019708869513124228,
+      "candidate": 0.24630538532008403,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "meva/2018-03-13.17-20-03.17-25-03.hospital.G436",
+      "dataset": "challenge",
+      "label": 1,
+      "installed": 0.00034243997652083635,
+      "candidate": 0.8301278936445093,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": true
+    },
+    {
+      "id": "meva/2018-03-13.17-30-03.17-35-03.hospital.G436",
+      "dataset": "challenge",
+      "label": 0,
+      "installed": 0.00034968688851222396,
+      "candidate": 0.4541444850553828,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "meva/2018-03-15.15-15-01.15-20-01.bus.G506",
+      "dataset": "challenge",
+      "label": 1,
+      "installed": 0.0008899154490791261,
+      "candidate": 0.3776518937212694,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "meva/2018-03-13.16-00-00.16-05-00.bus.G506",
+      "dataset": "challenge",
+      "label": 0,
+      "installed": 0.0005928854225203395,
+      "candidate": 0.23112195520675127,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "meva/2018-03-15.15-45-00.15-50-00.bus.G508",
+      "dataset": "challenge",
+      "label": 1,
+      "installed": 0.0015685859834775329,
+      "candidate": 0.28601862749654805,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "meva/2018-03-13.16-10-00.16-15-00.bus.G508",
+      "dataset": "challenge",
+      "label": 0,
+      "installed": 0.0019255484221503139,
+      "candidate": 0.23912465673303845,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "meva/2018-03-13.17-35-00.17-40-00.school.G638",
+      "dataset": "challenge",
+      "label": 1,
+      "installed": 0.00578933535143733,
+      "candidate": 0.42146959007189533,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "meva/2018-03-13.16-20-00.16-25-00.school.G638",
+      "dataset": "challenge",
+      "label": 0,
+      "installed": 0.006402168422937393,
+      "candidate": 0.47313068052802554,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "meva/2018-03-13.16-05-02.16-10-02.hospital.G436",
+      "dataset": "challenge",
+      "label": 1,
+      "installed": 0.0003456968115642667,
+      "candidate": 0.10327243540356788,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "meva/2018-03-13.16-15-02.16-20-02.hospital.G436",
+      "dataset": "challenge",
+      "label": 0,
+      "installed": 0.00030172697734087706,
+      "candidate": 0.5924132376436649,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": true
+    },
+    {
+      "id": "meva/2018-03-15.14-55-07.15-00-07.hospital.G436",
+      "dataset": "challenge",
+      "label": 1,
+      "installed": 0.00026933892513625324,
+      "candidate": 0.20675836113554752,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "meva/2018-03-15.15-40-07.15-45-07.hospital.G436",
+      "dataset": "challenge",
+      "label": 0,
+      "installed": 0.0002549351775087416,
+      "candidate": 0.6241778702298818,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": true
+    },
+    {
+      "id": "meva/2018-03-15.15-35-07.15-40-07.hospital.G436",
+      "dataset": "challenge",
+      "label": 1,
+      "installed": 0.0002704549115151167,
+      "candidate": 0.16696501747781947,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": false
+    },
+    {
+      "id": "meva/2018-03-13.15-50-02.15-55-02.hospital.G436",
+      "dataset": "challenge",
+      "label": 0,
+      "installed": 0.00037311026244424284,
+      "candidate": 0.48141885507682025,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "emaro/pair8-trial2/transfer",
+      "dataset": "emaro_repeat",
+      "label": 1,
+      "installed": 0.08505857735872269,
+      "candidate": 0.9933104767785955,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "emaro/pair8-trial8/transfer",
+      "dataset": "emaro_repeat",
+      "label": 1,
+      "installed": 0.09152057021856308,
+      "candidate": 0.9934170859107616,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "emaro/pair8-trial14/transfer",
+      "dataset": "emaro_repeat",
+      "label": 1,
+      "installed": 0.01941252127289772,
+      "candidate": 0.9776047547486485,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "emaro/pair8-trial14/before_contact",
+      "dataset": "emaro_repeat",
+      "label": 0,
+      "installed": 0.008787311613559723,
+      "candidate": 0.030564219957803177,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    },
+    {
+      "id": "emaro/pair9-trial2/transfer",
+      "dataset": "emaro_repeat",
+      "label": 1,
+      "installed": 0.03397072106599808,
+      "candidate": 0.9901955876317512,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "emaro/pair9-trial8/transfer",
+      "dataset": "emaro_repeat",
+      "label": 1,
+      "installed": 0.02342119812965393,
+      "candidate": 0.9887739758079088,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "emaro/pair9-trial14/transfer",
+      "dataset": "emaro_repeat",
+      "label": 1,
+      "installed": 0.03709963336586952,
+      "candidate": 0.9944526470752482,
+      "route": "action",
+      "pair_region_available": true,
+      "flagged": true
+    },
+    {
+      "id": "emaro/pair9-trial14/before_contact",
+      "dataset": "emaro_repeat",
+      "label": 0,
+      "installed": 0.003577364142984152,
+      "candidate": 0.09033122727461622,
+      "route": "action",
+      "pair_region_available": false,
+      "flagged": false
+    }
+  ]
+}

@@ -1,12 +1,42 @@
+# Dependencies, builds and caches
 node_modules/
 dist/
 .venv/
 __pycache__/
-.pytest_cache/
 *.pyc
+.pytest_cache/
+.ruff_cache/
 *.tsbuildinfo
+
+# Secrets, keys and certificates (.env.example stays tracked)
 .env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+
+# Local data, tools, datasets, models and recordings
 .local/
+/Ultralytics/
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.mp4
+*.webm
+*.mov
+*.avi
+*.mkv
+
+# Test and review output
 test-results/
 playwright-report/
 .impeccable/review/screenshots/
+
+# Screenshots showing people in third-party CCTV footage
+evaluation/people-boxes-20261223/boxes-cctv-fight-2-visual.png
+evaluation/people-boxes-20261223/live-fight-snapshot.png
+
+# Coursework kept local only
+/docs/SentinelAI HCI Assignment.docx

@@ -26,7 +26,7 @@ Transfer **only** `.local/mobile-test/phone-trust.crt` to your test phone using 
 - iPhone/iPad: install the certificate profile, then enable its SSL trust under Settings → General → About → Certificate Trust Settings, following [Apple's instructions](https://support.apple.com/en-us/102390). Managed devices may disallow this.
 - Windows: import the certificate into the **current user's** Trusted Root Certification Authorities using the certificate import wizard. Confirm that it is the SentinelAI temporary local test CA with the matching fingerprint.
 
-Remove this temporary CA from your devices after testing. The server certificate lasts 14 days; the CA lasts 30. If the laptop IP changes or the certificate expires, generate a separate test folder with `--directory .local/mobile-test-2` before the subcommand. That is a new database; existing records remain in the old folder. This helper is for temporary local tests, not production certificate renewal.
+Remove this temporary CA from your devices after testing. The server certificate lasts 14 days; the CA lasts 30. The certificate covers the whole home range, so a new address on the same Wi-Fi keeps working. For another Wi-Fi or an expired certificate, run the same command with `renew --ip NEW_ADDRESS` instead of `prepare`, then trust the new `phone-trust.crt`. Accounts and records stay. This helper is for temporary local tests, not production certificate renewal.
 
 ## 3. Start and connect
 

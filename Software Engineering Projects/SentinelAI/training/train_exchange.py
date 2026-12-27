@@ -139,6 +139,24 @@ def train(args):
         data['ut_source_sha256'] = extra['source_sha256']
         data['limits'].append('UT-Interaction is entirely training-only; actor-disjoint evaluation cannot be inferred from its sequence IDs.')
         print(json.dumps({'ut_hard_negative_windows': extra['counts']}), flush=True)
+    if args.emaro:
+        from .emaro_data import inventory as emaro_inventory
+        if any(row['dataset'] == 'emaro' for row in data['rows']):
+            raise ValueError('EmaroLab is already present')
+        data['rows'].extend(emaro_inventory(args.dataset))
+        data['limits'].append('EmaroLab uses research-only paired trials, approximate visual window labels and a shared laboratory.')
+    if args.meva:
+        from .meva_cohort import inventory as meva_inventory
+        if any(row['dataset'] == 'meva' for row in data['rows']):
+            raise ValueError('The camera cohort is already present')
+        data['rows'].extend(meva_inventory(args.dataset))
+        data['limits'].append('MEVA camera and day partitions share a facility. Activity annotations describe visible actions only.')
+    if getattr(args, 'meva_extension', False):
+        from .extend_camera_cohort import MANIFEST as extension_manifest, inventory as extension_inventory
+        if data.get('meva_extension_sha256') or not any(r['dataset'] == 'meva' for r in data['rows']):
+            raise ValueError('Add the camera extension exactly once to the original MEVA cohort')
+        data['rows'].extend(extension_inventory(args.dataset))
+        data['meva_extension_sha256'] = digest(extension_manifest)
     (output / 'inventory.json').write_text(json.dumps(data, indent=2), encoding='utf-8')
     rows = data['rows']
     print(json.dumps({'inventory': {s: Counter(r['dataset'] + '/' + str(r['label']) for r in rows if r['split'] == s)
@@ -150,6 +168,15 @@ def train(args):
     dev_rows = [rows[i] for i in dev_ids.tolist()]
     counts = Counter((rows[i]['dataset'], rows[i]['label']) for i in train_ids.tolist())
     weights = torch.tensor([1 / counts[(rows[i]['dataset'], rows[i]['label'])] for i in train_ids.tolist()])
+    if args.emaro:
+        # Give hard negatives more weight within their original dataset/class.
+        # Preserve each bucket's total contribution and the original dev/test splits.
+        for dataset in ('sbu', 'cap'):
+            bucket = [j for j, i in enumerate(train_ids.tolist()) if rows[i]['dataset'] == dataset and rows[i]['label'] == 0]
+            hard = [j for j in bucket if rows[int(train_ids[j])]['category'] in ('handshake','person_shakes_hand')]
+            if hard:
+                weights[hard] *= 4
+                weights[bucket] /= weights[bucket].sum()
     model = spec.TemporalHead()
     optimizer = torch.optim.AdamW(model.parameters(), lr=.001, weight_decay=.02)
     best, stale, history = -1, 0, []
@@ -214,6 +241,9 @@ def train(args):
                              'encoder': 'Official Torchvision MobileNet V3 Small ImageNet1K V1, frozen' if args.backbone == CONTRACT['architecture'] else 'Official Meta DINOv2 Small, frozen; CLS plus mean patch features',
                              'head': 'Learned GRU over eight ordered RGB embeddings',
                              'static_negative_fraction': args.static_negative_fraction,
+                             'emaro_windows': sum(r['dataset'] == 'emaro' for r in rows),
+                             'meva_windows': sum(r['dataset'] == 'meva' for r in rows),
+                             'within_class_handshake_weight': 4 if args.emaro else 1,
                              'cap_hard_negatives': any(r['dataset'] == 'cap' for r in rows),
                              'ut_hard_negatives': any(r['dataset'] == 'ut' for r in rows),
                              'selection': 'Mean development dataset F1 (negative-only sources use specificity); threshold grid 0.10 to 0.95 by 0.025'},
@@ -237,6 +267,9 @@ if __name__ == '__main__':
     parser.add_argument('--inventory', type=Path, help='Resume the exact previously verified local inventory; source files must remain unchanged')
     parser.add_argument('--seed', type=int, default=42)
     parser.add_argument('--epochs', type=int, default=80)
+    parser.add_argument('--emaro', action='store_true', help='Include the reviewed EmaroLab pilot and emphasize training handshakes')
+    parser.add_argument('--meva', action='store_true', help='Include the fixed CCTV research cohort')
+    parser.add_argument('--meva-extension', action='store_true', help='Include newly reserved recordings on the fixed camera partitions')
     parser.add_argument('--cap-hard-negatives', action='store_true', help='Add the verified CAP negative-action adaptation set')
     parser.add_argument('--ut-hard-negatives', action='store_true', help='Add UT-Interaction only to training, never a random actor-leaking split')
     parser.add_argument('--static-negative-fraction', type=float, default=0., help='Fraction of stationary synthetic negative sequences in training batches')

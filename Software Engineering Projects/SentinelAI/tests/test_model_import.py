@@ -1,4 +1,5 @@
 """Import validation uses tiny record fixtures; actual trained import is checked separately."""
+
 import json
 import zipfile
 import pytest
@@ -12,20 +13,34 @@ from training.data import metrics
 def bundle(tmp_path):
     root = tmp_path / "bundle"
     root.mkdir()
-    rows = [{"relative": f"{split}/{label}.avi", "split": split, "label": label,
-             "sha256": f"{index:064x}", "group": f"source-{index}"}
-            for index, (split, label) in enumerate((s, l) for s in ("train", "dev", "test") for l in (0, 1))]
-    predictions = [{"relative": f"test/{label}.avi", "label": label, "score": .1 if label == 0 else .9} for label in (0, 1)]
+    rows = [
+        {"relative": f"{split}/{label}.avi", "split": split, "label": label, "sha256": f"{index:064x}", "group": f"source-{index}"}
+        for index, (split, label) in enumerate((s, l) for s in ("train", "dev", "test") for l in (0, 1))
+    ]
+    predictions = [{"relative": f"test/{label}.avi", "label": label, "score": 0.1 if label == 0 else 0.9} for label in (0, 1)]
     (root / "split.json").write_text(json.dumps(rows))
     (root / "test_predictions.json").write_text(json.dumps(predictions))
     (root / "weights.pt").write_bytes(b"test-only structural fixture; not loadable weights")
     (root / "curation.json").write_text(json.dumps({"source_count": 6, "kept_count": 6, "excluded_count": 0, "excluded": []}))
     (root / "history.json").write_text("[]")
-    manifest = {"schema": 1, "architecture": "torchvision-r3d_18", "version": "test-fixture", "purpose": "research_trained",
-                "labels": ["nonfight", "fight"], "preprocess": PREPROCESS, "weights": "weights.pt", "sha256": sha256(root / "weights.pt"),
-                "threshold": .7, "evaluation": metrics([0, 1], [.1, .9], .7),
-                "training": {"dataset": "test fixture only", "counts": {"train": 2, "dev": 2, "test": 2},
-                             "split_sha256": sha256(root / "split.json"), "curation_sha256": sha256(root / "curation.json")}}
+    manifest = {
+        "schema": 1,
+        "architecture": "torchvision-r3d_18",
+        "version": "test-fixture",
+        "purpose": "research_trained",
+        "labels": ["nonfight", "fight"],
+        "preprocess": PREPROCESS,
+        "weights": "weights.pt",
+        "sha256": sha256(root / "weights.pt"),
+        "threshold": 0.7,
+        "evaluation": metrics([0, 1], [0.1, 0.9], 0.7),
+        "training": {
+            "dataset": "test fixture only",
+            "counts": {"train": 2, "dev": 2, "test": 2},
+            "split_sha256": sha256(root / "split.json"),
+            "curation_sha256": sha256(root / "curation.json"),
+        },
+    }
     (root / "manifest.json").write_text(json.dumps(manifest))
     return root
 
@@ -48,7 +63,7 @@ def test_misleading_export_provenance_rejected(bundle, problem):
         (bundle / "split.json").write_text(json.dumps(rows))
         manifest["training"]["split_sha256"] = sha256(bundle / "split.json")
     elif problem == "metrics":
-        manifest["evaluation"]["f1"] = .1
+        manifest["evaluation"]["f1"] = 0.1
     elif problem == "curation":
         (bundle / "curation.json").write_text("{}")
     else:
@@ -74,6 +89,7 @@ def test_archive_rejects_paths_extra_files_and_duplicates(bundle, tmp_path, extr
 
 def test_selection_is_explicit_bounded_and_environment_overridable(bundle, tmp_path, monkeypatch):
     import backend.config as config
+
     monkeypatch.setattr(config, "ROOT", tmp_path)
     monkeypatch.delenv("SENTINEL_VIOLENCE_MODEL", raising=False)
     assert selected_violence_model() == ""

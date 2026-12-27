@@ -1,0 +1,307 @@
+{
+  "source": "https://github.com/EmaroLab/Handover-Dataset",
+  "revision": "df7d58fa88515be2ba481b908048ca06bcd621de",
+  "credit": "Alessandro Carfi, Francesco Foglino, Barbara Bruno, Fulvio Mastrogiovanni",
+  "terms": "Local research use, no media redistribution",
+  "annotation": "Publisher paired handover trials. Analyst-selected approximate two-second RGB windows using contact sheets before candidate inference. Unclear intervals excluded. No object or intent classification.",
+  "files": [
+    {
+      "file": "pair1-trial1.m4v",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_1_volunteer_2/volunteer_1_volunteer_2%201.m4v",
+      "split": "train",
+      "pair": 1,
+      "trial": 1,
+      "sha256": "227e41a9ca15b07250be687c329fdda7018032a8a28f43936c20ce6ea99184c5",
+      "windows": [
+        {
+          "category": "transfer",
+          "start": 2.5,
+          "label": 1
+        },
+        {
+          "category": "before_contact",
+          "start": 0,
+          "label": 0
+        }
+      ]
+    },
+    {
+      "file": "pair1-trial17.m4v",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_1_volunteer_2/volunteer_1_volunteer_2%2017.m4v",
+      "split": "train",
+      "pair": 1,
+      "trial": 17,
+      "sha256": "90b722dfd140a652182516801a01d8ac8eb1ab0a802601644001186fbfc5e4d9",
+      "windows": [
+        {
+          "category": "transfer",
+          "start": 1.75,
+          "label": 1
+        }
+      ]
+    },
+    {
+      "file": "pair2-trial1.m4v",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_3_volunteer_4/volunteer_3_volunteer_4%201.M4V",
+      "split": "train",
+      "pair": 2,
+      "trial": 1,
+      "sha256": "f1b7fdb0c305c9e7b475a2f10897f11d5c270d480e886e97a031c9d903133b2d",
+      "windows": [
+        {
+          "category": "transfer",
+          "start": 2.125,
+          "label": 1
+        },
+        {
+          "category": "before_contact",
+          "start": 0,
+          "label": 0
+        }
+      ]
+    },
+    {
+      "file": "pair2-trial17.m4v",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_3_volunteer_4/volunteer_3_volunteer_4%2017.M4V",
+      "split": "train",
+      "pair": 2,
+      "trial": 17,
+      "sha256": "546e7aa506722148f23cacbc437b7dc9fc4bcbcfa3952b69ff332a7beb484927",
+      "windows": [
+        {
+          "category": "transfer",
+          "start": 1.5,
+          "label": 1
+        }
+      ]
+    },
+    {
+      "file": "pair3-trial1.m4v",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_5_volunteer_6/volunteer_5_volunteer_6%201.M4V",
+      "split": "train",
+      "pair": 3,
+      "trial": 1,
+      "sha256": "31bc8016ce252ff7307bfc5fd8adb507f1cda4ef1c9ac05b51f293d58f396a53",
+      "windows": [
+        {
+          "category": "transfer",
+          "start": 2.5,
+          "label": 1
+        },
+        {
+          "category": "before_contact",
+          "start": 0,
+          "label": 0
+        }
+      ]
+    },
+    {
+      "file": "pair3-trial17.m4v",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_5_volunteer_6/volunteer_5_volunteer_6%2017.M4V",
+      "split": "train",
+      "pair": 3,
+      "trial": 17,
+      "sha256": "3f37c7e67aaa7706995915436f94cd7ae6b9eec3f7d8edd0c2c093f059e100b6",
+      "windows": [
+        {
+          "category": "transfer",
+          "start": 1.875,
+          "label": 1
+        }
+      ]
+    },
+    {
+      "file": "pair4-trial1.m4v",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_7_volunteer_8/volunteer_7_volunteer_8%201.M4V",
+      "split": "train",
+      "pair": 4,
+      "trial": 1,
+      "sha256": "bcb327cc23246a6143359a0cf22d73ecfdb76fd6d953d067d31c6cb60dccb681",
+      "windows": []
+    },
+    {
+      "file": "pair4-trial17.m4v",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_7_volunteer_8/volunteer_7_volunteer_8%2017.M4V",
+      "split": "train",
+      "pair": 4,
+      "trial": 17,
+      "sha256": "0d73e5f30da30bbe9ce02bfb8bb049a331c57bb05c57b88e6406821b3e4f2649",
+      "windows": [
+        {
+          "category": "transfer",
+          "start": 1.375,
+          "label": 1
+        }
+      ]
+    },
+    {
+      "file": "pair5-trial1.m4v",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_9_volunteer_10/volunteer_9_volunteer_10%201.M4V",
+      "split": "train",
+      "pair": 5,
+      "trial": 1,
+      "sha256": "ad3855d540b1a23b7d33a01b9e56991aecc549c34b64c5e001bf44bb5ce3a53d",
+      "windows": [
+        {
+          "category": "transfer",
+          "start": 2.375,
+          "label": 1
+        },
+        {
+          "category": "before_contact",
+          "start": 0,
+          "label": 0
+        }
+      ]
+    },
+    {
+      "file": "pair5-trial17.m4v",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_9_volunteer_10/volunteer_9_volunteer_10%2017.M4V",
+      "split": "train",
+      "pair": 5,
+      "trial": 17,
+      "sha256": "fffdd2bf8d0704116e79f8075a6fa594a5970e756468a537c0f963a8bc185f10",
+      "windows": [
+        {
+          "category": "transfer",
+          "start": 1.75,
+          "label": 1
+        }
+      ]
+    },
+    {
+      "file": "pair6-trial1.m4v",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_11_volunteer_12/volunteer_11_volunteer_12%201.M4V",
+      "split": "dev",
+      "pair": 6,
+      "trial": 1,
+      "sha256": "304a17f7179c4a713b3167286a006ff9128c6224b4285a1c78d114dd2b96636b",
+      "windows": [
+        {
+          "category": "transfer",
+          "start": 2.375,
+          "label": 1
+        },
+        {
+          "category": "before_contact",
+          "start": 0,
+          "label": 0
+        }
+      ]
+    },
+    {
+      "file": "pair6-trial17.m4v",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_11_volunteer_12/volunteer_11_volunteer_12%2017.M4V",
+      "split": "dev",
+      "pair": 6,
+      "trial": 17,
+      "sha256": "2c4911a6774a83cad339517dc0064e706f03ff0b089a898086a77a9c0d0968dc",
+      "windows": [
+        {
+          "category": "transfer",
+          "start": 2.0,
+          "label": 1
+        },
+        {
+          "category": "before_contact",
+          "start": 0,
+          "label": 0
+        }
+      ]
+    },
+    {
+      "file": "pair7-trial1.m4v",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_13_volunteer_14/volunteer_13_volunteer_14%201.M4V",
+      "split": "dev",
+      "pair": 7,
+      "trial": 1,
+      "sha256": "686901383b926104edbdc116f5ddc6399c88bafe41154c33875fbae5f78d9f26",
+      "windows": []
+    },
+    {
+      "file": "pair7-trial17.m4v",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_13_volunteer_14/volunteer_13_volunteer_14%2017.M4V",
+      "split": "dev",
+      "pair": 7,
+      "trial": 17,
+      "sha256": "e63d667a5c8d37864ebd4b16245435aa5b1b0fc8e9cb0d8cb247ea58a403152b",
+      "windows": [
+        {
+          "category": "transfer",
+          "start": 1.75,
+          "label": 1
+        }
+      ]
+    },
+    {
+      "file": "pair8-trial1.m4v",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_15_volunteer_16/volunteer_15_volunteer_16%201.M4V",
+      "split": "test",
+      "pair": 8,
+      "trial": 1,
+      "sha256": "c3507200a19a289a4415eeb600717eb1d1b113ce2df36d2eaf1b66786ac5f44e",
+      "windows": [
+        {
+          "category": "transfer",
+          "start": 1.25,
+          "label": 1
+        }
+      ]
+    },
+    {
+      "file": "pair8-trial17.m4v",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_15_volunteer_16/volunteer_15_volunteer_16%2017.M4V",
+      "split": "test",
+      "pair": 8,
+      "trial": 17,
+      "sha256": "62738348a56fb4c23baa6831a748dcb75046653e8b9dfc5cea340c4308425bc9",
+      "windows": [
+        {
+          "category": "transfer",
+          "start": 1.5,
+          "label": 1
+        }
+      ]
+    },
+    {
+      "file": "pair9-trial1.m4v",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_17_volunteer_18/volunteer_17_volunteer_18%201.M4V",
+      "split": "test",
+      "pair": 9,
+      "trial": 1,
+      "sha256": "06fde07207e8f60102017c4c88409954bd620ed348a0a0114c6c9b74b9817b8b",
+      "windows": [
+        {
+          "category": "transfer",
+          "start": 2.125,
+          "label": 1
+        },
+        {
+          "category": "before_contact",
+          "start": 0,
+          "label": 0
+        }
+      ]
+    },
+    {
+      "file": "pair9-trial17.m4v",
+      "url": "https://raw.githubusercontent.com/EmaroLab/Handover-Dataset/df7d58fa88515be2ba481b908048ca06bcd621de/videos/volunteer_17_volunteer_18/volunteer_17_volunteer_18%2017.M4V",
+      "split": "test",
+      "pair": 9,
+      "trial": 17,
+      "sha256": "e67b5e971f3dd85def826a58ed43cc9d85dfdee0700f66e43c704f55fb666f41",
+      "windows": [
+        {
+          "category": "transfer",
+          "start": 2.25,
+          "label": 1
+        },
+        {
+          "category": "before_contact",
+          "start": 0,
+          "label": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,377 @@
+{
+  "scope": "Post-hoc diagnostic only. Annotation-assisted scores cannot be used as deployed performance.",
+  "head_sha256": "708954ff9b74184dfee331ccf6b6d52beb0ac2bce68523d81a6142025c04cdc7",
+  "geometry_sha256": "d2abd3f4b4ffa5eaeabea5011792f81158d5b6d1f652a48153b426c5388cf733",
+  "windows": [
+    {
+      "name": "2018-03-15.15-30-00.15-35-00.school.G638",
+      "label": 1,
+      "candidate_flag": false,
+      "source_size": [
+        1920,
+        1072
+      ],
+      "automatic_region": [
+        855,
+        492,
+        986,
+        664
+      ],
+      "annotated_actors": 2,
+      "oracle_score": 0.2801534788573917,
+      "oracle_flag": false,
+      "actor_inclusion": [
+        1.0,
+        1.0
+      ],
+      "actor_projected_height_before_clipping": [
+        74.88,
+        86.6
+      ]
+    },
+    {
+      "name": "2018-03-13.17-10-00.17-15-00.school.G638",
+      "label": 0,
+      "candidate_flag": false,
+      "source_size": [
+        1920,
+        1072
+      ],
+      "automatic_region": [
+        1100,
+        443,
+        1419,
+        737
+      ],
+      "annotated_actors": 2,
+      "oracle_score": 0.17166520239468747,
+      "oracle_flag": false,
+      "actor_inclusion": [
+        0.0,
+        0.0
+      ],
+      "actor_projected_height_before_clipping": [
+        39.32,
+        37.57
+      ]
+    },
+    {
+      "name": "2018-03-13.17-20-03.17-25-03.hospital.G436",
+      "label": 1,
+      "candidate_flag": true,
+      "source_size": [
+        1920,
+        1080
+      ],
+      "automatic_region": null,
+      "annotated_actors": 2,
+      "oracle_score": 0.3371355823819927,
+      "oracle_flag": false,
+      "actor_inclusion": [
+        1.0,
+        1.0
+      ],
+      "actor_projected_height_before_clipping": [
+        2.74,
+        2.86
+      ]
+    },
+    {
+      "name": "2018-03-13.17-30-03.17-35-03.hospital.G436",
+      "label": 0,
+      "candidate_flag": false,
+      "source_size": [
+        1920,
+        1080
+      ],
+      "automatic_region": null,
+      "annotated_actors": 2,
+      "oracle_score": 0.33472291766244805,
+      "oracle_flag": false,
+      "actor_inclusion": [
+        1.0,
+        1.0
+      ],
+      "actor_projected_height_before_clipping": [
+        2.33,
+        2.39
+      ]
+    },
+    {
+      "name": "2018-03-15.15-15-01.15-20-01.bus.G506",
+      "label": 1,
+      "candidate_flag": false,
+      "source_size": [
+        1920,
+        1072
+      ],
+      "automatic_region": null,
+      "annotated_actors": 3,
+      "oracle_score": 0.6576482283134573,
+      "oracle_flag": true,
+      "actor_inclusion": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "actor_projected_height_before_clipping": [
+        3.27,
+        3.15,
+        1.93
+      ]
+    },
+    {
+      "name": "2018-03-13.16-00-00.16-05-00.bus.G506",
+      "label": 0,
+      "candidate_flag": false,
+      "source_size": [
+        1920,
+        1072
+      ],
+      "automatic_region": null,
+      "annotated_actors": 2,
+      "oracle_score": 0.1446781920013341,
+      "oracle_flag": false,
+      "actor_inclusion": [
+        1.0,
+        1.0
+      ],
+      "actor_projected_height_before_clipping": [
+        3.62,
+        3.5
+      ]
+    },
+    {
+      "name": "2018-03-15.15-45-00.15-50-00.bus.G508",
+      "label": 1,
+      "candidate_flag": false,
+      "source_size": [
+        1920,
+        1072
+      ],
+      "automatic_region": null,
+      "annotated_actors": 2,
+      "oracle_score": 0.18391979497826288,
+      "oracle_flag": false,
+      "actor_inclusion": [
+        1.0,
+        1.0
+      ],
+      "actor_projected_height_before_clipping": [
+        7.93,
+        13.42
+      ]
+    },
+    {
+      "name": "2018-03-13.16-10-00.16-15-00.bus.G508",
+      "label": 0,
+      "candidate_flag": false,
+      "source_size": [
+        1920,
+        1072
+      ],
+      "automatic_region": [
+        561,
+        430,
+        829,
+        1019
+      ],
+      "annotated_actors": 2,
+      "oracle_score": 0.2746477833145471,
+      "oracle_flag": false,
+      "actor_inclusion": [
+        1.0,
+        1.0
+      ],
+      "actor_projected_height_before_clipping": [
+        78.34,
+        75.87
+      ]
+    },
+    {
+      "name": "2018-03-13.17-35-00.17-40-00.school.G638",
+      "label": 1,
+      "candidate_flag": false,
+      "source_size": [
+        1920,
+        1072
+      ],
+      "automatic_region": null,
+      "annotated_actors": 3,
+      "oracle_score": 0.1860883925463211,
+      "oracle_flag": false,
+      "actor_inclusion": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "actor_projected_height_before_clipping": [
+        5.42,
+        5.78,
+        0.99
+      ]
+    },
+    {
+      "name": "2018-03-13.16-20-00.16-25-00.school.G638",
+      "label": 0,
+      "candidate_flag": false,
+      "source_size": [
+        1920,
+        1072
+      ],
+      "automatic_region": null,
+      "annotated_actors": 2,
+      "oracle_score": 0.10975813118815758,
+      "oracle_flag": false,
+      "actor_inclusion": [
+        1.0,
+        1.0
+      ],
+      "actor_projected_height_before_clipping": [
+        5.42,
+        6.07
+      ]
+    },
+    {
+      "name": "2018-03-13.16-05-02.16-10-02.hospital.G436",
+      "label": 1,
+      "candidate_flag": false,
+      "source_size": [
+        1920,
+        1080
+      ],
+      "automatic_region": [
+        973,
+        273,
+        1199,
+        450
+      ],
+      "annotated_actors": 2,
+      "oracle_score": 0.6597566470133642,
+      "oracle_flag": true,
+      "actor_inclusion": [
+        0.0,
+        0.0
+      ],
+      "actor_projected_height_before_clipping": [
+        22.8,
+        24.78
+      ]
+    },
+    {
+      "name": "2018-03-13.16-15-02.16-20-02.hospital.G436",
+      "label": 0,
+      "candidate_flag": true,
+      "source_size": [
+        1920,
+        1080
+      ],
+      "automatic_region": null,
+      "annotated_actors": 2,
+      "oracle_score": 0.23396884180801997,
+      "oracle_flag": false,
+      "actor_inclusion": [
+        1.0,
+        1.0
+      ],
+      "actor_projected_height_before_clipping": [
+        2.62,
+        2.51
+      ]
+    },
+    {
+      "name": "2018-03-15.14-55-07.15-00-07.hospital.G436",
+      "label": 1,
+      "candidate_flag": false,
+      "source_size": [
+        1920,
+        1080
+      ],
+      "automatic_region": [
+        181,
+        288,
+        577,
+        552
+      ],
+      "annotated_actors": 2,
+      "oracle_score": 0.2482227756677749,
+      "oracle_flag": false,
+      "actor_inclusion": [
+        0.0,
+        0.0
+      ],
+      "actor_projected_height_before_clipping": [
+        13.29,
+        13.29
+      ]
+    },
+    {
+      "name": "2018-03-15.15-40-07.15-45-07.hospital.G436",
+      "label": 0,
+      "candidate_flag": true,
+      "source_size": [
+        1920,
+        1080
+      ],
+      "automatic_region": null,
+      "annotated_actors": 2,
+      "oracle_score": 0.18919850522344098,
+      "oracle_flag": false,
+      "actor_inclusion": [
+        1.0,
+        1.0
+      ],
+      "actor_projected_height_before_clipping": [
+        2.39,
+        2.39
+      ]
+    },
+    {
+      "name": "2018-03-15.15-35-07.15-40-07.hospital.G436",
+      "label": 1,
+      "candidate_flag": false,
+      "source_size": [
+        1920,
+        1080
+      ],
+      "automatic_region": [
+        719,
+        264,
+        825,
+        354
+      ],
+      "annotated_actors": 2,
+      "oracle_score": 0.5447073235078164,
+      "oracle_flag": true,
+      "actor_inclusion": [
+        0.0,
+        0.0
+      ],
+      "actor_projected_height_before_clipping": [
+        45.43,
+        46.49
+      ]
+    },
+    {
+      "name": "2018-03-13.15-50-02.15-55-02.hospital.G436",
+      "label": 0,
+      "candidate_flag": false,
+      "source_size": [
+        1920,
+        1080
+      ],
+      "automatic_region": null,
+      "annotated_actors": 2,
+      "oracle_score": 0.49293699052833767,
+      "oracle_flag": false,
+      "actor_inclusion": [
+        1.0,
+        1.0
+      ],
+      "actor_projected_height_before_clipping": [
+        2.57,
+        2.33
+      ]
+    }
+  ]
+}

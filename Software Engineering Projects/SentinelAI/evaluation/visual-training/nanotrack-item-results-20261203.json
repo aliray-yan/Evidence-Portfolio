@@ -1,0 +1,247 @@
+{
+  "scope": "Single annotated starting box; training data only. No automatic handover detection.",
+  "code_sha256": "c7d99c87212a7c7da0445b97a67c18d4bf7f3f6605c0ee3b1d4d41814e0e0b98",
+  "annotations_sha256": "deb7a68f0ae1d1be418c19af565dba686d89a90fcb7f65cfd6d982ff75f0ba72",
+  "weights_receipt_sha256": "1bf9350a83de9b39a2079b0ef05d0aaa3c79ac1d2225d49b640738e7183150dd",
+  "opencv": "4.11.0",
+  "records": [
+    {
+      "recording": "2018-03-07.11-05-00.11-10-00.bus.G331",
+      "seed": 3983,
+      "frames": [
+        {
+          "frame": 3991,
+          "box": [
+            1508,
+            349,
+            1551,
+            380
+          ],
+          "holder": "A",
+          "iou": 0.925
+        },
+        {
+          "frame": 3998,
+          "box": [
+            1522,
+            344,
+            1566,
+            375
+          ],
+          "holder": "uncertain",
+          "iou": 0.6277
+        },
+        {
+          "frame": 4005,
+          "box": [
+            1521,
+            348,
+            1566,
+            379
+          ],
+          "holder": "uncertain",
+          "iou": 0.7398
+        },
+        {
+          "frame": 4013,
+          "box": [
+            1525,
+            349,
+            1570,
+            380
+          ],
+          "holder": "B",
+          "iou": 0.4014
+        },
+        {
+          "frame": 4021,
+          "box": [
+            1534,
+            346,
+            1579,
+            377
+          ],
+          "holder": "B",
+          "iou": 0.6303
+        },
+        {
+          "frame": 4028,
+          "box": [
+            1510,
+            336,
+            1556,
+            367
+          ],
+          "holder": "B",
+          "iou": 0.0
+        },
+        {
+          "frame": 4035,
+          "box": [
+            1531,
+            338,
+            1578,
+            369
+          ],
+          "holder": "B",
+          "iou": 0.0997
+        }
+      ]
+    },
+    {
+      "recording": "2018-03-07.16-50-00.16-55-00.school.G421",
+      "seed": 2268,
+      "frames": [
+        {
+          "frame": 2275,
+          "box": [
+            246,
+            677,
+            270,
+            701
+          ],
+          "holder": "A",
+          "iou": 0.7323
+        },
+        {
+          "frame": 2282,
+          "box": [
+            244,
+            679,
+            268,
+            704
+          ],
+          "holder": "uncertain",
+          "iou": 0.2814
+        },
+        {
+          "frame": 2290,
+          "box": [
+            246,
+            677,
+            270,
+            701
+          ],
+          "holder": "B",
+          "iou": 0.0
+        },
+        {
+          "frame": 2298,
+          "box": [
+            247,
+            677,
+            272,
+            701
+          ],
+          "holder": "B",
+          "iou": 0.0
+        },
+        {
+          "frame": 2305,
+          "box": [
+            245,
+            677,
+            270,
+            701
+          ],
+          "holder": "B",
+          "iou": 0.0
+        },
+        {
+          "frame": 2312,
+          "box": [
+            246,
+            677,
+            271,
+            700
+          ],
+          "holder": "B",
+          "iou": 0.0
+        }
+      ]
+    },
+    {
+      "recording": "2018-03-07.11-00-01.11-05-01.school.G421",
+      "seed": 1201,
+      "frames": [
+        {
+          "frame": 1209,
+          "box": [
+            389,
+            548,
+            419,
+            624
+          ],
+          "holder": "A",
+          "iou": 0.8588
+        },
+        {
+          "frame": 1216,
+          "box": [
+            390,
+            558,
+            422,
+            631
+          ],
+          "holder": "A",
+          "iou": 0.4962
+        },
+        {
+          "frame": 1223,
+          "box": [
+            375,
+            566,
+            409,
+            637
+          ],
+          "holder": "uncertain",
+          "iou": null
+        },
+        {
+          "frame": 1231,
+          "box": [
+            376,
+            545,
+            411,
+            615
+          ],
+          "holder": "uncertain",
+          "iou": null
+        },
+        {
+          "frame": 1239,
+          "box": [
+            357,
+            593,
+            394,
+            661
+          ],
+          "holder": "uncertain",
+          "iou": null
+        },
+        {
+          "frame": 1246,
+          "box": [
+            385,
+            576,
+            421,
+            645
+          ],
+          "holder": "B",
+          "iou": 0.0
+        },
+        {
+          "frame": 1253,
+          "box": [
+            386,
+            594,
+            423,
+            661
+          ],
+          "holder": "B",
+          "iou": 0.0
+        }
+      ]
+    }
+  ]
+}

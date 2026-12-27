@@ -1,10 +1,18 @@
 # SentinelAI
 
+For the local desktop exercise, open `open-desktop-review.cmd` on this workstation. [Saved-case walkthrough and participant findings](docs/DESKTOP_REVIEW_TEST.md)
+
 An evidence-centered, locally runnable FYP application for police-interaction review and safety exercises. React + TypeScript, FastAPI, SQLite, FFmpeg/OpenCV, and encrypted media storage.
 
 Start with [the complete project and AI-agent handover](<project info documentation.md>) for the requirements, file catalog, downloaded assets, experiments, current training, verified results and remaining work.
 
-**13 November update:** [learned exchange integration and measured results](docs/LEARNED_EXCHANGE_INTEGRATION.md). The trained native DINOv2/GRU model is selected after three CPU runs passed (p95 147.67/147.30/141.61ms). Actual learned-model upload passed. Backend:384 tests; frontend:31 tests; production build passed. The combined live-model test is documented separately. No training job is running; these software checks do not establish field accuracy.
+The [two-page HCI assignment](<docs/SentinelAI HCI Assignment.docx>) describes the experience of submitting and reviewing a case, the drawbacks found during testing and the remaining work. The [HCI progress report](docs/HCI_PROGRESS.md) links the supporting checks.
+
+**23 November 2026.** Reviewers can inspect which moments in the most recent minute of live footage received a complete exchange score. On eight reserved CCTV examples, a new research model detected one of four transfers and flagged two of four ordinary hand interactions. The application continues using the previously selected model. [Model comparison and live coverage](docs/EXCHANGE_COVERAGE_PILOT.md)
+
+**19 November 2026.** The live receiver now preserves consecutive samples under load and reports how much footage has a complete exchange score. Training finished on an expanded vision-only dataset. The pilot report includes both models' validation, two ten-minute streaming tests, measured delays and reproduction instructions. [Exchange reliability and live coverage](docs/EXCHANGE_COVERAGE_PILOT.md)
+
+**16 November update:** [learned exchange integration and measured results](docs/LEARNED_EXCHANGE_INTEGRATION.md). The trained native DINOv2/GRU model is selected after three CPU runs passed (p95 147.67 / 147.30 / 141.61 ms). Actual learned-model upload passed. Backend: 385 tests; frontend: 31 tests; production build passed. [Four new controls](docs/FRESH_EXCHANGE_VALIDATION.md) detected both handovers but exposed a chess-handshake false alert. [Combined streaming verification](docs/LIVE_VERIFICATION.md) is separate from accuracy. No training job is running; these checks do not establish field reliability.
 
 **Current scope — 11 November 2026:** new analysis is vision-only. Speech-to-text, Whisper, sound/speaker analysis, phrase matching, conversation analysis and audio/video fusion have been removed from application processing. Capture does not request a microphone. Historical transcripts and decisions remain available as archived evidence.
 
@@ -111,10 +119,13 @@ The command prompts for a password without echoing it. The email is an account i
 | `SENTINEL_WORKERS` | `1` | Set `0` to disable the processing thread for tests/maintenance |
 | `SENTINEL_WHISPER_MODEL`, `SENTINEL_ACOUSTIC_MODEL`, `SENTINEL_DIARIZATION_MODEL` | Disabled | Legacy values are ignored; new encounters never run audio analysis |
 | `SENTINEL_VIOLENCE_MODEL` | Local selected bundle, otherwise empty | Verified R3D-18 bundle folder exported by the Kaggle notebook; requires optional `requirements-vision.txt` |
+| `SENTINEL_FIGHT_GPU` | `0` | Set `1` to run the fight model on a verified Intel integrated-GPU conversion; the CPU model is used if verification fails |
 | `SENTINEL_GESTURE_MODEL`, `SENTINEL_POSE_MODEL`, `SENTINEL_FACE_MODEL` | Local selected models, otherwise empty | Local MediaPipe task/detector files; pinned runtime required |
 | `SENTINEL_OBJECT_MODEL` | Local selected model, otherwise empty | Local Torchvision SSDLite COCO weights; limited knife/scissors candidates |
 | `SENTINEL_LEARNED_EXCHANGE_MODEL` | Explicit local selection, otherwise empty | Screened learned installation; invalid files fail clearly. Empty environment override disables it for that process |
 | `SENTINEL_EXCHANGE_MODEL` | Local selected model, otherwise empty | Optional geometric baseline when no learned detector is selected |
+| `SENTINEL_CLOSER_VIEW` | `1` | Uploads: checks the whole picture, then a closer view of the two nearest people if nothing was flagged. Live: the closer view only, when a pair is found. Needs the person model; `0` uses the whole picture only |
+| `SENTINEL_PERSON_MODEL` | Local selected model, otherwise empty | YOLO26n person boxes shown on flagged moments; a viewing aid that never changes a finding. The same detector also chooses the closer view. Select with `python -m backend.setup_people` |
 | `SENTINEL_RETRIEVAL_MODEL` | Local selected model, otherwise empty | Local multilingual E5 search of existing evidence, not new speech analysis |
 | `SENTINEL_STREAMING` | `1` | Allow the configured private MediaMTX service; binaries/dependencies must be installed separately |
 | `SENTINEL_NOTIFICATION_URL`, `SENTINEL_NOTIFICATION_SECRET` | empty | HTTPS webhook and ≥32-character signing secret; manual sending only, disabled in demo |
@@ -130,7 +141,7 @@ Generate a Fernet key using `python -c "from cryptography.fernet import Fernet; 
 5. Timestamped event persistence: available source frames, snapshots and excerpts link to the event. Preserved live findings retain their original timing/provenance even if replay reanalysis differs.
 6. Versioned visual review priority: a flagged visual exchange or safety candidate requests Ambiguous human review; a missing or below-threshold result does not clear the case. There is no audio or multimodal risk fusion.
 7. Deterministic summary: enumerates persisted artifacts, interpretation references, uncertainty, missing evidence, and human conclusions.
-8. Successful processing deletes the encrypted original and leaves the case ready for human review with **partial analysis**. Failures retain a quarantined source for retry until retention is run.
+8. Successful processing leaves the case ready for human review with **partial analysis**. An encrypted original is retained for review when the policy permits it and the submitter authorizes clear playback. Otherwise processing deletes it. Failures retain a quarantined source for retry until retention is run.
 
 The queue survives restart; interrupted running jobs are returned to the queue. This is a single-process worker architecture, not a distributed job service. The UI uses real upload bytes and persisted backend stage updates, not simulated progress timers.
 
@@ -142,7 +153,7 @@ See [local AI setup](docs/LOCAL_AI.md) and [current vision-only verification](do
 - Entire-frame blur is the default. A separately encrypted face-masked copy stays restricted to supervisors/admins until an audited, version-checked privacy release; release can be revoked. Detectors can miss people and other identifiers. Audio is removed from review video. Historical transcripts remain sensitive and role restricted.
 - Fernet provides authenticated encryption for persisted media. SQLite metadata, transcripts, the local demo key, upload spool files and temporary processing files are **not application-encrypted**. Use an encrypted, access-restricted host volume, protected backups and a secret manager for non-demo work.
 - The default command serves local HTTP; the temporary mobile helper provides private-LAN HTTPS. For a deployed service use the example [Caddy configuration](deploy/Caddyfile.example), configure your hostname, disable demo mode, and enable secure cookies. The reverse-proxy template is supplied but not deployed or verified here.
-- Source originals are deleted after processing. General original preservation remains unavailable. Consented live clear replay and explicitly preserved live snapshots/provenance have a separate, audited reviewer-only access boundary.
+- Supervisors and administrators reviewing an eligible case see the original video by default and can switch to the protected copy. Other roles receive protected evidence. An administrator can disable original playback in retention settings. Case retention, legal holds and audited access apply. A matching original can be resubmitted with consent for an existing eligible case. Source footage that has already been deleted cannot be reconstructed from its blurred copy.
 - Retention supports reviewed manual deletion and an explicitly enabled schedule, **off by default**. Legal holds exclude cases. Scheduling runs between jobs while the worker is available; it does not guarantee a wall-clock deletion deadline. Minimal tombstones/audit remain. [Operations](docs/OPERATIONS.md) documents retention and the tested encrypted backup/restore CLI; secure erasure from SSDs/backups is not guaranteed.
 - Audit records reject UPDATE/DELETE via triggers and have a keyed hash chain. They are append-only through the app and tamper-evident, **not immutable against host/database administrators**. Use external WORM storage before claiming infrastructure immutability.
 - Device registration is an inventory, not a paired-camera authentication system.
