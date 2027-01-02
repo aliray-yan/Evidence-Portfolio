@@ -5,7 +5,6 @@ import os from 'node:os';
 import path from 'node:path';
 import { detectMimeType } from '../services/blueprints/fileSignature';
 import { HeuristicBlueprintAnalyzer } from '../services/blueprint-processing/HeuristicBlueprintAnalyzer';
-import { rasterizePdf } from '../services/blueprint-processing/rasterize';
 import { isValidFloorPlanShape } from '../services/floor-plans/validateShape';
 export const analysisRouter=Router();
 const upload=multer({storage:multer.memoryStorage(),limits:{fileSize:20*1024*1024}}),analyzer=new HeuristicBlueprintAnalyzer();
@@ -22,9 +21,8 @@ analysisRouter.post('/image',upload.single('blueprint'),async(req,res,next)=>{
     if([width,length].some(v=>v!==undefined&&(!Number.isFinite(v)||v<=0||v>500))){res.status(400).json({error:'Plot dimensions must be between 0 and 500 metres.'});return;}
     active++;counted=true;
     directory=await mkdtemp(path.join(os.tmpdir(),'blueprint3d-analysis-'));
-    let filename=path.join(directory,mime==='application/pdf'?'plan.pdf':mime==='image/png'?'plan.png':'plan.jpg');
+    const filename=path.join(directory,mime==='application/pdf'?'plan.pdf':mime==='image/png'?'plan.png':'plan.jpg');
     await writeFile(filename,req.file.buffer);
-    if(mime==='application/pdf')filename=await rasterizePdf(filename,directory);
     const plan=await analyzer.analyze({imagePath:filename,plotWidthMeters:width,plotLengthMeters:length});
     if(!isValidFloorPlanShape(plan))throw new Error('Analysis produced malformed geometry. Try a clearer drawing.');
     res.json(plan);

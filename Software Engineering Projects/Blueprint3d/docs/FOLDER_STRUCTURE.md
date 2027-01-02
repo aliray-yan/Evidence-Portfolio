@@ -77,7 +77,7 @@ blueprint3d/
         │   ├── blueprint-processing/  [Phase 11]
         │   │   ├── BlueprintAnalyzer.ts     the interface (see ARCHITECTURE.md)
         │   │   ├── HeuristicBlueprintAnalyzer.ts
-        │   │   └── worker/          the Python OpenCV/Tesseract script
+        │   │   └── worker/          the Python OpenCV/RapidOCR script
         │   └── validation/         [Phase 13] the checks from Step 13 of the spec
         ├── types/                  [Phase 5] mirrors FLOORPLAN_SCHEMA.md
         └── uploads/                [Phase 3] local dev file storage, gitignored

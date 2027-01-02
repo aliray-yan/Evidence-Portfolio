@@ -22,6 +22,6 @@ if not exist "backend\node_modules\tsx" (
   )
 )
 echo Keep this window open while using Blueprint3D.
-echo Dimension-aware analysis requires Python libraries and Tesseract. See README.md.
+if not exist "backend\.venv" echo Dimension-aware analysis needs Python 3.11 or newer and npm run setup. See README.md.
 call npm run dev -- --open
 pause

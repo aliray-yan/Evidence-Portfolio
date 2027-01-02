@@ -17,7 +17,7 @@ export interface FloorPlanDraft {
 }
 /**
 * One interface, swappable implementation — see docs/ARCHITECTURE.md. v1
-* ships HeuristicBlueprintAnalyzer (OpenCV + Tesseract); a future paid,
+* ships HeuristicBlueprintAnalyzer (OpenCV + RapidOCR); a future paid,
 * more-accurate vision model would be a second implementation of this
 * same interface, selected by config, with nothing upstream or downstream
 * needing to change.

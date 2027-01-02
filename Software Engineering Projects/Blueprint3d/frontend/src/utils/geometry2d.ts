@@ -49,8 +49,3 @@ export function roomInteriorPoint(boundary: Point2D[]): Point2D {
     }
   return boundary[0] ?? { x: 0, y: 0 };
 }
-export function roomViewPoint(boundary: Point2D[]): Point2D {
-  const xs = boundary.map(p => p.x), ys = boundary.map(p => p.y);
-  const candidate = { x: Math.min(...xs) + (Math.max(...xs) - Math.min(...xs)) * .78, y: Math.min(...ys) + (Math.max(...ys) - Math.min(...ys)) * .8 };
-  return pointInPolygon(candidate, boundary) ? candidate : roomInteriorPoint(boundary);
-}

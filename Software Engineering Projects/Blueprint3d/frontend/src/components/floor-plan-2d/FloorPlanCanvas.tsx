@@ -123,6 +123,7 @@ export function FloorPlanCanvas({ floorPlan, dispatch, tool, selection, onSelect
   function handleCanvasMouseUp() {
     setDragHandle(null);
   }
+  const source = floorPlan.metadata.imageRegistration;
   const gridLinesV = [];
   for (let x = 0; x <= floorPlan.plot.width; x += GRID_STEP_METERS) {
     gridLinesV.push(x);
@@ -132,7 +133,7 @@ export function FloorPlanCanvas({ floorPlan, dispatch, tool, selection, onSelect
     gridLinesH.push(y);
   }
   return (<svg className="floor-plan-canvas" width={widthPx} height={heightPx} viewBox={`-12 -12 ${widthPx + 24} ${heightPx + 24}`} role="img" aria-label="Editable floor plan. Select an element to edit it, or choose Add wall or Add room." onClick={handleCanvasClick} onPointerMove={handleCanvasMouseMove} onPointerUp={handleCanvasMouseUp} onPointerCancel={handleCanvasMouseUp}>
-   {showSource&&sourceImage&&floorPlan.metadata.imageRegistration&&<image href={sourceImage} x={-floorPlan.metadata.imageRegistration.left/floorPlan.metadata.imageRegistration.pixelsPerMeter*PX_PER_METER} y={-floorPlan.metadata.imageRegistration.top/(floorPlan.metadata.imageRegistration.pixelsPerMeterY??floorPlan.metadata.imageRegistration.pixelsPerMeter)*PX_PER_METER} width={floorPlan.metadata.imageRegistration.width/floorPlan.metadata.imageRegistration.pixelsPerMeter*PX_PER_METER} height={floorPlan.metadata.imageRegistration.height/(floorPlan.metadata.imageRegistration.pixelsPerMeterY??floorPlan.metadata.imageRegistration.pixelsPerMeter)*PX_PER_METER} opacity={.65} style={{pointerEvents:'none'}}/>}
+   {showSource&&sourceImage&&source&&<image href={sourceImage} width={source.width} height={source.height} transform={`scale(${PX_PER_METER/source.pixelsPerMeter} ${PX_PER_METER/(source.pixelsPerMeterY??source.pixelsPerMeter)}) translate(${-source.left} ${-source.top}) rotate(${source.rotation??0} ${source.width/2} ${source.height/2})`} opacity={.65} style={{pointerEvents:'none'}}/>}
    {gridLinesV.map((x) => (<line key={`v-${x}`} x1={x * PX_PER_METER} y1={0} x2={x * PX_PER_METER} y2={floorPlan.plot.length * PX_PER_METER} className="floor-plan-canvas__grid-line"/>))}
    {gridLinesH.map((y) => (<line key={`h-${y}`} x1={0} y1={y * PX_PER_METER} x2={floorPlan.plot.width * PX_PER_METER} y2={y * PX_PER_METER} className="floor-plan-canvas__grid-line"/>))}
 
@@ -144,13 +145,6 @@ export function FloorPlanCanvas({ floorPlan, dispatch, tool, selection, onSelect
           onSelectionChange({ type: 'room', id: room.id });
         }
       }}/>))}
-   {floorPlan.rooms.map((room) => {
-      const cx = room.boundary.reduce((sum, p) => sum + p.x, 0) / room.boundary.length;
-      const cy = room.boundary.reduce((sum, p) => sum + p.y, 0) / room.boundary.length;
-      return (<text key={`${room.id}-label`} x={cx * PX_PER_METER} y={cy * PX_PER_METER} className="floor-plan-canvas__room-label">
-      {room.name}
-     </text>);
-    })}
 
    {pendingRoomPoints.length > 0 && (<polyline points={pendingRoomPoints.map((p) => `${p.x * PX_PER_METER},${p.y * PX_PER_METER}`).join(' ')} className="floor-plan-canvas__pending"/>)}
 
@@ -194,7 +188,14 @@ export function FloorPlanCanvas({ floorPlan, dispatch, tool, selection, onSelect
         }}/>);
     })}
 
-   {(floorPlan.furniture??[]).map(item=><g key={item.id} transform={`translate(${item.position.x*PX_PER_METER} ${item.position.y*PX_PER_METER}) rotate(${item.rotation})`} onClick={event=>{if(tool==='select'){event.stopPropagation();onSelectionChange({type:'furniture',id:item.id});}}}><rect x={-item.width*PX_PER_METER/2} y={-item.depth*PX_PER_METER/2} width={item.width*PX_PER_METER} height={item.depth*PX_PER_METER} rx={3} fill={item.color} fillOpacity={.8} stroke={selection?.type==='furniture'&&selection.id===item.id?'#d89443':'#6e7a63'} strokeWidth={selection?.id===item.id?2:1}/><text textAnchor='middle' y={3} fontSize={8} fill='#334635' style={{pointerEvents:'none'}}>{item.kind}</text></g>)}
+   {!showSource&&(floorPlan.furniture??[]).map(item=><g key={item.id} transform={`translate(${item.position.x*PX_PER_METER} ${item.position.y*PX_PER_METER}) rotate(${item.rotation})`} onClick={event=>{if(tool==='select'){event.stopPropagation();onSelectionChange({type:'furniture',id:item.id});}}}><rect x={-item.width*PX_PER_METER/2} y={-item.depth*PX_PER_METER/2} width={item.width*PX_PER_METER} height={item.depth*PX_PER_METER} rx={3} fill={item.color} fillOpacity={.8} stroke={selection?.type==='furniture'&&selection.id===item.id?'#d89443':'#6e7a63'} strokeWidth={selection?.id===item.id?2:1}/><text textAnchor='middle' y={3} fontSize={8} fill='#334635' style={{pointerEvents:'none'}}>{item.kind}</text></g>)}
+   {!showSource&&floorPlan.rooms.map((room) => {
+      const cx = room.boundary.reduce((sum, p) => sum + p.x, 0) / room.boundary.length;
+      const cy = room.boundary.reduce((sum, p) => sum + p.y, 0) / room.boundary.length;
+      return (<text key={`${room.id}-label`} x={cx * PX_PER_METER} y={cy * PX_PER_METER} className="floor-plan-canvas__room-label">
+      {room.name}
+     </text>);
+    })}
    {pendingWallStart && (<circle cx={pendingWallStart.x * PX_PER_METER} cy={pendingWallStart.y * PX_PER_METER} r={4} className="floor-plan-canvas__pending-point"/>)}
   </svg>);
 }

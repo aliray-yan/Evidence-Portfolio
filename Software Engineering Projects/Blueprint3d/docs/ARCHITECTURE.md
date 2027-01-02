@@ -20,7 +20,7 @@ as opt-in upgrades** without changing the rest of the system (see
 ```mermaid
 flowchart TD
     A[Blueprint upload<br/>PDF / PNG / JPG] --> B[Preprocessing<br/>rasterize, deskew, denoise]
-    B --> C[Extraction<br/>OpenCV geometry + Tesseract OCR]
+    B --> C[Extraction<br/>OpenCV geometry + RapidOCR]
     C --> D[Structured floor-plan JSON<br/>draft, with confidence scores]
     D --> E[Human verification / editor<br/>REQUIRED before 3D generation]
     E --> F[3D geometry generation<br/>Three.js scene from the same JSON]
@@ -40,7 +40,7 @@ the 3D generator (Phase 6-8) at all: they only ever agree on the JSON shape.
 |---|---|---|
 | Frontend SPA | React + TypeScript + Vite | Upload UI, 2D floor-plan editor, Three.js/R3F walkthrough, project dashboard |
 | API server | Node.js + Express + TypeScript | Auth-free v1 REST API, project/blueprint/floor-plan persistence, orchestrates analysis |
-| Blueprint analysis worker | Python (OpenCV + Tesseract), invoked by the API server | Turns a raster blueprint into a *draft* structured floor plan |
+| Blueprint analysis worker | Python (OpenCV + RapidOCR), invoked by the API server | Turns a raster blueprint into a *draft* structured floor plan |
 | Database | PostgreSQL | Projects, blueprints, floor-plan documents (JSONB), materials, saved camera views |
 
 ### Why a Python worker for CV/OCR, when the backend is Node?
@@ -48,7 +48,7 @@ the 3D generator (Phase 6-8) at all: they only ever agree on the JSON shape.
 The backend web server is Node/Express/TypeScript, full stop — that's not
 changing. But `opencv4nodejs` (the Node binding for OpenCV) is a native
 addon that's fragile to install and not well maintained. `opencv-python`
-and `pytesseract` are the mainstream, well-supported way to do this kind of
+and `rapidocr-onnxruntime` are the mainstream, well-supported way to do this kind of
 work, and both are free/open-source with no API costs. So the plan (Phase
 11) is: the Node API shells out to a small, self-contained Python script
 per analysis job (stdin: image path, stdout: draft JSON). It's still 100%
@@ -67,7 +67,7 @@ interface BlueprintAnalyzer {
 }
 ```
 
-Phase 11 ships `HeuristicBlueprintAnalyzer` (OpenCV + Tesseract, the Python
+Phase 11 ships `HeuristicBlueprintAnalyzer` (OpenCV + RapidOCR, the Python
 worker above). If a paid, more accurate vision model becomes worth it
 later, it becomes a second implementation of the same interface —
 `AiAssistedBlueprintAnalyzer` — selected by config/environment variable.

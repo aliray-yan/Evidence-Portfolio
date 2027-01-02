@@ -29,7 +29,7 @@ v1 (see `ARCHITECTURE.md` non-goals). JSON in, JSON out. Errors are
 | POST | `/projects/:id/blueprints` | Multipart upload (field name `blueprint`). Real content-sniffed (magic bytes, not the client's claimed type) against PDF/PNG/JPEG, size-capped via `MAX_UPLOAD_SIZE_MB` (Step 15) |
 | GET | `/projects/:id/blueprints/:blueprintId` | Metadata + processing status. Never includes the server-side storage path |
 | GET | `/projects/:id/blueprints/:blueprintId/file` | Streams the original file with the detected Content-Type |
-| POST | `/projects/:id/blueprints/:blueprintId/analyze` | Sets status to `processing` and returns 202 immediately; the actual OpenCV/Tesseract run happens in the background and upserts the result as the project's floor plan on success |
+| POST | `/projects/:id/blueprints/:blueprintId/analyze` | Sets status to `processing` and returns 202 immediately; the actual OpenCV/RapidOCR run happens in the background and upserts the result as the project's floor plan on success |
 | GET | `/projects/:id/blueprints/:blueprintId/analysis-status` | `pending \| processing \| completed \| failed` |
 
 ## Floor plan — Phase 4/5 (persistence done), validation Phase 14 (done)

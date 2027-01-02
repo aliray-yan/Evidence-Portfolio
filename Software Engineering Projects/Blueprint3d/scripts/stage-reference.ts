@@ -4,7 +4,7 @@ import { assertFloorPlan,checkFloorPlan } from '../frontend/src/utils/planValida
 const file='frontend/public/reference/map1-retraced.json';
 const plan:unknown=JSON.parse(await readFile(file,'utf8'));
 assertFloorPlan(plan);
-const staged=stagePlan(plan);
+const staged=stagePlan(plan,true);
 const errors=checkFloorPlan(staged).filter(issue=>issue.severity==='error');
 if(errors.length)throw new Error(JSON.stringify(errors));
 await writeFile(file,JSON.stringify(staged,null,2)+'\n');

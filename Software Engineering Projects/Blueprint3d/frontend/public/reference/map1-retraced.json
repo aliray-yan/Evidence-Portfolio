@@ -1470,323 +1470,483 @@
   ],
   "furniture": [
     {
-      "id": "212a69cf-d056-4de7-ab44-d6eac5261447",
+      "id": "55207940-b241-4dcc-ba7a-4c7888e4ba3c",
       "kind": "toilet",
       "name": "Master bath · toilet",
       "roomId": "ref-master-bath",
       "position": {
-        "x": 0.5588,
-        "y": 0.6858
+        "x": 0.5386,
+        "y": 0.5986
       },
       "rotation": 0,
-      "width": 0.5,
-      "depth": 0.7,
+      "width": 0.42,
+      "depth": 0.68,
       "height": 0.8,
-      "color": "#f4f3eb",
+      "color": "#f6f5f1",
       "source": "proposed"
     },
     {
-      "id": "e6609130-b582-42ef-9a34-8bffb14ecbb3",
+      "id": "d2af7a10-c442-4673-a8b6-09a3ea09c08b",
       "kind": "basin",
       "name": "Master bath · basin",
       "roomId": "ref-master-bath",
       "position": {
-        "x": 1.5493999999999999,
-        "y": 0.6858
+        "x": 3.9109999999999996,
+        "y": 1.6001999999999998
       },
-      "rotation": 0,
+      "rotation": 90,
       "width": 0.7,
       "depth": 0.5,
       "height": 0.9,
-      "color": "#c4b49c",
+      "color": "#8a5f49",
       "source": "proposed"
     },
     {
-      "id": "2bca218a-c59b-4e0b-afae-05f85f252f66",
+      "id": "43789aea-05de-4d20-8e7c-c61f542b2e4f",
       "kind": "wardrobe",
       "name": "Wardrobe · wardrobe",
       "roomId": "ref-wardrobe",
       "position": {
-        "x": 1.2192,
-        "y": 3.57505
+        "x": 1.6001999999999998,
+        "y": 3.4923
       },
       "rotation": 0,
       "width": 1.7,
       "depth": 0.6,
       "height": 2.2,
-      "color": "#b19b7a",
+      "color": "#c3a075",
       "source": "proposed"
     },
     {
-      "id": "aead3efc-da11-446b-963e-1671aa60c147",
+      "id": "c0239b87-668a-4de6-84fb-c22f1cf8193d",
       "kind": "bed",
       "name": "Master bedroom · bed",
       "roomId": "ref-master-bedroom",
       "position": {
-        "x": 6.096,
-        "y": 2.3622
+        "x": 7.772075862068965,
+        "y": 4.7112
       },
-      "rotation": 0,
-      "width": 1.6,
+      "rotation": 180,
+      "width": 1.8,
       "depth": 2.1,
       "height": 0.55,
-      "color": "#aabd9b",
+      "color": "#8c9a86",
       "source": "proposed"
     },
     {
-      "id": "3bbdbda5-4fd5-4be5-af8c-2381f07b3ec6",
+      "id": "95f2b18d-c720-4a26-b103-06ebe9529e05",
       "kind": "wardrobe",
       "name": "Master bedroom · wardrobe",
       "roomId": "ref-master-bedroom",
       "position": {
-        "x": 8.2296,
-        "y": 2.3622
+        "x": 5.4958,
+        "y": 1.5492
       },
       "rotation": 0,
-      "width": 1.7,
+      "width": 1.8,
       "depth": 0.6,
       "height": 2.2,
-      "color": "#b19b7a",
+      "color": "#c3a075",
       "source": "proposed"
     },
     {
-      "id": "d0cc9bd2-524f-4bc4-95d3-6464815c2008",
-      "kind": "toilet",
-      "name": "Servant bath · toilet",
-      "roomId": "ref-servant-bath",
+      "id": "f0712251-11f9-4231-8613-262c2c48d644",
+      "kind": "plant",
+      "name": "Master bedroom · plant",
+      "roomId": "ref-master-bedroom",
       "position": {
-        "x": 8.001,
-        "y": 0.5968999999999999
+        "x": 4.7758,
+        "y": 3.5052
       },
-      "rotation": 0,
+      "rotation": -90,
       "width": 0.5,
-      "depth": 0.7,
-      "height": 0.8,
-      "color": "#f4f3eb",
+      "depth": 0.5,
+      "height": 1.15,
+      "color": "#5f8a50",
       "source": "proposed"
     },
     {
-      "id": "818abea2-dcf0-46d8-b7bf-f600dc24a0ac",
+      "id": "e5d44a05-6f06-4499-a783-8b77d902e992",
       "kind": "basin",
       "name": "Servant bath · basin",
       "roomId": "ref-servant-bath",
       "position": {
-        "x": 9.0678,
-        "y": 0.5355166666666666
+        "x": 9.285,
+        "y": 0.5969
       },
-      "rotation": 0,
-      "width": 0.7,
-      "depth": 0.5,
+      "rotation": 90,
+      "width": 0.5,
+      "depth": 0.42,
       "height": 0.9,
-      "color": "#c4b49c",
+      "color": "#8a5f49",
       "source": "proposed"
     },
     {
-      "id": "09fa9d28-aeea-4b2c-89b7-4efbedf1e005",
+      "id": "b6f583b3-24a7-4b83-8f14-4b35cca9116e",
+      "kind": "cabinet",
+      "name": "Laundry · cabinet",
+      "roomId": "ref-laundry",
+      "position": {
+        "x": 11.6715,
+        "y": 1.9192
+      },
+      "rotation": 90,
+      "width": 1.2,
+      "depth": 0.6,
+      "height": 0.92,
+      "color": "#5f6f63",
+      "source": "proposed"
+    },
+    {
+      "id": "003f3301-3f24-4acc-9f24-16a8de4e345f",
       "kind": "cabinet",
       "name": "Kitchen · cabinet",
       "roomId": "ref-kitchen",
       "position": {
-        "x": 1.2192,
-        "y": 6.39445
+        "x": 0.5586,
+        "y": 8.339688888888888
       },
-      "rotation": 0,
-      "width": 1.7,
+      "rotation": -90,
+      "width": 3,
       "depth": 0.6,
       "height": 0.92,
-      "color": "#6e8376",
+      "color": "#5f6f63",
       "source": "proposed"
     },
     {
-      "id": "2da73e2c-33ec-4583-bf48-c17c5a0892cf",
+      "id": "f6e3ee26-3fa1-4ed6-8501-0b8c98313673",
       "kind": "table",
       "name": "Kitchen · table",
       "roomId": "ref-kitchen",
       "position": {
-        "x": 2.8702,
-        "y": 6.39445
+        "x": 2.8286,
+        "y": 7.1198
       },
-      "rotation": 0,
-      "width": 1.1,
-      "depth": 0.6,
-      "height": 0.42,
-      "color": "#b68c65",
+      "rotation": 90,
+      "width": 1.6,
+      "depth": 0.85,
+      "height": 0.75,
+      "color": "#c29a6b",
       "source": "proposed"
     },
     {
-      "id": "e1e7fffb-7d76-459b-9b7f-3efbd0c46470",
+      "id": "50e78fdd-2749-410b-bd08-f1d4bbbca2aa",
+      "kind": "chair",
+      "name": "Kitchen · chair",
+      "roomId": "ref-kitchen",
+      "position": {
+        "x": 3.6335999999999995,
+        "y": 6.735799999999999
+      },
+      "rotation": 90,
+      "width": 0.48,
+      "depth": 0.52,
+      "height": 0.82,
+      "color": "#d8cfbf",
+      "source": "proposed"
+    },
+    {
+      "id": "8014a9cf-819b-48f4-8b9d-a29750174886",
+      "kind": "chair",
+      "name": "Kitchen · chair",
+      "roomId": "ref-kitchen",
+      "position": {
+        "x": 3.6335999999999995,
+        "y": 7.5038
+      },
+      "rotation": 90,
+      "width": 0.48,
+      "depth": 0.52,
+      "height": 0.82,
+      "color": "#d8cfbf",
+      "source": "proposed"
+    },
+    {
+      "id": "c2a3f668-0b8a-4b77-a8c2-1f0f4533c799",
+      "kind": "chair",
+      "name": "Kitchen · chair",
+      "roomId": "ref-kitchen",
+      "position": {
+        "x": 2.0236,
+        "y": 6.735799999999999
+      },
+      "rotation": 270,
+      "width": 0.48,
+      "depth": 0.52,
+      "height": 0.82,
+      "color": "#d8cfbf",
+      "source": "proposed"
+    },
+    {
+      "id": "bf11d8fd-4f62-4ec2-8d01-3e83346b2aaa",
+      "kind": "chair",
+      "name": "Kitchen · chair",
+      "roomId": "ref-kitchen",
+      "position": {
+        "x": 2.0236,
+        "y": 7.5038
+      },
+      "rotation": 270,
+      "width": 0.48,
+      "depth": 0.52,
+      "height": 0.82,
+      "color": "#d8cfbf",
+      "source": "proposed"
+    },
+    {
+      "id": "9dc46c85-5798-4a32-8619-1f095f3314ea",
       "kind": "cabinet",
       "name": "Service kitchen · cabinet",
       "roomId": "ref-service-kitchen",
       "position": {
-        "x": 1.1176,
-        "y": 11.169625
+        "x": 1.2286,
+        "y": 11.0742
       },
       "rotation": 0,
-      "width": 1.7,
+      "width": 1.8,
       "depth": 0.6,
       "height": 0.92,
-      "color": "#6e8376",
+      "color": "#5f6f63",
       "source": "proposed"
     },
     {
-      "id": "1fd29f56-5dff-45bf-9a82-1b1b22b2bdac",
-      "kind": "table",
-      "name": "Service kitchen · table",
-      "roomId": "ref-service-kitchen",
+      "id": "e217a506-41dc-40df-a2c3-b479966eaece",
+      "kind": "plant",
+      "name": "Lobby · plant",
+      "roomId": "ref-lobby",
       "position": {
-        "x": 0.89535,
-        "y": 11.878666666666666
+        "x": 6.050800000000001,
+        "y": 10.795599999999999
       },
       "rotation": 0,
-      "width": 1.1,
-      "depth": 0.6,
-      "height": 0.42,
-      "color": "#b68c65",
+      "width": 0.5,
+      "depth": 0.5,
+      "height": 1.15,
+      "color": "#5f8a50",
       "source": "proposed"
     },
     {
-      "id": "541ea5e0-ff7e-40c9-be8e-ca9f9bd2acd3",
+      "id": "5a940f4d-7fc3-4157-a7e8-55acc3fd45c9",
       "kind": "sofa",
       "name": "TV lounge · sofa",
       "roomId": "ref-tv-lounge",
       "position": {
-        "x": 8.763,
-        "y": 9.194799999999999
+        "x": 8.7249,
+        "y": 13.159799999999999
       },
-      "rotation": 0,
-      "width": 2.2,
+      "rotation": 180,
+      "width": 2.4,
       "depth": 0.9,
       "height": 0.85,
-      "color": "#7f9a87",
+      "color": "#cfc6b7",
       "source": "proposed"
     },
     {
-      "id": "c2ee6b61-e445-46d3-90f1-4c3b850a9ac6",
+      "id": "86a52cc5-4235-4200-a374-389b97f22473",
       "kind": "table",
       "name": "TV lounge · table",
       "roomId": "ref-tv-lounge",
       "position": {
-        "x": 7.696199999999999,
-        "y": 10.4648
+        "x": 8.7249,
+        "y": 12.0398
       },
-      "rotation": 0,
+      "rotation": 180,
       "width": 1.1,
       "depth": 0.6,
       "height": 0.42,
-      "color": "#b68c65",
+      "color": "#c29a6b",
       "source": "proposed"
     },
     {
-      "id": "edfa4c5f-8663-4428-b9b8-aee0e1f09aa2",
+      "id": "77439eab-f975-44e9-8fb1-156447ae40d4",
+      "kind": "chair",
+      "name": "TV lounge · chair",
+      "roomId": "ref-tv-lounge",
+      "position": {
+        "x": 10.2249,
+        "y": 11.909799999999999
+      },
+      "rotation": 270,
+      "width": 0.8,
+      "depth": 0.86,
+      "height": 0.95,
+      "color": "#d8cfbf",
+      "source": "proposed"
+    },
+    {
+      "id": "db3e027b-f171-4b49-b193-b254ea477ad8",
+      "kind": "table",
+      "name": "TV lounge · table",
+      "roomId": "ref-tv-lounge",
+      "position": {
+        "x": 7.995799999999998,
+        "y": 9.519800000000004
+      },
+      "rotation": 90,
+      "width": 1.6,
+      "depth": 0.85,
+      "height": 0.75,
+      "color": "#c29a6b",
+      "source": "proposed"
+    },
+    {
+      "id": "74014358-c808-4ff4-8445-52d08603401d",
+      "kind": "chair",
+      "name": "TV lounge · chair",
+      "roomId": "ref-tv-lounge",
+      "position": {
+        "x": 8.800799999999999,
+        "y": 9.135800000000003
+      },
+      "rotation": 90,
+      "width": 0.48,
+      "depth": 0.52,
+      "height": 0.82,
+      "color": "#d8cfbf",
+      "source": "proposed"
+    },
+    {
+      "id": "4c416059-6178-4928-949d-63c5fd113c2d",
+      "kind": "chair",
+      "name": "TV lounge · chair",
+      "roomId": "ref-tv-lounge",
+      "position": {
+        "x": 8.800799999999999,
+        "y": 9.903800000000004
+      },
+      "rotation": 90,
+      "width": 0.48,
+      "depth": 0.52,
+      "height": 0.82,
+      "color": "#d8cfbf",
+      "source": "proposed"
+    },
+    {
+      "id": "96117242-5c54-4309-829d-6ccb945b52c7",
       "kind": "plant",
       "name": "TV lounge · plant",
       "roomId": "ref-tv-lounge",
       "position": {
-        "x": 5.0292,
-        "y": 6.6548
+        "x": 10.5466,
+        "y": 13.3598
       },
-      "rotation": 0,
+      "rotation": 180,
       "width": 0.5,
       "depth": 0.5,
       "height": 1.15,
-      "color": "#658a59",
+      "color": "#5f8a50",
       "source": "proposed"
     },
     {
-      "id": "e7042934-9285-422a-9b5f-7ffffb61cc5a",
+      "id": "a58d4fa4-1943-4561-829f-21d277fbcf84",
+      "kind": "plant",
+      "name": "Entrance lobby · plant",
+      "roomId": "ref-entrance",
+      "position": {
+        "x": 5.974600000000001,
+        "y": 16.7126
+      },
+      "rotation": 180,
+      "width": 0.5,
+      "depth": 0.5,
+      "height": 1.15,
+      "color": "#5f8a50",
+      "source": "proposed"
+    },
+    {
+      "id": "44357d66-e9ac-4e0f-a781-39810793b1c1",
       "kind": "sofa",
       "name": "Drawing room · sofa",
       "roomId": "ref-drawing",
       "position": {
-        "x": 1.5493999999999999,
-        "y": 13.208
+        "x": 2.2854888888888887,
+        "y": 13.205400000000001
       },
       "rotation": 0,
-      "width": 2.2,
+      "width": 2.4,
       "depth": 0.9,
       "height": 0.85,
-      "color": "#7f9a87",
+      "color": "#cfc6b7",
       "source": "proposed"
     },
     {
-      "id": "cbb4e1a3-81e2-4006-aa59-a6320cf62065",
+      "id": "2bb9f931-4ff5-462a-b15e-2264f23650aa",
       "kind": "table",
       "name": "Drawing room · table",
       "roomId": "ref-drawing",
       "position": {
-        "x": 3.5305999999999997,
-        "y": 13.208
+        "x": 2.2854888888888887,
+        "y": 14.325400000000002
       },
       "rotation": 0,
       "width": 1.1,
       "depth": 0.6,
       "height": 0.42,
-      "color": "#b68c65",
+      "color": "#c29a6b",
       "source": "proposed"
     },
     {
-      "id": "00d4b636-b5f5-49d2-b4a6-55f7ed926adf",
+      "id": "a3abb123-38fe-48cb-9266-ef6ac1acba11",
+      "kind": "chair",
+      "name": "Drawing room · chair",
+      "roomId": "ref-drawing",
+      "position": {
+        "x": 0.7854888888888887,
+        "y": 14.455400000000001
+      },
+      "rotation": 90,
+      "width": 0.8,
+      "depth": 0.86,
+      "height": 0.95,
+      "color": "#d8cfbf",
+      "source": "proposed"
+    },
+    {
+      "id": "3e863067-c6de-4d5c-a746-e25fd275bc26",
       "kind": "plant",
       "name": "Drawing room · plant",
       "roomId": "ref-drawing",
       "position": {
-        "x": 0.5588,
-        "y": 14.173200000000001
+        "x": 3.8409999999999997,
+        "y": 18.2366
       },
-      "rotation": 0,
+      "rotation": 180,
       "width": 0.5,
       "depth": 0.5,
       "height": 1.15,
-      "color": "#658a59",
+      "color": "#5f8a50",
       "source": "proposed"
     },
     {
-      "id": "f6131d70-c591-4af8-bfc8-ca1866702b5b",
+      "id": "0b04ac5e-cca5-47df-9813-451db0569ec0",
       "kind": "toilet",
       "name": "Bathroom · toilet",
       "roomId": "ref-front-bath",
       "position": {
-        "x": 1.1811,
-        "y": 19.2024
+        "x": 0.5386,
+        "y": 19.9754
       },
-      "rotation": 0,
-      "width": 0.5,
-      "depth": 0.7,
+      "rotation": 180,
+      "width": 0.42,
+      "depth": 0.68,
       "height": 0.8,
-      "color": "#f4f3eb",
+      "color": "#f6f5f1",
       "source": "proposed"
     },
     {
-      "id": "00aa465a-d1ab-4221-b9e7-1caf3018116c",
+      "id": "3e8001a7-3a62-40dd-b265-3e8c383fa579",
       "kind": "basin",
       "name": "Bathroom · basin",
       "roomId": "ref-front-bath",
       "position": {
-        "x": 1.9431,
-        "y": 19.075400000000002
+        "x": 2.2346000000000004,
+        "y": 19.5834
       },
-      "rotation": 0,
+      "rotation": 90,
       "width": 0.7,
       "depth": 0.5,
       "height": 0.9,
-      "color": "#c4b49c",
-      "source": "proposed"
-    },
-    {
-      "id": "6ba01dd5-2894-42c3-977b-76464ed1c160",
-      "kind": "car",
-      "name": "Car porch · car",
-      "roomId": "ref-car-porch",
-      "position": {
-        "x": 8.9027,
-        "y": 16.03375
-      },
-      "rotation": 0,
-      "width": 1.8,
-      "depth": 4.2,
-      "height": 1.4,
-      "color": "#576b7e",
+      "color": "#8a5f49",
       "source": "proposed"
     }
   ],

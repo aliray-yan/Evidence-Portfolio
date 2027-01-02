@@ -2,7 +2,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 root=Path.cwd()
 destination=root/'Blueprint3D-improved.zip'
-excluded={'node_modules','dist','build','.git','__pycache__','.codex','.agents','.aws'}
+excluded={'node_modules','.venv','dist','build','.git','__pycache__','.codex','.agents','.aws'}
 with ZipFile(destination,'w',compression=ZIP_DEFLATED,compresslevel=6) as archive:
     for file in sorted(root.rglob('*')):
         relative=file.relative_to(root)

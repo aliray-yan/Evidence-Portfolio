@@ -44,6 +44,6 @@ export interface FloorPlan {
     sourceBlueprintId?: string; verifiedAt?: string; confidence?: number; analysisNotes?: string[];
     analysisEngine?: 'browser-structural' | 'cv-ocr' | 'reviewed-trace';
     accuracyStatus?: 'draft' | 'reviewed'; stagingApplied?: boolean; dimensions?: ReadDimension[];
-    imageRegistration?: { width: number; height: number; left: number; top: number; pixelsPerMeter: number; pixelsPerMeterY?: number };
+    imageRegistration?: { width: number; height: number; left: number; top: number; pixelsPerMeter: number; pixelsPerMeterY?: number; rotation?: number };
   };
 }

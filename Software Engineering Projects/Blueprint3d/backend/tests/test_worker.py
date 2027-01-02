@@ -1,9 +1,12 @@
+"""Tests the retired v1 worker, which needs pytesseract. The app uses semantic_plan.py."""
 import importlib.util
 import unittest
 from pathlib import Path
 import numpy as np
 
 WORKER = Path(__file__).parents[1] / "src/services/blueprint-processing/worker/analyze.py"
+if not importlib.util.find_spec("pytesseract"):
+    raise unittest.SkipTest("pytesseract is only used by the retired v1 worker")
 spec = importlib.util.spec_from_file_location("blueprint_worker", WORKER)
 worker = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(worker)

@@ -1,7 +1,9 @@
 # 3D Generation Architecture
 
-Phase 6-8 work. Nothing implemented yet in Phase 1 — this is the plan the
-Three.js/React Three Fiber code will follow.
+The original plan for the Three.js/React Three Fiber viewer. The geometry and
+camera sections still hold. Materials, lighting, furniture and the robot are
+described in "Realistic rendering and robot mode" at the end, which replaces
+the earlier "Doors and windows" and "Materials" sections where they differ.
 
 ## Coordinate mapping
 
@@ -92,3 +94,28 @@ than rebuilt per instance.
 - No CSG library, no full physics engine — see above
 - Floor/ceiling/wall meshes merged per room where practical to cut draw
   calls
+
+## Realistic rendering and robot mode
+
+All of this lives in `frontend/src/components/three-scene/` and needs no
+packages beyond Three.js, React Three Fiber and Drei.
+
+- **Assets** — `frontend/public/3d/` holds about 6.5 MB of scanned textures,
+  furniture and sky light from Poly Haven (CC0; every item is named in
+  `CREDITS.txt`). They are served with the app, so nothing is fetched from
+  another site. `scripts/prepare-3d-assets.py <folder of originals>` rebuilds
+  them. `library.ts` loads them and makes the shared materials.
+- **Objects** — `furnitureModels.ts` builds furniture in metres, `FurnitureMesh.tsx`
+  mixes it with the scanned models, and `Decor.tsx` adds rugs, lamps, curtains
+  and pictures. Decor is display only and is never saved in the plan.
+- **Light** — `Studio.tsx` lowers its quality while things move, to stay
+  smooth, and averages many samples once the view is still. "Refined light when
+  still" turns the second part off.
+- **Roof and floor** — `enclosure.ts` finds what the walls enclose, so wall tops
+  and unnamed spaces are never open to the sky, and closes the step between a
+  high room and the lower rooms beside it.
+- **Robot** — `robot/world.ts` turns walls, open doors, furniture and stairs
+  into 2D obstacles and picks one battery per reachable room. `robot/Robot.tsx`
+  moves the robot and its camera, which stays on the robot's side of walls.
+  `scripts/robot-tests.ts` checks every sample: rooms can be reached, walls
+  hold, and room views stand inside their room.

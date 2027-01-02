@@ -13,10 +13,12 @@ export interface Blueprint {
   processingStatus: 'pending' | 'processing' | 'completed' | 'failed';
   uploadedAt: string;
 }
+/** Local analyses running in this tab. One interrupted by a reload is not running any more. */
+const running = new Set<string>();
 export async function listBlueprints(projectId: string): Promise<Blueprint[]> {
   if (LOCAL_MODE) {
     localProject(projectId);
-    return readLocal().blueprints[projectId] ?? [];
+    return (readLocal().blueprints[projectId] ?? []).map(b => b.processingStatus === 'processing' && !running.has(b.id) ? { ...b, processingStatus: 'pending' as const } : b);
   }
   const response = await apiFetch(`${API_BASE_URL}/api/projects/${projectId}/blueprints`);
   if (!response.ok) {
@@ -51,10 +53,11 @@ export async function analyzeBlueprint(projectId: string, blueprintId: string, p
       throw new Error('Blueprint not found.');
     if (blueprint.mimeType === 'application/pdf'&&options.engine==='basic')
       throw new Error('Local analysis supports PNG and JPG. Export your PDF as an image, or use server mode.');
-    if (blueprint.processingStatus === 'processing')
+    if (running.has(blueprintId))
       throw new Error('Analysis is already running.');
     blueprint.processingStatus = 'processing';
     writeLocal(data);
+    running.add(blueprintId);
     try {
       const { analyzeLocalImage } = await import('../utils/localBlueprintAnalyzer');
       let plan:import('../types/floorPlan').FloorPlan;
@@ -77,6 +80,9 @@ export async function analyzeBlueprint(projectId: string, blueprintId: string, p
         saved.processingStatus = 'failed';
       writeLocal(latest);
       throw e;
+    }
+    finally {
+      running.delete(blueprintId);
     }
     return;
   }

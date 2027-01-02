@@ -1,8 +1,10 @@
 import { OrbitControls } from '@react-three/drei';
-import { roomViewPoint } from '../../../utils/geometry2d';
+import { useMemo } from 'react';
+import { roomView } from './placement';
 import { EYE_HEIGHT } from '../geometry';
-import type { Room } from '../../../types/floorPlan';
+import type { FloorPlan, Room } from '../../../types/floorPlan';
 interface RoomViewControlsProps {
+  plan: FloorPlan;
   room: Room;
 }
 /**
@@ -13,12 +15,12 @@ interface RoomViewControlsProps {
 * what this mode is going for without the pointer-lock first-person
 * controller Phase 9 adds.
 */
-export function RoomViewControls({ room }: RoomViewControlsProps) {
-  const centroid = roomViewPoint(room.boundary);
+export function RoomViewControls({ plan, room }: RoomViewControlsProps) {
+  const view = useMemo(() => roomView(plan, room), [plan, room]);
   const target: [
     number,
     number,
     number
-  ] = [centroid.x - 0.007, EYE_HEIGHT - 0.0025, centroid.y - 0.007];
+  ] = [view.x + view.dx * 0.0097, EYE_HEIGHT - 0.0022, view.y + view.dy * 0.0097];
   return (<OrbitControls target={target} enableZoom={false} enablePan={false} minDistance={0.01} maxDistance={0.01}/>);
 }

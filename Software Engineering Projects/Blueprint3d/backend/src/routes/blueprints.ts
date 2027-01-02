@@ -1,12 +1,10 @@
 import { RequestHandler, Router } from 'express';
-import path from 'node:path';
 import multer from 'multer';
 import { getProjectById } from '../services/projects/projectsRepository';
 import { Blueprint, createBlueprint, getBlueprintById, listBlueprintsForProject, setBlueprintStatus, } from '../services/blueprints/blueprintsRepository';
 import { detectMimeType } from '../services/blueprints/fileSignature';
 import { readBlueprintFile, saveBlueprintFile } from '../services/blueprints/storage';
 import { HeuristicBlueprintAnalyzer } from '../services/blueprint-processing/HeuristicBlueprintAnalyzer';
-import { rasterizePdf } from '../services/blueprint-processing/rasterize';
 import { upsertFloorPlan } from '../services/floor-plans/floorPlanRepository';
 import { isValidFloorPlanShape } from '../services/floor-plans/validateShape';
 import { env } from '../config/env';
@@ -128,11 +126,7 @@ async function runAnalysis(projectId: string, blueprint: Blueprint & {
   storagePath: string;
 }, plotWidthMeters?: number, plotLengthMeters?: number): Promise<void> {
   try {
-    let imagePath = blueprint.storagePath;
-    if (blueprint.mimeType === 'application/pdf') {
-      imagePath = await rasterizePdf(blueprint.storagePath, path.dirname(blueprint.storagePath));
-    }
-    const draft = await analyzer.analyze({ imagePath, plotWidthMeters, plotLengthMeters });
+    const draft = await analyzer.analyze({ imagePath: blueprint.storagePath, plotWidthMeters, plotLengthMeters });
     Object.assign(draft.metadata, { sourceBlueprintId: blueprint.id });
     if (!isValidFloorPlanShape(draft)) {
       throw new Error('Analysis worker produced an invalid floor plan shape');

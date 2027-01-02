@@ -1,24 +1,44 @@
-import { useRef } from 'react';
-import { Edges, RoundedBox, TransformControls } from '@react-three/drei';
-import type { Group } from 'three';
+import { useEffect, useMemo, useRef } from 'react';
+import { Edges, TransformControls } from '@react-three/drei';
+import * as THREE from 'three';
 import type { Furniture } from '../../types/floorPlan';
-type Vec=[number,number,number];
-function Box({position,size,color}:{position:Vec;size:Vec;color:string}) {
-  return <RoundedBox position={position} args={size} radius={Math.min(.045,...size.map(v=>v/5))} smoothness={2} castShadow receiveShadow><meshStandardMaterial color={color} roughness={.72}/></RoundedBox>;
+import { FURNITURE_CATALOG } from '../../utils/staging';
+import { getModel, type ModelName } from './library';
+import type { Part } from './shapes';
+import { buildFurniture, furnitureColor, scannedModel } from './furnitureModels';
+export function Parts({ parts }: { parts: Part[] }) {
+  useEffect(() => () => parts.forEach(p => p.geometry.dispose()), [parts]);
+  return <>{parts.map((p, i) => <mesh key={i} geometry={p.geometry} material={p.material} castShadow receiveShadow/>)}</>;
 }
-export function FurnitureMesh({item,selected,onSelect,onChange,gizmo='translate',editable=false}:{item:Furniture;selected?:boolean;onSelect?:()=>void;onChange?:(changes:Partial<Furniture>)=>void;gizmo?:'translate'|'rotate';editable?:boolean}) {
-  const group=useRef<Group>(null);
-  const w=item.width,d=item.depth,h=item.height,c=item.color;
-  let body;
-  if(item.kind==='bed') body=<><Box position={[0,h*.35,0]} size={[w,h*.7,d]} color="#b49d82"/><Box position={[0,h*.85,0]} size={[w*.98,h*.3,d*.98]} color="#f2eee2"/><Box position={[0,h*1.08,d*.18]} size={[w,h*.12,d*.62]} color={c}/><Box position={[0,h*.95,-d/2]} size={[w+.04,h*1.9,.08]} color="#b8a78f"/>{[-1,1].map(side=><Box key={side} position={[side*w*.24,h*1.09,-d*.31]} size={[w*.4,h*.18,d*.23]} color="#fff9ef"/>)}</>;
-  else if(item.kind==='sofa') body=<><Box position={[0,h*.3,0]} size={[w,h*.6,d]} color={c}/><Box position={[0,h*.73,-d*.4]} size={[w,h*.56,d*.18]} color={c}/>{[-1,1].map(s=><Box key={s} position={[s*w*.46,h*.66,0]} size={[w*.08,h*.35,d]} color={c}/>)}{[-1,0,1].map(s=><Box key={s} position={[s*w*.29,h*.63,.04]} size={[w*.27,h*.12,d*.7]} color={c}/>)}</>;
-  else if(item.kind==='table') body=<><Box position={[0,h-.05,0]} size={[w,.1,d]} color={c}/>{[-1,1].flatMap(x=>[-1,1].map(y=><Box key={x+','+y} position={[x*w*.4,(h-.1)/2,y*d*.36]} size={[.07,h-.1,.07]} color="#856b4f"/>))}</>;
-  else if(item.kind==='plant') body=<><mesh position={[0,h*.2,0]} castShadow><cylinderGeometry args={[w*.29,w*.23,h*.4,18]}/><meshStandardMaterial color="#ceba9d"/></mesh><mesh position={[0,h*.68,0]} scale={[w*.5,h*.38,d*.5]} castShadow><sphereGeometry args={[1,20,14]}/><meshStandardMaterial color={c}/></mesh></>;
-  else if(item.kind==='toilet') body=<><mesh position={[0,h*.35,d*.1]} scale={[w*.5,h*.35,d*.5]} castShadow><sphereGeometry args={[1,20,14]}/><meshStandardMaterial color={c} roughness={.25}/></mesh><Box position={[0,h*.65,-d*.32]} size={[w,h*.7,d*.23]} color={c}/><mesh position={[0,h*.6,d*.12]} rotation={[-Math.PI/2,0,0]}><torusGeometry args={[w*.3,w*.08,12,30]}/><meshStandardMaterial color="#fcfaf2"/></mesh></>;
-  else if(item.kind==='basin')body=<><Box position={[0,h*.45,0]} size={[w,h*.9,d]} color={c}/><Box position={[0,h*.94,0]} size={[w*1.04,h*.1,d*1.04]} color="#f0eee4"/><mesh position={[0,h*1.01,0]} rotation={[-Math.PI/2,0,0]}><torusGeometry args={[Math.min(w,d)*.3,.025,10,28]}/><meshStandardMaterial color="#9ca9ab"/></mesh></>;
-  else if(item.kind==='car')body=<><Box position={[0,h*.38,0]} size={[w,h*.5,d]} color={c}/><Box position={[0,h*.75,-d*.05]} size={[w*.83,h*.48,d*.55]} color="#536978"/>{[-1,1].flatMap(x=>[-1,1].map(y=><mesh key={x+','+y} position={[x*w*.49,h*.23,y*d*.3]} rotation={[0,0,Math.PI/2]}><cylinderGeometry args={[h*.22,h*.22,w*.1,24]}/><meshStandardMaterial color="#262b2e"/></mesh>))}</>;
-  else body=<><Box position={[0,h/2,0]} size={[w,h,d]} color={c}/>{item.kind==='cabinet'&&<Box position={[0,h+.025,0]} size={[w+.05,.05,d+.05]} color="#e6e2d6"/>}{item.kind==='chair'&&<Box position={[0,h*.8,-d*.42]} size={[w,h*.45,d*.12]} color={c}/>}</>;
-  return <><group ref={group} name={'furniture-'+item.id} position={[item.position.x,item.elevation??0,item.position.y]} rotation={[0,-item.rotation*Math.PI/180,0]} onClick={e=>{if(onSelect){e.stopPropagation();onSelect();}}}>{body}{selected&&<mesh position={[0,h*.6,0]}><boxGeometry args={[w+.08,h*1.25,d+.08]}/><meshBasicMaterial transparent opacity={0} depthWrite={false}/><Edges color="#dc9b45"/></mesh>}</group>
-    {selected&&editable&&onChange&&<TransformControls object={group as React.RefObject<Group>} mode={gizmo} translationSnap={.05} rotationSnap={Math.PI/36} showX={gizmo==='translate'} showY={gizmo==='rotate'} showZ={gizmo==='translate'} size={.75} onMouseUp={()=>{const object=group.current;if(object)onChange({position:{x:object.position.x,y:object.position.z},rotation:-object.rotation.y*180/Math.PI,elevation:object.position.y});}}/>}
+/** A scanned model stood on the floor and scaled to `size` (or evenly, to its height). */
+export function ScannedModel({ name, size, even = false, color }: { name: ModelName; size: [number, number, number]; even?: boolean; color?: string }) {
+  const [w, h, d] = size;
+  const object = useMemo(() => {
+    const source = getModel(name);
+    if (!source)
+      return null;
+    const copy = source.clone(true), bounds = new THREE.Box3().setFromObject(copy), real = bounds.getSize(new THREE.Vector3()), centre = bounds.getCenter(new THREE.Vector3());
+    copy.position.sub(new THREE.Vector3(centre.x, bounds.min.y, centre.z));
+    if (color)
+      copy.traverse(o => { if (o instanceof THREE.Mesh) { o.material = (o.material as THREE.MeshStandardMaterial).clone(); o.material.color.set(color); } });
+    const holder = new THREE.Group();
+    holder.add(copy);
+    if (even)
+      holder.scale.setScalar(h / real.y);
+    else
+      holder.scale.set(w / real.x, h / real.y, d / real.z);
+    return holder;
+  }, [name, w, h, d, even, color]);
+  return object && <primitive object={object}/>;
+}
+export function FurnitureMesh({item,selected,onSelect,onChange,gizmo='translate',editable=false,full=true}:{item:Furniture;selected?:boolean;onSelect?:()=>void;onChange?:(changes:Partial<Furniture>)=>void;gizmo?:'translate'|'rotate';editable?:boolean;full?:boolean}) {
+  const group=useRef<THREE.Group>(null);
+  const {kind,width:w,depth:d,height:h}=item,color=furnitureColor(kind,item.color),scanned=scannedModel(kind,w,h);
+  const model=scanned&&getModel(scanned)?scanned:null;
+  const parts=useMemo(()=>model?[]:buildFurniture(kind,w,d,h,color,full),[model,kind,w,d,h,color,full]);
+  return <><group ref={group} name={'furniture-'+item.id} position={[item.position.x,item.elevation??0,item.position.y]} rotation={[0,-item.rotation*Math.PI/180,0]} onClick={e=>{if(onSelect){e.stopPropagation();onSelect();}}}>
+    {model?<ScannedModel name={model} size={[w,h,d]} even={kind==='plant'} color={color===FURNITURE_CATALOG[kind].color?undefined:color}/>:<Parts parts={parts}/>}
+    {selected&&<mesh position={[0,h*.6,0]}><boxGeometry args={[w+.08,h*1.25,d+.08]}/><meshBasicMaterial transparent opacity={0} depthWrite={false}/><Edges color="#dc9b45"/></mesh>}</group>
+    {selected&&editable&&onChange&&<TransformControls object={group as React.RefObject<THREE.Group>} mode={gizmo} translationSnap={.05} rotationSnap={Math.PI/36} showX={gizmo==='translate'} showY={gizmo==='rotate'} showZ={gizmo==='translate'} size={.75} onMouseUp={()=>{const object=group.current;if(object)onChange({position:{x:object.position.x,y:object.position.z},rotation:-object.rotation.y*180/Math.PI,elevation:object.position.y});}}/>}
   </>;
 }

@@ -1,5 +1,14 @@
 # Blueprint Processing Pipeline
 
+> **Current reader:** `worker/semantic_plan.py`. The stages below describe the first
+> version, `worker/analyze.py`, and are kept as history. The current reader needs neither
+> Tesseract nor Poppler (RapidOCR and pypdfium2 come with `backend/.venv`). It evens out
+> lighting, straightens the page, removes the sheet border, separates text from line work,
+> finds wall bands, agrees a scale from the printed sizes, finds openings from gaps, swings
+> and glazing lines, then takes rooms as the enclosed spaces. `metadata.imageRegistration`
+> records how the drawing maps to the plan, including `rotation` in degrees about the image
+> centre. `evaluation/` draws test houses with known geometry and grades the result.
+
 Everything in this document is Phase 11 work (with the editor it feeds
 into being Phase 4/12). Nothing here is implemented yet; this is the
 design it will follow.

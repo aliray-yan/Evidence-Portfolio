@@ -1,0 +1,8 @@
+Textures, models and sky from Poly Haven (https://polyhaven.com), released under CC0:
+free for any use, credit not required. Resized and recoloured by scripts/prepare-3d-assets.py.
+
+Textures: laminate_floor_02, oak_veneer_01, walnut_veneer, rough_linen, wool_boucle, marble_01,
+          painted_plaster_wall, leafy_grass, concrete_pavement, large_floor_tiles_02
+Models:   potted_plant_02, modern_arm_chair_01, modern_coffee_table_01, modern_ceiling_lamp_01,
+          ceramic_vase_01, hanging_picture_frame_02
+Sky:      green_point_park

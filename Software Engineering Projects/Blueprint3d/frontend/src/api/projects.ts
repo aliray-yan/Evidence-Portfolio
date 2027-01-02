@@ -1,6 +1,6 @@
 import { apiFetch } from './request';
 import { API_BASE_URL, LOCAL_MODE } from './config';
-import { readLocal, localCreate, localProject } from './localStore';
+import { readLocal, localCreate, localDelete, localProject } from './localStore';
 export interface Project {
   id: string;
   userId: string | null;
@@ -33,6 +33,14 @@ export async function createProject(input: {
     throw new Error(`Failed to create project (${response.status})`);
   }
   return response.json() as Promise<Project>;
+}
+export async function deleteProject(id: string): Promise<void> {
+  if (LOCAL_MODE)
+    return localDelete(id);
+  const response = await apiFetch(`${API_BASE_URL}/api/projects/${id}`, { method: 'DELETE' });
+  if (!response.ok) {
+    throw new Error(`Failed to delete project (${response.status})`);
+  }
 }
 export async function getProject(id: string): Promise<Project> {
   if (LOCAL_MODE)
