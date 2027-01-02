@@ -18,3 +18,15 @@ __pycache__/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Signing keys and personal tool settings
+*.keystore
+*.jks
+.claude/settings.local.json
+
+# Local databases and package caches
+*.db
+*.db-shm
+*.db-wal
+.npm-cache/
+.gradle/
