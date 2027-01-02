@@ -32,6 +32,7 @@ class Alert(Base):
     __table_args__ = (
         Index("ix_alert_status_severity", "status", "severity"),
         Index("ix_alert_source_created", "source", "created_at"),
+        Index("ix_alert_identity", "source", "source_device", "source_ref"),
     )
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid4()))
@@ -41,6 +42,7 @@ class Alert(Base):
     status: Mapped[AlertStatus] = mapped_column(Enum(AlertStatus), default=AlertStatus.NEW, index=True, nullable=False)
     source: Mapped[str] = mapped_column(String(120), index=True, nullable=False)
     source_ref: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    source_device: Mapped[str | None] = mapped_column(String(255), nullable=True)
     category: Mapped[str] = mapped_column(String(120), index=True, nullable=False)
     iocs: Mapped[list[dict]] = mapped_column(JSON, default=list, nullable=False)
     raw_log: Mapped[str | None] = mapped_column(Text, nullable=True)

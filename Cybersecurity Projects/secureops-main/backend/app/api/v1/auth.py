@@ -1,15 +1,13 @@
-from datetime import timedelta
-
 from fastapi import APIRouter, Depends, HTTPException, Request, status
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
-from app.api.deps import get_current_user, require_roles
+from app.api.deps import get_signed_in_user, require_roles
 from app.config import settings
 from app.database import get_db
 from app.models.user import User, UserRole, UserSession
-from app.schemas.user import LoginRequest, PasswordResetComplete, PasswordResetRequest, RefreshRequest, TokenResponse, UserCreate, UserRead
-from app.services.auth_service import authenticate, create_user, issue_tokens, log_audit
+from app.schemas.user import ChangePasswordRequest, LoginRequest, PasswordResetComplete, PasswordResetRequest, RefreshRequest, TokenResponse, UserCreate, UserRead
+from app.services.auth_service import authenticate, change_password, create_user, issue_tokens, log_audit
 from app.utils.helpers import now_utc
 from app.utils.rate_limiter import rate_limiter
 from app.utils.security import decode_token
@@ -31,13 +29,31 @@ def login(payload: LoginRequest, request: Request, db: Session = Depends(get_db)
 
 
 @router.post("/logout")
-def logout(payload: RefreshRequest, request: Request, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)) -> dict:
+def logout(payload: RefreshRequest, request: Request, db: Session = Depends(get_db)) -> dict:
+    # Holding the refresh token is enough, so signing out still works after the access token expires.
     session = db.execute(select(UserSession).where(UserSession.refresh_token == payload.refresh_token)).scalar_one_or_none()
     if session:
+        log_audit(db, session.user_id, "logout", request)
         db.delete(session)
-    log_audit(db, current_user.id, "logout", request)
-    db.commit()
+        db.commit()
     return {"ok": True}
+
+
+@router.post("/change-password", response_model=TokenResponse)
+def change_own_password(
+    payload: ChangePasswordRequest,
+    request: Request,
+    user: User = Depends(get_signed_in_user),
+    db: Session = Depends(get_db),
+) -> TokenResponse:
+    if not rate_limiter.allow(f"change-password:{user.id}", 5, 60):
+        raise HTTPException(status_code=status.HTTP_429_TOO_MANY_REQUESTS, detail="Too many attempts. Try again in a minute.")
+    change_password(db, user, payload.current_password, payload.new_password)
+    log_audit(db, user.id, "password_changed", request)
+    access_token, refresh_token = issue_tokens(db, user, request)
+    db.commit()
+    db.refresh(user)
+    return TokenResponse(access_token=access_token, refresh_token=refresh_token, user=UserRead.model_validate(user))
 
 
 @router.post("/refresh", response_model=TokenResponse)
@@ -45,13 +61,18 @@ def refresh(payload: RefreshRequest, request: Request, db: Session = Depends(get
     decoded = decode_token(payload.refresh_token)
     if not decoded or decoded.get("type") != "refresh":
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid refresh token")
-    session = db.execute(select(UserSession).where(UserSession.refresh_token == payload.refresh_token)).scalar_one_or_none()
-    if not session or session.expires_at < now_utc():
+    # Comparing in the database avoids mixing timezones (SQLite returns dates without one),
+    # and deleting in the same step means a token can only ever be used once.
+    used = db.execute(
+        delete(UserSession)
+        .where(UserSession.refresh_token == payload.refresh_token, UserSession.expires_at > now_utc())
+        .execution_options(synchronize_session=False)
+    )
+    if not used.rowcount:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Expired refresh token")
     user = db.get(User, decoded.get("sub"))
     if not user or not user.is_active:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Inactive or missing user")
-    db.delete(session)
     access_token, refresh_token = issue_tokens(db, user, request)
     db.commit()
     return TokenResponse(access_token=access_token, refresh_token=refresh_token, user=UserRead.model_validate(user))

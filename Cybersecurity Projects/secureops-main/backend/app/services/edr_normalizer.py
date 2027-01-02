@@ -3,7 +3,7 @@ from typing import Iterable
 
 from app.models.alert import AlertSeverity
 from app.schemas.alert import AlertCreate, IOCItem
-from app.schemas.ingest import EDRAlertIn
+from app.schemas.ingest import MAX_IOCS, EDRAlertIn
 from app.utils.validators import detect_ioc_type, extract_iocs
 
 
@@ -57,7 +57,7 @@ def _severity(payload: EDRAlertIn) -> AlertSeverity:
 
 def _category(payload: EDRAlertIn) -> str:
     raw_category = (payload.raw_event or {}).get("category")
-    if raw_category in IHADRS_CATEGORY_MAP:
+    if isinstance(raw_category, str) and raw_category in IHADRS_CATEGORY_MAP:
         return IHADRS_CATEGORY_MAP[raw_category]
     if payload.category and payload.category != "Endpoint Detection":
         return payload.category
@@ -99,7 +99,7 @@ def _auto_iocs(payload: EDRAlertIn) -> list[dict[str, str]]:
             continue
         seen.add(key)
         deduped.append(ioc)
-    return deduped
+    return deduped[:MAX_IOCS]
 
 
 def _lines(items: Iterable[tuple[str, str | None]]) -> list[str]:
@@ -136,12 +136,14 @@ def normalize_edr_alert(payload: EDRAlertIn) -> AlertCreate:
             ("IHADRS ID", ihadrs_id),
             ("Event type", event_type),
             ("Risk score", str(risk_score) if risk_score is not None else None),
-            ("Rules", ", ".join(triggered_rules) if triggered_rules else None),
-            ("MITRE", ", ".join(mitre_techniques) if mitre_techniques else None),
-            ("Remediation", "; ".join(remediation) if remediation else None),
+            ("Rules", ", ".join(map(str, triggered_rules)) if triggered_rules else None),
+            ("MITRE", ", ".join(map(str, mitre_techniques)) if mitre_techniques else None),
+            ("Remediation", "; ".join(map(str, remediation)) if remediation else None),
         ]
     )
     description = "\n".join([summary, *context_lines])
+    # raw_event is free-form, so it can still carry characters a database cannot store.
+    description = description.replace("\x00", "").encode("utf-8", "replace").decode()
     raw = payload.model_dump(mode="json")
     raw["normalized_by"] = "secureops-edr-normalizer-v1"
 
@@ -151,6 +153,7 @@ def normalize_edr_alert(payload: EDRAlertIn) -> AlertCreate:
         severity=_severity(payload),
         source="EDR",
         source_ref=payload.alert_id,
+        source_device=_clean(payload.device_id) or _clean(payload.endpoint_id) or _clean(payload.hostname),
         category=_category(payload),
         iocs=[IOCItem(**ioc) for ioc in _auto_iocs(payload)],
         raw_log=json.dumps(raw, default=str, indent=2),

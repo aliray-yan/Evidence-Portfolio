@@ -19,7 +19,7 @@ def _user_from_token(token: str | None) -> User | None:
     db = SessionLocal()
     try:
         user = db.get(User, payload.get("sub"))
-        if not user or not user.is_active:
+        if not user or not user.is_active or user.must_change_password:
             return None
         return user
     finally:

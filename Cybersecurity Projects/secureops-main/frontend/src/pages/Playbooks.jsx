@@ -1,3 +1,4 @@
+import LoadError from '../components/common/LoadError';
 import Loading from '../components/common/Loading';
 import PlaybookBuilder from '../components/playbooks/PlaybookBuilder';
 import PlaybookList from '../components/playbooks/PlaybookList';
@@ -25,10 +26,10 @@ export default function Playbooks() {
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Structured investigation and response workflows for repeatable SOC operations.</p>
       </div>
       <div className="grid gap-4 md:grid-cols-3">
-        <PlaybookStats count={playbooks.data?.length || 0} />
+        <PlaybookStats count={playbooks.data?.length ?? '—'} />
       </div>
       <PlaybookBuilder playbooks={playbooks.data || []} onSave={(id, payload) => update.mutate({ id, payload })} isSaving={update.isPending} />
-      {playbooks.isLoading ? <Loading label="Loading playbooks" /> : <PlaybookList playbooks={playbooks.data || []} />}
+      {playbooks.isLoading ? <Loading label="Loading playbooks" /> : playbooks.isError ? <LoadError what="playbooks" /> : <PlaybookList playbooks={playbooks.data || []} />}
     </div>
   );
 }

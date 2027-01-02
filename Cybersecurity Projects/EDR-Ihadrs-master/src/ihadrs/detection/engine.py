@@ -21,6 +21,8 @@ Detection Pipeline (per event):
 from __future__ import annotations
 
 import asyncio
+import os
+import re
 import socket
 import time
 import uuid
@@ -168,12 +170,8 @@ class DetectionEngine:
         self._log = logger.bind(component="DetectionEngine")
 
         # Whitelist / suppression config (loaded from rules.yaml whitelist block)
-        self._trusted_processes: frozenset[str] = frozenset()
-        self._trusted_parent_child: list[dict] = []
-        self._trusted_paths: list[str] = []
-        self._trusted_publishers: frozenset[str] = frozenset()
+        self._exceptions: list[tuple[str, re.Pattern[str]]] = []  # (rule ID, path)
         self._min_confidence: float = 0.55
-        self._spawn_trusted_parents: frozenset[str] = frozenset()
         self._dedup_window: float = 300.0
 
     # =========================================================================
@@ -281,19 +279,16 @@ class DetectionEngine:
                 raw = yaml.safe_load(f)
             wl = raw.get("whitelist", {})
 
-            self._trusted_processes = frozenset(
-                p.lower() for p in wl.get("trusted_processes", [])
-            )
-            self._trusted_parent_child = wl.get("trusted_parent_child", [])
-            self._trusted_paths = wl.get("trusted_paths", [])
-            self._trusted_publishers = frozenset(
-                p.lower() for p in wl.get("trusted_publishers", [])
-            )
+            self._exceptions = self._parse_exceptions(wl.get("exceptions") or [])
+            ignored = [key for key in wl if key.startswith("trusted_")]
+            if ignored:
+                self._log.warning(
+                    "Ignoring whitelist {keys}: trusting names or folders hides "
+                    "attacks. Use whitelist.exceptions instead.",
+                    keys=ignored,
+                )
             self._min_confidence = float(wl.get("min_confidence_threshold", 0.55))
             self._dedup_window = float(wl.get("deduplication_window_seconds", 300.0))
-            self._spawn_trusted_parents = frozenset(
-                p.lower() for p in wl.get("spawn_burst_trusted_parents", [])
-            )
 
             # Apply disabled_rules to evaluator
             disabled = set(wl.get("disabled_rules", []))
@@ -305,64 +300,58 @@ class DetectionEngine:
                 ]
 
             self._log.info(
-                "Whitelist loaded: {tp} trusted processes, {dr} disabled rules.",
-                tp=len(self._trusted_processes),
+                "Whitelist loaded: {ex} exceptions, {dr} disabled rules.",
+                ex=len(self._exceptions),
                 dr=len(disabled),
             )
         except Exception as exc:
             self._log.warning("Could not load whitelist: {exc}", exc=exc)
 
-    def _is_whitelisted(self, event: "BaseEvent") -> bool:
-        """Return True if event should be suppressed (trusted source)."""
-        from ihadrs.models.events import ProcessEvent, FileEvent
+    def _parse_exceptions(self, entries: list[Any]) -> list[tuple[str, re.Pattern[str]]]:
+        """Compile exceptions. Each needs a rule ID and a full path; others are ignored."""
+        parsed: list[tuple[str, re.Pattern[str]]] = []
+        for entry in entries:
+            rule_id = entry.get("rule") if isinstance(entry, dict) else None
+            path = _normalize_path(str(entry.get("path", ""))) if rule_id else ""
+            if not re.match(r"[a-z]:/[^*]", path):
+                self._log.warning(
+                    "Ignoring whitelist exception {e}: it needs a rule and a full path.",
+                    e=entry,
+                )
+                continue
+            # "*" matches within one folder or file name, never across folders
+            pattern = re.escape(path).replace(r"\*", "[^/]*")
+            parsed.append((str(rule_id), re.compile(pattern)))
+        return parsed
 
-        if isinstance(event, ProcessEvent):
-            name   = event.process_name.lower()
-            parent = event.parent_name.lower()
-            exe    = event.image_path.lower().replace("\\", "/")
+    def _is_excepted(self, event: BaseEvent, rule_id: str) -> bool:
+        """Return True if the user silenced this rule for this program or file."""
+        path = _normalize_path(
+            getattr(event, "image_path", "") or getattr(event, "file_path", "")
+        )
+        return any(
+            rule_id == rule and pattern.fullmatch(path)
+            for rule, pattern in self._exceptions
+        )
 
-            # Trusted process name
-            if name in self._trusted_processes:
-                return True
-
-            # Trusted parent-child pair
-            for pair in self._trusted_parent_child:
-                if (parent == pair.get("parent","").lower() and
-                        name == pair.get("child","").lower()):
-                    return True
-
-            # Trusted path fragments
-            for tp in self._trusted_paths:
-                frag = tp.lower().replace("*","").replace("\\","/").strip("/")
-                if frag and frag in exe:
-                    return True
-
-            # Signed by trusted publisher
-            if event.is_microsoft_signed:
-                return True
-            if event.signer and event.signer.lower() in self._trusted_publishers:
-                return True
-
-        elif isinstance(event, FileEvent):
-            path = event.file_path.lower().replace("\\", "/")
-            for tp in self._trusted_paths:
-                frag = tp.lower().replace("*","").replace("\\","/").strip("/")
-                if frag and frag in path:
-                    return True
-
-        return False
+    @staticmethod
+    def _is_own_child(event: BaseEvent) -> bool:
+        """Return True for helpers the EDR started itself (e.g. AuthMonitor's PowerShell)."""
+        return getattr(event, "parent_pid", None) == os.getpid()
 
     def _run_detection_pipeline(self, event: BaseEvent) -> None:
         """Run the full detection pipeline for one event."""
-        # Fast whitelist check — skip entirely if trusted
-        if self._is_whitelisted(event):
+        if self._is_own_child(event):
             return
 
         all_threats: list[ThreatEvent] = []
 
         # --- Stage 1: Rule Engine ---
         if self._rule_evaluator:
-            matched_rules = self._rule_evaluator.evaluate(event)
+            matched_rules = [
+                rule for rule in self._rule_evaluator.evaluate(event)
+                if not self._is_excepted(event, rule.rule_id)
+            ]
             if matched_rules:
                 self._metrics.rule_matches += len(matched_rules)
                 threat = self._build_threat_from_rules(event, matched_rules)
@@ -371,7 +360,10 @@ class DetectionEngine:
 
         # --- Stage 2: Behavioral Detection ---
         if self._behavioral:
-            behavioral_matches = self._behavioral.process_event(event)
+            behavioral_matches = [
+                match for match in self._behavioral.process_event(event)
+                if not self._is_excepted(event, match.pattern_id)
+            ]
             if behavioral_matches:
                 self._metrics.behavioral_matches += len(behavioral_matches)
                 for match in behavioral_matches:
@@ -791,6 +783,15 @@ class DetectionEngine:
                 if self._correlation else {}
             ),
         }
+
+
+# =============================================================================
+# PATH HELPERS
+# =============================================================================
+
+def _normalize_path(path: str) -> str:
+    """Lower-case a Windows path and use forward slashes, for comparison."""
+    return path.lower().replace("\\", "/")
 
 
 # =============================================================================

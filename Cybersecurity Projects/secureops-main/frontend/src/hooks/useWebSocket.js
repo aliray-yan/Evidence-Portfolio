@@ -20,6 +20,7 @@ export function useWebSocket(url, handlers = {}, protocols = undefined) {
       };
       socket.onclose = () => {
         if (!closed) {
+          handlers.closed?.();
           retryTimer = window.setTimeout(connect, 3000);
         }
       };

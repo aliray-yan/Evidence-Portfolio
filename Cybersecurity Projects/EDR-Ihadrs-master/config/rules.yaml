@@ -21,60 +21,18 @@
 
 # =============================================================================
 # SUPPRESSION & WHITELIST RULES
-# These prevent known-good processes from generating false positive alerts.
-# Add your own entries following the same pattern.
+# Nothing is trusted by name or folder: attackers use tools from System32 and
+# can name malware "chrome.exe". The EDR skips only the processes it starts itself.
 # =============================================================================
 
 whitelist:
-  # Processes that are always trusted — never generate alerts for these
-  trusted_processes:
-    - "explorer.exe"
-    - "svchost.exe"          # Windows Service Host — flagged by process hollowing rule
-    - "python.exe"           # IHADRS itself
-    - "python3.exe"
-    - "uvicorn.exe"
-    - "ihadrs.exe"
-    - "MsMpEng.exe"          # Windows Defender
-    - "chrome.exe"
-    - "msedge.exe"
-    - "firefox.exe"
-    - "SearchHost.exe"
-    - "RuntimeBroker.exe"
-    - "ShellExperienceHost.exe"
-    - "OneDrive.exe"
-    - "Teams.exe"
-
-  # Parent→child relationships that are always trusted
-  trusted_parent_child:
-    - parent: "python.exe"
-      child: "powershell.exe"    # IHADRS AuthMonitor spawning PS for Event Log
-    - parent: "python3.exe"
-      child: "powershell.exe"
-    - parent: "services.exe"
-      child: "svchost.exe"
-    - parent: "wininit.exe"
-      child: "services.exe"
-    - parent: "explorer.exe"
-      child: "powershell.exe"    # User-launched PowerShell from Explorer
-    - parent: "chrome.exe"
-      child: "chrome.exe"        # Chrome multi-process architecture
-
-  # File paths to never alert on (IHADRS own data directory, Chrome, etc.)
-  trusted_paths:
-    - "C:\\Users\\*\\Desktop\\ihadrs\\*"  # IHADRS project folder
-    - "C:\\Users\\*\\AppData\\Local\\Google\\*"
-    - "C:\\Users\\*\\AppData\\Local\\Microsoft\\*"
-    - "C:\\Windows\\System32\\*"
-    - "C:\\Windows\\SysWOW64\\*"
-    - "C:\\Program Files\\*"
-    - "C:\\Program Files (x86)\\*"
-
-  # Processes signed by these vendors are trusted
-  trusted_publishers:
-    - "Microsoft Corporation"
-    - "Microsoft Windows"
-    - "Google LLC"
-    - "Mozilla Corporation"
+  # Silence ONE rule for ONE program or file. Both fields are required.
+  #   rule: a rule ID below, or RAPID_SHELL_SPAWN / RANSOMWARE_BULK_ENCRYPT / BULK_FILE_ACCESS
+  #   path: full path; "*" matches inside a single folder or file name
+  # Example:
+  #   - rule: "R010"
+  #     path: "C:\\Users\\*\\AppData\\Local\\Temp\\my-updater.exe"
+  exceptions: []
 
   # Suppress duplicate alerts: same rule + same resource within N seconds
   deduplication_window_seconds: 300   # 5 minutes
@@ -85,13 +43,7 @@ whitelist:
   # Suppress these specific rule IDs entirely (comment out to re-enable)
   disabled_rules:
     - "R025"   # Process Hollowing — too many FPs on svchost.exe on Windows
-    - "R014"   # Suspicious PowerShell Parent — IHADRS itself triggers this
-
-  # Spawn burst — only alert if parent is NOT a trusted process
-  spawn_burst_trusted_parents:
-    - "python.exe"    # IHADRS spawning PS for auth log reading
-    - "python3.exe"
-    - "cmd.exe"       # Normal interactive use
+    - "R014"   # Browser Credential Store Access — file events do not say which process made them
 
 
 rules:

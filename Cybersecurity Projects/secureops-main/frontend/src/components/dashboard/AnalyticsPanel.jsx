@@ -1,4 +1,5 @@
 import Card from '../common/Card';
+import { NO_DATA, percent } from '../../utils/formatters';
 
 export default function AnalyticsPanel({ data }) {
   const sources = data?.source_distribution || [];
@@ -11,9 +12,9 @@ export default function AnalyticsPanel({ data }) {
         <span className="text-xs text-slate-500 dark:text-slate-400">{data?.window_days || 30} days</span>
       </div>
       <div className="grid gap-4 lg:grid-cols-3">
-        <Metric label="False positive rate" value={`${risk.false_positive_rate || 0}%`} />
-        <Metric label="EDR alert share" value={`${risk.edr_alert_share || 0}%`} />
-        <Metric label="Critical unassigned" value={risk.critical_unassigned || 0} />
+        <Metric label="False positive rate" value={percent(risk.false_positive_rate)} />
+        <Metric label="EDR alert share" value={percent(risk.edr_alert_share)} />
+        <Metric label="Critical unassigned" value={risk.critical_unassigned} />
       </div>
       <div className="mt-5 grid gap-5 lg:grid-cols-2">
         <div>
@@ -28,7 +29,7 @@ export default function AnalyticsPanel({ data }) {
           <h3 className="mb-3 text-sm font-semibold text-slate-800 dark:text-slate-100">Analyst Workload</h3>
           <div className="space-y-2">
             {workload.slice(0, 6).map((item) => (
-              <Row key={item.analyst} label={item.analyst} value={`${item.assigned_alerts} alerts · avg ${item.avg_priority}`} />
+              <Row key={item.analyst} label={item.analyst} value={item.assigned_alerts ? `${item.assigned_alerts} alerts · avg ${item.avg_priority}` : '0 alerts'} />
             ))}
           </div>
         </div>
@@ -41,7 +42,7 @@ function Metric({ label, value }) {
   return (
     <div className="rounded-md border border-slate-200 p-4 dark:border-slate-800">
       <p className="text-xs text-slate-500 dark:text-slate-400">{label}</p>
-      <p className="mt-1 text-2xl font-semibold text-slate-950 dark:text-white">{value}</p>
+      <p className={`mt-1 font-semibold text-slate-950 dark:text-white ${value === NO_DATA ? 'text-base' : 'text-2xl'}`}>{value}</p>
     </div>
   );
 }

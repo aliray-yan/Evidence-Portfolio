@@ -11,6 +11,12 @@ from app.utils.helpers import now_utc
 from app.utils.validators import extract_iocs
 
 
+# Least to most severe
+SEVERITY_ORDER = [
+    AlertSeverity.INFORMATIONAL, AlertSeverity.LOW, AlertSeverity.MEDIUM, AlertSeverity.HIGH, AlertSeverity.CRITICAL,
+]
+
+
 def create_alert(db: Session, payload: AlertCreate, user_id: str | None = None) -> Alert:
     iocs = [ioc.model_dump() for ioc in payload.iocs] if payload.iocs else extract_iocs(f"{payload.description} {payload.raw_log or ''}")
     alert = Alert(
@@ -19,6 +25,7 @@ def create_alert(db: Session, payload: AlertCreate, user_id: str | None = None) 
         severity=payload.severity,
         source=payload.source,
         source_ref=payload.source_ref,
+        source_device=payload.source_device,
         category=payload.category,
         iocs=iocs,
         raw_log=payload.raw_log,
@@ -36,20 +43,39 @@ def create_alert(db: Session, payload: AlertCreate, user_id: str | None = None) 
 
 
 def upsert_alert_by_source_ref(db: Session, payload: AlertCreate, user_id: str | None = None) -> tuple[Alert, bool]:
+    """
+    Create the alert, or update the one this device already sent with the same ID.
+
+    An identical payload is a network retry and changes nothing. Anything else is a new
+    sighting: severity can only rise, and a finished alert is reopened. A false positive
+    is reopened only if severity rises, because agents report the same finding on every scan.
+    """
     if not payload.source_ref:
         return create_alert(db, payload, user_id), True
 
     alert = db.execute(
-        select(Alert).where(Alert.source == payload.source, Alert.source_ref == payload.source_ref)
-    ).scalar_one_or_none()
+        select(Alert).where(
+            Alert.source == payload.source,
+            Alert.source_device == payload.source_device,
+            Alert.source_ref == payload.source_ref,
+        ).order_by(Alert.created_at)
+    ).scalars().first()
     if not alert:
         return create_alert(db, payload, user_id), True
+    if payload.raw_log == alert.raw_log:
+        return alert, False
+
+    severity = max(alert.severity, payload.severity, key=SEVERITY_ORDER.index)
+    reopen = alert.status in {AlertStatus.CLOSED, AlertStatus.RESOLVED} or (
+        alert.status == AlertStatus.FALSE_POSITIVE and severity != alert.severity
+    )
 
     iocs = [ioc.model_dump() for ioc in payload.iocs] if payload.iocs else extract_iocs(f"{payload.description} {payload.raw_log or ''}")
     updates = {
         "title": payload.title,
         "description": payload.description,
-        "severity": payload.severity,
+        "severity": severity,
+        "status": AlertStatus.NEW if reopen else alert.status,
         "category": payload.category,
         "iocs": iocs,
         "raw_log": payload.raw_log,

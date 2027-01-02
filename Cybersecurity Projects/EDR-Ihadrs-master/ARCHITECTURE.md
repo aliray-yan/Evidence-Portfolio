@@ -123,6 +123,9 @@ Monitor polls OS  →  BusEvent(PROCESS_CREATED)
 ## API Authentication
 
 - Header: `X-IHADRS-Token: <token>` or `Authorization: Bearer <token>`
+- Token: random, created on the first run in `data/api_token`, unless you set your own
+- Requests with another website's `Origin` (403) or an unknown `Host` (400) are refused
+- The Windows launcher opens the dashboard with a one-time code that is traded for the token
 - Implemented as Starlette BaseHTTPMiddleware (not FastAPI Depends)
   - Reason: Pydantic v2 forward-ref resolution breaks nested Depends
 - Rate limiting: per-client-IP token bucket (default 100 req/60s)

@@ -1,55 +1,12 @@
 import base64
 import hashlib
 import hmac
-import json
 import os
 from datetime import UTC, datetime, timedelta
 from typing import Any
+from uuid import uuid4
 
-try:  # pragma: no cover - preferred production path
-    from jose import JWTError, jwt
-except ModuleNotFoundError:  # pragma: no cover - exercised only in minimal local environments
-    class JWTError(Exception):
-        pass
-
-    class _JWTShim:
-        @staticmethod
-        def _b64(data: bytes) -> str:
-            return base64.urlsafe_b64encode(data).rstrip(b"=").decode()
-
-        @staticmethod
-        def _unb64(data: str) -> bytes:
-            padding = "=" * (-len(data) % 4)
-            return base64.urlsafe_b64decode(data + padding)
-
-        def encode(self, payload: dict[str, Any], key: str, algorithm: str = "HS256") -> str:
-            if algorithm != "HS256":
-                raise JWTError("Only HS256 is supported by the stdlib fallback")
-            normalized = dict(payload)
-            if isinstance(normalized.get("exp"), datetime):
-                normalized["exp"] = int(normalized["exp"].timestamp())
-            header = {"alg": algorithm, "typ": "JWT"}
-            signing_input = f"{self._b64(json.dumps(header, separators=(',', ':')).encode())}.{self._b64(json.dumps(normalized, separators=(',', ':')).encode())}"
-            signature = hmac.new(key.encode(), signing_input.encode(), hashlib.sha256).digest()
-            return f"{signing_input}.{self._b64(signature)}"
-
-        def decode(self, token: str, key: str, algorithms: list[str]) -> dict[str, Any]:
-            if "HS256" not in algorithms:
-                raise JWTError("Unsupported algorithm")
-            try:
-                header_b64, payload_b64, sig_b64 = token.split(".")
-            except ValueError as exc:
-                raise JWTError("Malformed token") from exc
-            signing_input = f"{header_b64}.{payload_b64}"
-            expected = self._b64(hmac.new(key.encode(), signing_input.encode(), hashlib.sha256).digest())
-            if not hmac.compare_digest(expected, sig_b64):
-                raise JWTError("Invalid signature")
-            payload = json.loads(self._unb64(payload_b64))
-            if payload.get("exp") and int(payload["exp"]) < int(utcnow().timestamp()):
-                raise JWTError("Expired token")
-            return payload
-
-    jwt = _JWTShim()
+import jwt
 
 try:  # pragma: no cover - preferred production path
     from passlib.context import CryptContext
@@ -115,11 +72,12 @@ def create_access_token(subject: str, role: str) -> str:
 
 
 def create_refresh_token(subject: str) -> str:
-    return create_token(subject, "refresh", timedelta(days=settings.refresh_token_expire_days))
+    # The random ID keeps two tokens made in the same second different.
+    return create_token(subject, "refresh", timedelta(days=settings.refresh_token_expire_days), {"jti": str(uuid4())})
 
 
 def decode_token(token: str) -> dict[str, Any] | None:
     try:
         return jwt.decode(token, settings.jwt_secret_key, algorithms=[settings.jwt_algorithm])
-    except JWTError:
+    except jwt.PyJWTError:
         return None

@@ -5,6 +5,7 @@ import AlertDetail from './pages/AlertDetail';
 import Alerts from './pages/Alerts';
 import CaseDetail from './pages/CaseDetail';
 import Cases from './pages/Cases';
+import ChangePassword from './pages/ChangePassword';
 import Dashboard from './pages/Dashboard';
 import Login from './pages/Login';
 import NotFound from './pages/NotFound';
@@ -16,7 +17,13 @@ import ThreatIntel from './pages/ThreatIntel';
 function ProtectedRoute() {
   const session = useAuthStore((state) => state.session);
   if (!session?.access_token) return <Navigate to="/login" replace />;
+  if (session.user?.must_change_password) return <Navigate to="/change-password" replace />;
   return <MainLayout />;
+}
+
+function ChangePasswordRoute() {
+  const session = useAuthStore((state) => state.session);
+  return session?.access_token ? <ChangePassword /> : <Navigate to="/login" replace />;
 }
 
 export default function App() {
@@ -24,6 +31,7 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/login" element={<Login />} />
+        <Route path="/change-password" element={<ChangePasswordRoute />} />
         <Route element={<ProtectedRoute />}>
           <Route path="/" element={<Dashboard />} />
           <Route path="/alerts" element={<Alerts />} />

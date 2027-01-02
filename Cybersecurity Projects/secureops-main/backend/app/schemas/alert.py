@@ -16,6 +16,7 @@ class AlertBase(BaseModel):
     severity: AlertSeverity
     source: str = Field(min_length=2, max_length=120)
     source_ref: str | None = None
+    source_device: str | None = None
     category: str = Field(min_length=2, max_length=120)
     iocs: list[IOCItem] = []
     raw_log: str | None = None

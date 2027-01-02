@@ -1,4 +1,4 @@
-from datetime import timedelta
+from datetime import datetime, timedelta
 
 from fastapi import APIRouter, Depends
 from sqlalchemy import func, select
@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user
 from app.database import get_db
-from app.models.alert import Alert, AlertSeverity, AlertStatus
+from app.models.alert import Alert, AlertHistory, AlertSeverity, AlertStatus
 from app.models.case import Case, CaseStatus
 from app.models.user import User
 from app.services.alert_service import alert_stats
@@ -16,6 +16,44 @@ from app.utils.helpers import now_utc
 
 router = APIRouter()
 
+FINISHED_ALERT = [AlertStatus.RESOLVED.value, AlertStatus.FALSE_POSITIVE.value, AlertStatus.CLOSED.value]
+
+
+# These return None, not 0, when there is nothing to measure.
+def _rate(part: int, total: int) -> float | None:
+    return round((part / total) * 100, 2) if total else None
+
+
+def _mean_seconds(spans: list[tuple[datetime, datetime]]) -> float | None:
+    return sum((end - start).total_seconds() for start, end in spans) / len(spans) if spans else None
+
+
+def _mttr_minutes(db: Session) -> float | None:
+    """Mean time from an alert arriving to an analyst first finishing it."""
+    mean = _mean_seconds(db.execute(
+        select(Alert.created_at, func.min(AlertHistory.timestamp))
+        .join(AlertHistory, AlertHistory.alert_id == Alert.id)
+        .where(AlertHistory.field_changed == "status", AlertHistory.new_value.in_(FINISHED_ALERT))
+        .group_by(Alert.id, Alert.created_at)
+    ).all())
+    return None if mean is None else round(mean / 60, 1)
+
+
+def _mttc_hours(db: Session) -> float | None:
+    """Mean time from opening a case to closing it."""
+    mean = _mean_seconds(db.execute(
+        select(Case.created_at, Case.closed_at).where(Case.status == CaseStatus.CLOSED, Case.closed_at.is_not(None))
+    ).all())
+    return None if mean is None else round(mean / 3600, 1)
+
+
+def _sla_compliance_rate(db: Session, breached: int) -> float | None:
+    """Share of cases closed in time. Open cases that still have time left are not counted."""
+    met = db.execute(
+        select(func.count(Case.id)).where(Case.status == CaseStatus.CLOSED, Case.closed_at <= Case.sla_deadline)
+    ).scalar_one()
+    return _rate(met, met + breached)
+
 
 @router.get("/stats")
 def stats(db: Session = Depends(get_db), _: User = Depends(get_current_user)) -> dict:
@@ -23,17 +61,18 @@ def stats(db: Session = Depends(get_db), _: User = Depends(get_current_user)) ->
     cases = case_stats(db)
     total_alerts = db.execute(select(func.count(Alert.id))).scalar_one()
     total_cases = db.execute(select(func.count(Case.id))).scalar_one()
+    alerts_in_cases = db.execute(select(func.count(Alert.id)).where(Alert.case_id.is_not(None))).scalar_one()
     closed_cases = db.execute(select(func.count(Case.id)).where(Case.status == CaseStatus.CLOSED)).scalar_one()
     return {
         "alerts": alerts,
         "cases": cases,
         "total_alerts": total_alerts,
         "total_cases": total_cases,
-        "alert_to_case_conversion_rate": round((total_cases / total_alerts) * 100, 2) if total_alerts else 0,
-        "case_closure_rate": round((closed_cases / total_cases) * 100, 2) if total_cases else 0,
-        "mttr_minutes": 42,
-        "mttc_hours": 18,
-        "sla_compliance_rate": 94,
+        "alert_to_case_conversion_rate": _rate(alerts_in_cases, total_alerts),
+        "case_closure_rate": _rate(closed_cases, total_cases),
+        "mttr_minutes": _mttr_minutes(db),
+        "mttc_hours": _mttc_hours(db),
+        "sla_compliance_rate": _sla_compliance_rate(db, cases["sla_breached"]),
     }
 
 
@@ -128,8 +167,8 @@ def deep_analytics(db: Session = Depends(get_db), _: User = Depends(get_current_
             for analyst, count, avg in workload
         ],
         "risk_indicators": {
-            "false_positive_rate": round((false_positive / total_alerts) * 100, 2) if total_alerts else 0,
-            "edr_alert_share": round((edr_alerts / total_alerts) * 100, 2) if total_alerts else 0,
+            "false_positive_rate": _rate(false_positive, total_alerts),
+            "edr_alert_share": _rate(edr_alerts, total_alerts),
             "critical_unassigned": critical_unassigned,
         },
     }

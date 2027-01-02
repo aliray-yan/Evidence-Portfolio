@@ -4,7 +4,9 @@ Main application window: tab container, status bar, API polling worker.
 """
 from __future__ import annotations
 import time
+from pathlib import Path
 from typing import Any, Optional
+from urllib.parse import urlsplit
 
 from PyQt6.QtCore import QSize, Qt, QThread, QTimer, pyqtSignal, pyqtSlot
 from PyQt6.QtGui import QAction, QCloseEvent, QKeySequence
@@ -13,7 +15,9 @@ from PyQt6.QtWidgets import (
     QMessageBox, QProgressBar, QPushButton, QStatusBar,
     QSystemTrayIcon, QTabWidget, QVBoxLayout, QWidget,
 )
+from ihadrs.api.token import PUBLIC_TOKENS, read_token
 from ihadrs.constants import APP_FULL_NAME, APP_NAME, APP_VERSION
+from ihadrs.ui.tabs.monitor_tab import protection_label
 
 
 class APIWorker(QThread):
@@ -37,13 +41,18 @@ class APIWorker(QThread):
         while self._running:
             try:
                 r = requests.get(f"{self._url}/api/v1/status", headers=self._headers, timeout=3)
-                if r.ok: self.status_received.emit(r.json())
+                r.raise_for_status()
+                self.status_received.emit(r.json())
                 r = requests.get(f"{self._url}/api/v1/threats?limit=50", headers=self._headers, timeout=3)
-                if r.ok: self.threats_received.emit(r.json().get("threats", []))
+                r.raise_for_status()
+                self.threats_received.emit(r.json().get("threats", []))
                 r = requests.get(f"{self._url}/api/v1/stats?hours=24", headers=self._headers, timeout=3)
-                if r.ok: self.stats_received.emit(r.json())
+                r.raise_for_status()
+                self.stats_received.emit(r.json())
             except requests.exceptions.ConnectionError:
                 self.connection_error.emit(f"Cannot connect to {self._url}")
+            except requests.exceptions.HTTPError as e:
+                self.connection_error.emit(f"Daemon error: HTTP {e.response.status_code}")
             except Exception as e:
                 self.connection_error.emit(str(e))
             self.msleep(self._interval)
@@ -72,16 +81,18 @@ class IHADRSStatusBar(QStatusBar):
         self.addPermanentWidget(self._thr)
         self.addPermanentWidget(self._up)
 
-    def update_status(self, connected: bool, threat_count: int = 0):
+    def update_status(self, connected: bool, threat_count: int = 0,
+                      protection: Optional[dict] = None, error: str = "Daemon not running"):
         if connected:
             if threat_count > 0:
                 self._prot.setText(f"🔴  {threat_count} ACTIVE THREATS")
                 self._prot.setObjectName("status_critical")
             else:
-                self._prot.setText("🟢  PROTECTED")
-                self._prot.setObjectName("status_healthy")
+                text, style = protection_label(protection)
+                self._prot.setText(text)
+                self._prot.setObjectName(style)
         else:
-            self._prot.setText("⚪  DAEMON NOT RUNNING")
+            self._prot.setText(f"⚪  {error.upper()}")
             self._prot.setObjectName("status_degraded")
         self._prot.style().unpolish(self._prot)
         self._prot.style().polish(self._prot)
@@ -100,6 +111,7 @@ class MainWindow(QMainWindow):
         super().__init__(parent)
         self._api_worker: Optional[APIWorker] = None
         self._connected  = False
+        self._uptime     = 0.0
         self._last_threats = 0
         self._setup_window()
         self._build_menu()
@@ -186,6 +198,10 @@ class MainWindow(QMainWindow):
     def _start_api_worker(self):
         url   = self._settings_tab.get_api_url()
         token = self._settings_tab.get_api_token()
+        # The generated token only belongs to the daemon on this computer
+        if (not token or token in PUBLIC_TOKENS) and \
+                urlsplit(url).hostname in ("127.0.0.1", "localhost", "::1"):
+            token = read_token(Path("data")) or token
         if not token:
             self._status_bar.update_status(False)
             return
@@ -204,7 +220,8 @@ class MainWindow(QMainWindow):
     @pyqtSlot(dict)
     def _on_status(self, data: dict):
         self._connected = True
-        self._status_bar.update_status(True, self._last_threats)
+        self._uptime = data.get("uptime_seconds", 0.0)
+        self._status_bar.update_status(True, self._last_threats, data.get("protection"))
         self._monitor_tab.update_status(data)
 
     @pyqtSlot(list)
@@ -216,12 +233,14 @@ class MainWindow(QMainWindow):
     @pyqtSlot(dict)
     def _on_stats(self, stats: dict):
         self._analysis_tab.update_stats(stats)
-        self._status_bar.update_metrics(threats_24h=stats.get("total_threats", 0))
+        self._status_bar.update_metrics(stats.get("total_threats", 0), self._uptime)
+        self._monitor_tab.update_threats(stats.get("total_threats", 0))
 
     @pyqtSlot(str)
     def _on_error(self, err: str):
         self._connected = False
-        self._status_bar.update_status(False)
+        self._status_bar.update_status(False, error=err)
+        self._monitor_tab.show_error(err)
 
     def _on_export(self):
         from PyQt6.QtWidgets import QFileDialog

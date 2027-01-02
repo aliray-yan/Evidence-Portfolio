@@ -7,6 +7,7 @@ import Modal from '../components/common/Modal';
 import CaseBoard from '../components/cases/CaseBoard';
 import CaseForm from '../components/cases/CaseForm';
 import CaseList from '../components/cases/CaseList';
+import LoadError from '../components/common/LoadError';
 import Loading from '../components/common/Loading';
 import Pagination from '../components/common/Pagination';
 import { useCaseBoard, useCases } from '../hooks/useCases';
@@ -42,8 +43,8 @@ export default function Cases() {
           <Button icon={Plus} onClick={() => setOpen(true)}>New case</Button>
         </div>
       </div>
-      {view === 'board' ? board.isLoading ? <Loading label="Loading board" /> : <CaseBoard board={board.data || {}} /> : list.isLoading ? <Loading label="Loading cases" /> : <CaseList cases={list.data?.items || []} />}
-      {view === 'list' ? <Pagination page={page} pageSize={25} total={list.data?.total || 0} onPageChange={setPage} /> : null}
+      {view === 'board' ? board.isLoading ? <Loading label="Loading board" /> : board.isError ? <LoadError what="cases" /> : <CaseBoard board={board.data || {}} /> : list.isLoading ? <Loading label="Loading cases" /> : list.isError ? <LoadError what="cases" /> : <CaseList cases={list.data?.items || []} />}
+      {view === 'list' && !list.isError ? <Pagination page={page} pageSize={25} total={list.data?.total || 0} onPageChange={setPage} /> : null}
       <Modal open={open} title="Create Case" onClose={() => setOpen(false)}>
         <CaseForm onSubmit={(payload) => create.mutate(payload)} isLoading={create.isPending} />
       </Modal>

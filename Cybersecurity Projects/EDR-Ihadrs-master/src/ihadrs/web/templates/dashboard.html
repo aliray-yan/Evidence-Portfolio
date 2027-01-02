@@ -30,7 +30,7 @@
   <!-- ====== NAV TABS ====== -->
   <nav class="tab-bar">
     <button class="tab-btn active" data-tab="overview">Overview</button>
-    <button class="tab-btn" data-tab="alerts">Alerts <span class="badge" id="alert-badge">0</span></button>
+    <button class="tab-btn" data-tab="alerts">Alerts <span class="badge" id="alert-badge"></span></button>
     <button class="tab-btn" data-tab="events">Events</button>
     <button class="tab-btn" data-tab="rules">Rules</button>
   </nav>
@@ -74,7 +74,7 @@
           <div class="metric-icon">EV</div>
           <div class="metric-body">
             <div class="metric-value" id="m-eps">—</div>
-            <div class="metric-label">Events/sec</div>
+            <div class="metric-label">Avg events/sec</div>
           </div>
         </div>
         <div class="metric-card neutral">
@@ -114,7 +114,7 @@
         <div class="card-body">
           <table class="data-table" id="recent-threats-table">
             <thead><tr><th>Time</th><th>Severity</th><th>Category</th><th>Resource</th><th>Confidence</th></tr></thead>
-            <tbody><tr><td colspan="5" class="empty">No threats detected yet.</td></tr></tbody>
+            <tbody><tr><td colspan="5" class="empty">Loading…</td></tr></tbody>
           </table>
         </div>
       </div>
@@ -155,9 +155,9 @@
         <div class="split-left">
           <table class="data-table selectable" id="alerts-table">
             <thead><tr><th><input type="checkbox" id="select-all-alerts" title="Select all visible alerts" /></th><th>Time</th><th>Severity</th><th>Status</th><th>Category</th><th>Resource</th></tr></thead>
-            <tbody><tr><td colspan="6" class="empty">No alerts.</td></tr></tbody>
+            <tbody><tr><td colspan="6" class="empty">Loading…</td></tr></tbody>
           </table>
-          <div class="table-footer" id="alerts-count">0 alerts</div>
+          <div class="table-footer" id="alerts-count"></div>
         </div>
 
         <!-- Alert detail -->
@@ -178,16 +178,16 @@
       </div>
       <table class="data-table" id="events-table">
         <thead><tr><th>Timestamp</th><th>Type</th><th>Source</th><th>Details</th></tr></thead>
-        <tbody><tr><td colspan="4" class="empty">No events. Start the IHADRS daemon first.</td></tr></tbody>
+        <tbody><tr><td colspan="4" class="empty">Loading…</td></tr></tbody>
       </table>
-      <div class="table-footer" id="events-count">0 events</div>
+      <div class="table-footer" id="events-count"></div>
     </section>
 
     <!-- ── RULES TAB ────────────────────────────────── -->
     <section id="tab-rules" class="tab-panel">
       <div class="toolbar">
         <input type="text" id="rule-search" class="search-box" placeholder="Search rules..." oninput="filterRules()" />
-        <span id="rules-count" class="table-footer" style="margin:0 8px;">0 rules</span>
+        <span id="rules-count" class="table-footer" style="margin:0 8px;"></span>
       </div>
       <table class="data-table" id="rules-table">
         <thead><tr><th>Rule ID</th><th>Name</th><th>Severity</th><th>Category</th><th>Techniques</th><th>Enabled</th></tr></thead>
@@ -208,7 +208,7 @@
       <input type="text" id="cfg-url" class="form-input" placeholder="http://127.0.0.1:8765" />
 
       <label class="form-label">API Token</label>
-      <input type="password" id="cfg-token" class="form-input" placeholder="Leave empty if auth disabled" />
+      <input type="password" id="cfg-token" class="form-input" placeholder="Found in data/api_token" />
 
       <label class="form-label">Poll Interval (ms)</label>
       <input type="number" id="cfg-interval" class="form-input" value="3000" min="500" max="30000" step="500" />
@@ -250,9 +250,9 @@
 
         <div class="status-grid">
           <div class="status-tile"><div class="status-tile-label">State</div><div class="status-tile-value" id="soc-state">Loading</div></div>
-          <div class="status-tile"><div class="status-tile-label">Queue</div><div class="status-tile-value" id="soc-queue-depth">0</div></div>
-          <div class="status-tile"><div class="status-tile-label">High/Critical</div><div class="status-tile-value" id="soc-high-critical">0</div></div>
-          <div class="status-tile"><div class="status-tile-label">Last Upload</div><div class="status-tile-value" id="soc-last-upload">Never</div></div>
+          <div class="status-tile"><div class="status-tile-label">Queue</div><div class="status-tile-value" id="soc-queue-depth">—</div></div>
+          <div class="status-tile"><div class="status-tile-label">High/Critical</div><div class="status-tile-value" id="soc-high-critical">—</div></div>
+          <div class="status-tile"><div class="status-tile-label">Last Upload</div><div class="status-tile-value" id="soc-last-upload">—</div></div>
         </div>
 
         <div class="status-tile">

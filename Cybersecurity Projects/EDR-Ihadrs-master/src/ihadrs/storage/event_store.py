@@ -741,7 +741,7 @@ class EventStore:
             with self._connection:
                 self._connection.execute(
                     """
-                    INSERT OR REPLACE INTO threat_events
+                    INSERT OR IGNORE INTO threat_events
                         (threat_id, timestamp, attack_category, severity,
                          confidence, mitre_techniques, mitre_tactics,
                          affected_resource, summary, source_monitor,
@@ -771,6 +771,26 @@ class EventStore:
         except Exception:
             pass
 
+    def save_threat_response(self, threat_dict: dict[str, Any]) -> None:
+        """
+        Store a threat's response status and actions. Called from any thread.
+
+        The bus may not have saved the threat yet. Insert it first if needed;
+        the bus then leaves the newer row alone.
+        """
+        self._save_threat_sync(threat_dict)
+        assert self._connection
+        with self._connection:
+            self._connection.execute(
+                "UPDATE threat_events SET response_status = ?, full_json = ? "
+                "WHERE threat_id = ?",
+                (
+                    threat_dict["response_status"],
+                    json.dumps(threat_dict, default=str),
+                    threat_dict["threat_id"],
+                ),
+            )
+
     async def save_audit_record(
         self,
         action_type: str,
@@ -794,38 +814,53 @@ class EventStore:
             target:      What was acted upon (PID, IP, file path).
             threat_id:   The ThreatEvent that triggered this action.
             operator:    "auto" or the username who approved.
-            result:      "success" | "failure" | "rolled_back".
+            result:      "success" | "failure" | "rejected" | "rolled_back".
             details:     Additional context as a dict.
         """
+        def _insert() -> None:
+            self.save_audit_record_sync(
+                action_type, component, target, threat_id, operator, result, details
+            )
+
+        async with self._lock:
+            await self._run_in_executor(_insert)
+
+    def save_audit_record_sync(
+        self,
+        action_type: str,
+        component: str,
+        target: str = "",
+        threat_id: str = "",
+        operator: str = "auto",
+        result: str = "success",
+        details: Optional[dict[str, Any]] = None,
+    ) -> None:
+        """Same as save_audit_record, for callers outside the event loop."""
         import uuid
 
         audit_id = str(uuid.uuid4())
 
-        def _insert() -> None:
-            assert self._connection
-            with self._connection:
-                self._connection.execute(
-                    """
-                    INSERT INTO audit_log
-                        (audit_id, timestamp, action_type, component, target,
-                         threat_id, operator, result, details)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-                    """,
-                    (
-                        audit_id,
-                        time.time(),
-                        action_type,
-                        component,
-                        target,
-                        threat_id,
-                        operator,
-                        result,
-                        json.dumps(details or {}, default=str),
-                    ),
-                )
-
-        async with self._lock:
-            await self._run_in_executor(_insert)
+        assert self._connection
+        with self._connection:
+            self._connection.execute(
+                """
+                INSERT INTO audit_log
+                    (audit_id, timestamp, action_type, component, target,
+                     threat_id, operator, result, details)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    audit_id,
+                    time.time(),
+                    action_type,
+                    component,
+                    target,
+                    threat_id,
+                    operator,
+                    result,
+                    json.dumps(details or {}, default=str),
+                ),
+            )
 
     # =========================================================================
     # Statistics & Dashboard Queries

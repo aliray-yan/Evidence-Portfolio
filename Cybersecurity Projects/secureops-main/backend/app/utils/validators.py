@@ -21,7 +21,10 @@ def detect_ioc_type(value: str) -> str:
     except ValueError:
         pass
 
-    parsed = urlparse(cleaned)
+    try:
+        parsed = urlparse(cleaned)
+    except ValueError:  # such as http://[broken
+        return "unknown"
     if parsed.scheme in {"http", "https"} and parsed.netloc:
         return "url"
 
@@ -40,12 +43,13 @@ def detect_ioc_type(value: str) -> str:
 
 def extract_iocs(text: str) -> list[dict[str, str]]:
     candidates = set()
+    # The length limits keep these fast on text built to make them slow.
     candidates.update(re.findall(r"\b(?:\d{1,3}\.){3}\d{1,3}\b", text))
     candidates.update(re.findall(r"https?://[^\s,;\"']+", text))
     candidates.update(re.findall(r"\b[a-fA-F0-9]{32,64}\b", text))
-    candidates.update(re.findall(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b", text))
+    candidates.update(re.findall(r"\b[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9.-]{1,253}\.[A-Za-z]{2,63}\b", text))
     candidates.update(re.findall(r"\bCVE-\d{4}-\d{4,}\b", text, flags=re.IGNORECASE))
-    candidates.update(re.findall(r"\b(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}\b", text))
+    candidates.update(re.findall(r"\b(?:[A-Za-z0-9-]{1,63}\.){1,20}[A-Za-z]{2,63}\b", text))
 
     iocs: list[dict[str, str]] = []
     seen: set[str] = set()

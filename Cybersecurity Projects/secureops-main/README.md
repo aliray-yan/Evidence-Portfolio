@@ -10,7 +10,7 @@ SecureOps is a full-stack SOC analyst workbench for alert triage, threat intelli
 
 This repository contains a working product foundation, not a static prototype:
 
-- JWT login/logout/refresh, RBAC roles, audit logs, seeded users
+- JWT login/logout/refresh, RBAC roles, audit logs, one-time first password
 - Alert CRUD, filtering, priority scoring, timeline, comments, escalation, bulk actions
 - Dashboard metrics, trends, severity chart, recent alerts, top threats
 - IOC lookup, provider abstraction, quota tracking, 24-hour cache, bulk enrichment
@@ -40,6 +40,14 @@ From the `secureops` directory:
 cp .env.example .env
 ```
 
+SecureOps refuses to start without its own secrets. Run this twice and put the results in `SECRET_KEY` and `JWT_SECRET_KEY` in `.env`:
+
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(48))"
+```
+
+To only try it on your own computer, set `DEMO_MODE=true` instead. It uses random secrets, so everyone is signed out on each restart, and a new database also gets four sample accounts.
+
 Backend:
 
 ```bash
@@ -60,11 +68,13 @@ npm run dev -- --host 127.0.0.1
 
 Open `http://127.0.0.1:5173`.
 
-Seed login:
+Sign in as `admin@secureops.local`. The first start prints a one-time password in the backend terminal, and you choose your own when you sign in. If you lose it, run this from `backend`:
 
-```text
-admin@secureops.local / SecureOps!2026
+```bash
+python -m app.reset_admin
 ```
+
+Databases from older versions are upgraded on start: any built-in account still using the old published password gets a new one-time password, printed in the same place.
 
 API docs:
 
@@ -113,11 +123,13 @@ npx playwright install chromium
 npm run e2e
 ```
 
+Set `E2E_PASSWORD` to your admin password first, or the sign-in test is skipped.
+
 ## API Map
 
 Core endpoints implemented under `/api/v1`:
 
-- `/auth/login`, `/auth/logout`, `/auth/refresh`, `/auth/register`
+- `/auth/login`, `/auth/logout`, `/auth/refresh`, `/auth/register`, `/auth/change-password`
 - `/users`, `/users/me`, `/users/{id}/activity`
 - `/alerts`, `/alerts/stats`, `/alerts/{id}/timeline`, `/alerts/bulk-action`
 - `/cases`, `/cases/board`, `/cases/stats`, `/cases/{id}/timeline`
@@ -150,7 +162,7 @@ curl -X POST http://127.0.0.1:8000/api/v1/ingest/edr/alerts ^
 
 Set `EDR_INGEST_API_KEY` from Settings -> API Configuration or directly in `.env`.
 
-Repeated EDR pushes with the same `alert_id` update the existing SOC alert instead of creating duplicate alerts. This is intentional so mobile retry/backoff queues can resend safely.
+Repeated pushes with the same `alert_id` from the same device update the existing SOC alert, so mobile retry/backoff queues can resend safely. Different devices always get separate alerts.
 
 ## Deployment Notes
 

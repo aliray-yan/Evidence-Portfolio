@@ -65,7 +65,7 @@ private fun AppRiskCard(
                 when {
                     app.fromUnknownSource -> "Install source: outside trusted installers"
                     app.systemApp -> "System app"
-                    else -> "Install source: trusted or unknown-safe"
+                    else -> "Install source: trusted"
                 }
             )
             Text("Permissions: ${app.requestedPermissions.size}")

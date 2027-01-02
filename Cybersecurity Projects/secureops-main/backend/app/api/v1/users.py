@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.api.deps import get_current_user, require_roles
+from app.api.deps import get_current_user, get_signed_in_user, require_roles
 from app.database import get_db
 from app.models.user import AuditLog, User, UserRole
 from app.schemas.user import AuditLogRead, UserRead, UserUpdate
@@ -25,7 +25,7 @@ def list_users(
 
 
 @router.get("/me", response_model=UserRead)
-def me(current_user: User = Depends(get_current_user)) -> User:
+def me(current_user: User = Depends(get_signed_in_user)) -> User:
     return current_user
 
 

@@ -103,10 +103,11 @@ class BaseMonitor(ABC):
             name=f"ihadrs-{self._status.name.lower()}",
             daemon=True,
         )
-        self._monitor_thread.start()
+        # Set before the thread starts, so a monitor that crashes at once stays "not running"
         with self._status_lock:
             self._status.running = True
             self._status.start_time = time.time()
+        self._monitor_thread.start()
         self._log.info("{name} monitor started.", name=self._status.name)
 
     def _thread_entry(self) -> None:

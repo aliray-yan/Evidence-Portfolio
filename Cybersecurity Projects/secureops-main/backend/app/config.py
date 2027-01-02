@@ -1,4 +1,5 @@
 import os
+import secrets
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -97,7 +98,8 @@ class Settings:
     app_name: str = os.getenv("APP_NAME", "SecureOps")
     app_env: str = os.getenv("APP_ENV", "development")
     debug: bool = _bool("DEBUG", True)
-    secret_key: str = os.getenv("SECRET_KEY", "change-me-in-production-minimum-32-chars")
+    demo_mode: bool = _bool("DEMO_MODE", False)
+    secret_key: str = os.getenv("SECRET_KEY", "")
     frontend_url: str = os.getenv("FRONTEND_URL", "http://localhost:5173")
     allowed_hosts: str = os.getenv("ALLOWED_HOSTS", "*")
     cors_origins: str = os.getenv(
@@ -107,7 +109,7 @@ class Settings:
 
     database_url: str = os.getenv("DATABASE_URL", "sqlite:///./secureops.db")
 
-    jwt_secret_key: str = os.getenv("JWT_SECRET_KEY", "change-me-jwt-secret-minimum-32-chars")
+    jwt_secret_key: str = os.getenv("JWT_SECRET_KEY", "")
     jwt_algorithm: str = os.getenv("JWT_ALGORITHM", "HS256")
     access_token_expire_minutes: int = _int("ACCESS_TOKEN_EXPIRE_MINUTES", 30)
     refresh_token_expire_days: int = _int("REFRESH_TOKEN_EXPIRE_DAYS", 7)
@@ -148,6 +150,33 @@ class Settings:
 
 
 settings = Settings()
+
+# These were published in this repository, so anyone can know them.
+PUBLISHED_SECRETS = {
+    "change-me-in-production-minimum-32-chars",
+    "change-me-jwt-secret-minimum-32-chars",
+    "your-secret-key-min-32-chars",
+    "your-jwt-secret-key-min-32-chars",
+    "change-this-for-edr-push",
+}
+MIN_SECRET_LENGTH = 32
+
+
+def require_secure_secrets(settings: Settings) -> None:
+    """Refuse weak or published secrets. Demo mode uses random ones until the next restart."""
+    if settings.edr_ingest_api_key in PUBLISHED_SECRETS:
+        raise RuntimeError("EDR_INGEST_API_KEY is a published example value. Set your own key in .env.")
+    for name in ("secret_key", "jwt_secret_key"):
+        value = getattr(settings, name)
+        if len(value) >= MIN_SECRET_LENGTH and value not in PUBLISHED_SECRETS:
+            continue
+        if not settings.demo_mode:
+            raise RuntimeError(
+                f"{name.upper()} in .env is missing, a published example, or shorter than {MIN_SECRET_LENGTH} characters. "
+                'Create one with: python -c "import secrets; print(secrets.token_urlsafe(48))" '
+                "(or set DEMO_MODE=true to try SecureOps on your own computer)."
+            )
+        setattr(settings, name, secrets.token_urlsafe(48))
 
 
 def mask_secret(value: str | None) -> str | None:

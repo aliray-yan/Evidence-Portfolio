@@ -26,6 +26,7 @@ class UserUpdate(BaseModel):
 
 class UserRead(UserBase):
     id: str
+    must_change_password: bool = False
     last_login: datetime | None = None
     created_at: datetime
     updated_at: datetime
@@ -47,6 +48,11 @@ class TokenResponse(BaseModel):
 
 class RefreshRequest(BaseModel):
     refresh_token: str
+
+
+class ChangePasswordRequest(BaseModel):
+    current_password: str
+    new_password: str = Field(min_length=8, max_length=128)
 
 
 class PasswordResetRequest(BaseModel):

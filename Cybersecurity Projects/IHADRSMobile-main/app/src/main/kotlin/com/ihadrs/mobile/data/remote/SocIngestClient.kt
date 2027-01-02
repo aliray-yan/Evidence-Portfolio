@@ -12,7 +12,11 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 sealed class SocUploadResult {
-    data class Success(val secureOpsAlertIds: List<String>) : SocUploadResult()
+    /** [rejected] maps the position of each refused alert in the batch to the reason. */
+    data class Success(
+        val secureOpsAlertIds: List<String>,
+        val rejected: Map<Int, String> = emptyMap()
+    ) : SocUploadResult()
     data class Invalid(val message: String) : SocUploadResult()
     data class AuthError(val message: String) : SocUploadResult()
     data class Retryable(val message: String) : SocUploadResult()
@@ -60,15 +64,7 @@ class SocIngestClient @Inject constructor(
             val body = connection.readBody(code)
             connection.disconnect()
             when (code) {
-                200, 201 -> {
-                    val alertIds = runCatching {
-                        JsonParser.parseString(body).asJsonObject
-                            .getAsJsonArray("alert_ids")
-                            ?.mapNotNull { it.asString }
-                            .orEmpty()
-                    }.getOrDefault(emptyList())
-                    SocUploadResult.Success(alertIds)
-                }
+                200, 201 -> parseUploadSuccess(body)
                 400, 422 -> SocUploadResult.Invalid("Invalid SecureOps payload: HTTP $code")
                 401 -> SocUploadResult.AuthError("SecureOps rejected the ingest key.")
                 500, 503 -> SocUploadResult.Retryable("SecureOps is temporarily unavailable: HTTP $code")
@@ -109,6 +105,16 @@ class SocIngestClient @Inject constructor(
         }
     }
 }
+
+internal fun parseUploadSuccess(body: String): SocUploadResult.Success = runCatching {
+    val json = JsonParser.parseString(body).asJsonObject
+    SocUploadResult.Success(
+        secureOpsAlertIds = json.getAsJsonArray("alert_ids")?.map { it.asString }.orEmpty(),
+        rejected = json.getAsJsonArray("rejected")
+            ?.associate { it.asJsonObject.get("index").asInt to it.asJsonObject.get("error").asString }
+            .orEmpty()
+    )
+}.getOrDefault(SocUploadResult.Success(emptyList()))
 
 private fun Throwable.toConnectionMessage(): String = when (this) {
     is android.os.NetworkOnMainThreadException -> "Android blocked the network test on the main thread. Install the rebuilt APK."

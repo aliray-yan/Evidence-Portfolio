@@ -1,3 +1,9 @@
+import os
+
+# Set before the app is imported: it refuses to start without real secrets.
+os.environ.update(SECRET_KEY="test-only-secret-key-" + "s" * 32, JWT_SECRET_KEY="test-only-jwt-key-" + "j" * 32, DATABASE_URL="sqlite://")
+os.environ.pop("EDR_INGEST_API_KEY", None)
+
 import pytest
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker

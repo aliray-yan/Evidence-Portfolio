@@ -18,6 +18,7 @@ pip install ihadrs
 ihadrs start          # Start the daemon
 ihadrs ui             # Open the PyQt6 dashboard
 # Or open http://127.0.0.1:8765 in your browser for the web dashboard
+# and paste the token from data/api_token into its Settings
 ```
 
 ## Windows Clickable Install
@@ -106,11 +107,17 @@ preserving the same stable `alert_id` for SecureOps idempotency.
 Edit `config/settings.yaml` to configure:
 - Monitor poll intervals
 - Detection thresholds (ransomware rename count, brute force failures)
-- Response mode (manual / semi_auto / full_auto)
-- API authentication token
+- Response mode: `manual` (default, alerts only), `semi_auto` (waits for your approval) or `full_auto` (acts on CRITICAL threats by itself)
+- Extra addresses that may use the API (`cors_origins`), for remote access
 - Alerting channels
 
 ## API
+
+The API needs a token. A random one is created on the first run in
+`data/api_token`; keep that file private. The Windows launcher and the desktop
+app on the same computer use it by themselves. To use your own token instead,
+set the `IHADRS_API_TOKEN` environment variable. Requests from other websites
+are refused.
 
 ```bash
 # Get system status
@@ -123,7 +130,22 @@ curl -H "X-IHADRS-Token: your-token" http://127.0.0.1:8765/api/v1/threats?limit=
 curl -X POST -H "X-IHADRS-Token: your-token" \
   -d '{"reason":"Legitimate admin tool"}' \
   http://127.0.0.1:8765/api/v1/threats/{threat_id}/fp
+
+# Take action: kill_process, suspend_process, block_ip, block_process_network,
+# quarantine_file or collect_forensics
+curl -X POST -H "X-IHADRS-Token: your-token" -H "Content-Type: application/json" \
+  -d '{"action_type":"kill_process","target":"1234"}' \
+  http://127.0.0.1:8765/api/v1/response/execute
+
+# semi_auto mode: see, approve or reject waiting responses
+curl -H "X-IHADRS-Token: your-token" http://127.0.0.1:8765/api/v1/response/pending
+curl -X POST -H "X-IHADRS-Token: your-token" \
+  http://127.0.0.1:8765/api/v1/response/{threat_id}/approve   # or /reject
 ```
+
+An action that does not work returns an error, and every attempt is stored in
+the `audit_log` table. Critical Windows processes, Windows files and IHADRS
+itself are protected. Blocking network traffic needs administrator rights.
 
 ## Requirements
 

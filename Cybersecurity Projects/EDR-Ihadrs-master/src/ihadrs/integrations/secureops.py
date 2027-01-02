@@ -702,17 +702,25 @@ class SecureOpsExporter:
         due = self._queue.get_due(limit=self._max_batch_size)
         if not due:
             return
+        self._upload(settings.api_base_url, key, due)
 
+    def _upload(self, api_base_url: str, key: str, due: list[dict[str, Any]]) -> None:
         alert_ids = [item["alert_id"] for item in due]
         alerts = [item["payload"] for item in due]
 
         try:
             if len(alerts) == 1:
-                response = self._client.send_single(settings.api_base_url, key, alerts[0])
+                response = self._client.send_single(api_base_url, key, alerts[0])
             else:
-                response = self._client.send_batch(settings.api_base_url, key, alerts)
+                response = self._client.send_batch(api_base_url, key, alerts)
         except SecureOpsRequestError as exc:
             self._queue.mark_retry(alert_ids, None, f"Network failure: {exc}")
+            return
+
+        if response.status_code == 413 and len(due) > 1:
+            middle = len(due) // 2
+            self._upload(api_base_url, key, due[:middle])
+            self._upload(api_base_url, key, due[middle:])
             return
 
         self._handle_upload_response(response, alert_ids)
@@ -722,8 +730,12 @@ class SecureOpsExporter:
         message = _response_message(response)
 
         if 200 <= status_code < 300:
-            self._queue.mark_success(alert_ids)
-            self._log.info("Uploaded {n} alert(s) to SecureOps.", n=len(alert_ids))
+            rejected = _rejected_alerts(response, alert_ids)
+            self._queue.mark_success([alert_id for alert_id in alert_ids if alert_id not in rejected])
+            self._log.info("Uploaded {n} alert(s) to SecureOps.", n=len(alert_ids) - len(rejected))
+            for alert_id, error in rejected.items():
+                self._queue.mark_permanent([alert_id], 422, error)
+                self._log.warning("SecureOps rejected alert {id}: {msg}", id=alert_id, msg=error[:120])
             return
 
         if status_code == 401:
@@ -807,7 +819,7 @@ def build_secureops_payload(
 
     return {
         "alert_id": f"win-edr-{_safe_id_part(hostname)}-{threat.threat_id}",
-        "title": threat.summary or f"{threat.severity.value.title()} detection",
+        "title": (threat.summary or f"{threat.severity.value.title()} detection")[:255],
         "description": threat.technical_details or threat.user_explanation or threat.summary,
         "severity": _severity_to_secureops(threat.severity),
         "category": _category_for_threat(threat),
@@ -996,6 +1008,14 @@ def _format_ts(value: Any) -> Optional[str]:
         return datetime.fromtimestamp(float(value), tz=timezone.utc).isoformat().replace("+00:00", "Z")
     except (TypeError, ValueError):
         return None
+
+
+def _rejected_alerts(response: SecureOpsResponse, alert_ids: list[str]) -> dict[str, str]:
+    """Alerts that SecureOps refused inside an otherwise accepted batch, with the reason."""
+    try:
+        return {alert_ids[item["index"]]: str(item["error"]) for item in response.json().get("rejected", [])}
+    except (ValueError, AttributeError, KeyError, IndexError, TypeError):
+        return {}
 
 
 def _response_message(response: SecureOpsResponse) -> str:

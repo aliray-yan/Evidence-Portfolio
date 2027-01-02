@@ -84,12 +84,36 @@ function Get-DashboardBrowserProcesses {
     )
 }
 
+# Adds a one-time code, so the dashboard opens without typing the API token.
+# The token itself must not be in the address: command lines are visible.
+function Get-DashboardLaunchUrl {
+    param([string]$Url)
+
+    try {
+        $token = $env:IHADRS_API_TOKEN
+        if (-not $token) {
+            $token = (Get-Content -LiteralPath (Join-Path $script:DataDir "api_token") -Raw).Trim()
+        }
+        $baseUrl = $Url.TrimEnd("/")
+        $reply = Invoke-RestMethod `
+            -Method Post `
+            -Uri "$baseUrl/api/v1/dashboard/code" `
+            -Headers @{ "X-IHADRS-Token" = $token } `
+            -TimeoutSec 10
+        return "$baseUrl/#code=$($reply.code)"
+    } catch {
+        Write-LaunchLog "Could not sign in to the dashboard automatically: $($_.Exception.Message)"
+        return $Url
+    }
+}
+
 function Start-DashboardAppWindow {
     param(
         [string]$Url,
         [string]$SessionId
     )
 
+    $Url = Get-DashboardLaunchUrl -Url $Url
     $browser = Get-AppBrowserPath
     if (-not $browser) {
         Write-LaunchLog "No Chrome/Edge app-mode browser found. Falling back to the default browser."

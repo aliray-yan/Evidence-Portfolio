@@ -304,6 +304,8 @@ class EventType(str, Enum):
     # --- Authentication Events ---
     AUTH_LOGON_SUCCESS = "auth.logon.success"
     AUTH_LOGON_FAILURE = "auth.logon.failure"
+    AUTH_LOGOFF = "auth.logoff"
+    AUTH_EXPLICIT_CREDENTIALS = "auth.explicit_credentials"  # Attempt, not a success
     AUTH_LOGON_FAILURE_BURST = "auth.logon.failure_burst"  # Brute force
     AUTH_PRIVILEGE_USE = "auth.privilege.use"
     AUTH_ACCOUNT_CREATED = "auth.account.created"
@@ -337,7 +339,7 @@ class ResponseMode(str, Enum):
     """Operating mode for the automated response system."""
 
     MANUAL = "manual"           # Log alerts, no automated actions
-    SEMI_AUTO = "semi_auto"     # Show confirmation dialog, auto after timeout
+    SEMI_AUTO = "semi_auto"     # Wait for approval, cancel after timeout
     FULL_AUTO = "full_auto"     # Execute immediately without asking
 
 

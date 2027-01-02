@@ -335,20 +335,6 @@ class TestAutoResponder:
         result = await responder._collect_forensics("1234", {}, threat)
         assert result.success is True
 
-    @pytest.mark.asyncio
-    async def test_semi_auto_timeout_auto_approves(self, tmp_path):
-        """Semi-auto mode auto-approves after timeout (1 second in test config)."""
-        config = _make_config(tmp_path, mode="semi_auto")
-        responder = AutoResponder(config)
-        responder._confirmation_timeout = 0.1
-        responder._dry_run = True
-
-        threat = _make_threat(severity=Severity.CRITICAL)
-        results = await responder.respond(threat)
-
-        # Should have executed after 0.1s timeout
-        assert threat.response_status != ResponseStatus.CANCELLED
-
     def test_extract_pid_from_string(self, tmp_path):
         config = _make_config(tmp_path, mode="full_auto")
         responder = AutoResponder(config)

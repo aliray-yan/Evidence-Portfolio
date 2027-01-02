@@ -130,7 +130,7 @@ class TestDefaultValues:
         assert config.logging.retention_days == 30
 
     def test_response_mode_default(self, config: IHADRSConfig) -> None:
-        assert config.response.mode == "semi_auto"
+        assert config.response.mode == "manual"
 
     def test_ml_defaults(self, config: IHADRSConfig) -> None:
         assert config.ml.enabled is True
@@ -176,20 +176,6 @@ class TestValidation:
     def test_anomaly_threshold_below_minus_one_raises(self, tmp_path: Path) -> None:
         with pytest.raises((ConfigValidationError, ConfigSchemaError, IHADRSError)):
             self._load_with(tmp_path, {"ml": {"anomaly_threshold": -2.0}})
-
-    def test_api_enabled_without_token_warns(self, tmp_path: Path) -> None:
-        """API enabled without token emits a UserWarning (not a hard error)."""
-        import warnings
-        config_path = tmp_path / "settings.yaml"
-        _write_yaml(config_path, {"api": {"enabled": True}})
-        with warnings.catch_warnings(record=True) as w:
-            warnings.simplefilter("always")
-            config = ConfigLoader.load(config_path)
-            # Should load successfully
-            assert config.api.enabled is True
-            # But should have warned
-            warning_messages = [str(x.message) for x in w]
-            assert any("token" in msg.lower() for msg in warning_messages)
 
     def test_negative_retention_days_raises(self, tmp_path: Path) -> None:
         with pytest.raises((ConfigValidationError, ConfigSchemaError, IHADRSError)):

@@ -2,7 +2,8 @@ from datetime import datetime
 from enum import StrEnum
 from uuid import uuid4
 
-from sqlalchemy import Boolean, DateTime, Enum, ForeignKey, Index, Integer, String, Text
+from sqlalchemy import Boolean, DateTime, Enum, ForeignKey, Index, Integer, String, Text, and_, or_
+from sqlalchemy.ext.hybrid import hybrid_property
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -43,7 +44,8 @@ class Case(Base):
     assigned_to_id: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
     escalated_to_id: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
     sla_deadline: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
-    sla_breached: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    # Nothing ever set this column. It stays so the database needs no migration.
+    _sla_breached: Mapped[bool] = mapped_column("sla_breached", Boolean, default=False, nullable=False)
     resolution_summary: Mapped[str | None] = mapped_column(Text, nullable=True)
     root_cause: Mapped[str | None] = mapped_column(Text, nullable=True)
     lessons_learned: Mapped[str | None] = mapped_column(Text, nullable=True)
@@ -58,6 +60,23 @@ class Case(Base):
     tasks: Mapped[list["CaseTask"]] = relationship(back_populates="case", cascade="all, delete-orphan")
     comments: Mapped[list["CaseComment"]] = relationship(back_populates="case", cascade="all, delete-orphan")
     attachments: Mapped[list["CaseAttachment"]] = relationship(back_populates="case", cascade="all, delete-orphan")
+
+    @hybrid_property
+    def sla_breached(self) -> bool:
+        """Closed after the deadline, or still open past it."""
+        finished = self.closed_at if self.status == CaseStatus.CLOSED else now_utc()
+        if not self.sla_deadline or not finished:
+            return False
+        # SQLite returns times without a timezone
+        return finished.replace(tzinfo=None) > self.sla_deadline.replace(tzinfo=None)
+
+    @sla_breached.inplace.expression
+    @classmethod
+    def _sla_breached_expression(cls):
+        return or_(
+            and_(cls.status == CaseStatus.CLOSED, cls.closed_at > cls.sla_deadline),
+            and_(cls.status != CaseStatus.CLOSED, cls.sla_deadline < now_utc()),
+        )
 
 
 class CaseAlert(Base):

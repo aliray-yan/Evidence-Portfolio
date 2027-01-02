@@ -1,10 +1,11 @@
 from fastapi import APIRouter, Depends, Header, HTTPException, Request, status
+from pydantic import ValidationError
 from sqlalchemy.orm import Session
 
 from app.config import settings
 from app.database import get_db
 from app.schemas.alert import AlertRead
-from app.schemas.ingest import EDRAlertBatch, EDRAlertIn, EDRIngestResult
+from app.schemas.ingest import EDRAlertBatch, EDRAlertIn, EDRIngestResult, EDRRejectedAlert
 from app.services.alert_service import upsert_alert_by_source_ref
 from app.services.edr_normalizer import normalize_edr_alert
 from app.services.websocket_manager import websocket_manager
@@ -56,13 +57,24 @@ async def ingest_edr_alert_batch(
     db: Session = Depends(get_db),
     _: None = Depends(_verify_ingest_key),
 ) -> EDRIngestResult:
+    accepted: list[EDRAlertIn] = []
+    rejected: list[EDRRejectedAlert] = []
+    for index, item in enumerate(payload.alerts):
+        try:
+            accepted.append(EDRAlertIn.model_validate(item))
+        except ValidationError as exc:
+            reasons = [": ".join([*map(str, error["loc"]), error["msg"]]) for error in exc.errors()]
+            rejected.append(EDRRejectedAlert(index=index, error="; ".join(reasons)[:500]))
+    if not accepted:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, [item.model_dump() for item in rejected])
+
     alert_ids = []
     created_count = 0
     updated_count = 0
-    for item in payload.alerts:
+    for item in accepted:
         alert, created = upsert_alert_by_source_ref(db, normalize_edr_alert(item), user_id=None)
         alert_ids.append(alert.id)
         created_count += 1 if created else 0
         updated_count += 0 if created else 1
         await websocket_manager.broadcast("alert_created" if created else "alert_updated", AlertRead.model_validate(alert).model_dump(mode="json"))
-    return EDRIngestResult(created=created_count, updated=updated_count, alert_ids=alert_ids)
+    return EDRIngestResult(created=created_count, updated=updated_count, alert_ids=alert_ids, rejected=rejected)

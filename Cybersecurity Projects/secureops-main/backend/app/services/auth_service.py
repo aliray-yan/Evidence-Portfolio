@@ -1,7 +1,8 @@
+import secrets
 from datetime import timedelta
 
 from fastapi import HTTPException, Request, status
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from app.config import settings
@@ -11,7 +12,15 @@ from app.utils.helpers import now_utc
 from app.utils.security import create_access_token, create_refresh_token, hash_password, verify_password
 
 
-DEFAULT_PASSWORD = "SecureOps!2026"
+ADMIN_EMAIL = "admin@secureops.local"
+DEMO_ACCOUNTS = [
+    ("senior@secureops.local", "Maya Senior Analyst", UserRole.SENIOR_ANALYST),
+    ("analyst1@secureops.local", "Aiden Malware Analyst", UserRole.ANALYST),
+    ("analyst2@secureops.local", "Noor Incident Analyst", UserRole.ANALYST),
+    ("viewer@secureops.local", "Executive Viewer", UserRole.VIEWER),
+]
+# Older versions gave every account this password. It is kept only to find and replace it.
+PUBLISHED_PASSWORD = "SecureOps!2026"
 
 
 def log_audit(db: Session, user_id: str | None, action: str, request: Request | None = None, details: dict | None = None) -> None:
@@ -70,17 +79,47 @@ def issue_tokens(db: Session, user: User, request: Request | None = None) -> tup
     return access_token, refresh_token
 
 
-def ensure_default_users(db: Session) -> None:
-    existing = db.execute(select(User.id).limit(1)).first()
-    if existing:
-        return
-    users = [
-        UserCreate(email="admin@secureops.local", password=DEFAULT_PASSWORD, full_name="SOC Administrator", role=UserRole.ADMIN),
-        UserCreate(email="senior@secureops.local", password=DEFAULT_PASSWORD, full_name="Maya Senior Analyst", role=UserRole.SENIOR_ANALYST),
-        UserCreate(email="analyst1@secureops.local", password=DEFAULT_PASSWORD, full_name="Aiden Malware Analyst", role=UserRole.ANALYST),
-        UserCreate(email="analyst2@secureops.local", password=DEFAULT_PASSWORD, full_name="Noor Incident Analyst", role=UserRole.ANALYST),
-        UserCreate(email="viewer@secureops.local", password=DEFAULT_PASSWORD, full_name="Executive Viewer", role=UserRole.VIEWER),
-    ]
-    for payload in users:
-        create_user(db, payload)
+def _end_sessions(db: Session, user: User) -> None:
+    db.execute(delete(UserSession).where(UserSession.user_id == user.id))
+
+
+def change_password(db: Session, user: User, current_password: str, new_password: str) -> None:
+    if not verify_password(current_password, user.password_hash):
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Current password is incorrect")
+    if new_password in {current_password, PUBLISHED_PASSWORD}:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Choose a password you have not used here before")
+    user.password_hash = hash_password(new_password)
+    user.must_change_password = False
+    _end_sessions(db, user)
+
+
+def issue_one_time_password(db: Session, user: User) -> str:
+    """Give the user a random password that only works until they choose their own."""
+    password = secrets.token_urlsafe(12)
+    user.password_hash = hash_password(password)
+    user.must_change_password = True
+    _end_sessions(db, user)
+    return password
+
+
+def ensure_default_users(db: Session, demo_mode: bool) -> dict[str, str]:
+    """
+    Create the first accounts, or replace the published password on existing ones.
+
+    Returns the new one-time passwords by email. They are not stored anywhere else.
+    """
+    if db.execute(select(User.id).limit(1)).first():
+        emails = [ADMIN_EMAIL, *(email for email, _, _ in DEMO_ACCOUNTS)]
+        users = [
+            user for user in db.execute(select(User).where(User.email.in_(emails))).scalars()
+            if verify_password(PUBLISHED_PASSWORD, user.password_hash)
+        ]
+    else:
+        accounts = [(ADMIN_EMAIL, "SOC Administrator", UserRole.ADMIN), *(DEMO_ACCOUNTS if demo_mode else [])]
+        users = [
+            create_user(db, UserCreate(email=email, password=secrets.token_urlsafe(32), full_name=name, role=role))
+            for email, name, role in accounts
+        ]
+    issued = {user.email: issue_one_time_password(db, user) for user in users}
     db.commit()
+    return issued

@@ -3,6 +3,7 @@ import toast from 'react-hot-toast';
 import ReportBuilder from '../components/reports/ReportBuilder';
 import ReportDashboard from '../components/reports/ReportDashboard';
 import ScheduledReports from '../components/reports/ScheduledReports';
+import LoadError from '../components/common/LoadError';
 import Loading from '../components/common/Loading';
 import { reportService } from '../services/reportService';
 
@@ -37,11 +38,11 @@ export default function Reports() {
       <ReportBuilder onGenerate={(payload) => generate.mutate(payload)} isLoading={generate.isPending} />
       <div>
         <h2 className="mb-4 text-lg font-semibold text-slate-950 dark:text-white">Generated Reports</h2>
-        {reports.isLoading ? <Loading label="Loading reports" /> : <ReportDashboard reports={reports.data || []} onDownload={download} />}
+        {reports.isLoading ? <Loading label="Loading reports" /> : reports.isError ? <LoadError what="reports" /> : <ReportDashboard reports={reports.data || []} onDownload={download} />}
       </div>
       <div>
         <h2 className="mb-4 text-lg font-semibold text-slate-950 dark:text-white">Scheduled Reports</h2>
-        <ScheduledReports items={scheduled.data || []} />
+        {scheduled.isError ? <LoadError what="scheduled reports" /> : <ScheduledReports items={scheduled.data || []} />}
       </div>
     </div>
   );

@@ -81,10 +81,10 @@ X-SecureOps-Ingest-Key: <key>
 
 ### Recommended Fields
 
-- `alert_id`: stable unique ID from the EDR
+- `alert_id`: stable ID for this finding on this device
 - `description`: analyst-readable description
 - `category`: example `Malware`, `Suspicious Login`, `Device Tampering`, `Data Exfiltration`
-- `device_id`: mobile device ID
+- `device_id`: unique ID of the device. Without it SecureOps uses `endpoint_id`, then `hostname`, to tell devices apart
 - `hostname`: device name
 - `platform`: `android`, `ios`, `windows`, `linux`, `macos`
 - `os_version`: OS version
@@ -107,6 +107,18 @@ For IHADRS-style events, include these `raw_event` fields when available:
 - `triggered_rules`: rule IDs
 - `mitre_techniques`: MITRE ATT&CK Mobile technique IDs
 - `remediation`: analyst/user remediation steps
+- `timestamp`: when it was detected. SecureOps needs this to tell a new detection from a retry
+
+`triggered_rules`, `mitre_techniques` and `remediation` must be lists of text values.
+
+### Size Limits
+
+- Whole request: 10 MB
+- One alert: 256,000 characters, nested at most 50 levels deep
+- `description`, `command_line` and IOC values: 50,000 characters
+- `category`: 2-120 characters
+- Other text fields: 255 characters
+- `iocs`: 200 items
 
 ### IOC Types
 
@@ -166,7 +178,7 @@ Example curl:
 ```bash
 curl -X POST "http://127.0.0.1:8000/api/v1/ingest/edr/alerts" \
   -H "Content-Type: application/json" \
-  -H "X-SecureOps-Ingest-Key: dev-edr-key" \
+  -H "X-SecureOps-Ingest-Key: <key>" \
   -d '{"alert_id":"mobile-edr-000001","title":"Malicious APK detected","severity":"critical","category":"Malware","device_id":"android-device-7f3a92","hostname":"ALI-PIXEL-8","platform":"android","file_hash":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","raw_event":{"event_type":"apk_malware_detected"}}'
 ```
 
@@ -202,6 +214,19 @@ Batch size limit:
 1-500 alerts per request
 ```
 
+Each alert is checked on its own. Valid alerts are stored, and the rest are listed in `rejected` by their position in the request, starting at 0:
+
+```json
+{
+  "created": 1,
+  "updated": 0,
+  "alert_ids": ["secureops-alert-uuid"],
+  "rejected": [{ "index": 1, "error": "category: String should have at least 2 characters" }]
+}
+```
+
+Do not mark rejected alerts as sent. If every alert is bad, the response is `422`.
+
 ## SecureOps Response
 
 ```json
@@ -212,7 +237,12 @@ Batch size limit:
 }
 ```
 
-The EDR should store the returned SecureOps alert ID if it needs later cross-linking. If the same `alert_id` is sent again, SecureOps updates the existing alert and returns `"created": 0, "updated": 1` with the same SecureOps alert ID.
+The EDR should store the returned SecureOps alert ID if it needs later cross-linking. If the same device sends the same `alert_id` again, SecureOps returns `"created": 0, "updated": 1` with the same SecureOps alert ID:
+
+- An identical payload is treated as a retry and changes nothing.
+- A changed payload, such as a new `timestamp`, updates the alert. Severity can rise but never drops, and a closed or resolved alert reopens. A false positive reopens only if severity rises.
+
+Two devices sending the same `alert_id` always get separate alerts.
 
 ## Retry Rules
 
@@ -228,8 +258,9 @@ The mobile EDR agent should implement a local outbound queue:
 
 Expected statuses:
 
-- `201`: accepted and alert created
+- `201`: accepted. For a batch, check `rejected`
 - `400` or `422`: invalid payload; log locally and do not retry unchanged
+- `413`: request over 10 MB; send a smaller batch
 - `401`: bad ingest key; stop retrying and surface configuration error
 - `503`: ingest key not configured or backend not ready; retry later
 - `500`: server error; retry later
@@ -264,8 +295,8 @@ Use:
 SecureOps will:
 
 - Create an alert with source `EDR`
-- Store `alert_id` as `source_ref`
-- Update the existing alert when a retry sends the same `alert_id`
+- Store `alert_id` as `source_ref` and the device as `source_device`
+- Update the existing alert when the same device sends the same `alert_id`
 - Extract IOCs from fields and raw event text
 - Store the full event in `raw_log`
 - Score priority using severity, source reliability, IOCs, category, and context

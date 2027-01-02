@@ -2,7 +2,9 @@
 
 import android.content.Context
 import android.content.pm.ApplicationInfo
+import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
+import android.content.pm.Signature
 import android.os.Build
 import com.ihadrs.mobile.data.local.dao.AppInfoDao
 import com.ihadrs.mobile.data.local.entities.AppInfoEntity
@@ -29,14 +31,29 @@ class AppRepository @Inject constructor(
     suspend fun refreshInstalledApps(): List<AppInfo> = withContext(Dispatchers.IO) {
         val pm = context.packageManager
         val cachedApps = dao.getApps().associateBy { it.packageName }
-        val apps = pm.getInstalledApplications(PackageManager.GET_META_DATA).map { app ->
-            val packageInfo = runCatching {
-                pm.getPackageInfo(app.packageName, PackageManager.GET_PERMISSIONS)
+        val installed = pm.getInstalledApplications(PackageManager.GET_META_DATA).map { app ->
+            app to runCatching {
+                pm.getPackageInfo(app.packageName, PackageManager.GET_PERMISSIONS or certificateFlag)
             }.getOrNull()
+        }
+        val sourceChecker = InstallSourceChecker(
+            installed.filter { (app, _) -> app.isSystemApp() }.associate { (app, packageInfo) ->
+                app.packageName to certificatesOf(packageInfo)
+                    .filterNot { isPublicTestKey(it.toByteArray()) }
+                    .map { it.toCharsString() }
+                    .toSet()
+            }
+        )
+        val apps = installed.map { (app, packageInfo) ->
             val permissions = packageInfo?.requestedPermissions?.toList().orEmpty()
-            val systemApp = (app.flags and ApplicationInfo.FLAG_SYSTEM) != 0 ||
-                (app.flags and ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) != 0
-            val fromUnknownSource = if (systemApp) false else isFromUnknownSource(pm, app.packageName)
+            val systemApp = app.isSystemApp()
+            val fromUnknownSource = !systemApp &&
+                app.packageName != context.packageName &&
+                sourceChecker.isUnknownSource(
+                    installerOf(pm, app.packageName),
+                    certificatesOf(packageInfo).map { it.toCharsString() }.toSet(),
+                    packageInfo?.lastUpdateTime ?: 0L
+                )
             AppInfoEntity(
                 packageName = app.packageName,
                 appName = pm.getApplicationLabel(app).toString(),
@@ -70,21 +87,29 @@ class AppRepository @Inject constructor(
 
     suspend fun getCachedApps(): List<AppInfo> = dao.getApps().map { it.toModel() }
 
-    private fun isFromUnknownSource(pm: PackageManager, packageName: String): Boolean {
-        return runCatching {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                val sourceInfo = pm.getInstallSourceInfo(packageName)
-                val source = sourceInfo.installingPackageName
-                    ?: sourceInfo.initiatingPackageName
-                    ?: sourceInfo.originatingPackageName
-                source != null && source !in trustedInstallers && packageName !in trustedPackages && trustedPackagePrefixes.none { packageName.startsWith(it) }
-            } else {
-                @Suppress("DEPRECATION")
-                val installer = pm.getInstallerPackageName(packageName)
-                installer != null && installer !in trustedInstallers && packageName !in trustedPackages && trustedPackagePrefixes.none { packageName.startsWith(it) }
-            }
-        }.getOrDefault(false)
+    /** The app that really performed the install. A missing one is treated as unknown by the caller. */
+    private fun installerOf(pm: PackageManager, packageName: String): String? = runCatching {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            // Not installingPackageName: the installing app can set that to any name it likes.
+            pm.getInstallSourceInfo(packageName).initiatingPackageName
+        } else {
+            @Suppress("DEPRECATION")
+            pm.getInstallerPackageName(packageName)
+        }
+    }.getOrNull()
+
+    @Suppress("DEPRECATION")
+    private fun certificatesOf(packageInfo: PackageInfo?): List<Signature> {
+        val signatures = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            packageInfo?.signingInfo?.apkContentsSigners
+        } else {
+            packageInfo?.signatures
+        }
+        return signatures?.toList().orEmpty()
     }
+
+    private fun ApplicationInfo.isSystemApp(): Boolean =
+        (flags and ApplicationInfo.FLAG_SYSTEM) != 0 || (flags and ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) != 0
 
     private fun calculateRiskScore(
         permissions: List<String>,
@@ -120,7 +145,6 @@ class AppRepository @Inject constructor(
         val sourceScore = if (fromUnknownSource) 35 else 0
         val trustAdjustment = when {
             systemApp -> -25
-            packageNameLooksTrusted(permissions) -> -15
             !fromUnknownSource -> -10
             else -> 0
         }
@@ -135,42 +159,13 @@ class AppRepository @Inject constructor(
     private fun List<String>.countMatches(signals: List<String>): Int =
         count { permission -> signals.any { signal -> permission.contains(signal) } }
 
-    private fun packageNameLooksTrusted(permissions: List<String>): Boolean =
-        permissions.isNotEmpty() && permissions.size >= 40
-
     private companion object {
-        val trustedInstallers = setOf(
-            "com.android.vending",
-            "com.google.android.packageinstaller",
-            "com.android.packageinstaller",
-            "com.google.android.apps.nbu.files"
-        )
-        val trustedPackages = setOf(
-            "com.facebook.katana",
-            "com.instagram.android",
-            "com.whatsapp",
-            "com.snapchat.android",
-            "com.microsoft.teams",
-            "com.mi.global.shop",
-            "com.xiaomi.smarthome",
-            "com.xiaomi.midrop",
-            "com.mi.global.bbs",
-            "com.xiaomi.scanner",
-            "com.miui.mediaeditor",
-            "com.miui.notes",
-            "com.miui.calculator",
-            "com.duokan.phone.remotecontroller"
-        )
-        val trustedPackagePrefixes = setOf(
-            "com.google.",
-            "com.android.",
-            "com.miui.",
-            "com.xiaomi.",
-            "com.mi.",
-            "com.facebook.",
-            "com.instagram.",
-            "com.microsoft."
-        )
+        @Suppress("DEPRECATION")
+        val certificateFlag = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            PackageManager.GET_SIGNING_CERTIFICATES
+        } else {
+            PackageManager.GET_SIGNATURES
+        }
     }
 }
 

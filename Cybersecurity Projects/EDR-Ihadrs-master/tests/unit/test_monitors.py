@@ -7,10 +7,11 @@ from __future__ import annotations
 import asyncio
 import socket
 import subprocess as sp
+import threading
 import time
 from pathlib import Path
 from typing import Any
-from unittest.mock import MagicMock, patch
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import psutil
 import pytest
@@ -163,6 +164,19 @@ class TestBaseMonitor:
         finally:
             await m.stop()
             bus.stop(drain_timeout_seconds=1.0)
+
+    @pytest.mark.asyncio
+    async def test_monitor_that_crashes_at_once_is_not_running(self, tmp_path, monkeypatch):
+        """Even if its thread ends before start() returns."""
+        bus = _make_bus()
+        m = FakeMonitor(_make_config(tmp_path), bus)
+        await m.initialize()
+        m._run_monitor_loop = AsyncMock(side_effect=RuntimeError("crash"))
+        real_start = threading.Thread.start
+        monkeypatch.setattr(threading.Thread, "start", lambda t: (real_start(t), t.join()))
+        await m.start()
+        assert (await m.health_check())["status"] == "failed"
+        bus.stop(drain_timeout_seconds=1.0)
 
     @pytest.mark.asyncio
     async def test_health_check_failed_not_running(self, tmp_path):

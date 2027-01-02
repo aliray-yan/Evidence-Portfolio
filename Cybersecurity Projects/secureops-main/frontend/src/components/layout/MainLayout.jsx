@@ -28,7 +28,9 @@ export default function MainLayout() {
     alert_updated: () => {
       queryClient.invalidateQueries({ queryKey: ['alerts'] });
       queryClient.invalidateQueries({ queryKey: ['dashboard'] });
-    }
+    },
+    // The access token may have expired. This request renews it, which reconnects the live feed.
+    closed: () => queryClient.invalidateQueries({ queryKey: ['me'] })
   }, wsProtocols);
 
   return (

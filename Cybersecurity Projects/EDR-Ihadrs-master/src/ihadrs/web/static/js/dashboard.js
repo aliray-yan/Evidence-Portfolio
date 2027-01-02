@@ -21,12 +21,12 @@ let cfg = {
 
 // ── STATE ───────────────────────────────────────────────────
 let state = {
-  connected: false,
   threats:   [],
+  threatsError: '',
   events:    [],
+  eventsError: '',
   rules:     [],
-  stats:     {},
-  status:    {},
+  rulesError: '',
   selectedThreatIdx: -1,
   secureops: {},
   workflow: loadWorkflowState(),
@@ -104,8 +104,11 @@ async function testConnection() {
   res.className = 'cfg-result';
   res.textContent = 'Testing…';
   try {
-    const r = await fetch(`${$('cfg-url').value.trim() || DEFAULT_URL}/healthz`,
-                          { signal: AbortSignal.timeout(3000) });
+    const r = await fetch(`${$('cfg-url').value.trim() || DEFAULT_URL}/api/v1/status`, {
+      headers: { 'X-IHADRS-Token': $('cfg-token').value.trim() },
+      signal: AbortSignal.timeout(3000),
+    });
+    if (!r.ok) throw new Error(r.status === 401 ? 'Wrong API token' : `HTTP ${r.status}`);
     const d = await r.json();
     res.className   = 'cfg-result ok';
     res.textContent = `Connected - version ${d.version || '?'}`;
@@ -200,22 +203,22 @@ async function refreshSecureOpsStatus() {
     state.secureops = data;
     renderSecureOpsStatus(data);
   } catch(e) {
-    state.secureops = { last_error: e.message };
+    state.secureops = { unavailable: true, last_error: e.message };
     renderSecureOpsStatus(state.secureops);
   }
 }
 
 function renderSecureOpsStatus(data) {
   if (!$('soc-queue-depth')) return;
-  $('soc-queue-depth').textContent = data.queue_depth ?? '0';
-  $('soc-high-critical').textContent = data.critical_high_queued ?? '0';
+  $('soc-queue-depth').textContent = data.queue_depth ?? '—';
+  $('soc-high-critical').textContent = data.critical_high_queued ?? '—';
   $('soc-last-upload').textContent = data.last_successful_upload
     ? fmtTimeFull(data.last_successful_upload)
-    : 'Never';
+    : data.unavailable ? '—' : 'Never';
   $('soc-last-error').textContent = data.last_error || (data.bad_ingest_key ? 'Bad ingest key' : 'None');
   const keyState = data.key_configured ? 'Key saved' : 'No key';
   const exportState = data.enabled ? 'Enabled' : 'Disabled';
-  $('soc-state').textContent = `${exportState} / ${keyState}`;
+  $('soc-state').textContent = data.unavailable ? 'Unavailable' : `${exportState} / ${keyState}`;
 }
 
 $('settings-toggle').onclick = openSettings;
@@ -250,57 +253,81 @@ async function apiFetch(path, options = {}) {
     headers: { ...headers, ...(options.headers || {}) },
     signal: AbortSignal.timeout(5000),
   });
+  if (r.status === 401) throw new Error('enter the token from data/api_token in Settings');
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return r.json();
 }
 
-// ── POLLING ─────────────────────────────────────────────────
-async function poll() {
+// The launcher opens /#code=... with a one-time code. Trade it for the token.
+async function redeemLaunchCode() {
+  const code = new URLSearchParams(location.hash.slice(1)).get('code');
+  if (!code) return;
+  history.replaceState(null, '', location.pathname);
   try {
-    // Status
-    const status = await apiFetch('/api/v1/status');
-    state.status = status;
-    updateStatus(status);
+    const r = await fetch('/dashboard/session', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code }),
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!r.ok) return;
+    cfg.token = (await r.json()).token;
+    localStorage.setItem('ihadrs_token', cfg.token);
+  } catch { /* The saved token, if any, is still used */ }
+}
 
-    // Threats
-    const tData = await apiFetch('/api/v1/threats?limit=100');
-    state.threats = tData.threats || [];
-    updateAlertBadge();
-    renderRecentThreats();
-    filterAlerts();
+// ── POLLING ─────────────────────────────────────────────────
+const PILL_CLASS = { protected: 'connected', partial: 'warning', unprotected: 'error' };
 
-    // Stats
-    const stats = await apiFetch('/api/v1/stats?hours=24');
-    state.stats = stats;
-    updateMetrics(stats);
-    renderCategoryBars(stats);
-
-    // Also refresh events tab if currently visible
-    if (document.getElementById('tab-events').classList.contains('active')) {
-      fetchEvents();
-    }
-
-    // SecureOps status is lightweight and keeps the settings drawer live.
-    refreshSecureOpsStatus();
-
-    if (!state.connected) {
-      state.connected = true;
-      setConnectionState('connected', 'Protected');
-    }
+async function poll() {
+  let status;
+  try {
+    status = await apiFetch('/api/v1/status');
   } catch(err) {
-    state.connected = false;
     setConnectionState('error', `Disconnected - ${err.message}`);
+    updateStatus(null);
+    showThreats(null, 'Not connected to the daemon.');
+    updateMetrics(null);
+    renderCategoryBars(null);
+    return;
   }
+  const protection = status.protection || { state: 'unprotected', summary: 'Protection unknown' };
+  setConnectionState(PILL_CLASS[protection.state] || 'error', protection.summary);
+  updateStatus(status);
+
+  // Each part reports its own failure, so one error does not hide the rest
+  const [threats, stats] = await Promise.allSettled([
+    apiFetch('/api/v1/threats?limit=100'),
+    apiFetch('/api/v1/stats?hours=24'),
+  ]);
+  showThreats(threats.value?.threats, `Could not load alerts: ${threats.reason?.message}`);
+  updateMetrics(stats.value);
+  renderCategoryBars(stats.value);
+
+  if ($('tab-events').classList.contains('active')) fetchEvents();
+
+  // SecureOps status is lightweight and keeps the settings drawer live.
+  refreshSecureOpsStatus();
+}
+
+// On failure the last loaded alerts stay, because they are still real
+function showThreats(threats, error) {
+  state.threatsError = threats ? '' : error;
+  if (threats) state.threats = threats;
+  updateAlertBadge();
+  renderRecentThreats();
+  filterAlerts();
 }
 
 async function fetchRules() {
   try {
     const d = await apiFetch('/api/v1/rules');
     state.rules = d.rules || [];
-    renderRules();
+    state.rulesError = '';
   } catch(e) {
-    renderTableError('rules-table', 6, 'Could not load rules: ' + e.message);
+    state.rulesError = 'Could not load rules: ' + e.message;
   }
+  renderRules();
 }
 
 function restartPolling() {
@@ -318,15 +345,18 @@ function setConnectionState(cls, text) {
 
 // ── STATUS UPDATE ────────────────────────────────────────────
 function updateStatus(status) {
-  const ver = status.version || '?';
-  $('version-badge').textContent = `v${ver}`;
-
-  const det = status.detection || {};
-  $('m-eps').textContent   = (det.events_per_second || 0).toFixed(2);
-  $('m-rules').textContent = det.rule_count || '-';
+  const tbody = $('monitor-table').querySelector('tbody');
+  const det = status?.detection || {};
+  $('m-eps').textContent   = det.events_per_second?.toFixed(2) ?? '—';
+  $('m-rules').textContent = det.rule_count == null ? '—'
+    : det.rule_total > det.rule_count ? `${det.rule_count}/${det.rule_total}` : det.rule_count;
+  if (!status) {
+    renderTableError('monitor-table', 4, 'Not connected to the daemon.');
+    return;
+  }
+  $('version-badge').textContent = `v${status.version || '?'}`;
 
   const monitors = status.monitors || [];
-  const tbody = $('monitor-table').querySelector('tbody');
   if (!monitors.length) {
     tbody.innerHTML = '<tr><td colspan="4" class="empty">No monitors running.</td></tr>';
     return;
@@ -334,19 +364,23 @@ function updateStatus(status) {
   tbody.innerHTML = monitors.map(m => `
     <tr>
       <td>${esc(m.name || '')}</td>
-      <td><span class="severity-chip ${m.running ? 'severity-low' : 'severity-critical'}">${m.running ? 'RUNNING' : 'STOPPED'}</span></td>
-      <td>${(m.events_published || 0).toLocaleString()}</td>
-      <td>${m.errors || 0}</td>
+      <td>${monitorChip(m)}${m.issues?.length ? `<div class="field-hint" style="margin-top:4px">${esc(m.issues.join(', '))}</div>` : ''}</td>
+      <td>${m.events_published?.toLocaleString() ?? '—'}</td>
+      <td>${m.errors ?? '—'}</td>
     </tr>`).join('');
+}
+
+function monitorChip(m) {
+  const [cls, text] = !m.running ? ['critical', 'STOPPED']
+    : m.status === 'healthy' ? ['low', 'RUNNING'] : ['high', 'DEGRADED'];
+  return `<span class="severity-chip severity-${cls}">${text}</span>`;
 }
 
 // ── METRIC CARDS ─────────────────────────────────────────────
 function updateMetrics(stats) {
-  const sev = stats.by_severity || {};
-  $('m-critical').textContent = sev.CRITICAL || 0;
-  $('m-high').textContent     = sev.HIGH     || 0;
-  $('m-medium').textContent   = sev.MEDIUM   || 0;
-  $('m-low').textContent      = sev.LOW      || 0;
+  ['CRITICAL', 'HIGH', 'MEDIUM', 'LOW'].forEach(sev => {
+    $(`m-${sev.toLowerCase()}`).textContent = stats ? stats.by_severity?.[sev] || 0 : '—';
+  });
 }
 
 // ── ALERT BADGE ───────────────────────────────────────────────
@@ -361,7 +395,7 @@ function renderRecentThreats() {
   const tbody = $('recent-threats-table').querySelector('tbody');
   const recent = state.threats.slice(0, 10);
   if (!recent.length) {
-    tbody.innerHTML = '<tr><td colspan="5" class="empty">No threats detected yet.</td></tr>';
+    tbody.innerHTML = `<tr><td colspan="5" class="empty">${esc(state.threatsError || 'No threats detected yet.')}</td></tr>`;
     return;
   }
   tbody.innerHTML = recent.map(t => `
@@ -376,12 +410,12 @@ function renderRecentThreats() {
 
 // ── CATEGORY BARS (overview) ─────────────────────────────────
 function renderCategoryBars(stats) {
-  const byCat = stats.by_category || {};
+  const byCat = stats?.by_category || {};
   const entries = Object.entries(byCat).sort((a,b) => b[1]-a[1]);
   const max = Math.max(...entries.map(e=>e[1]), 1);
   const container = $('category-bars');
   if (!entries.length) {
-    container.innerHTML = '<p style="color:var(--muted);padding:16px;text-align:center">No data yet.</p>';
+    container.innerHTML = `<p style="color:var(--muted);padding:16px;text-align:center">${stats ? 'No data yet.' : 'Could not load.'}</p>`;
     return;
   }
   container.innerHTML = entries.map(([cat, cnt]) => `
@@ -565,8 +599,7 @@ function filterAlerts() {
 
   const tbody = $('alerts-table').querySelector('tbody');
   if (!filtered.length) {
-    tbody.innerHTML = '<tr><td colspan="6" class="empty">No matching alerts.</td></tr>';
-    $('alerts-count').textContent = '0 alerts';
+    renderTableError('alerts-table', 6, (!state.threats.length && state.threatsError) || 'No matching alerts.');
     updateAlertSelectionUi();
     return;
   }
@@ -714,11 +747,8 @@ Elevated: ${pc.is_elevated ? 'Yes' : 'No'}${pc.sha256 ? '\nSHA256:  '+esc(pc.sha
 async function markFP(threatId) {
   if (!confirm('Mark this threat as a false positive?')) return;
   try {
-    const headers = { 'Content-Type': 'application/json' };
-    if (cfg.token) headers['X-IHADRS-Token'] = cfg.token;
-    await fetch(`${cfg.url}/api/v1/threats/${threatId}/fp`, {
+    await apiFetch(`/api/v1/threats/${threatId}/fp`, {
       method: 'POST',
-      headers,
       body: JSON.stringify({ marked_by: 'web_dashboard', reason: 'Marked via web UI' }),
     });
     setAlertStatus(threatId, 'false_positive');
@@ -770,10 +800,12 @@ async function fetchEvents() {
   try {
     const d = await apiFetch('/api/v1/events?limit=200');
     state.events = d.events || [];
-    filterEvents();
+    state.eventsError = '';
   } catch(e) {
-    renderTableError('events-table', 4, 'Could not load events: ' + e.message);
+    state.events = [];
+    state.eventsError = 'Could not load events: ' + e.message;
   }
+  filterEvents();
 }
 
 function filterEvents() {
@@ -784,8 +816,8 @@ function filterEvents() {
 
   const tbody = $('events-table').querySelector('tbody');
   if (!filtered.length) {
-    tbody.innerHTML = '<tr><td colspan="4" class="empty">No events.</td></tr>';
-    $('events-count').textContent = '0 events';
+    renderTableError('events-table', 4, state.eventsError || 'No events.');
+    $('events-count').textContent = state.eventsError ? '' : '0 events';
     return;
   }
   tbody.innerHTML = filtered.slice(0, 200).map(e => {
@@ -817,10 +849,12 @@ function renderRules() {
     ? state.rules.filter(r => (r.rule_id+r.name+r.attack_category).toLowerCase().includes(q))
     : state.rules;
 
-  $('rules-count').textContent = `${filtered.length} / ${state.rules.length} rules`;
+  const enabled = state.rules.filter(r => r.enabled).length;
+  $('rules-count').textContent = state.rulesError ? ''
+    : `${filtered.length} / ${state.rules.length} rules | ${enabled} enabled, ${state.rules.length - enabled} disabled`;
   const tbody = $('rules-table').querySelector('tbody');
   if (!filtered.length) {
-    tbody.innerHTML = '<tr><td colspan="6" class="empty">No rules.</td></tr>';
+    renderTableError('rules-table', 6, state.rulesError || 'No rules.');
     return;
   }
   tbody.innerHTML = filtered.map(r => `
@@ -887,4 +921,4 @@ function toast(msg, duration = 3000) {
 }
 
 // ── BOOT ─────────────────────────────────────────────────────
-restartPolling();
+redeemLaunchCode().finally(restartPolling);

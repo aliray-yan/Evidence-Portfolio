@@ -48,7 +48,7 @@ def _make_test_client(config: Any) -> Any:
 
     server = APIServer(config)
     app = server._build_app()
-    return TestClient(app, raise_server_exceptions=True), server
+    return TestClient(app, raise_server_exceptions=True, base_url="http://127.0.0.1:18765"), server
 
 
 AUTH_HEADERS = {"X-IHADRS-Token": "test-token-for-unit-tests"}
@@ -190,22 +190,93 @@ class TestStatusEndpoint:
         assert "monitors" in data
         assert isinstance(data["monitors"], list)
 
+    @staticmethod
+    def _monitor(running=True, health="healthy"):
+        return MagicMock(
+            **{"name": "ProcessMonitor"},
+            health_check=AsyncMock(return_value={
+                "name": "ProcessMonitor", "running": running, "status": health, "issues": [],
+            }),
+        )
+
+    @staticmethod
+    def _engine(active=28, total=30):
+        engine = MagicMock(rule_count=active)
+        engine.get_metrics.return_value = {}
+        engine._rule_evaluator._all_rules = [None] * total
+        return engine
+
+    def _status(self, tmp_path, monitors, failed=None, engine=None):
+        client, server = _make_test_client(_make_config(tmp_path))
+        server.monitors = monitors
+        server.failed_monitors = failed or {}
+        server.detection_engine = engine or self._engine()
+        return client.get("/api/v1/status", headers=AUTH_HEADERS).json()
+
+    def test_protected_only_when_every_monitor_is_healthy(self, tmp_path):
+        good = self._monitor()
+        assert self._status(tmp_path, [good, good])["protection"]["state"] == "protected"
+
+        stopped = self._status(tmp_path, [good, self._monitor(running=False, health="failed")])
+        assert stopped["protection"] == {
+            "state": "partial", "summary": "Partly protected: 1 of 2 monitors working",
+        }
+        degraded = self._status(tmp_path, [good, self._monitor(health="degraded")])
+        assert degraded["protection"]["state"] == "partial"
+
+    def test_not_protected_without_monitors_or_rules(self, tmp_path):
+        assert self._status(tmp_path, [])["protection"]["state"] == "unprotected"
+        stopped = self._monitor(running=False, health="failed")
+        assert self._status(tmp_path, [stopped])["protection"]["state"] == "unprotected"
+        no_rules = self._status(tmp_path, [self._monitor()], engine=self._engine(active=0))
+        assert no_rules["protection"]["state"] == "unprotected"
+
+    def test_monitors_that_failed_are_listed(self, tmp_path):
+        broken = MagicMock(health_check=AsyncMock(side_effect=RuntimeError("boom")))
+        broken.name = "FileMonitor"
+        data = self._status(tmp_path, [self._monitor(), broken],
+                            failed={"authentication": "run as Administrator"})
+        by_name = {m["name"]: m for m in data["monitors"]}
+        assert by_name["FileMonitor"]["running"] is False
+        assert by_name["authentication"]["issues"] == ["run as Administrator"]
+        assert data["protection"]["summary"] == "Partly protected: 1 of 3 monitors working"
+
+    def test_uptime_and_rule_totals_are_real(self, tmp_path):
+        data = self._status(tmp_path, [self._monitor()])
+        assert 0 <= data["uptime_seconds"] < 60
+        assert (data["detection"]["rule_count"], data["detection"]["rule_total"]) == (28, 30)
+
+
+# =============================================================================
+# FAILURES ARE ERRORS, NOT EMPTY LISTS
+# =============================================================================
+
+class TestFailuresAreReported:
+
+    @pytest.mark.parametrize("path", ["events", "threats", "threats/some-id", "stats", "rules"])
+    def test_missing_component_is_unavailable(self, tmp_path, path):
+        client, _ = _make_test_client(_make_config(tmp_path))
+        assert client.get(f"/api/v1/{path}", headers=AUTH_HEADERS).status_code == 503
+
+    @pytest.mark.parametrize("path,method", [
+        ("events", "get_events"),
+        ("threats", "get_threats"),
+        ("threats/some-id", "get_threat_by_id"),
+        ("stats", "get_threat_stats"),
+    ])
+    def test_database_error_is_an_error(self, tmp_path, path, method):
+        client, server = _make_test_client(_make_config(tmp_path))
+        server.event_store = MagicMock(**{method: AsyncMock(side_effect=RuntimeError("disk full"))})
+        response = client.get(f"/api/v1/{path}", headers=AUTH_HEADERS)
+        assert response.status_code == 500
+        assert "disk full" not in response.text
+
 
 # =============================================================================
 # EVENTS ENDPOINT
 # =============================================================================
 
 class TestEventsEndpoint:
-
-    def test_returns_events_structure_no_store(self, tmp_path):
-        """Without event store returns empty list."""
-        config = _make_config(tmp_path)
-        client, _ = _make_test_client(config)
-        response = client.get("/api/v1/events", headers=AUTH_HEADERS)
-        assert response.status_code == 200
-        data = response.json()
-        assert "events" in data
-        assert isinstance(data["events"], list)
 
     def test_with_mock_event_store(self, tmp_path):
         config = _make_config(tmp_path)
@@ -249,14 +320,6 @@ class TestEventsEndpoint:
 # =============================================================================
 
 class TestThreatsEndpoint:
-
-    def test_returns_threats_structure_no_store(self, tmp_path):
-        config = _make_config(tmp_path)
-        client, _ = _make_test_client(config)
-        response = client.get("/api/v1/threats", headers=AUTH_HEADERS)
-        assert response.status_code == 200
-        data = response.json()
-        assert "threats" in data
 
     def test_get_threat_by_id_not_found(self, tmp_path):
         config = _make_config(tmp_path)
@@ -312,15 +375,6 @@ class TestThreatsEndpoint:
 
 class TestStatsEndpoint:
 
-    def test_returns_error_without_store(self, tmp_path):
-        config = _make_config(tmp_path)
-        client, _ = _make_test_client(config)
-        response = client.get("/api/v1/stats", headers=AUTH_HEADERS)
-        assert response.status_code == 200
-        data = response.json()
-        # Should return some response even without store
-        assert isinstance(data, dict)
-
     def test_with_mock_store(self, tmp_path):
         config = _make_config(tmp_path)
         client, server = _make_test_client(config)
@@ -346,14 +400,6 @@ class TestStatsEndpoint:
 
 class TestRulesEndpoint:
 
-    def test_returns_empty_without_engine(self, tmp_path):
-        config = _make_config(tmp_path)
-        client, _ = _make_test_client(config)
-        response = client.get("/api/v1/rules", headers=AUTH_HEADERS)
-        assert response.status_code == 200
-        data = response.json()
-        assert data["total"] == 0
-
     def test_returns_rules_from_engine(self, tmp_path):
         from pathlib import Path as Pth
         if not Pth("config/rules.yaml").exists():
@@ -376,9 +422,16 @@ class TestRulesEndpoint:
         assert response.status_code == 200
         data = response.json()
         assert data["total"] == 30
+        assert data["active"] == 30
         rule_ids = [r["rule_id"] for r in data["rules"]]
         assert "R001" in rule_ids
         assert "R030" in rule_ids
+
+        # Turned off in settings, not in rules.yaml
+        mock_engine._rule_evaluator = RuleEvaluator(rules, disabled_rule_ids=["R029", "R030"])
+        data = client.get("/api/v1/rules", headers=AUTH_HEADERS).json()
+        assert (data["active"], data["total"]) == (28, 30)
+        assert [r["rule_id"] for r in data["rules"] if not r["enabled"]] == ["R029", "R030"]
 
 
 # =============================================================================
@@ -387,23 +440,16 @@ class TestRulesEndpoint:
 
 class TestResponseEndpoint:
 
-    def test_execute_returns_success(self, tmp_path):
+    def test_execute_without_response_engine_is_an_error(self, tmp_path):
         config = _make_config(tmp_path)
         client, _ = _make_test_client(config)
 
         response = client.post(
             "/api/v1/response/execute",
             headers=AUTH_HEADERS,
-            json={
-                "action_type": "kill_process",
-                "target": "malware.exe:4444",
-                "threat_id": "threat-001",
-            },
+            json={"action_type": "kill_process", "target": "4444"},
         )
-        assert response.status_code == 200
-        data = response.json()
-        assert data["success"] is True
-        assert data["action_type"] == "kill_process"
+        assert response.status_code == 503
 
     def test_execute_missing_fields_returns_422(self, tmp_path):
         config = _make_config(tmp_path)

@@ -98,9 +98,13 @@ class Application:
 
         # Monitor references
         self._monitors: list[Any] = []  # noqa: F821 — forward ref to base monitor
+        self._failed_monitors: dict[str, str] = {}  # configured but not running: name -> reason
 
         # Detection engine
         self._detection_engine: Optional[Any] = None  # noqa: F821
+
+        # Response actions
+        self._responder: Optional[Any] = None  # noqa: F821
 
         # State
         self._running = False
@@ -239,6 +243,9 @@ class Application:
 
         # 7b. SecureOps outbound SOC exporter
         await self._init_secureops_exporter()
+
+        # 7c. Response actions
+        self._init_response()
 
         # 8. Monitors
         await self._init_monitors()
@@ -408,6 +415,31 @@ class Application:
             )
             self._secureops_exporter = None  # type: ignore[assignment]
 
+    def _init_response(self) -> None:
+        """Connect the response engine to detected threats."""
+        try:
+            from ihadrs.response.auto_responder import AutoResponder
+
+            responder = AutoResponder(
+                config=self._config,
+                event_store=getattr(self, "_event_store", None),
+            )
+            assert self._event_bus is not None
+            self._event_bus.subscribe(
+                name="auto_responder",
+                callback=responder.handle_event,
+                event_types={EventType.IHADRS_DETECTION_TRIGGERED},
+                min_priority=EventPriority.LOW,
+            )
+            self._responder = responder
+            _log.info("Response engine ready. Mode: {m}", m=self._config.response.mode)
+        except Exception as exc:
+            _log.error(
+                "Response engine failed to start: {exc}. "
+                "Threats will be detected but no action can be taken.",
+                exc=exc,
+            )
+
     async def _init_monitors(self) -> None:
         """
         Start all configured system monitors.
@@ -418,7 +450,10 @@ class Application:
         _log.debug("Starting monitors: {monitors}", monitors=self._config.monitors.enabled_monitors)
 
         monitor_classes = self._get_monitor_classes()
-        failed_monitors: list[str] = []
+        failed_monitors = self._failed_monitors
+        for name in self._config.monitors.enabled_monitors:
+            if name not in monitor_classes:
+                failed_monitors[name] = "Not available on this system"
 
         for monitor_name, monitor_class in monitor_classes.items():
             if monitor_name not in self._config.monitors.enabled_monitors:
@@ -436,14 +471,14 @@ class Application:
                 _log.info("Monitor started: {name}", name=monitor_name)
 
             except MonitorInitializationError as exc:
-                failed_monitors.append(monitor_name)
+                failed_monitors[monitor_name] = str(exc)
                 _log.error(
                     "Monitor '{name}' failed to start: {exc}",
                     name=monitor_name,
                     exc=exc,
                 )
             except Exception as exc:
-                failed_monitors.append(monitor_name)
+                failed_monitors[monitor_name] = str(exc)
                 _log.error(
                     "Monitor '{name}' raised unexpected error: {exc}",
                     name=monitor_name,
@@ -563,6 +598,14 @@ class Application:
             interval_seconds=300,
         )
 
+        # Responses nobody approved — every 30 seconds
+        if self._responder is not None:
+            self._scheduler.add_job(
+                name="expire_responses",
+                func=self._responder.expire_pending,
+                interval_seconds=30,
+            )
+
         self._scheduler.start()
         _log.info(
             "Scheduler started with {n} jobs.",
@@ -579,7 +622,9 @@ class Application:
             # ── WIRE all live components into the API server ──
             # This is what makes /api/v1/status, /rules, /threats etc. return data
             self._api_server.monitors        = self._monitors
+            self._api_server.failed_monitors = self._failed_monitors
             self._api_server.detection_engine = self._detection_engine
+            self._api_server.responder       = self._responder
             if hasattr(self, "_event_store"):
                 self._api_server.event_store = self._event_store
             if hasattr(self, "_secureops_exporter"):

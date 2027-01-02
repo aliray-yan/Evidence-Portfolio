@@ -12,23 +12,67 @@ import re
 import socket
 import subprocess
 import time
-from datetime import datetime, timezone
-from typing import Any, Optional
+from datetime import datetime
+from typing import Optional
+from xml.etree import ElementTree
 
 from ihadrs.constants import IS_WINDOWS, WINDOWS_EVENT_IDS, MonitorType, EventType
 from ihadrs.core.config import IHADRSConfig
-from ihadrs.core.event_bus import EventBus, EventPriority
+from ihadrs.core.event_bus import EventBus
 from ihadrs.core.resource_manager import ResourceManager
 from ihadrs.exceptions import MonitorInitializationError
 from ihadrs.models.events import AuthenticationEvent
 from ihadrs.monitors.base import BaseMonitor
+
+_WINDOWS_EVENT_TYPES = {
+    WINDOWS_EVENT_IDS["LOGON_SUCCESS"]: EventType.AUTH_LOGON_SUCCESS,
+    WINDOWS_EVENT_IDS["LOGON_FAILURE"]: EventType.AUTH_LOGON_FAILURE,
+    WINDOWS_EVENT_IDS["LOGOFF"]: EventType.AUTH_LOGOFF,
+    WINDOWS_EVENT_IDS["LOGON_EXPLICIT_CREDENTIALS"]: EventType.AUTH_EXPLICIT_CREDENTIALS,
+}
+_LOGON_TYPE_NAMES = {
+    2: "Interactive", 3: "Network", 4: "Batch",
+    5: "Service", 7: "Unlock", 8: "NetworkCleartext",
+    10: "RemoteInteractive", 11: "CachedInteractive",
+}
+_FAILURE_REASONS = {
+    "0xc0000064": "Unknown username",
+    "0xc000006a": "Wrong password",
+    "0xc0000072": "Account disabled",
+    "0xc0000234": "Account locked out",
+}
+_EVENT_NS = {"e": "http://schemas.microsoft.com/win/2004/08/events/event"}
+_MAX_LOOKBACK_SECONDS = 300  # Keeps the query fast after the PC wakes from sleep
+
+
+def _query_command(lookback_seconds: int) -> str:
+    """
+    PowerShell that prints each recent login entry as one line of XML, oldest first.
+
+    Not Get-WinEvent: it fails when an entry's message text cannot be rendered,
+    and reports "no events" when access is denied.
+    """
+    ids = " or ".join(f"EventID={event_id}" for event_id in _WINDOWS_EVENT_TYPES)
+    age = f"TimeCreated[timediff(@SystemTime) <= {lookback_seconds * 1000}]"
+    return f"""
+[Console]::OutputEncoding = New-Object Text.UTF8Encoding $false
+$ns = 'System.Diagnostics.Eventing.Reader'
+try {{
+    $query = New-Object "$ns.EventLogQuery" 'Security', 'LogName', '*[System[({ids}) and {age}]]'
+    $reader = New-Object "$ns.EventLogReader" $query
+    while ($entry = $reader.ReadEvent()) {{ $entry.ToXml() -replace '[\\r\\n]+', ' ' }}
+}} catch {{
+    [Console]::Error.WriteLine($_.Exception.Message)
+    exit 1
+}}
+"""
 
 
 class AuthMonitor(BaseMonitor):
     """
     Authentication event monitor — cross-platform.
 
-    Windows: Uses PowerShell Get-EventLog to read Security Event Log.
+    Windows: Uses PowerShell Get-WinEvent to read Security Event Log.
     Linux:   Parses /var/log/auth.log using tail.
     """
 
@@ -45,7 +89,8 @@ class AuthMonitor(BaseMonitor):
         self._status.name = "AuthMonitor"
         self._status.poll_interval_seconds = self._poll_interval
         self._hostname = socket.gethostname()
-        self._last_event_time: float = time.time()
+        self._last_poll_time: float = time.time()
+        self._seen_entries: set[str] = set()
 
     async def initialize(self) -> None:
         if IS_WINDOWS:
@@ -57,7 +102,9 @@ class AuthMonitor(BaseMonitor):
     async def _init_windows(self) -> None:
         """Verify access to Windows Security Event Log."""
         try:
-            result = subprocess.run(
+            # Runs on the main event loop, so keep the slow PowerShell call off it
+            result = await asyncio.to_thread(
+                subprocess.run,
                 ["powershell", "-Command",
                  "Get-EventLog -LogName Security -Newest 1 -ErrorAction Stop | "
                  "Select-Object -ExpandProperty EventID"],
@@ -115,73 +162,77 @@ class AuthMonitor(BaseMonitor):
     async def _poll_windows_events(self) -> list[AuthenticationEvent]:
         """
         Read recent Security Event Log entries via PowerShell.
-        Returns authentication events since last poll.
+
+        Polls overlap so no login is missed; entries already seen are skipped.
         """
-        since_seconds = max(int(self._poll_interval * 2), 10)
-        ps_cmd = f"""
-$since = (Get-Date).AddSeconds(-{since_seconds})
-Get-WinEvent -FilterHashtable @{{
-    LogName='Security';
-    Id=@(4624,4625,4648,4634);
-    StartTime=$since
-}} -ErrorAction SilentlyContinue |
-Select-Object Id,TimeCreated,
-    @{{n='TargetUser';e={{$_.Properties[5].Value}}}},
-    @{{n='TargetDomain';e={{$_.Properties[6].Value}}}},
-    @{{n='LogonType';e={{$_.Properties[8].Value}}}},
-    @{{n='SourceIP';e={{$_.Properties[18].Value}}}},
-    @{{n='WorkstationName';e={{$_.Properties[11].Value}}}},
-    @{{n='AuthPackage';e={{$_.Properties[10].Value}}}} |
-ConvertTo-Json -Compress
-"""
+        started = time.time()
+        lookback = min(int(started - self._last_poll_time) + 10, _MAX_LOOKBACK_SECONDS)
         try:
             result = subprocess.run(
-                ["powershell", "-NonInteractive", "-Command", ps_cmd],
-                capture_output=True, text=True, timeout=15,
+                ["powershell", "-NoProfile", "-NonInteractive", "-Command",
+                 _query_command(lookback)],
+                capture_output=True, encoding="utf-8", errors="replace", timeout=15,
             )
-            if not result.stdout.strip():
-                return []
-
-            import json
-            raw = result.stdout.strip()
-            data = json.loads(raw)
-            if isinstance(data, dict):
-                data = [data]
-
-            events: list[AuthenticationEvent] = []
-            logon_type_names = {
-                2: "Interactive", 3: "Network", 4: "Batch",
-                5: "Service", 7: "Unlock", 8: "NetworkCleartext",
-                10: "RemoteInteractive", 11: "CachedInteractive",
-            }
-
-            for item in data:
-                eid = int(item.get("Id", 0))
-                success = eid in (4624, 4648)
-                logon_type = int(item.get("LogonType") or 0)
-
-                ev = AuthenticationEvent(
-                    event_type=EventType.AUTH_LOGON_SUCCESS if success
-                               else EventType.AUTH_LOGON_FAILURE,
-                    source_monitor=MonitorType.AUTHENTICATION,
-                    hostname=self._hostname,
-                    windows_event_id=eid,
-                    success=success,
-                    logon_type=logon_type,
-                    logon_type_name=logon_type_names.get(logon_type, str(logon_type)),
-                    target_username=str(item.get("TargetUser") or ""),
-                    target_domain=str(item.get("TargetDomain") or ""),
-                    source_ip=str(item.get("SourceIP") or ""),
-                    workstation_name=str(item.get("WorkstationName") or ""),
-                    auth_package=str(item.get("AuthPackage") or ""),
-                )
-                events.append(ev)
-
-            return events
-
-        except (subprocess.TimeoutExpired, json.JSONDecodeError, Exception) as exc:
+            if result.returncode != 0:
+                raise RuntimeError(result.stderr.strip())
+        except Exception as exc:
             self._record_error(exc, "Windows auth event poll")
             return []
+
+        lines = [line for line in result.stdout.splitlines() if line.strip()]
+        new_lines = [line for line in lines if line not in self._seen_entries]
+        self._seen_entries = set(lines)
+        self._last_poll_time = started
+
+        events: list[AuthenticationEvent] = []
+        for line in new_lines:
+            try:
+                events.append(self._parse_windows_event(line))
+            except Exception as exc:
+                self._record_error(exc, "Windows auth event parse")
+        return events
+
+    def _parse_windows_event(self, xml: str) -> AuthenticationEvent:
+        """Build an event from its XML, reading fields by name as each ID orders them differently."""
+        root = ElementTree.fromstring(xml)
+        event_id = int(root.findtext("e:System/e:EventID", namespaces=_EVENT_NS))
+        created = root.find("e:System/e:TimeCreated", _EVENT_NS).attrib["SystemTime"]
+        data = {
+            item.get("Name"): (item.text or "").strip()
+            for item in root.iterfind("e:EventData/e:Data", _EVENT_NS)
+        }
+
+        def text(name: str) -> str:
+            value = data.get(name, "")
+            return "" if value == "-" else value  # Windows writes "-" for "not set"
+
+        success = event_id != WINDOWS_EVENT_IDS["LOGON_FAILURE"]
+        logon_type = int(text("LogonType") or 0)
+        reason = ""
+        if not success:
+            # SubStatus is the specific cause; it is 0x0 when only Status is set
+            code = next((c for c in (text("SubStatus"), text("Status")) if c and int(c, 16)), "")
+            reason = _FAILURE_REASONS.get(code.lower(), code)
+
+        return AuthenticationEvent(
+            event_type=_WINDOWS_EVENT_TYPES[event_id],
+            source_monitor=MonitorType.AUTHENTICATION,
+            timestamp=datetime.fromisoformat(created),
+            hostname=self._hostname,
+            windows_event_id=event_id,
+            success=success,
+            logon_type=logon_type,
+            logon_type_name=_LOGON_TYPE_NAMES.get(logon_type, str(logon_type)),
+            target_username=text("TargetUserName"),
+            target_domain=text("TargetDomainName"),
+            subject_username=text("SubjectUserName"),
+            subject_domain=text("SubjectDomainName"),
+            source_ip=text("IpAddress"),
+            source_port=int(text("IpPort") or 0),
+            workstation_name=text("WorkstationName"),
+            auth_package=text("AuthenticationPackageName"),
+            failure_reason=reason,
+        )
 
     async def _poll_linux_events(self) -> list[AuthenticationEvent]:
         """

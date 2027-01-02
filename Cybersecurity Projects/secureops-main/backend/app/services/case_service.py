@@ -71,6 +71,8 @@ def update_case(db: Session, case: Case, payload: CaseUpdate, user_id: str | Non
             timeline(db, case.id, user_id, "status_change" if field == "status" else "updated", f"Changed {field}", str(old), str(value))
     if case.status == CaseStatus.CLOSED and not case.closed_at:
         case.closed_at = now_utc()
+    elif case.status != CaseStatus.CLOSED:
+        case.closed_at = None
     if status_comment:
         db.add(CaseComment(case_id=case.id, user_id=user_id, comment=status_comment, is_internal=True))
     db.commit()
@@ -118,7 +120,7 @@ def case_stats(db: Session) -> dict:
     severity_rows = db.execute(select(Case.severity, func.count(Case.id)).group_by(Case.severity)).all()
     open_count = db.execute(select(func.count(Case.id)).where(Case.status != CaseStatus.CLOSED)).scalar_one()
     closed_count = db.execute(select(func.count(Case.id)).where(Case.status == CaseStatus.CLOSED)).scalar_one()
-    breached = db.execute(select(func.count(Case.id)).where(Case.sla_breached.is_(True))).scalar_one()
+    breached = db.execute(select(func.count(Case.id)).where(Case.sla_breached)).scalar_one()
     return {
         "open": open_count,
         "closed": closed_count,

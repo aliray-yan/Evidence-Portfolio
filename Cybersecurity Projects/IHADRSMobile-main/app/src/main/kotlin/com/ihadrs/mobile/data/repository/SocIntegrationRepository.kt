@@ -25,6 +25,7 @@ import com.ihadrs.mobile.domain.models.AttackCategory
 import com.ihadrs.mobile.domain.models.Severity
 import com.ihadrs.mobile.monitoring.workers.SocSyncWorker
 import dagger.hilt.android.qualifiers.ApplicationContext
+import java.util.UUID
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -92,10 +93,17 @@ class SocIntegrationRepository @Inject constructor(
         val now = System.currentTimeMillis()
         return when (result) {
             is SocUploadResult.Success -> {
-                queued.forEach { entity ->
-                    dao.markSent(entity.alertId, now, result.secureOpsAlertIds)
+                queued.forEachIndexed { index, entity ->
+                    val error = result.rejected[index]
+                    if (error == null) {
+                        dao.markSent(entity.alertId, now, result.secureOpsAlertIds)
+                    } else {
+                        dao.markAttempt(entity.alertId, now, "INVALID", error)
+                    }
                 }
-                SocConnectionResult(true, "Synced ${queued.size} alert(s) to SecureOps.")
+                val rejected = result.rejected.size
+                val note = if (rejected > 0) " SecureOps rejected $rejected." else ""
+                SocConnectionResult(true, "Synced ${queued.size - rejected} alert(s) to SecureOps.$note")
             }
             is SocUploadResult.Invalid -> {
                 queued.forEach { entity -> dao.markAttempt(entity.alertId, now, "INVALID", result.message) }
@@ -132,14 +140,30 @@ class SocIntegrationRepository @Inject constructor(
     }
 }
 
-private fun ThreatEvent.toSocPayload(context: Context): SocAlertPayload =
-    SocAlertPayload(
-        alertId = "ihadrs-$id",
+/** Includes the phone, because every phone gives the same threat the same ID. */
+internal fun socAlertId(deviceId: String, threatId: String): String = "ihadrs-$deviceId-$threatId"
+
+internal fun socDeviceId(androidId: String?, fallback: () -> String): String =
+    "android-${androidId?.takeIf { it.isNotBlank() } ?: fallback()}"
+
+/** A random ID for the rare phones that do not report an Android ID. Created once, then kept. */
+private fun installId(context: Context): String {
+    val prefs = context.getSharedPreferences("soc_device", Context.MODE_PRIVATE)
+    return prefs.getString("install_id", null)
+        ?: UUID.randomUUID().toString().also { prefs.edit().putString("install_id", it).apply() }
+}
+
+private fun ThreatEvent.toSocPayload(context: Context): SocAlertPayload {
+    val deviceId = socDeviceId(
+        Settings.Secure.getString(context.contentResolver, Settings.Secure.ANDROID_ID)
+    ) { installId(context) }
+    return SocAlertPayload(
+        alertId = socAlertId(deviceId, id),
         title = title.take(255),
         description = description,
         severity = severity.toSocSeverity(),
         category = category.toSocCategory(),
-        deviceId = "android-${Settings.Secure.getString(context.contentResolver, Settings.Secure.ANDROID_ID).orEmpty()}",
+        deviceId = deviceId,
         hostname = "${Build.MANUFACTURER} ${Build.MODEL}".trim(),
         osVersion = "Android ${Build.VERSION.RELEASE}",
         appVersion = BuildConfig.VERSION_NAME,
@@ -160,6 +184,7 @@ private fun ThreatEvent.toSocPayload(context: Context): SocAlertPayload =
             "timestamp" to timestamp
         )
     )
+}
 
 private fun Severity.toSocSeverity(): String = when (this) {
     Severity.CRITICAL -> "critical"

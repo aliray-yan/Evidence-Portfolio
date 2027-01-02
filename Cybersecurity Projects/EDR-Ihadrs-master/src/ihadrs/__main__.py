@@ -263,6 +263,7 @@ def start(
             config.logging.level = log_level  # type: ignore[assignment]
         if dry_run:
             config.response.mode = "manual"  # type: ignore[assignment]
+            config.response.dry_run = True  # Also covers actions sent to the API
     except ConfigurationError as exc:
         error_console.print(f"[red]❌ Configuration Error:[/] {exc}")
         ctx.exit(1)
@@ -766,7 +767,8 @@ def show_config(
     table.add_row("API Enabled", str(config.api.enabled))  # type: ignore[attr-defined]
     table.add_row(
         "API Token",
-        _mask(config.api.token) if config.api.token else "[dim]not set[/]",  # type: ignore[attr-defined]
+        _mask(config.api.token.get_secret_value()) if config.api.token  # type: ignore[attr-defined]
+        else f"[dim]random, in {config.app.data_dir / 'api_token'}[/]",  # type: ignore[attr-defined]
     )
     table.add_row("Email Alerts", str(config.alerting.email.enabled))  # type: ignore[attr-defined]
     table.add_row("Webhook Alerts", str(config.alerting.webhook.enabled))  # type: ignore[attr-defined]

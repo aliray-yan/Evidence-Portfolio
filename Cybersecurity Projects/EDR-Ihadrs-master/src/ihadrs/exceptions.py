@@ -552,6 +552,20 @@ class ActionNotFoundError(ResponseError):
         self.action_type = action_type
 
 
+class InvalidTargetError(ResponseError):
+    """Raised when a response action's target is malformed or does not exist."""
+
+    def __init__(self, target: str, reason: str) -> None:
+        super().__init__(f"Invalid target '{target}': {reason}.", recoverable=True)
+
+
+class ProtectedTargetError(ResponseError):
+    """Raised when a response action would hit Windows or IHADRS itself."""
+
+    def __init__(self, target: str, reason: str) -> None:
+        super().__init__(f"Target '{target}' is protected: {reason}.", recoverable=True)
+
+
 class ActionExecutionError(ResponseError):
     """
     Raised when a response action fails to execute.

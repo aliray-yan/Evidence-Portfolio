@@ -22,6 +22,11 @@ export const useAuthStore = create((set) => ({
   }
 }));
 
+// Follow sign-ins, refreshes and sign-outs made in other tabs.
+window.addEventListener('storage', (event) => {
+  if (event.key === STORAGE_KEY || event.key === null) useAuthStore.setState({ session: readStoredSession() });
+});
+
 export function getStoredSession() {
   return readStoredSession();
 }

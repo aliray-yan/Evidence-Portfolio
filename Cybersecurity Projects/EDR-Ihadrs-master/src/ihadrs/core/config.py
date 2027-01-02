@@ -22,7 +22,7 @@ import yaml
 from dotenv import load_dotenv
 from jsonschema import Draft7Validator, ValidationError, SchemaError
 from loguru import logger
-from pydantic import BaseModel, Field, SecretStr, field_validator, model_validator
+from pydantic import BaseModel, Field, SecretStr, field_validator
 from watchdog.events import FileSystemEvent, FileModifiedEvent, FileSystemEventHandler
 from watchdog.observers import Observer
 
@@ -313,14 +313,21 @@ class ResponseConfig(BaseModel):
     """Automated response system settings."""
 
     mode: str = Field(
-        default="semi_auto",
+        default="manual",
         description="Response mode: manual | semi_auto | full_auto",
     )
     confirmation_timeout_seconds: int = Field(
-        default=10,
+        default=300,
         ge=3,
         le=300,
-        description="Seconds to wait for user confirmation in semi_auto mode.",
+        description=(
+            "Seconds a response waits for approval in semi_auto mode. "
+            "Without approval it is cancelled."
+        ),
+    )
+    dry_run: bool = Field(
+        default=False,
+        description="Log response actions without executing them.",
     )
     auto_respond_severities: list[str] = Field(
         default_factory=lambda: ["CRITICAL"],
@@ -461,39 +468,22 @@ class APIConfig(BaseModel):
     token: Optional[SecretStr] = Field(
         default=None,
         description=(
-            "API authentication token. Required if enabled. "
-            "Set via IHADRS_API_TOKEN environment variable."
+            "Your own API token, for example from the IHADRS_API_TOKEN "
+            "environment variable. If empty, a random token is created in "
+            "<data_dir>/api_token on the first run."
         ),
     )
     cors_origins: list[str] = Field(
-        default_factory=lambda: ["http://127.0.0.1:8765"],
+        default_factory=list,
+        description=(
+            "Other origins that may use the API. "
+            "The local dashboard is always allowed."
+        ),
     )
     page_size_default: int = Field(default=API_DEFAULT_PAGE_SIZE)
     page_size_max: int = Field(default=API_MAX_PAGE_SIZE)
     rate_limit_requests: int = Field(default=100, ge=10)
     rate_limit_window_seconds: int = Field(default=60, ge=10)
-
-    @model_validator(mode="after")
-    def validate_token_when_enabled(self) -> "APIConfig":
-        """
-        Warn (not error) when API is enabled without a token.
-
-        We log a warning rather than raising an error so that config
-        loading succeeds — the API server itself will refuse to start
-        without a token. This allows the monitoring daemon to run
-        even if the API config is incomplete.
-        """
-        if self.enabled and not self.token:
-            import warnings
-            warnings.warn(
-                "API is enabled but no token is configured. "
-                "The API server will refuse to start. "
-                "Set IHADRS_API_TOKEN environment variable or "
-                "add api.token to settings.yaml.",
-                UserWarning,
-                stacklevel=2,
-            )
-        return self
 
 
 class SecureOpsConfig(BaseModel):

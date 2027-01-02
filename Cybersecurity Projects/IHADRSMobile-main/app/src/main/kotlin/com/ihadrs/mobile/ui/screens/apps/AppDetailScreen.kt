@@ -52,7 +52,7 @@ fun AppDetailScreen(
                 Text(app.appName, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
                 Text("Version: ${app.versionName ?: "Unknown"}", color = IhadrsMuted)
                 Text(if (app.systemApp) "System app" else "User-installed app")
-                Text(if (app.fromUnknownSource) "Install source: outside trusted installers" else "Install source: trusted or not available")
+                Text(if (app.fromUnknownSource) "Install source: outside trusted installers" else "Install source: trusted")
                 RiskMeter(app.riskScore)
             }
 

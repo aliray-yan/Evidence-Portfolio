@@ -13,6 +13,17 @@ from PyQt6.QtWidgets import (
 )
 
 
+def protection_label(protection: Optional[dict]) -> tuple[str, str]:
+    """Text and style for the protection the daemon reports."""
+    if not protection:
+        return "⚪  STATUS UNKNOWN", "status_degraded"
+    icon, style = {
+        "protected": ("🟢", "status_healthy"),
+        "partial": ("🟠", "status_degraded"),
+    }.get(protection["state"], ("🔴", "status_critical"))
+    return f"{icon}  {protection['summary'].upper()}", style
+
+
 class MonitorTab(QWidget):
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -37,25 +48,26 @@ class MonitorTab(QWidget):
         self._prot_lbl.setStyleSheet("font-size:14px; font-weight:bold;")
         layout.addWidget(self._prot_lbl)
 
-        for label, attr, max_val, suffix in [
-            ("CPU:", "_cpu_bar", 100, "%v%"),
-            ("RAM:", "_ram_bar", 500, "%vMB"),
+        # Nothing measures these yet, so they show "--" instead of 0
+        for label, attr, max_val in [
+            ("CPU:", "_cpu_bar", 100),
+            ("RAM:", "_ram_bar", 500),
         ]:
             row = QHBoxLayout()
             row.addWidget(QLabel(label))
             bar = QProgressBar()
             bar.setRange(0, max_val); bar.setValue(0)
-            bar.setFormat(suffix); bar.setFixedHeight(18)
+            bar.setFormat("--"); bar.setFixedHeight(18)
             row.addWidget(bar)
             layout.addLayout(row)
             setattr(self, attr, bar)
 
         layout.addWidget(QLabel(""))
         for text, default, attr in [
-            ("Threats (24h):", "0",    "_threats_lbl"),
+            ("Threats (24h):", "--",   "_threats_lbl"),
             ("Rules active:",  "--",   "_rules_lbl"),
             ("Monitors up:",   "--",   "_mons_lbl"),
-            ("Events/sec:",    "0.00", "_eps_lbl"),
+            ("Avg events/sec:", "--",   "_eps_lbl"),
         ]:
             row = QHBoxLayout()
             row.addWidget(QLabel(text))
@@ -112,14 +124,20 @@ class MonitorTab(QWidget):
     def update_status(self, status: dict):
         monitors = status.get("monitors", [])
         running  = sum(1 for m in monitors if m.get("running", False))
-        self._prot_lbl.setText(
-            f"🟢  PROTECTED — {running} monitors" if running
-            else "🔴  NO MONITORS RUNNING"
-        )
+        self._prot_lbl.setText(protection_label(status.get("protection"))[0])
         det = status.get("detection", {})
         self._eps_lbl.setText(f"{det.get('events_per_second', 0):.2f}")
-        self._rules_lbl.setText(str(det.get("rule_count", "--")))
+        active, total = det.get("rule_count", "--"), det.get("rule_total")
+        self._rules_lbl.setText(f"{active} of {total}" if total and total != active else str(active))
         self._mons_lbl.setText(str(running))
+
+    def update_threats(self, count: int):
+        self._threats_lbl.setText(str(count))
+
+    def show_error(self, err: str):
+        self._prot_lbl.setText(f"⚪  {err}")
+        for label in (self._threats_lbl, self._eps_lbl, self._rules_lbl, self._mons_lbl):
+            label.setText("--")
 
     def _filter_procs(self, text: str):
         for row in range(self._proc_table.rowCount()):

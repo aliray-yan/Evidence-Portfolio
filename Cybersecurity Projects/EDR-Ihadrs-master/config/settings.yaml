@@ -188,15 +188,16 @@ ml:
 response:
   # How IHADRS reacts to detected threats:
   #   manual    — Detect and alert only. Never take automated action.
-  #   semi_auto — Show confirmation dialog; auto-execute after timeout.
+  #   semi_auto — Prepare the actions, but run them only after you approve
+  #               them through the API. Without approval nothing happens.
   #   full_auto — Execute immediately without asking (for CRITICAL threats).
-  mode: "semi_auto"
+  mode: "manual"
 
-  # In semi_auto mode: seconds before auto-executing (countdown shown in UI)
-  confirmation_timeout_seconds: 10
+  # In semi_auto mode: seconds you have to approve before it is cancelled
+  confirmation_timeout_seconds: 300
 
   # Which severity levels trigger automated response
-  # In semi_auto: these will auto-execute after timeout
+  # In semi_auto: these wait for your approval
   # In manual: only logged, never executed
   auto_respond_severities:
     - CRITICAL
@@ -289,14 +290,14 @@ api:
   host: "127.0.0.1"
   port: 8765
 
-  # Authentication token. Set this to any password you choose.
-  # The same token must be entered in the web dashboard Settings (gear icon).
-  # Leave as "ihadrs-changeme" or change it to anything you want.
-  # To disable auth completely, set token to "" (empty string)
-  token: "ihadrs"
+  # A random token is created on the first run and kept in data/api_token.
+  # The Windows launcher passes it to the dashboard by itself. Otherwise paste
+  # it into the dashboard Settings (gear icon).
+  # To use your own token, set the IHADRS_API_TOKEN environment variable.
 
-  cors_origins:
-    - "*"
+  # The local dashboard always works. Name other origins here only if you need
+  # them, for example "http://192.168.1.5:8765" for remote access.
+  cors_origins: []
 
   rate_limit_requests: 100
   rate_limit_window_seconds: 60

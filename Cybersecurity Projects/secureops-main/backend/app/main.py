@@ -1,12 +1,14 @@
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app.api.router import api_router
-from app.config import settings
+from app.config import require_secure_secrets, settings
 from app.core.logging import configure_logging
+from app.core.request_limits import RequestSizeLimitMiddleware, validation_error_handler
 from app.core.security_headers import security_headers_middleware
 from app.database import SessionLocal, init_db
 from app.services.auth_service import ensure_default_users
@@ -15,13 +17,25 @@ from app.tasks.alert_generator import generate_alert_batch
 from app.tasks.scheduler import shutdown_scheduler, start_scheduler
 
 
+require_secure_secrets(settings)
+
+
+def _show_one_time_passwords(issued: dict[str, str]) -> None:
+    if not issued:
+        return
+    print("\n=== One-time passwords (shown once; you choose your own at first sign-in) ===")
+    for email, password in issued.items():
+        print(f"  {email}  {password}")
+    print("Lost the admin one? Run: python -m app.reset_admin\n", flush=True)
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     configure_logging()
     init_db()
     db = SessionLocal()
     try:
-        ensure_default_users(db)
+        _show_one_time_passwords(ensure_default_users(db, settings.demo_mode))
         if settings.seed_on_startup:
             generate_alert_batch(db, settings.sample_alerts_on_startup)
             seed_playbooks(db)
@@ -51,6 +65,8 @@ app.add_middleware(
 if settings.trusted_hosts != ["*"]:
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.trusted_hosts)
 app.middleware("http")(security_headers_middleware)
+app.add_middleware(RequestSizeLimitMiddleware)
+app.add_exception_handler(RequestValidationError, validation_error_handler)
 
 app.include_router(api_router)
 

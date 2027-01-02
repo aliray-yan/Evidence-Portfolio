@@ -279,6 +279,9 @@
             "full_auto"
           ]
         },
+        "dry_run": {
+          "type": "boolean"
+        },
         "confirmation_timeout_seconds": {
           "type": "integer",
           "minimum": 3,
