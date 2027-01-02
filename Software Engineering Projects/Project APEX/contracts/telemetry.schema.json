@@ -1,0 +1,1458 @@
+{
+  "$defs": {
+    "DriveDynamics": {
+      "additionalProperties": false,
+      "description": "Schema 1.2: reverse gear, barrier contact, driving aids and longer circuits.",
+      "properties": {
+        "position_y_m": {
+          "label": "Chassis height",
+          "maximum": 1000.0,
+          "minimum": -1000.0,
+          "provenance": "physics_derived",
+          "title": "Position Y M",
+          "type": "number",
+          "unit": "m"
+        },
+        "velocity_x_mps": {
+          "label": "World velocity X",
+          "maximum": 120.0,
+          "minimum": -120.0,
+          "provenance": "physics_derived",
+          "title": "Velocity X Mps",
+          "type": "number",
+          "unit": "m/s"
+        },
+        "velocity_y_mps": {
+          "label": "World velocity Y",
+          "maximum": 120.0,
+          "minimum": -120.0,
+          "provenance": "physics_derived",
+          "title": "Velocity Y Mps",
+          "type": "number",
+          "unit": "m/s"
+        },
+        "velocity_z_mps": {
+          "label": "World velocity Z",
+          "maximum": 120.0,
+          "minimum": -120.0,
+          "provenance": "physics_derived",
+          "title": "Velocity Z Mps",
+          "type": "number",
+          "unit": "m/s"
+        },
+        "yaw_rate_rad_s": {
+          "label": "Yaw rate",
+          "maximum": 20.0,
+          "minimum": -20.0,
+          "provenance": "physics_derived",
+          "title": "Yaw Rate Rad S",
+          "type": "number",
+          "unit": "rad/s"
+        },
+        "pitch_rad": {
+          "label": "Pitch",
+          "maximum": 0.45,
+          "minimum": -0.45,
+          "provenance": "physics_derived",
+          "title": "Pitch Rad",
+          "type": "number",
+          "unit": "rad"
+        },
+        "roll_rad": {
+          "label": "Roll",
+          "maximum": 0.45,
+          "minimum": -0.45,
+          "provenance": "physics_derived",
+          "title": "Roll Rad",
+          "type": "number",
+          "unit": "rad"
+        },
+        "longitudinal_accel_mps2": {
+          "label": "Longitudinal acceleration",
+          "maximum": 200.0,
+          "minimum": -200.0,
+          "provenance": "physics_derived",
+          "title": "Longitudinal Accel Mps2",
+          "type": "number",
+          "unit": "m/s\u00b2"
+        },
+        "lateral_accel_mps2": {
+          "label": "Lateral acceleration",
+          "maximum": 200.0,
+          "minimum": -200.0,
+          "provenance": "physics_derived",
+          "title": "Lateral Accel Mps2",
+          "type": "number",
+          "unit": "m/s\u00b2"
+        },
+        "drag_n": {
+          "label": "Aerodynamic drag",
+          "maximum": 10000.0,
+          "minimum": 0.0,
+          "provenance": "model_estimated",
+          "title": "Drag N",
+          "type": "number",
+          "unit": "N"
+        },
+        "downforce_n": {
+          "label": "Aerodynamic downforce",
+          "maximum": 12000.0,
+          "minimum": 0.0,
+          "provenance": "model_estimated",
+          "title": "Downforce N",
+          "type": "number",
+          "unit": "N"
+        },
+        "shift_remaining_s": {
+          "label": "Gear change remaining",
+          "maximum": 0.25,
+          "minimum": 0.0,
+          "provenance": "model_estimated",
+          "title": "Shift Remaining S",
+          "type": "number",
+          "unit": "s"
+        },
+        "wheels": {
+          "$ref": "#/$defs/DriveWheels"
+        },
+        "contact_count": {
+          "label": "Ground contacts",
+          "maximum": 4,
+          "minimum": 0,
+          "provenance": "physics_derived",
+          "title": "Contact Count",
+          "type": "integer",
+          "unit": "wheels"
+        },
+        "on_track": {
+          "title": "On Track",
+          "type": "boolean"
+        },
+        "track_progress_m": {
+          "label": "Track progress",
+          "maximum": 100000.0,
+          "minimum": 0.0,
+          "provenance": "physics_derived",
+          "title": "Track Progress M",
+          "type": "number",
+          "unit": "m"
+        },
+        "lap": {
+          "label": "Current lap",
+          "maximum": 100000,
+          "minimum": 1,
+          "provenance": "system_measured",
+          "title": "Lap",
+          "type": "integer",
+          "unit": "1"
+        },
+        "lap_valid": {
+          "title": "Lap Valid",
+          "type": "boolean"
+        },
+        "lap_elapsed_us": {
+          "label": "Lap elapsed",
+          "maximum": 86400000000,
+          "minimum": 0,
+          "provenance": "system_measured",
+          "title": "Lap Elapsed Us",
+          "type": "integer",
+          "unit": "\u00b5s"
+        },
+        "last_lap_us": {
+          "label": "Last completed lap",
+          "maximum": 86400000000,
+          "minimum": 0,
+          "provenance": "system_measured",
+          "title": "Last Lap Us",
+          "type": "integer",
+          "unit": "\u00b5s"
+        },
+        "last_lap_valid": {
+          "title": "Last Lap Valid",
+          "type": "boolean"
+        },
+        "sector": {
+          "label": "Current sector",
+          "maximum": 3,
+          "minimum": 1,
+          "provenance": "system_measured",
+          "title": "Sector",
+          "type": "integer",
+          "unit": "1"
+        },
+        "last_sector_us": {
+          "label": "Last sector",
+          "maximum": 86400000000,
+          "minimum": 0,
+          "provenance": "system_measured",
+          "title": "Last Sector Us",
+          "type": "integer",
+          "unit": "\u00b5s"
+        },
+        "lap_events": {
+          "label": "Lap crossings",
+          "maximum": 2147483647,
+          "minimum": 0,
+          "provenance": "system_measured",
+          "title": "Lap Events",
+          "type": "integer",
+          "unit": "events"
+        },
+        "sector_events": {
+          "label": "Sector crossings",
+          "maximum": 2147483647,
+          "minimum": 0,
+          "provenance": "system_measured",
+          "title": "Sector Events",
+          "type": "integer",
+          "unit": "events"
+        },
+        "offtrack_events": {
+          "label": "Off-track entries",
+          "maximum": 2147483647,
+          "minimum": 0,
+          "provenance": "system_measured",
+          "title": "Offtrack Events",
+          "type": "integer",
+          "unit": "events"
+        },
+        "spin_events": {
+          "label": "Large yaw / sideslip entries",
+          "maximum": 2147483647,
+          "minimum": 0,
+          "provenance": "system_measured",
+          "title": "Spin Events",
+          "type": "integer",
+          "unit": "events"
+        },
+        "solver_warnings": {
+          "label": "Solver limit interventions",
+          "maximum": 2147483647,
+          "minimum": 0,
+          "provenance": "system_measured",
+          "title": "Solver Warnings",
+          "type": "integer",
+          "unit": "events"
+        },
+        "physics_step_ms": {
+          "label": "Physics step duration",
+          "maximum": 3600000.0,
+          "minimum": 0.0,
+          "provenance": "system_measured",
+          "title": "Physics Step Ms",
+          "type": "number",
+          "unit": "ms"
+        },
+        "frame_ms": {
+          "label": "Render interval",
+          "maximum": 3600000.0,
+          "minimum": 0.0,
+          "provenance": "system_measured",
+          "title": "Frame Ms",
+          "type": "number",
+          "unit": "ms"
+        },
+        "slow_frames": {
+          "label": "Render intervals above 33.3 ms",
+          "maximum": 2147483647,
+          "minimum": 0,
+          "provenance": "system_measured",
+          "title": "Slow Frames",
+          "type": "integer",
+          "unit": "frames"
+        },
+        "physics_overruns": {
+          "label": "Physics steps above 16.7 ms",
+          "maximum": 2147483647,
+          "minimum": 0,
+          "provenance": "system_measured",
+          "title": "Physics Overruns",
+          "type": "integer",
+          "unit": "steps"
+        },
+        "collision_events": {
+          "label": "Barrier impacts",
+          "maximum": 2147483647,
+          "minimum": 0,
+          "provenance": "system_measured",
+          "title": "Collision Events",
+          "type": "integer",
+          "unit": "events"
+        },
+        "last_collision_mps": {
+          "label": "Last impact speed",
+          "maximum": 200.0,
+          "minimum": 0.0,
+          "provenance": "physics_derived",
+          "title": "Last Collision Mps",
+          "type": "number",
+          "unit": "m/s"
+        },
+        "recoveries": {
+          "label": "Returns to track",
+          "maximum": 2147483647,
+          "minimum": 0,
+          "provenance": "system_measured",
+          "title": "Recoveries",
+          "type": "integer",
+          "unit": "events"
+        },
+        "aids_enabled": {
+          "title": "Aids Enabled",
+          "type": "boolean"
+        },
+        "abs_active": {
+          "title": "Abs Active",
+          "type": "boolean"
+        },
+        "tc_active": {
+          "title": "Tc Active",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "position_y_m",
+        "velocity_x_mps",
+        "velocity_y_mps",
+        "velocity_z_mps",
+        "yaw_rate_rad_s",
+        "pitch_rad",
+        "roll_rad",
+        "longitudinal_accel_mps2",
+        "lateral_accel_mps2",
+        "drag_n",
+        "downforce_n",
+        "shift_remaining_s",
+        "wheels",
+        "contact_count",
+        "on_track",
+        "track_progress_m",
+        "lap",
+        "lap_valid",
+        "lap_elapsed_us",
+        "last_lap_us",
+        "last_lap_valid",
+        "sector",
+        "last_sector_us",
+        "lap_events",
+        "sector_events",
+        "offtrack_events",
+        "spin_events",
+        "solver_warnings",
+        "physics_step_ms",
+        "frame_ms",
+        "slow_frames",
+        "physics_overruns",
+        "collision_events",
+        "last_collision_mps",
+        "recoveries",
+        "aids_enabled",
+        "abs_active",
+        "tc_active"
+      ],
+      "title": "DriveDynamics",
+      "type": "object"
+    },
+    "DriveSample": {
+      "additionalProperties": false,
+      "properties": {
+        "sequence": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "simulation_time_us": {
+          "maximum": 86400000000,
+          "minimum": 0,
+          "title": "Simulation Time Us",
+          "type": "integer"
+        },
+        "speed_mps": {
+          "maximum": 120.0,
+          "minimum": 0.0,
+          "title": "Speed Mps",
+          "type": "number"
+        },
+        "rpm": {
+          "maximum": 20000.0,
+          "minimum": 0.0,
+          "title": "Rpm",
+          "type": "number"
+        },
+        "gear": {
+          "enum": [
+            -1,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "title": "Gear",
+          "type": "integer"
+        },
+        "throttle": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Throttle",
+          "type": "number"
+        },
+        "brake": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Brake",
+          "type": "number"
+        },
+        "steering": {
+          "maximum": 1.0,
+          "minimum": -1.0,
+          "title": "Steering",
+          "type": "number"
+        },
+        "position_x_m": {
+          "maximum": 100000.0,
+          "minimum": -100000.0,
+          "title": "Position X M",
+          "type": "number"
+        },
+        "position_z_m": {
+          "maximum": 100000.0,
+          "minimum": -100000.0,
+          "title": "Position Z M",
+          "type": "number"
+        },
+        "heading_rad": {
+          "maximum": 3.142,
+          "minimum": -3.142,
+          "title": "Heading Rad",
+          "type": "number"
+        },
+        "client_queue_depth": {
+          "maximum": 600,
+          "minimum": 0,
+          "title": "Client Queue Depth",
+          "type": "integer"
+        },
+        "client_dropped_samples": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Client Dropped Samples",
+          "type": "integer"
+        },
+        "dynamics": {
+          "$ref": "#/$defs/DriveDynamics"
+        }
+      },
+      "required": [
+        "sequence",
+        "simulation_time_us",
+        "speed_mps",
+        "rpm",
+        "gear",
+        "throttle",
+        "brake",
+        "steering",
+        "position_x_m",
+        "position_z_m",
+        "heading_rad",
+        "client_queue_depth",
+        "client_dropped_samples",
+        "dynamics"
+      ],
+      "title": "DriveSample",
+      "type": "object"
+    },
+    "DriveWheel": {
+      "additionalProperties": false,
+      "properties": {
+        "contact": {
+          "title": "Contact",
+          "type": "boolean"
+        },
+        "surface": {
+          "enum": [
+            "asphalt",
+            "curb",
+            "grass",
+            "air"
+          ],
+          "title": "Surface",
+          "type": "string"
+        },
+        "compression_m": {
+          "label": "Suspension compression",
+          "maximum": 0.24,
+          "minimum": 0.0,
+          "provenance": "model_estimated",
+          "title": "Compression M",
+          "type": "number",
+          "unit": "m"
+        },
+        "normal_load_n": {
+          "label": "Normal load",
+          "maximum": 16000.0,
+          "minimum": 0.0,
+          "provenance": "model_estimated",
+          "title": "Normal Load N",
+          "type": "number",
+          "unit": "N"
+        },
+        "angular_speed_rad_s": {
+          "label": "Wheel speed",
+          "maximum": 600.0,
+          "minimum": -600.0,
+          "provenance": "physics_derived",
+          "title": "Angular Speed Rad S",
+          "type": "number",
+          "unit": "rad/s"
+        },
+        "slip_ratio": {
+          "label": "Longitudinal slip",
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "provenance": "model_estimated",
+          "title": "Slip Ratio",
+          "type": "number",
+          "unit": "1"
+        },
+        "slip_angle_rad": {
+          "label": "Lateral slip angle",
+          "maximum": 1.571,
+          "minimum": -1.571,
+          "provenance": "model_estimated",
+          "title": "Slip Angle Rad",
+          "type": "number",
+          "unit": "rad"
+        },
+        "longitudinal_force_n": {
+          "label": "Longitudinal tyre force",
+          "maximum": 25000.0,
+          "minimum": -25000.0,
+          "provenance": "model_estimated",
+          "title": "Longitudinal Force N",
+          "type": "number",
+          "unit": "N"
+        },
+        "lateral_force_n": {
+          "label": "Lateral tyre force",
+          "maximum": 25000.0,
+          "minimum": -25000.0,
+          "provenance": "model_estimated",
+          "title": "Lateral Force N",
+          "type": "number",
+          "unit": "N"
+        },
+        "grip_coefficient": {
+          "label": "Effective grip",
+          "maximum": 2.0,
+          "minimum": 0.0,
+          "provenance": "model_estimated",
+          "title": "Grip Coefficient",
+          "type": "number",
+          "unit": "1"
+        },
+        "tyre_temp_c": {
+          "label": "Tyre temperature estimate",
+          "maximum": 180.0,
+          "minimum": 22.0,
+          "provenance": "model_estimated",
+          "title": "Tyre Temp C",
+          "type": "number",
+          "unit": "\u00b0C"
+        },
+        "brake_temp_c": {
+          "label": "Brake temperature estimate",
+          "maximum": 1000.0,
+          "minimum": 22.0,
+          "provenance": "model_estimated",
+          "title": "Brake Temp C",
+          "type": "number",
+          "unit": "\u00b0C"
+        },
+        "wear": {
+          "label": "Tyre wear estimate",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "provenance": "model_estimated",
+          "title": "Wear",
+          "type": "number",
+          "unit": "1"
+        },
+        "drive_torque_nm": {
+          "label": "Drive torque",
+          "maximum": 2000.0,
+          "minimum": -2000.0,
+          "provenance": "model_estimated",
+          "title": "Drive Torque Nm",
+          "type": "number",
+          "unit": "N\u00b7m"
+        },
+        "brake_torque_nm": {
+          "label": "Applied brake torque",
+          "maximum": 1000.0,
+          "minimum": 0.0,
+          "provenance": "model_estimated",
+          "title": "Brake Torque Nm",
+          "type": "number",
+          "unit": "N\u00b7m"
+        }
+      },
+      "required": [
+        "contact",
+        "surface",
+        "compression_m",
+        "normal_load_n",
+        "angular_speed_rad_s",
+        "slip_ratio",
+        "slip_angle_rad",
+        "longitudinal_force_n",
+        "lateral_force_n",
+        "grip_coefficient",
+        "tyre_temp_c",
+        "brake_temp_c",
+        "wear",
+        "drive_torque_nm",
+        "brake_torque_nm"
+      ],
+      "title": "DriveWheel",
+      "type": "object"
+    },
+    "DriveWheels": {
+      "additionalProperties": false,
+      "properties": {
+        "fl": {
+          "$ref": "#/$defs/DriveWheel"
+        },
+        "fr": {
+          "$ref": "#/$defs/DriveWheel"
+        },
+        "rl": {
+          "$ref": "#/$defs/DriveWheel"
+        },
+        "rr": {
+          "$ref": "#/$defs/DriveWheel"
+        }
+      },
+      "required": [
+        "fl",
+        "fr",
+        "rl",
+        "rr"
+      ],
+      "title": "DriveWheels",
+      "type": "object"
+    },
+    "Dynamics": {
+      "additionalProperties": false,
+      "properties": {
+        "position_y_m": {
+          "label": "Chassis height",
+          "maximum": 1000.0,
+          "minimum": -1000.0,
+          "provenance": "physics_derived",
+          "title": "Position Y M",
+          "type": "number",
+          "unit": "m"
+        },
+        "velocity_x_mps": {
+          "label": "World velocity X",
+          "maximum": 120.0,
+          "minimum": -120.0,
+          "provenance": "physics_derived",
+          "title": "Velocity X Mps",
+          "type": "number",
+          "unit": "m/s"
+        },
+        "velocity_y_mps": {
+          "label": "World velocity Y",
+          "maximum": 120.0,
+          "minimum": -120.0,
+          "provenance": "physics_derived",
+          "title": "Velocity Y Mps",
+          "type": "number",
+          "unit": "m/s"
+        },
+        "velocity_z_mps": {
+          "label": "World velocity Z",
+          "maximum": 120.0,
+          "minimum": -120.0,
+          "provenance": "physics_derived",
+          "title": "Velocity Z Mps",
+          "type": "number",
+          "unit": "m/s"
+        },
+        "yaw_rate_rad_s": {
+          "label": "Yaw rate",
+          "maximum": 20.0,
+          "minimum": -20.0,
+          "provenance": "physics_derived",
+          "title": "Yaw Rate Rad S",
+          "type": "number",
+          "unit": "rad/s"
+        },
+        "pitch_rad": {
+          "label": "Pitch",
+          "maximum": 0.45,
+          "minimum": -0.45,
+          "provenance": "physics_derived",
+          "title": "Pitch Rad",
+          "type": "number",
+          "unit": "rad"
+        },
+        "roll_rad": {
+          "label": "Roll",
+          "maximum": 0.45,
+          "minimum": -0.45,
+          "provenance": "physics_derived",
+          "title": "Roll Rad",
+          "type": "number",
+          "unit": "rad"
+        },
+        "longitudinal_accel_mps2": {
+          "label": "Longitudinal acceleration",
+          "maximum": 200.0,
+          "minimum": -200.0,
+          "provenance": "physics_derived",
+          "title": "Longitudinal Accel Mps2",
+          "type": "number",
+          "unit": "m/s\u00b2"
+        },
+        "lateral_accel_mps2": {
+          "label": "Lateral acceleration",
+          "maximum": 200.0,
+          "minimum": -200.0,
+          "provenance": "physics_derived",
+          "title": "Lateral Accel Mps2",
+          "type": "number",
+          "unit": "m/s\u00b2"
+        },
+        "drag_n": {
+          "label": "Aerodynamic drag",
+          "maximum": 10000.0,
+          "minimum": 0.0,
+          "provenance": "model_estimated",
+          "title": "Drag N",
+          "type": "number",
+          "unit": "N"
+        },
+        "downforce_n": {
+          "label": "Aerodynamic downforce",
+          "maximum": 12000.0,
+          "minimum": 0.0,
+          "provenance": "model_estimated",
+          "title": "Downforce N",
+          "type": "number",
+          "unit": "N"
+        },
+        "shift_remaining_s": {
+          "label": "Gear change remaining",
+          "maximum": 0.25,
+          "minimum": 0.0,
+          "provenance": "model_estimated",
+          "title": "Shift Remaining S",
+          "type": "number",
+          "unit": "s"
+        },
+        "wheels": {
+          "$ref": "#/$defs/Wheels"
+        },
+        "contact_count": {
+          "label": "Ground contacts",
+          "maximum": 4,
+          "minimum": 0,
+          "provenance": "physics_derived",
+          "title": "Contact Count",
+          "type": "integer",
+          "unit": "wheels"
+        },
+        "on_track": {
+          "title": "On Track",
+          "type": "boolean"
+        },
+        "track_progress_m": {
+          "label": "Track progress",
+          "maximum": 1000.0,
+          "minimum": 0.0,
+          "provenance": "physics_derived",
+          "title": "Track Progress M",
+          "type": "number",
+          "unit": "m"
+        },
+        "lap": {
+          "label": "Current lap",
+          "maximum": 100000,
+          "minimum": 1,
+          "provenance": "system_measured",
+          "title": "Lap",
+          "type": "integer",
+          "unit": "1"
+        },
+        "lap_valid": {
+          "title": "Lap Valid",
+          "type": "boolean"
+        },
+        "lap_elapsed_us": {
+          "label": "Lap elapsed",
+          "maximum": 86400000000,
+          "minimum": 0,
+          "provenance": "system_measured",
+          "title": "Lap Elapsed Us",
+          "type": "integer",
+          "unit": "\u00b5s"
+        },
+        "last_lap_us": {
+          "label": "Last completed lap",
+          "maximum": 86400000000,
+          "minimum": 0,
+          "provenance": "system_measured",
+          "title": "Last Lap Us",
+          "type": "integer",
+          "unit": "\u00b5s"
+        },
+        "last_lap_valid": {
+          "title": "Last Lap Valid",
+          "type": "boolean"
+        },
+        "sector": {
+          "label": "Current sector",
+          "maximum": 3,
+          "minimum": 1,
+          "provenance": "system_measured",
+          "title": "Sector",
+          "type": "integer",
+          "unit": "1"
+        },
+        "last_sector_us": {
+          "label": "Last sector",
+          "maximum": 86400000000,
+          "minimum": 0,
+          "provenance": "system_measured",
+          "title": "Last Sector Us",
+          "type": "integer",
+          "unit": "\u00b5s"
+        },
+        "lap_events": {
+          "label": "Lap crossings",
+          "maximum": 2147483647,
+          "minimum": 0,
+          "provenance": "system_measured",
+          "title": "Lap Events",
+          "type": "integer",
+          "unit": "events"
+        },
+        "sector_events": {
+          "label": "Sector crossings",
+          "maximum": 2147483647,
+          "minimum": 0,
+          "provenance": "system_measured",
+          "title": "Sector Events",
+          "type": "integer",
+          "unit": "events"
+        },
+        "offtrack_events": {
+          "label": "Off-track entries",
+          "maximum": 2147483647,
+          "minimum": 0,
+          "provenance": "system_measured",
+          "title": "Offtrack Events",
+          "type": "integer",
+          "unit": "events"
+        },
+        "spin_events": {
+          "label": "Large yaw / sideslip entries",
+          "maximum": 2147483647,
+          "minimum": 0,
+          "provenance": "system_measured",
+          "title": "Spin Events",
+          "type": "integer",
+          "unit": "events"
+        },
+        "solver_warnings": {
+          "label": "Solver limit interventions",
+          "maximum": 2147483647,
+          "minimum": 0,
+          "provenance": "system_measured",
+          "title": "Solver Warnings",
+          "type": "integer",
+          "unit": "events"
+        },
+        "physics_step_ms": {
+          "label": "Physics step duration",
+          "maximum": 3600000.0,
+          "minimum": 0.0,
+          "provenance": "system_measured",
+          "title": "Physics Step Ms",
+          "type": "number",
+          "unit": "ms"
+        },
+        "frame_ms": {
+          "label": "Render interval",
+          "maximum": 3600000.0,
+          "minimum": 0.0,
+          "provenance": "system_measured",
+          "title": "Frame Ms",
+          "type": "number",
+          "unit": "ms"
+        },
+        "slow_frames": {
+          "label": "Render intervals above 33.3 ms",
+          "maximum": 2147483647,
+          "minimum": 0,
+          "provenance": "system_measured",
+          "title": "Slow Frames",
+          "type": "integer",
+          "unit": "frames"
+        },
+        "physics_overruns": {
+          "label": "Physics steps above 16.7 ms",
+          "maximum": 2147483647,
+          "minimum": 0,
+          "provenance": "system_measured",
+          "title": "Physics Overruns",
+          "type": "integer",
+          "unit": "steps"
+        }
+      },
+      "required": [
+        "position_y_m",
+        "velocity_x_mps",
+        "velocity_y_mps",
+        "velocity_z_mps",
+        "yaw_rate_rad_s",
+        "pitch_rad",
+        "roll_rad",
+        "longitudinal_accel_mps2",
+        "lateral_accel_mps2",
+        "drag_n",
+        "downforce_n",
+        "shift_remaining_s",
+        "wheels",
+        "contact_count",
+        "on_track",
+        "track_progress_m",
+        "lap",
+        "lap_valid",
+        "lap_elapsed_us",
+        "last_lap_us",
+        "last_lap_valid",
+        "sector",
+        "last_sector_us",
+        "lap_events",
+        "sector_events",
+        "offtrack_events",
+        "spin_events",
+        "solver_warnings",
+        "physics_step_ms",
+        "frame_ms",
+        "slow_frames",
+        "physics_overruns"
+      ],
+      "title": "Dynamics",
+      "type": "object"
+    },
+    "PhysicsSample": {
+      "additionalProperties": false,
+      "properties": {
+        "sequence": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "simulation_time_us": {
+          "maximum": 86400000000,
+          "minimum": 0,
+          "title": "Simulation Time Us",
+          "type": "integer"
+        },
+        "speed_mps": {
+          "maximum": 120.0,
+          "minimum": 0.0,
+          "title": "Speed Mps",
+          "type": "number"
+        },
+        "rpm": {
+          "maximum": 20000.0,
+          "minimum": 0.0,
+          "title": "Rpm",
+          "type": "number"
+        },
+        "gear": {
+          "maximum": 6,
+          "minimum": 1,
+          "title": "Gear",
+          "type": "integer"
+        },
+        "throttle": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Throttle",
+          "type": "number"
+        },
+        "brake": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Brake",
+          "type": "number"
+        },
+        "steering": {
+          "maximum": 1.0,
+          "minimum": -1.0,
+          "title": "Steering",
+          "type": "number"
+        },
+        "position_x_m": {
+          "maximum": 100000.0,
+          "minimum": -100000.0,
+          "title": "Position X M",
+          "type": "number"
+        },
+        "position_z_m": {
+          "maximum": 100000.0,
+          "minimum": -100000.0,
+          "title": "Position Z M",
+          "type": "number"
+        },
+        "heading_rad": {
+          "maximum": 3.142,
+          "minimum": -3.142,
+          "title": "Heading Rad",
+          "type": "number"
+        },
+        "client_queue_depth": {
+          "maximum": 600,
+          "minimum": 0,
+          "title": "Client Queue Depth",
+          "type": "integer"
+        },
+        "client_dropped_samples": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Client Dropped Samples",
+          "type": "integer"
+        },
+        "dynamics": {
+          "$ref": "#/$defs/Dynamics"
+        }
+      },
+      "required": [
+        "sequence",
+        "simulation_time_us",
+        "speed_mps",
+        "rpm",
+        "gear",
+        "throttle",
+        "brake",
+        "steering",
+        "position_x_m",
+        "position_z_m",
+        "heading_rad",
+        "client_queue_depth",
+        "client_dropped_samples",
+        "dynamics"
+      ],
+      "title": "PhysicsSample",
+      "type": "object"
+    },
+    "Sample": {
+      "additionalProperties": false,
+      "properties": {
+        "sequence": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "simulation_time_us": {
+          "maximum": 86400000000,
+          "minimum": 0,
+          "title": "Simulation Time Us",
+          "type": "integer"
+        },
+        "speed_mps": {
+          "maximum": 120.0,
+          "minimum": 0.0,
+          "title": "Speed Mps",
+          "type": "number"
+        },
+        "rpm": {
+          "maximum": 20000.0,
+          "minimum": 0.0,
+          "title": "Rpm",
+          "type": "number"
+        },
+        "gear": {
+          "maximum": 6,
+          "minimum": 1,
+          "title": "Gear",
+          "type": "integer"
+        },
+        "throttle": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Throttle",
+          "type": "number"
+        },
+        "brake": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Brake",
+          "type": "number"
+        },
+        "steering": {
+          "maximum": 1.0,
+          "minimum": -1.0,
+          "title": "Steering",
+          "type": "number"
+        },
+        "position_x_m": {
+          "maximum": 100000.0,
+          "minimum": -100000.0,
+          "title": "Position X M",
+          "type": "number"
+        },
+        "position_z_m": {
+          "maximum": 100000.0,
+          "minimum": -100000.0,
+          "title": "Position Z M",
+          "type": "number"
+        },
+        "heading_rad": {
+          "maximum": 3.142,
+          "minimum": -3.142,
+          "title": "Heading Rad",
+          "type": "number"
+        },
+        "client_queue_depth": {
+          "maximum": 600,
+          "minimum": 0,
+          "title": "Client Queue Depth",
+          "type": "integer"
+        },
+        "client_dropped_samples": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Client Dropped Samples",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "sequence",
+        "simulation_time_us",
+        "speed_mps",
+        "rpm",
+        "gear",
+        "throttle",
+        "brake",
+        "steering",
+        "position_x_m",
+        "position_z_m",
+        "heading_rad",
+        "client_queue_depth",
+        "client_dropped_samples"
+      ],
+      "title": "Sample",
+      "type": "object"
+    },
+    "Wheel": {
+      "additionalProperties": false,
+      "properties": {
+        "contact": {
+          "title": "Contact",
+          "type": "boolean"
+        },
+        "surface": {
+          "enum": [
+            "asphalt",
+            "curb",
+            "grass",
+            "air"
+          ],
+          "title": "Surface",
+          "type": "string"
+        },
+        "compression_m": {
+          "label": "Suspension compression",
+          "maximum": 0.24,
+          "minimum": 0.0,
+          "provenance": "model_estimated",
+          "title": "Compression M",
+          "type": "number",
+          "unit": "m"
+        },
+        "normal_load_n": {
+          "label": "Normal load",
+          "maximum": 16000.0,
+          "minimum": 0.0,
+          "provenance": "model_estimated",
+          "title": "Normal Load N",
+          "type": "number",
+          "unit": "N"
+        },
+        "angular_speed_rad_s": {
+          "label": "Wheel speed",
+          "maximum": 600.0,
+          "minimum": -600.0,
+          "provenance": "physics_derived",
+          "title": "Angular Speed Rad S",
+          "type": "number",
+          "unit": "rad/s"
+        },
+        "slip_ratio": {
+          "label": "Longitudinal slip",
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "provenance": "model_estimated",
+          "title": "Slip Ratio",
+          "type": "number",
+          "unit": "1"
+        },
+        "slip_angle_rad": {
+          "label": "Lateral slip angle",
+          "maximum": 1.571,
+          "minimum": -1.571,
+          "provenance": "model_estimated",
+          "title": "Slip Angle Rad",
+          "type": "number",
+          "unit": "rad"
+        },
+        "longitudinal_force_n": {
+          "label": "Longitudinal tyre force",
+          "maximum": 25000.0,
+          "minimum": -25000.0,
+          "provenance": "model_estimated",
+          "title": "Longitudinal Force N",
+          "type": "number",
+          "unit": "N"
+        },
+        "lateral_force_n": {
+          "label": "Lateral tyre force",
+          "maximum": 25000.0,
+          "minimum": -25000.0,
+          "provenance": "model_estimated",
+          "title": "Lateral Force N",
+          "type": "number",
+          "unit": "N"
+        },
+        "grip_coefficient": {
+          "label": "Effective grip",
+          "maximum": 2.0,
+          "minimum": 0.0,
+          "provenance": "model_estimated",
+          "title": "Grip Coefficient",
+          "type": "number",
+          "unit": "1"
+        },
+        "tyre_temp_c": {
+          "label": "Tyre temperature estimate",
+          "maximum": 180.0,
+          "minimum": 22.0,
+          "provenance": "model_estimated",
+          "title": "Tyre Temp C",
+          "type": "number",
+          "unit": "\u00b0C"
+        },
+        "brake_temp_c": {
+          "label": "Brake temperature estimate",
+          "maximum": 1000.0,
+          "minimum": 22.0,
+          "provenance": "model_estimated",
+          "title": "Brake Temp C",
+          "type": "number",
+          "unit": "\u00b0C"
+        },
+        "wear": {
+          "label": "Tyre wear estimate",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "provenance": "model_estimated",
+          "title": "Wear",
+          "type": "number",
+          "unit": "1"
+        },
+        "drive_torque_nm": {
+          "label": "Drive torque",
+          "maximum": 2000.0,
+          "minimum": 0.0,
+          "provenance": "model_estimated",
+          "title": "Drive Torque Nm",
+          "type": "number",
+          "unit": "N\u00b7m"
+        },
+        "brake_torque_nm": {
+          "label": "Applied brake torque",
+          "maximum": 1000.0,
+          "minimum": 0.0,
+          "provenance": "model_estimated",
+          "title": "Brake Torque Nm",
+          "type": "number",
+          "unit": "N\u00b7m"
+        }
+      },
+      "required": [
+        "contact",
+        "surface",
+        "compression_m",
+        "normal_load_n",
+        "angular_speed_rad_s",
+        "slip_ratio",
+        "slip_angle_rad",
+        "longitudinal_force_n",
+        "lateral_force_n",
+        "grip_coefficient",
+        "tyre_temp_c",
+        "brake_temp_c",
+        "wear",
+        "drive_torque_nm",
+        "brake_torque_nm"
+      ],
+      "title": "Wheel",
+      "type": "object"
+    },
+    "Wheels": {
+      "additionalProperties": false,
+      "properties": {
+        "fl": {
+          "$ref": "#/$defs/Wheel"
+        },
+        "fr": {
+          "$ref": "#/$defs/Wheel"
+        },
+        "rl": {
+          "$ref": "#/$defs/Wheel"
+        },
+        "rr": {
+          "$ref": "#/$defs/Wheel"
+        }
+      },
+      "required": [
+        "fl",
+        "fr",
+        "rl",
+        "rr"
+      ],
+      "title": "Wheels",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": "1.0"
+          }
+        },
+        "required": [
+          "schema_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "samples": {
+            "items": {
+              "$ref": "#/$defs/Sample"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": "1.1"
+          }
+        },
+        "required": [
+          "schema_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "samples": {
+            "items": {
+              "$ref": "#/$defs/PhysicsSample"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": "1.2"
+          }
+        },
+        "required": [
+          "schema_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "samples": {
+            "items": {
+              "$ref": "#/$defs/DriveSample"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "1.0",
+        "1.1",
+        "1.2"
+      ],
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "type": {
+      "const": "telemetry_batch",
+      "enum": [
+        "telemetry_batch"
+      ],
+      "title": "Type",
+      "type": "string"
+    },
+    "session_id": {
+      "format": "uuid",
+      "title": "Session Id",
+      "type": "string"
+    },
+    "samples": {
+      "items": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/DriveSample"
+          },
+          {
+            "$ref": "#/$defs/PhysicsSample"
+          },
+          {
+            "$ref": "#/$defs/Sample"
+          }
+        ]
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "title": "Samples",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "type",
+    "session_id",
+    "samples"
+  ],
+  "title": "Batch",
+  "type": "object"
+}

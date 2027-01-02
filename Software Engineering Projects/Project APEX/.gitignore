@@ -1,0 +1,16 @@
+.env
+.venv/
+.tools/
+.local/
+data/
+artifacts/
+__pycache__/
+.pytest_cache/
+*.pyc
+node_modules/
+.npm-cache/
+dashboard/dist/
+simulator/.godot/
+simulator/export_credentials.cfg
+*.keystore
+*.log

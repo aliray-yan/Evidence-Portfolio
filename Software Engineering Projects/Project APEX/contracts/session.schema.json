@@ -1,0 +1,63 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "1.0",
+        "1.1",
+        "1.2"
+      ],
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "session_id": {
+      "format": "uuid",
+      "title": "Session Id",
+      "type": "string"
+    },
+    "vehicle_id": {
+      "const": "apex-greybox-01",
+      "enum": [
+        "apex-greybox-01"
+      ],
+      "title": "Vehicle Id",
+      "type": "string"
+    },
+    "producer_version": {
+      "enum": [
+        "0.1.0",
+        "0.2.0",
+        "0.3.0"
+      ],
+      "title": "Producer Version",
+      "type": "string"
+    },
+    "physics_model_version": {
+      "enum": [
+        "bicycle-0.1",
+        "four-wheel-0.2",
+        "four-wheel-0.3"
+      ],
+      "title": "Physics Model Version",
+      "type": "string"
+    },
+    "track_id": {
+      "const": "apex-loop-01",
+      "enum": [
+        "apex-loop-01"
+      ],
+      "title": "Track Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "session_id",
+    "vehicle_id",
+    "producer_version",
+    "physics_model_version",
+    "track_id"
+  ],
+  "title": "SessionCreate",
+  "type": "object"
+}
