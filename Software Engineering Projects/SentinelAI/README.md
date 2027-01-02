@@ -120,6 +120,8 @@ The command prompts for a password without echoing it. The email is an account i
 | `SENTINEL_WHISPER_MODEL`, `SENTINEL_ACOUSTIC_MODEL`, `SENTINEL_DIARIZATION_MODEL` | Disabled | Legacy values are ignored; new encounters never run audio analysis |
 | `SENTINEL_VIOLENCE_MODEL` | Local selected bundle, otherwise empty | Verified R3D-18 bundle folder exported by the Kaggle notebook; requires optional `requirements-vision.txt` |
 | `SENTINEL_FIGHT_GPU` | `0` | Set `1` to run the fight model on a verified Intel integrated-GPU conversion; the CPU model is used if verification fails |
+| `SENTINEL_EXCHANGE_GPU` | `1` | Uses the Intel integrated GPU for the handover encoder when a verified conversion was prepared with `python -m sentinel_ml.exchange_gpu <bundle> <videos...>`; otherwise, or with `0`, the CPU |
+| `SENTINEL_PEOPLE_RUNTIME` | `1` | Uses a faster converted person finder for the handover check when one was prepared with `python -m backend.people_runtime <model> <videos...>`; otherwise, or with `0`, the original |
 | `SENTINEL_GESTURE_MODEL`, `SENTINEL_POSE_MODEL`, `SENTINEL_FACE_MODEL` | Local selected models, otherwise empty | Local MediaPipe task/detector files; pinned runtime required |
 | `SENTINEL_OBJECT_MODEL` | Local selected model, otherwise empty | Local Torchvision SSDLite COCO weights; limited knife/scissors candidates |
 | `SENTINEL_LEARNED_EXCHANGE_MODEL` | Explicit local selection, otherwise empty | Screened learned installation; invalid files fail clearly. Empty environment override disables it for that process |

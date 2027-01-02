@@ -77,6 +77,16 @@ th{font-size:12px}.timestamp{color:#2957b1}.reference-link,.event-refs button{fo
 
 /* Live review extends the established investigation layout and controls. */
 .live-list-layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 22px; align-items: start; }
+.camera-wall { list-style: none; margin: 0; padding: 20px 22px 22px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 24px 22px; }
+.panel:has(> .camera-wall) { margin-bottom: 22px; }
+.camera-tile { min-width: 0; }
+.camera-tile-text a { color: var(--accent); }
+.camera-tile-text a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.camera-tile .live-screen { border-radius: 8px; overflow: hidden; }
+.camera-tile-text { padding-top: 12px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.camera-tile-text h3 { margin: 0 0 4px; font-size: 14px; overflow-wrap: anywhere; }
+.camera-tile-text p { margin: 4px 0 0; }
+.camera-alert strong { display: block; color: var(--amber, #835c17); }
 .live-form { padding: 22px; display: grid; gap: 18px; }
 .live-form label { margin: 0; }
 .live-session-row { display: flex; gap: 14px; align-items: center; padding: 20px 22px; border-bottom: 1px solid var(--line); }

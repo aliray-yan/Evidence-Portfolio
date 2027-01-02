@@ -19,7 +19,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request, Query
 from fastapi.responses import Response
 from .config import ROOT
 from .db import now, uid
-from .live import access, bounded_body
+from .live import MAX_CAMERAS, access, bounded_body
 from .picture_direction import tag_turn
 from .security import user, require, REVIEWERS, token_hash
 from .setup_streaming import DESTINATION
@@ -261,10 +261,13 @@ async def connect(ident: str, direction: str, request: Request, actor=Depends(us
         raise HTTPException(415, "A valid WebRTC session offer is required.")
     key = uid("stream_")
     with engine.lock:
-        # The CPU profile intentionally accepts one publisher, not an untested
-        # number of cameras whose inference queues could grow without bound.
-        if direction == "publish" and any(v["direction"] == "publish" for v in engine.leases.values()):
-            raise HTTPException(409, "This CPU profile supports one live camera. End the current camera session first.")
+        # Each camera has its own bounded queues, but all of them share the models.
+        if direction == "publish":
+            publishing = [v["session_id"] for v in engine.leases.values() if v["direction"] == "publish"]
+            if ident in publishing:
+                raise HTTPException(409, "Another phone is already the camera for this session. Create a new session for this phone.")
+            if len(publishing) >= MAX_CAMERAS:
+                raise HTTPException(409, f"{MAX_CAMERAS} cameras are already streaming. Stop one first.")
         if direction == "view" and sum(v["session_id"] == ident and v["direction"] == "view" for v in engine.leases.values()) >= 3:
             raise HTTPException(429, "Three reviewers are already watching this session.")
         engine.leases[key] = {

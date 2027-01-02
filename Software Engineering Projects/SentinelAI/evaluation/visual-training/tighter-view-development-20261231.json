@@ -1,0 +1,723 @@
+{
+ "protocol": "tighter-view-protocol-20261231.md",
+ "limit": 0.6,
+ "note": "videos: [handovers found, false alerts, handovers present]",
+ "totals": {
+  "today": {
+   "found": 24,
+   "false": 34,
+   "clips": 55,
+   "clip_false": 2
+  },
+  "waist": {
+   "found": 13,
+   "false": 12,
+   "clips": 46,
+   "clip_false": 1,
+   "marks": [
+    false,
+    true,
+    false,
+    true
+   ]
+  },
+  "chest": {
+   "found": 11,
+   "false": 6,
+   "clips": 40,
+   "clip_false": 0,
+   "marks": [
+    false,
+    true,
+    false,
+    true
+   ]
+  },
+  "waist-inner": {
+   "found": 24,
+   "false": 31,
+   "clips": 51,
+   "clip_false": 3,
+   "marks": [
+    false,
+    true,
+    false,
+    true
+   ]
+  },
+  "chest-inner": {
+   "found": 31,
+   "false": 29,
+   "clips": 51,
+   "clip_false": 5,
+   "marks": [
+    true,
+    true,
+    false,
+    false
+   ]
+  }
+ },
+ "videos": {
+  "6-puches": {
+   "today": [
+    0,
+    10,
+    0
+   ],
+   "waist": [
+    0,
+    2,
+    0
+   ],
+   "chest": [
+    0,
+    0,
+    0
+   ],
+   "waist-inner": [
+    0,
+    6,
+    0
+   ],
+   "chest-inner": [
+    0,
+    8,
+    0
+   ]
+  },
+  "1-items": {
+   "today": [
+    0,
+    0,
+    11
+   ],
+   "waist": [
+    0,
+    0,
+    11
+   ],
+   "chest": [
+    0,
+    0,
+    11
+   ],
+   "waist-inner": [
+    4,
+    0,
+    11
+   ],
+   "chest-inner": [
+    6,
+    0,
+    11
+   ]
+  },
+  "5-own-items": {
+   "today": [
+    0,
+    9,
+    0
+   ],
+   "waist": [
+    0,
+    1,
+    0
+   ],
+   "chest": [
+    0,
+    1,
+    0
+   ],
+   "waist-inner": [
+    0,
+    12,
+    0
+   ],
+   "chest-inner": [
+    0,
+    8,
+    0
+   ]
+  },
+  "4-empty-hands": {
+   "today": [
+    0,
+    0,
+    0
+   ],
+   "waist": [
+    0,
+    0,
+    0
+   ],
+   "chest": [
+    0,
+    0,
+    0
+   ],
+   "waist-inner": [
+    0,
+    0,
+    0
+   ],
+   "chest-inner": [
+    0,
+    0,
+    0
+   ]
+  },
+  "2-money": {
+   "today": [
+    10,
+    0,
+    10
+   ],
+   "waist": [
+    10,
+    0,
+    10
+   ],
+   "chest": [
+    7,
+    0,
+    10
+   ],
+   "waist-inner": [
+    7,
+    0,
+    10
+   ],
+   "chest-inner": [
+    10,
+    1,
+    10
+   ]
+  },
+  "3-handshake": {
+   "today": [
+    0,
+    10,
+    0
+   ],
+   "waist": [
+    0,
+    7,
+    0
+   ],
+   "chest": [
+    0,
+    5,
+    0
+   ],
+   "waist-inner": [
+    0,
+    10,
+    0
+   ],
+   "chest-inner": [
+    0,
+    10,
+    0
+   ]
+  },
+  "2-money-close": {
+   "today": [
+    9,
+    0,
+    10
+   ],
+   "waist": [
+    0,
+    0,
+    10
+   ],
+   "chest": [
+    3,
+    0,
+    10
+   ],
+   "waist-inner": [
+    9,
+    0,
+    10
+   ],
+   "chest-inner": [
+    10,
+    0,
+    10
+   ]
+  },
+  "handover_1": {
+   "today": [
+    1,
+    0,
+    1
+   ],
+   "waist": [
+    1,
+    0,
+    1
+   ],
+   "chest": [
+    0,
+    0,
+    1
+   ],
+   "waist-inner": [
+    1,
+    0,
+    1
+   ],
+   "chest-inner": [
+    1,
+    0,
+    1
+   ]
+  },
+  "handover_3": {
+   "today": [
+    1,
+    0,
+    1
+   ],
+   "waist": [
+    1,
+    0,
+    1
+   ],
+   "chest": [
+    1,
+    0,
+    1
+   ],
+   "waist-inner": [
+    1,
+    0,
+    1
+   ],
+   "chest-inner": [
+    1,
+    0,
+    1
+   ]
+  },
+  "handover_5": {
+   "today": [
+    1,
+    0,
+    1
+   ],
+   "waist": [
+    1,
+    0,
+    1
+   ],
+   "chest": [
+    0,
+    0,
+    1
+   ],
+   "waist-inner": [
+    1,
+    0,
+    1
+   ],
+   "chest-inner": [
+    1,
+    0,
+    1
+   ]
+  },
+  "handover_7": {
+   "today": [
+    1,
+    0,
+    1
+   ],
+   "waist": [
+    0,
+    0,
+    1
+   ],
+   "chest": [
+    0,
+    0,
+    1
+   ],
+   "waist-inner": [
+    1,
+    0,
+    1
+   ],
+   "chest-inner": [
+    1,
+    0,
+    1
+   ]
+  },
+  "handover_9": {
+   "today": [
+    1,
+    0,
+    1
+   ],
+   "waist": [
+    0,
+    0,
+    1
+   ],
+   "chest": [
+    0,
+    0,
+    1
+   ],
+   "waist-inner": [
+    0,
+    0,
+    1
+   ],
+   "chest-inner": [
+    1,
+    0,
+    1
+   ]
+  },
+  "handshake_1": {
+   "today": [
+    0,
+    1,
+    0
+   ],
+   "waist": [
+    0,
+    0,
+    0
+   ],
+   "chest": [
+    0,
+    0,
+    0
+   ],
+   "waist-inner": [
+    0,
+    0,
+    0
+   ],
+   "chest-inner": [
+    0,
+    0,
+    0
+   ]
+  },
+  "handshake_3": {
+   "today": [
+    0,
+    2,
+    0
+   ],
+   "waist": [
+    0,
+    2,
+    0
+   ],
+   "chest": [
+    0,
+    0,
+    0
+   ],
+   "waist-inner": [
+    0,
+    2,
+    0
+   ],
+   "chest-inner": [
+    0,
+    0,
+    0
+   ]
+  },
+  "handshake_5": {
+   "today": [
+    0,
+    2,
+    0
+   ],
+   "waist": [
+    0,
+    0,
+    0
+   ],
+   "chest": [
+    0,
+    0,
+    0
+   ],
+   "waist-inner": [
+    0,
+    1,
+    0
+   ],
+   "chest-inner": [
+    0,
+    0,
+    0
+   ]
+  },
+  "handshake_7": {
+   "today": [
+    0,
+    0,
+    0
+   ],
+   "waist": [
+    0,
+    0,
+    0
+   ],
+   "chest": [
+    0,
+    0,
+    0
+   ],
+   "waist-inner": [
+    0,
+    0,
+    0
+   ],
+   "chest-inner": [
+    0,
+    1,
+    0
+   ]
+  },
+  "handshake_9": {
+   "today": [
+    0,
+    0,
+    0
+   ],
+   "waist": [
+    0,
+    0,
+    0
+   ],
+   "chest": [
+    0,
+    0,
+    0
+   ],
+   "waist-inner": [
+    0,
+    0,
+    0
+   ],
+   "chest-inner": [
+    0,
+    1,
+    0
+   ]
+  }
+ },
+ "clips": {
+  "cap ordinary": {
+   "today": [
+    1,
+    27
+   ],
+   "waist": [
+    0,
+    27
+   ],
+   "chest": [
+    0,
+    27
+   ],
+   "waist-inner": [
+    0,
+    27
+   ],
+   "chest-inner": [
+    0,
+    27
+   ]
+  },
+  "cornell ordinary": {
+   "today": [
+    1,
+    35
+   ],
+   "waist": [
+    1,
+    35
+   ],
+   "chest": [
+    0,
+    35
+   ],
+   "waist-inner": [
+    2,
+    35
+   ],
+   "chest-inner": [
+    2,
+    35
+   ]
+  },
+  "cornell handover": {
+   "today": [
+    35,
+    35
+   ],
+   "waist": [
+    34,
+    35
+   ],
+   "chest": [
+    34,
+    35
+   ],
+   "waist-inner": [
+    33,
+    35
+   ],
+   "chest-inner": [
+    35,
+    35
+   ]
+  },
+  "emaro ordinary": {
+   "today": [
+    0,
+    17
+   ],
+   "waist": [
+    0,
+    17
+   ],
+   "chest": [
+    0,
+    17
+   ],
+   "waist-inner": [
+    0,
+    17
+   ],
+   "chest-inner": [
+    0,
+    17
+   ]
+  },
+  "emaro handover": {
+   "today": [
+    16,
+    32
+   ],
+   "waist": [
+    9,
+    32
+   ],
+   "chest": [
+    3,
+    32
+   ],
+   "waist-inner": [
+    14,
+    32
+   ],
+   "chest-inner": [
+    13,
+    32
+   ]
+  },
+  "meva ordinary": {
+   "today": [
+    0,
+    36
+   ],
+   "waist": [
+    0,
+    36
+   ],
+   "chest": [
+    0,
+    36
+   ],
+   "waist-inner": [
+    0,
+    36
+   ],
+   "chest-inner": [
+    0,
+    36
+   ]
+  },
+  "meva handover": {
+   "today": [
+    1,
+    36
+   ],
+   "waist": [
+    1,
+    36
+   ],
+   "chest": [
+    1,
+    36
+   ],
+   "waist-inner": [
+    1,
+    36
+   ],
+   "chest-inner": [
+    0,
+    36
+   ]
+  },
+  "sbu ordinary": {
+   "today": [
+    0,
+    22
+   ],
+   "waist": [
+    0,
+    22
+   ],
+   "chest": [
+    0,
+    22
+   ],
+   "waist-inner": [
+    1,
+    22
+   ],
+   "chest-inner": [
+    3,
+    22
+   ]
+  },
+  "sbu handover": {
+   "today": [
+    3,
+    3
+   ],
+   "waist": [
+    2,
+    3
+   ],
+   "chest": [
+    2,
+    3
+   ],
+   "waist-inner": [
+    3,
+    3
+   ],
+   "chest-inner": [
+    3,
+    3
+   ]
+  }
+ },
+ "chosen": null
+}

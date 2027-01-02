@@ -40,3 +40,6 @@ evaluation/people-boxes-20261223/live-fight-snapshot.png
 
 # Coursework kept local only
 /docs/SentinelAI HCI Assignment.docx
+
+# Written by the Intel graphics driver while it compiles a model
+kernel.errors.txt

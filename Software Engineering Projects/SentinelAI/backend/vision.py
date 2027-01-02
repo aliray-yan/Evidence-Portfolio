@@ -4,6 +4,7 @@ import logging
 import math
 import os
 import time
+from .camera_movement import MARKED_SECONDS, fast_seconds_in, note
 from sentinel_ml.bundle import load_network
 from sentinel_ml.video import read_clip, video_info, windows
 
@@ -25,6 +26,15 @@ def load_gpu(directory):
     except Exception as exc:
         log.warning("GPU fight runtime not used, continuing on the CPU: %s", exc)
         return None
+
+
+def camera_movement(path, start, end):
+    """Seconds of fast camera movement behind an alert. A failure here never affects the alert."""
+    try:
+        return fast_seconds_in(path, start, end)
+    except Exception as exc:
+        log.warning("Camera movement not measured: %s", type(exc).__name__)
+        return 0.0
 
 
 class LocalViolence:
@@ -72,13 +82,16 @@ class LocalViolence:
                     raise ValueError("Vision model returned an invalid score.")
                 predictions.append({"start": start, "end": end, "score": round(score, 6)})
                 if score >= threshold:
+                    moving = camera_movement(path, start, end)
                     events.append(
                         {
                             "start": start,
                             "end": end,
                             "kind": "visual",
                             "title": "Possible physical conflict — human review required",
-                            "detail": f"Research model {self.manifest['version']} flagged this sampled {end - start:.1f}-second window. It cannot identify an aggressor, weapon, officer, or misconduct. The score is uncalibrated; inspect context. Precise action boundaries are unknown.",
+                            "detail": f"Research model {self.manifest['version']} flagged this sampled {end - start:.1f}-second window. It cannot identify an aggressor, weapon, officer, or misconduct. The score is uncalibrated; inspect context. Precise action boundaries are unknown."
+                            + note(moving, True),
+                            "camera_moving": moving >= MARKED_SECONDS,
                             "confidence": round(score, 6),
                             "source": "model",
                             "references": [],

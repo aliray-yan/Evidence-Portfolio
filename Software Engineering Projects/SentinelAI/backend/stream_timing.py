@@ -8,6 +8,7 @@ import time
 import cv2
 import numpy as np
 from sentinel_ml.video import PREPROCESS
+from .camera_movement import SAMPLE_SECONDS
 
 BOUNDARY_TOLERANCE = 0.15
 
@@ -15,12 +16,15 @@ BOUNDARY_TOLERANCE = 0.15
 class FightFrameWindow:
     """Keep all timestamps, converting only frames that could be nearest a trained sample."""
 
-    def __init__(self, end, resize, still=None):
+    def __init__(self, end, resize, still=None, gray=None):
         self.end = end
         self.resize = resize
         # One larger frame from the middle of the window, for the reviewer to look at.
         self.make_still = still
         self.still = None
+        # Small gray pictures, more often than the model's samples, to see whether the camera moved.
+        self.make_gray = gray
+        self.grays = []
         self.rows = []
         self.pending = None
         self.targets = []
@@ -43,6 +47,8 @@ class FightFrameWindow:
             )
         if self.make_still and self.still is None and seconds >= self.end - PREPROCESS["window_seconds"] / 2:
             self.still = {"rgb": self.make_still(image), "rtp": rtp}
+        if self.make_gray and (not self.grays or seconds - self.grays[-1][0] >= SAMPLE_SECONDS):
+            self.grays.append((seconds, self.make_gray(image)))
         self.rows.append({"seconds": seconds, "rtp": rtp})
         self.pending = image
 
@@ -59,6 +65,8 @@ class FightFrameWindow:
 
     def turn(self, quarters):
         """Bring the frames kept so far into a newly found picture direction."""
+        # The change of direction itself must not look like camera movement.
+        self.grays = []
         for item in (*self.rows, self.still):
             if item and "rgb" in item:
                 height, width = item["rgb"].shape[:2]

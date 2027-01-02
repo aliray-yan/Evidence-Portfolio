@@ -89,7 +89,6 @@ def test_input_csrf_and_resource_limits(live, monkeypatch):
     app, owner, reviewer, _, _ = live
     assert owner.post("/api/live", json={"title": "No consent", "consent": False}).status_code == 422
     ident = begin(owner)
-    assert owner.post("/api/live", json={"title": "Second session", "consent": True}).status_code == 409
     assert owner.post(f"/api/live/{ident}/frame?sequence=1", content=b"bad").status_code == 415
     assert owner.post(f"/api/live/{ident}/frame?sequence=1", content=b"x" * (300 * 1024 + 1)).status_code == 413
     big = bytearray(jpeg())

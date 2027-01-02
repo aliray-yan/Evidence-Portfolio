@@ -24,6 +24,9 @@ MAX_CLIP_BYTES = 12 * 1024 * 1024
 MAX_SESSION_BYTES = 500 * 1024 * 1024
 MAX_PENDING = 12
 FRAME_TTL = 5
+# Cameras that may stream at the same time. They share one set of models.
+# Measured on the development laptop: with three, most checks were missed. See docs/LIVE_VERIFICATION.md.
+MAX_CAMERAS = 2
 
 
 class Start(Input):
@@ -165,6 +168,7 @@ def listing(request: Request, page: int = Query(1, ge=1, le=MAX_PAGE), actor=Dep
                 "vision_seconds": 5,
                 "pending_clips": MAX_PENDING,
                 "preview_ttl_seconds": FRAME_TTL,
+                "cameras": MAX_CAMERAS,
             },
         }
 
@@ -177,10 +181,8 @@ def start(body: Start, request: Request, actor=Depends(user)):
     db, previews = request.app.state.db, request.app.state.previews
     with db.transaction() as con:
         sweep(con, db, previews)
-        if con.execute("SELECT 1 FROM live_sessions WHERE owner_id=? AND status='active'", (actor["id"],)).fetchone():
-            raise HTTPException(409, "This account already has an active session. Open and stop it before starting another.")
-        if con.execute("SELECT COUNT(*) FROM live_sessions WHERE status='active'").fetchone()[0] >= 3:
-            raise HTTPException(429, "Three sessions are already active. Stop one before starting another.")
+        if con.execute("SELECT COUNT(*) FROM live_sessions WHERE status='active'").fetchone()[0] >= MAX_CAMERAS:
+            raise HTTPException(429, f"{MAX_CAMERAS} camera sessions are already active. End one before starting another.")
         ident, stamp = uid("live_"), now()
         clear = body.clear_review_consent and db.setting(con, "retention")["value"]["preserve_original"]
         con.execute(

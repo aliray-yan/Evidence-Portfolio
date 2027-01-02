@@ -1,0 +1,118 @@
+{
+  "date": "2026-12-27",
+  "machine": "i5-8265U, 8 GB, Intel UHD 620",
+  "source": "three private owner recordings, 640x360 at 15 fps, not included",
+  "runs": [
+    {
+      "encoder": "CPU",
+      "cameras": 1,
+      "seconds": 60,
+      "handover_coverage_percent": [
+        72
+      ],
+      "fight_windows_missed_of": [
+        1,
+        10
+      ]
+    },
+    {
+      "encoder": "CPU",
+      "cameras": 2,
+      "seconds": 60,
+      "handover_coverage_percent": [
+        32,
+        32
+      ],
+      "fight_windows_missed_of": [
+        1,
+        10
+      ]
+    },
+    {
+      "encoder": "CPU",
+      "cameras": 3,
+      "seconds": 60,
+      "handover_coverage_percent": [
+        23,
+        13,
+        15
+      ],
+      "fight_windows_missed_of": [
+        3,
+        9
+      ]
+    },
+    {
+      "encoder": "GPU test version",
+      "cameras": 1,
+      "seconds": 45,
+      "handover_coverage_percent": [
+        99
+      ],
+      "fight_windows_missed_of": [
+        1,
+        8
+      ]
+    },
+    {
+      "encoder": "GPU test version",
+      "cameras": 2,
+      "seconds": 45,
+      "handover_coverage_percent": [
+        78,
+        74
+      ]
+    },
+    {
+      "encoder": "GPU installed",
+      "cameras": 1,
+      "seconds": 60,
+      "handover_coverage_percent": [
+        99
+      ],
+      "fight_windows_missed_of": [
+        1,
+        11
+      ]
+    },
+    {
+      "encoder": "GPU installed",
+      "cameras": 2,
+      "seconds": 60,
+      "handover_coverage_percent": [
+        57,
+        55
+      ],
+      "fight_windows_missed_of": [
+        1,
+        10
+      ]
+    },
+    {
+      "encoder": "GPU installed",
+      "cameras": 2,
+      "seconds": 60,
+      "handover_coverage_percent": [
+        66,
+        65
+      ]
+    },
+    {
+      "encoder": "GPU installed",
+      "cameras": 3,
+      "seconds": 60,
+      "handover_coverage_percent": [
+        6,
+        11,
+        7
+      ]
+    }
+  ],
+  "agreement": {
+    "windows": 459,
+    "above_threshold": 76,
+    "decision_changes": 0,
+    "largest_score_difference": 1.2069940567016602e-05,
+    "largest_feature_difference": 7.009506225585938e-05
+  }
+}

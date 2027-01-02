@@ -1,6 +1,6 @@
 # SentinelAI — complete project information and AI-agent handover
 
-## Start here · updated 25 December 2026
+## Start here · updated 1 January 2027
 
 SentinelAI is a local FYP web application. People upload video or stream it from a phone; models flag possible fights and possible hand-to-hand exchanges; a human reviewer checks the video and decides. No model decides guilt, intent or whether money changed hands.
 
@@ -8,20 +8,41 @@ SentinelAI is a local FYP web application. People upload video or stream it from
 
 - **Working:** sign-in and roles, uploads, live video from one Android phone, alerts, review, reports and administration. Phone uploads and live streaming were used on a real phone on 24 December.
 - **Detection:** on the real phone, held sideways, "Testing8" flagged all six handovers and "Testing9" flagged the pretend punches and kicks. **False handover alerts are now the main weakness:** a handshake in Testing8, and three alerts in Testing9, where nothing was handed over. These are short tests with two people.
-- **Tests:** on 25 December, 551 backend, 54 frontend and 17 browser tests passed; the opt-in stream benchmark was skipped.
-- **Nothing is committed.** The last commit is `366896f`, and about 160 changed files plus many new ones exist only in this folder. The owner asked for no commits. Do not reset, clean or check out files.
-- **Phone-test server:** running since 25 December, 16:34, with the stop fix. It must be restarted to use the new handover title in its saved records. After any backend change, close its window and start it again. No training job is running.
+- **Several cameras:** two phones can stream at once and reviewers see both on one screen. About 93% of the video is now checked for handovers with two cameras, 74% before ([results](#31-december-2026--two-cameras-more-video-checked)). Three overload this laptop. Two real phones ran together on 1 January, but only 71% was checked ([results](#1-january-2027--first-test-with-two-real-phones)). [Results](#27-december-2026--several-cameras-at-once)
+- **Camera movement:** fight alerts now say when the camera was moving, because that causes false alerts. No alert is hidden. [Results](#28-december-2026--fight-alerts-while-the-camera-moves)
+- **Tests:** on 31 December, 600 backend, 54 frontend and 18 browser tests passed; the opt-in stream benchmark was skipped.
+- **Uploads:** a 46-second phone video takes 152 s to process instead of 250 s. [Results](#27-december-2026--slow-video-processing)
+- **Commits:** the owner committed the work up to 25 December (last commit `27ed54c`). The work of 27, 28 and 31 December (several cameras, faster processing, camera-movement note, faster person finder) is still not committed on 31 December. The same repository holds unfinished changes in other projects, such as Blueprint3d; leave them alone. Do not commit, reset, clean or check out files unless asked.
+- **Phone-test server:** started by the owner on 1 January with everything up to 31 December; it may have been closed since. After any backend change, close its window and start it again. No training job is running.
 
 ### Next work, in order
 
-1. **False handover alerts: waiting for videos of other people.** Set A arrived and a model trained on it learned that scene, but handshakes between other people still raise alerts, so it is not switched on. Next: videos with other people and rooms, as in the [filming plan](docs/FILMING_PLAN.md). After that: false fight alerts while the phone is being moved. See [set A results](#25-december-2026--set-a-phone-videos-learned-but-not-enough-variety).
-2. **Several cameras at once: wait for the owner.** The owner wants several phones to stream together like CCTV cameras, but said on 24 December not to start until they say so. [What limits it today](#several-cameras-what-limits-it-today)
-3. **Tighter closer view.** The crop reaches to the knees, so hands stay small. A tighter one caught more of the cap handovers in Testing4 when chosen by hand. Compare it on development clips with pass marks written first, then test it once on new footage.
-4. **Phone videos from the owner:** set A is in `.local/filmed-clips/set-a`. Still needed: more pairs of people for training (set C) and set B, which stays closed until the final test. See the [filming plan](docs/FILMING_PLAN.md).
-5. **Remaining phone check:** a Wi-Fi interruption.
-6. **Slow processing.** Testing4 (44.6 s) took 4 min 51 s, against 71 s for the earlier 25 s video. The cause is unknown.
+The last finished task is the two-phone test of 1 January. No task is half done.
 
-**Waiting for the owner's supervisor:** whether to add matching of wanted people's faces. It looks feasible with the free YuNet and SFace models supported by the installed OpenCV, but nothing is built and the current scope excludes it. The advice given was to add it rather than replace exchange detection, and to test only with volunteers who agree. Using a paid AI service for detection was considered and dropped.
+**Decided by the owner on 1 January: the demonstration uses one phone.** Two phones work, and the owner will tell the supervisor about the limit: about 71% of the video was checked for handovers with two real phones. Finding the cause is therefore optional and not planned. [Details](#1-january-2027--first-test-with-two-real-phones)
+
+1. **Improve handover detection with new videos.** On 1 January the owner chose this over the demonstration script and brought filming up again. Set C (other people and rooms) comes first, then set B for the final test. Waiting for the owner to film set C.
+
+**Skipped by the owner on 1 January: the Wi-Fi interruption test.** Recovery after a Wi-Fi drop is therefore untested on real phones. Also unconfirmed: whether the camera-movement note appeared on a real phone ([details](#28-december-2026--fight-alerts-while-the-camera-moves)). Do not ask for either again unless the owner brings it up.
+
+**Filming was paused from 27 December to 1 January.** Set B stays closed until the new model is finished. Both folders were still empty on 1 January. See the [filming plan](docs/FILMING_PLAN.md).
+
+**Waiting for the owner's supervisor:** whether to add matching of wanted people's faces. Nothing is built and the current scope excludes it. If it is approved, the free YuNet and SFace models are supported by the installed OpenCV; test only with volunteers who agree.
+
+### Already tried or decided: do not repeat
+
+| Idea | Result |
+|---|---|
+| Second model that must agree before a handover alert | Failed on 25 December: false alerts fell from 7 to 2, but handovers from 13 to 10. [Details](#25-december-2026--false-handover-alerts-second-check-failed-title-changed) |
+| Training on the owner's set A videos | Failed on 25 December: it learned that one pair and room, and handshakes between other people still raised alerts. More training on set A alone will not fix this. [Details](#25-december-2026--set-a-phone-videos-learned-but-not-enough-variety) |
+| Telling money from other items | Failed: money named in 0 of 30 pictures at 2 metres and 3 of 30 at 1 metre. [Details](#25-december-2026--set-a-phone-videos-learned-but-not-enough-variety) |
+| Retraining the fight model | Failed on 23 December: more false alarms on ordinary phone videos (37 of 47, before 28). [Details](#fight-model-retraining-rejected) |
+| Three cameras at once | Overloads this laptop, so the limit is two. [Details](#27-december-2026--several-cameras-at-once) |
+| Following people by skeleton and wrists on distant cameras | Found the right two people in 1 of 14 clips in December. [Details](docs/EXCHANGE_CAMERA_RELIABILITY.md#following-wrists-and-objects) |
+| Rebuilding around YOLO pose, a tracker and wrist-speed rules | Outside advice, set aside by the owner on 31 December. The app already finds people, crops to the nearest two and classifies a short clip. A "wrists meet" rule would also flag handshakes. |
+| Tighter closer view around the hands | Failed on 31 December: the best crop found 31 of 36 handovers in the videos (today 24), but lost 4 in the clips and flagged 3 more ordinary clips. Do not loosen the marks on the same footage. [Details](#31-december-2026--tighter-closer-view-rejected) |
+| Person finder on the graphics chip | Rejected on 31 December: the chip now and then gives a different answer for the same picture. A converted version on the processor is used instead. [Details](#31-december-2026--two-cameras-more-video-checked) |
+| Paid AI service for detection | Dropped: only free tools are allowed. |
 
 ### Working rules from the owner
 
@@ -37,7 +58,7 @@ SentinelAI is a local FYP web application. People upload video or stream it from
 ### Start the phone test
 
 1. Plug in the laptop and connect it to the same Wi-Fi as the phone.
-2. Double-click `start-mobile-test.cmd`. It uses `.local/mobile-test-20261224` and prints the address, last `https://192.168.1.3:8443`. The certificate covers 192.168.1.1–254 and expires on 7 January 2027.
+2. Double-click `start-mobile-test.cmd`. It uses `.local/mobile-test-20261224` and prints the address, last `https://192.168.1.3:8443`. The certificate covers 192.168.1.1–254 and expires on 7 January 2027. After that, renew it as described under [Phone address changes](#phone-address-changes); each phone must then trust the new certificate once.
 3. Sign in on the phone as `uploader@sentinel.test` and on the laptop as `reviewer@sentinel.test`. `show-mobile-test-access.cmd` shows the passwords on this laptop only.
 4. The phone may be held upright or sideways. Keep one or two people in view from head to knees for the first few seconds, so that the direction can be found.
 
@@ -46,6 +67,141 @@ After a live session, the `stream.coverage` entry in the audit history shows how
 ### Where to read more
 
 The dated sections below run from newest to oldest. Sections 1 to 11 are the reference part: requirements, architecture, assets, setup, checks and file catalog. When an older section disagrees with this page, this page is right.
+
+## 1 January 2027 · First test with two real phones
+
+**Result: both cameras work together, with less checking than expected.** Both phones streamed together for nearly four minutes without disconnecting, with the reviewer page open on the laptop. The owner skipped the Wi-Fi interruption test.
+
+| | Phone one | Phone two |
+|---|---:|---:|
+| Video received | 233 s | 231 s |
+| Checked for handovers | 71% | 71% |
+| Handover samples skipped | 248 | 232 |
+| Fight windows missed | 0 of 46 | 4 of 46 |
+| Handover alerts | 7 | 4 |
+| Fight alerts | 2 | 1 |
+| Sideways picture corrected after | 92 s | 50 s |
+
+- **Less was checked than in the recorded test** (71%, there about 93%). The reviewer page was open, and free memory measured around the session was 1.3-1.5 GB. The cause is not confirmed.
+- **The sideways picture was corrected late.** When people came into view is unknown, so the reason is unknown too. Auto-rotate avoids the problem.
+- **Accuracy cannot be counted.** The owner remembers 3 to 4 handovers and about as many handshakes, without times. Phone one therefore gave at least three alerts beyond one per handover: handshakes, or the same handover flagged twice. Live video is not stored.
+
+The numbers come from `stream.coverage` and `stream.finding` in the audit history. The encrypted alert details were not opened.
+
+## 31 December 2026 · Two cameras: more video checked
+
+**Result.** With two cameras, about 93% of the video is checked for handovers instead of 74%. Four one-minute runs were made in the order before, new, new, before, through the real streaming server and analysis code. All marks were written first and met.
+
+| Run, in order | Person finder | Checked for handovers, two cameras | Fight windows missed | Handover result delay (p95) | Lowest free memory |
+|---:|---|---:|---:|---:|---:|
+| 1 | before | 78%, 71% | 1 of 10, 1 of 11 | 2.6–3.0 s | 1.7 GB |
+| 2 | converted | 96%, 91% | 1 of 10, 1 of 10 | 1.5–2.3 s | 1.6 GB |
+| 3 | converted | 93%, 91% | 1 of 10, 1 of 10 | 2.3–2.6 s | 1.7 GB |
+| 4 | before | 75%, 70% | 1 of 10, 1 of 10 | 3.2–3.4 s | 1.0 GB |
+
+**What changed.** The person finder (YOLO26n) runs as a converted copy with the same weights, still on the processor (`backend/people_runtime.py`). One picture takes about 26 ms instead of 50 ms and about six times less processor time. It gave the same people in 1,114 test pictures, and the same decision in all 1,527 windows of the set A videos. Picture shapes other than 16:9, and any failure, use the original. `SENTINEL_PEOPLE_RUNTIME=0` turns it off. Uploads use it for the handover check too; that time was not measured.
+
+**The graphics chip was tried first and rejected.** For the same picture it sometimes gave a slightly different answer (1 of 808 repeats, and 16 of 1,652 when switching picture shapes). The handover encoder, which already runs there, passed the same test: 964 repeats, none different.
+
+**Limits.** Tested with recorded video, not with two real phones, and with no reviewer's browser open. It checks more video; it does not make the checks more accurate, so false handover alerts stay.
+
+**Tests:** 600 backend, 54 frontend and 18 browser tests passed; the opt-in stream benchmark was skipped. [Protocol and result](<evaluation/streaming/people-runtime-protocol-20261231.md>) · [Numbers](<evaluation/streaming/people-runtime-20261231.json>). The measuring scripts are in `.local/people-gpu`.
+
+## 31 December 2026 · Tighter closer view: rejected
+
+**Question.** Does a crop closer to the hands find more handovers? Four crops were compared with today's on development footage, with the marks written first. **None passed, so nothing in the application changed.**
+
+| | Handovers found in videos, of 36 | False alerts in videos | Handovers found in clips, of 106 | Ordinary clips flagged, of 137 |
+|---|---:|---:|---:|---:|
+| Today | 24 | 34 | 55 | 2 |
+| waist | 13 | 12 | 46 | 1 |
+| chest | 11 | 6 | 40 | 0 |
+| waist-inner | 24 | 31 | 51 | 3 |
+| chest-inner | **31** | 29 | 51 | 5 |
+| Needed | 28 or more | 34 or fewer | 54 or more | 3 or fewer |
+
+**What was learned.**
+
+- Cutting only the legs is worse. Trimming the outer sides as well is what enlarges the hands.
+- The tightest crop (`chest-inner`: chest to hips, from the middle of one person to the middle of the other) found 6 of 11 bottle handovers, where today finds none. It lost 4 handovers in the clips and flagged 3 more ordinary clips.
+- It does not solve false handover alerts: handshakes in set A gave 10, the same as today.
+- The gain comes mostly from one pair of people in one room. It is worth testing again when there is footage of other people, with new marks written first.
+
+[Protocol and result](<evaluation/visual-training/tighter-view-protocol-20261231.md>) · [Numbers](<evaluation/visual-training/tighter-view-development-20261231.json>). The scripts are in `.local/closer-view/tighter-view`. The reserved LIMU clips stayed closed.
+
+## 28 December 2026 · Fight alerts while the camera moves
+
+**Moving the phone does cause false fight alerts.** The same steady scenes with nothing violent gave 1 alert in 19 windows. With the camera moved as if the phone were picked up, they gave 10. Normal hand-held wobble gave no extra alerts. In 47 everyday phone videos, windows with the most movement gave a false fight alert half the time, against 8% for the steadiest.
+
+**New finding: panning hides real punches.** All 7 punch windows were flagged with a steady camera, and only 3 of 7 while it panned. Keep the camera still when detection matters.
+
+**What the app does now.** When the whole picture moves fast for at least half a second of a five-second window, the fight finding says so: "The camera was moving fast during part of this moment. This often causes false fight alerts, so check the video carefully." The live page and the camera wall add "camera was moving". Windows without an alert say that a fight is easier to miss. **No alert is hidden, and no score changes.** It works for live video and uploads (`backend/camera_movement.py`).
+
+**Test on videos not measured before, marks written first: all passed.** 0 of 120 fixed-camera clips and 0 of 20 steady clips were wrongly marked; 20 of 20 long and 19 of 20 short pick-ups were marked. A clip with two pick-ups also got the note in the right places through the real live stream and the upload path. [Protocol and result](<evaluation/visual-training/camera-movement-protocol-20261228.md>)
+
+**Limits.**
+
+- It explains only some false alerts: 5 of the 79 in the everyday phone videos. The rest happen with little movement.
+- The movement in the tests was added by software, without motion blur. It still needs a short check with a real phone.
+- It does not reduce the number of alerts and does nothing for false handover alerts.
+
+**Tests:** 585 backend, 54 frontend and 18 browser tests passed; the opt-in stream benchmark was skipped. Measurement scripts are in `.local/camera-movement`.
+
+## 27 December 2026 · Slow video processing
+
+**Cause.** A phone video with a rotation tag or an uneven clock is first converted to a temporary copy. That copy held a complete picture only about every eight seconds. The fight, hand and object checks jump to hundreds of moments, and every jump decoded forward from the last complete picture. Testing4 probably took this path and the earlier 25-second video did not; neither working copy still exists, so that was not checked directly.
+
+**Fix.** The temporary copy now has a complete picture every half second and uses faster settings with a higher picture quality (46.6 dB against 41.5 dB on a 20-second sample). The hand and object checks read the video once from start to end (`backend/video_frames.py`) and get identical pictures.
+
+**Measured** on a 46-second owner video (1280 × 720, handshakes), one run each, models already loaded:
+
+| Step | Before | Now |
+|---|---:|---:|
+| Convert | 36 s | 9 s |
+| Handovers | 50 s | 54 s |
+| Fights | 50 s | 14 s |
+| Hands and pose | 35 s | 14 s |
+| Objects | 37 s | 15 s |
+| Boxes around people | 14 s | 16 s |
+| Blurred copies | 27 s | 31 s |
+| **Total** | **250 s** | **152 s** |
+
+**Findings.** All ten alerts on the handshake video stayed (all false, the known weakness). All nine money handovers in the first 40 seconds of the money video and every high fight score in the punch video stayed. Alerts close to the cut-off moved: one more false handover alert appeared in each of those two videos (scores 0.60 to 0.70, cut-off 0.60). Against a lossless copy, 3 of 226 handover windows changed sides, compared with 4 before, so the new copy is no less faithful.
+
+**Still slow.** Processing takes about three times the video's length. The handover check is the largest part, because each moment is looked at twice. The first upload after a start also waits about 20 seconds for the models.
+
+**Tests:** 571 backend, 54 frontend and 18 browser tests passed; the opt-in stream benchmark was skipped.
+
+## 27 December 2026 · Several cameras at once
+
+The owner paused the filming work and chose this instead.
+
+**What works now.**
+
+- **Two phones can stream at the same time.** Each phone creates its own session, and one account may run both. A third session is refused with a clear message.
+- **One screen for reviewers.** Live cameras shows a "Live now" panel with every active camera: moving picture, name, latest alert and how much of the last minute was checked. The name opens that camera's full page.
+- **Fair sharing.** The models serve the cameras strictly in turn. Stopping one camera no longer lets waiting uploads start while another is live.
+- **The handover model's picture encoder now runs on the laptop's Intel graphics chip** with the same trained weights. Over 459 real windows, 76 of them above the alert level, it made the same decision as the processor every time (largest score difference 0.000012). It is checked again at every start and hands over to the processor if anything is wrong. `SENTINEL_EXCHANGE_GPU=0` turns it off.
+
+**Measured on this laptop** through the real streaming and analysis code, about 57 seconds of owner video per camera:
+
+| Cameras | Checked for handovers, processor only | Checked for handovers, with graphics chip | Fight windows missed, with graphics chip | Fight result delay |
+|---:|---:|---:|---:|---:|
+| 1 | 72% | 99% | 1 of 11 | 1 s |
+| 2 | 32% | 55–78% over three runs | 1 of 7 to 1 of 11 per camera | 2–5 s |
+| 3 | 13–23% | 6–11% | 5–6 of 9 per camera | 17–19 s |
+
+Three cameras overload the laptop, so the limit is two (`MAX_CAMERAS` in `backend/live.py`). The three-camera run with the graphics chip fell to 463 MB of free memory, so its two columns are not a fair comparison. [Runs and method](docs/LIVE_VERIFICATION.md#27-december-2026)
+
+**Limits.**
+
+- With two cameras, a handover can fall in an unchecked moment. One camera is still the better choice when detection matters most.
+- Tested with recorded video and with two simulated phones in Chrome, not yet with two real phones. The speed runs had no reviewer browser open, which uses some of the laptop too.
+- The graphics driver writes `kernel.errors.txt` when it prepares the model, in every setting tried. The cause is unknown. Results still agreed, which is why the check at every start matters. The file is ignored by Git.
+
+**Next speed-up:** done on 31 December for the person finder. [Results](#31-december-2026--two-cameras-more-video-checked)
+
+**Tests:** 568 backend, 54 frontend and 18 browser tests passed; the opt-in stream benchmark was skipped.
 
 ## 25 December 2026 · Set A phone videos: learned, but not enough variety
 
@@ -255,9 +411,9 @@ A 44.6 s upright video from a phone standing still, 720 × 1280. One of the two 
 
 On the whole picture the four cap handovers scored at most 0.01, so the closer view is what found the last one. The three missed ones reached 0.01, 0.15 and 0.22. A tighter area around the hands, chosen by hand after seeing the video, scored 0.43, 0.97, 0.79 and 0.97: the current crop reaches to the knees and leaves the hands small.
 
-**Next detection step, not done:** compare a tighter crop on the development clips, with pass marks written first, then test it once on new footage. The existing test clips have already been opened, and this video now counts as development footage.
+**Next detection step (done on 31 December and [rejected](#31-december-2026--tighter-closer-view-rejected)):** compare a tighter crop on the development clips, with pass marks written first, then test it once on new footage. The existing test clips have already been opened, and this video now counts as development footage.
 
-Processing took 4 min 51 s for 44.6 s of video (85 s for handovers, 203 s for the fight model, blurring and review copy), against 71 s for the earlier 25 s one. The cause of the slower second stage is not known yet.
+Processing took 4 min 51 s for 44.6 s of video (85 s for handovers, 203 s for the fight model, blurring and review copy), against 71 s for the earlier 25 s one. The cause was found on 27 December: [slow video processing](#27-december-2026--slow-video-processing).
 
 ### Closer view becomes the second check
 
@@ -295,17 +451,6 @@ The phone was held sideways and only handovers were done. **None was flagged, an
 **Cause of the false fight alerts:** the sideways picture produces them, as [confirmed on 25 December](#25-december-2026--sideways-live-picture-turned-upright). The phone was also moving, which can add to them.
 
 **Fixed on 25 December**, see [the section above](#25-december-2026--sideways-live-picture-turned-upright).
-
-### Several cameras: what limits it today
-
-Not started. These places allow only one camera now:
-
-- `connect()` in `backend/stream_transport.py` refuses a second camera, and allows three viewers per session (`maxReaders` is 4).
-- `start()` in `backend/live.py` allows one active session per account and three in total.
-- `StreamAnalysis.stop()` clears `processor.live_active` even if another camera is still streaming.
-- `src/pages/Live.tsx` says "One camera at a time" and has no view with several cameras. `LiveConnection` in `src/live.ts` can be reused for one.
-
-One camera already uses nearly all of this laptop's capacity, so the cameras would have to share the models in turn. Measure how many it can handle before promising a number.
 
 ## 23 December 2026 · Boxes around people, a retraining attempt and a phone-video fix
 
@@ -560,7 +705,7 @@ Historical stock-control results include a chess-handshake false alert (score 0.
 
 ## 1. Read this first
 
-- Read [Start here](#start-here--updated-25-december-2026) before this part.
+- Read [Start here](#start-here--updated-31-december-2026) before this part.
 - Project directory: `C:\Users\Ali Rayyan\Desktop\Evidence-Portfolio\Software Engineering Projects\SentinelAI`.
 - Installed project Python: `.local/runtime/Scripts/python.exe` (Python 3.11). Use this environment for the existing workstation, not an arbitrary system Python.
 - Start the application: `powershell -ExecutionPolicy Bypass -File .\start.ps1`, then open `http://127.0.0.1:8000`. This command starts the application, not training.
@@ -627,7 +772,7 @@ Historical transcripts, synthetic scenarios, old decisions and research tests ar
 | Administration | Users, roles, registered-device inventory, policies, audit, health, retention/legal holds. Phrase library is historical/read-only. A device record is not camera pairing/authentication. |
 | Fight model | Installed RWF R3D-18 clip classifier, shared training/serving preprocessing, real CPU inference. No spatial action localization or police-domain quality validation. A separate YOLO26n detector boxes people at flagged moments as a viewing aid. Live phone tests on 24 December gave several false alerts. The 23 December retraining failed its release rules. |
 | Exchange detection | Screened native DINOv2/GRU is selected; learned upload/live integration, source timestamps and model-score disclosure exist. Reused detection checks and three CPU runs passed. Since 24 December a closer view of the two nearest people is a second check for uploads and the preferred view for live video. Baseline remains optional. Independent field evaluation and currency recognition are not established. |
-| Live video | Same-stream MediaMTX transport, source timing, bounded queues/ring, requested 0–4s buffer, late alerts, replay and preservation. Tested on a physical Android phone on 24 December: streaming works, detection was poor. One camera at a time. |
+| Live video | Same-stream MediaMTX transport, source timing, bounded queues/ring, requested 0–4s buffer, late alerts, replay and preservation. Tested on a physical Android phone on 24 December: streaming works, detection was poor. Two cameras at once since 27 December, tested with simulated phones only. |
 | Privacy/security | Encrypted persisted media/results, audited protected access, default full-frame blur, controlled face-mask release, retention and backup/restore. Host-disk encryption, production HTTPS and external immutable audit storage remain deployment work. |
 | Validation | Software and limited actual-model integration tests executed. Independent staged/policing-domain model evaluation, false alarms/hour, fairness and reviewer agreement remain incomplete. |
 
@@ -926,6 +1071,15 @@ npm.cmd run test:e2e
 
 Playwright needs compatible Chromium; install with `npx.cmd playwright install chromium` if absent, or use `PLAYWRIGHT_CHROMIUM_EXECUTABLE` for an installed compatible binary. Tests use isolated data and port8010, refuse an existing server there, and clear cloud keys. The actual-model ten-minute stream test is opt-in via `SENTINEL_STREAM_BENCH=1`; read `docs/LIVE_STREAMING.md` first. Do not run heavy parallel benchmarks while the current CPU training is consuming memory, or mistake a test-pattern stream for behavioral accuracy.
 
+**Faster on this laptop.** Run the backend tests as two halves at the same time, in Git Bash. Each half takes about 80 seconds:
+
+```bash
+ls tests/test_*.py | awk 'NR%2==1' | xargs .local/runtime/Scripts/python.exe -m pytest -q -o addopts= -p no:cacheprovider
+ls tests/test_*.py | awk 'NR%2==0' | xargs .local/runtime/Scripts/python.exe -m pytest -q -o addopts= -p no:cacheprovider
+```
+
+For the browser tests, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to `C:/Program Files/Google/Chrome/Application/chrome.exe`. Put `.local/runtime/Scripts` first in `PATH` as well: with the system Python the two live-streaming tests fail, because it has no streaming packages. `ruff check .` also reports six old errors in `evaluation/`; the folders in the command above are clean.
+
 ## 9. What remains and what the next agent should do
 
 The current order of work is in [Next work, in order](#next-work-in-order). The points below are the longer-term background.
@@ -935,7 +1089,7 @@ The current order of work is in [Next work, in order](#next-work-in-order). The 
 3. **Field evaluation.** Collect consented, independently labeled source locations with visible transfer, ordinary documents, handshakes and normal periods. Measure event-level recall, false alerts per hour and annotator agreement before making reliability claims for a field setting. Keep published test scenes out of future blind tests.
 4. **Physical Android test:** started on 24 December. Connection, live video, uploads and clear review work. Reconnection after lost Wi-Fi, late replay, preservation from a phone session and a long session are still to be checked. Browser tests with a simulated camera are not phone results.
 5. **Final FYP acceptance/maintenance:** the installed-model isolated upload/review/report/audit check passed on 16 November (37.169 seconds processing, four protected artifacts, no transcript, original deletion, required rationale, duplicate rejection). Keep the current documentation/screenshots, prior failures and licenses. New-model receipts are in the integration note. No training or benchmark job needs to be left running after these checks.
-6. **Separate production work:** hosting/TLS, host-disk encryption, independent security review, MFA/SSO/tenant isolation, external notification receipts, retention assurance, broader accessibility/load work and multi-camera capacity remain outside the verified local FYP.
+6. **Separate production work:** hosting/TLS, host-disk encryption, independent security review, MFA/SSO/tenant isolation, external notification receipts, retention assurance, broader accessibility/load work and more than two cameras remain outside the verified local FYP.
 
 Do not claim that the detector is ready for real-world use: independent generalization and deployment validation remain. The learned detector can support local FYP review without currency, intent or guilt claims.
 
@@ -1056,6 +1210,7 @@ SentinelAI/
 | `backend/setup_language_models.py` | Explicit historical-evidence retrieval install; no new diarization installation option. |
 | `backend/picture_direction.py` | Finds which way is up in live video, turns pictures and marks replays so that they play upright. |
 | `backend/closer_view.py` | Second, closer look at the two nearest people for the handover model; the only look in live video when a pair is found. |
+| `backend/people_runtime.py` | Verified converted person finder for the closer view, on when prepared; preparation command, agreement record and fallback to the original. Tests: `tests/test_people_runtime.py`. |
 | `backend/people.py` | Boxes around people at flagged moments for the reviewer. Never changes a finding. |
 | `backend/setup_people.py` | Verifies and selects the person detector used for the boxes. |
 | `backend/setup_exchange.py` | Explicit verified YOLO baseline download/selection. |
@@ -1160,6 +1315,10 @@ SentinelAI/
 | `sentinel_ml/exchange_profiles.py` | Closed allowlist of supported exchange architectures/contracts. |
 | `sentinel_ml/exchange_bundle.py` | Strict research bundle loading, time-gap handling and offline/live-like sampling; operational activation refused. |
 | `sentinel_ml/fight_gpu.py` | Optional verified integrated-GPU runtime for the fight model, its preparation command and CPU agreement record. Tests: `tests/test_fight_gpu.py`; early loading: `tests/test_live_prewarm.py`. |
+| `sentinel_ml/exchange_gpu.py` | Verified integrated-GPU runtime for the handover encoder, on when prepared; preparation command, CPU agreement record and CPU fallback. Tests: `tests/test_exchange_gpu.py`. |
+| `src/pages/CameraWall.tsx` | Reviewer panel with every active camera. Tests: `e2e/several-cameras.spec.ts`; sharing and limits: `tests/test_several_cameras.py`. |
+| `backend/camera_movement.py` | Measures fast whole-picture movement and writes the note on fight findings. Tests: `tests/test_camera_movement.py`. |
+| `backend/video_frames.py` | Reads evenly sampled pictures from a video in one pass. Tests: `tests/test_video_frames.py`. |
 | `sentinel_ml/exchange_runtime.py` | Verified native/FP32/INT8 execution identities, source/artifact/library checks, finite outputs, training-only calibration provenance and private vendor import. Native is selected; converted candidates remain research alternatives. |
 | `training/__init__.py` | Research package separated from app records. |
 | `training/README.md` | Kaggle/RWF training and import workflow. |

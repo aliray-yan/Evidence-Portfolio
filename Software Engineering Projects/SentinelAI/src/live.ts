@@ -23,6 +23,7 @@ export type Finding = {
   snapshot_width?: number;
   snapshot_height?: number;
   flagged: boolean;
+  camera_moving?: boolean;
   start_rtp: number;
   end_rtp: number;
   start_seconds?: number;
@@ -84,6 +85,15 @@ export function coverageTimeline(end: number, intervals: [number, number][]) {
   }
   if (cursor < end) segments.push({ start: cursor, end, scored: false });
   return { start, end, segments, scoredSeconds };
+}
+export function findingLabel(f: Finding) {
+  return f.kind === 'visual_exchange'
+    ? 'Possible Handover – Pending Human Review'
+    : f.kind === 'violence'
+      ? f.flagged
+        ? 'Possible physical conflict'
+        : 'Below violence threshold'
+      : 'Historical finding';
 }
 export const rtpDelta = (value: number, origin: number) => ((value - origin + 2147483648) >>> 0) - 2147483648;
 export function timing(result: Pick<Finding, 'start_rtp' | 'end_rtp'>, rtp?: number) {

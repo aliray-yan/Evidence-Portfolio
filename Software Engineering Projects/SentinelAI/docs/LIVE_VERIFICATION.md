@@ -1,5 +1,37 @@
 # Live-stream verification
 
+## 31 December 2026
+
+Two cameras at once, before and after the converted person finder, with 640 × 360, 15 fps copies of two owner recordings through the real MediaMTX server, bridge, decoder and analysis workers. No browser was open. Each run lasted 60 seconds.
+
+| Run, in order | Person finder | Checked for handovers, two cameras | Fight windows missed | Handover result delay (p95) | Lowest free memory |
+|---:|---|---:|---:|---:|---:|
+| 1 | before | 78%, 71% | 1 of 10, 1 of 11 | 2.6–3.0 s | 1.7 GB |
+| 2 | converted | 96%, 91% | 1 of 10, 1 of 10 | 1.5–2.3 s | 1.6 GB |
+| 3 | converted | 93%, 91% | 1 of 10, 1 of 10 | 2.3–2.6 s | 1.7 GB |
+| 4 | before | 75%, 70% | 1 of 10, 1 of 10 | 3.2–3.4 s | 1.0 GB |
+
+[Rule and result](../evaluation/streaming/people-runtime-protocol-20261231.md) · [Numbers](../evaluation/streaming/people-runtime-20261231.json)
+
+## 27 December 2026
+
+One, two and three cameras at once. FFmpeg published 640 × 360, 15 fps H.264 copies of three owner recordings to the real MediaMTX server; the real bridge, decoder, `StreamAnalysis` workers and installed models did the rest. No browser was open. Runs lasted 45 or 60 seconds, one after another, on the development laptop with other programs open.
+
+| Cameras | Handover encoder | Handover coverage per camera | Exchange result delay (p95) | Fight windows missed per camera | Fight result delay (p95) | Lowest free memory |
+|---:|---|---:|---:|---:|---:|---:|
+| 1 | CPU | 72% | 2.7 s | 1 of 10 | 2.1 s | 2.1 GB |
+| 2 | CPU | 32%, 32% | 6.0–6.1 s | 1 of 10 | 3.2–5.4 s | 1.8 GB |
+| 3 | CPU | 23%, 13%, 15% | 6.1–6.3 s | 3 of 9 | 11.4–12.2 s | 1.8 GB |
+| 1 | GPU | 99%, 99% (two runs) | 0.3–0.4 s | 1 of 8, 1 of 11 | 1.0–1.2 s | 1.5 GB |
+| 2 | GPU, first run | 78%, 74% | 2.9–3.0 s | 1 of 8, 1 of 7 | 2.2–4.0 s | 1.6 GB |
+| 2 | GPU, second run | 57%, 55% | 4.3–4.4 s | 1 of 10 | 4.2–4.6 s | 1.5 GB |
+| 2 | GPU, third run | 66%, 65% | 3.1–4.0 s | 1 of 11, 1 of 10 | 2.1–4.4 s | 1.5 GB |
+| 3 | GPU | 6%, 11%, 7% | 5.9–6.2 s | 5–6 of 9 | 17.4–18.9 s | 0.5 GB |
+
+Two cameras are supported and three are refused. The last row ran short of memory, so it does not show that the GPU made three cameras worse. The one-camera CPU result is below the 97% measured on 22 December; the laptop was busier and sideways-picture checks have been added since. The first GPU runs used a test version of the encoder at the same precision; the later ones used `sentinel_ml/exchange_gpu.py` as installed.
+
+Agreement of the GPU encoder with the CPU model: 459 windows from the three recordings, 76 above the threshold, no decision changes, largest score difference 0.000012, largest feature difference 0.00007. This is agreement with the installed model, not detection accuracy. [Numbers](../evaluation/streaming/several-cameras-20261227.json)
+
 ## 22 December 2026
 
 Live classifiers now load in the background when a session is created, before the camera connects. They previously loaded when the first samples arrived. An optional runtime for the fight model on the integrated Intel GPU was also built and compared with the installed CPU runtime. All runs used the installed weights and the same looped EmaroLab source at 640 × 360 and 15 fps.

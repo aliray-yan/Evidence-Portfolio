@@ -1,0 +1,208 @@
+{
+ "date": "2026-12-31",
+ "machine": "i5-8265U, 8 GB, Intel UHD 620",
+ "protocol": "people-runtime-protocol-20261231.md",
+ "source": "two private owner recordings, 640x360 at 15 fps, not included",
+ "note": "people 'not loaded' means the installed original network",
+ "agreement": {
+  "pictures": 1114,
+  "people": 1314,
+  "different_number_of_people": 0,
+  "different_repeats": 0,
+  "largest_box_difference": 0.0001,
+  "largest_score_difference": 0.0
+ },
+ "live_code_on_set_a": {
+  "windows": 1527,
+  "decision_changes": 0,
+  "largest_score_difference": 3.07e-05
+ },
+ "graphics_chip_repeats": {
+  "person_finder_one_shape": [
+   1,
+   808
+  ],
+  "person_finder_two_shapes": [
+   16,
+   1652
+  ],
+  "handover_encoder": [
+   0,
+   964
+  ]
+ },
+ "runs": [
+  {
+   "people": "not loaded",
+   "encoder": "GPUEncoder",
+   "cameras": [
+    {
+     "status": "receiving",
+     "seconds": 56.467,
+     "handover_coverage": 78.4,
+     "closer": [
+      146,
+      147
+     ],
+     "skipped": 40,
+     "fight_missed": [
+      1,
+      10
+     ],
+     "exchange_p95": 2.641,
+     "exchange_inference_p95": 0.315,
+     "fight_p95": 3.522
+    },
+    {
+     "status": "receiving",
+     "seconds": 56.467,
+     "handover_coverage": 71.3,
+     "closer": [
+      131,
+      131
+     ],
+     "skipped": 49,
+     "fight_missed": [
+      1,
+      11
+     ],
+     "exchange_p95": 2.954,
+     "exchange_inference_p95": 0.267,
+     "fight_p95": 4.027
+    }
+   ],
+   "lowest_free_mb": 1675,
+   "cpu_percent": 53,
+   "order": 1
+  },
+  {
+   "people": "ConvertedForward",
+   "encoder": "GPUEncoder",
+   "cameras": [
+    {
+     "status": "receiving",
+     "seconds": 56.467,
+     "handover_coverage": 96.1,
+     "closer": [
+      204,
+      211
+     ],
+     "skipped": 0,
+     "fight_missed": [
+      1,
+      10
+     ],
+     "exchange_p95": 1.501,
+     "exchange_inference_p95": 0.203,
+     "fight_p95": 4.079
+    },
+    {
+     "status": "receiving",
+     "seconds": 56.467,
+     "handover_coverage": 90.8,
+     "closer": [
+      193,
+      193
+     ],
+     "skipped": 9,
+     "fight_missed": [
+      1,
+      10
+     ],
+     "exchange_p95": 2.265,
+     "exchange_inference_p95": 0.188,
+     "fight_p95": 4.132
+    }
+   ],
+   "lowest_free_mb": 1645,
+   "cpu_percent": 54,
+   "order": 2
+  },
+  {
+   "people": "ConvertedForward",
+   "encoder": "GPUEncoder",
+   "cameras": [
+    {
+     "status": "receiving",
+     "seconds": 56.533,
+     "handover_coverage": 92.9,
+     "closer": [
+      190,
+      198
+     ],
+     "skipped": 7,
+     "fight_missed": [
+      1,
+      10
+     ],
+     "exchange_p95": 2.346,
+     "exchange_inference_p95": 0.235,
+     "fight_p95": 3.731
+    },
+    {
+     "status": "receiving",
+     "seconds": 56.533,
+     "handover_coverage": 91.0,
+     "closer": [
+      194,
+      194
+     ],
+     "skipped": 10,
+     "fight_missed": [
+      1,
+      10
+     ],
+     "exchange_p95": 2.575,
+     "exchange_inference_p95": 0.22,
+     "fight_p95": 4.369
+    }
+   ],
+   "lowest_free_mb": 1707,
+   "cpu_percent": 50,
+   "order": 3
+  },
+  {
+   "people": "not loaded",
+   "encoder": "GPUEncoder",
+   "cameras": [
+    {
+     "status": "receiving",
+     "seconds": 56.533,
+     "handover_coverage": 74.8,
+     "closer": [
+      139,
+      139
+     ],
+     "skipped": 47,
+     "fight_missed": [
+      1,
+      10
+     ],
+     "exchange_p95": 3.19,
+     "exchange_inference_p95": 0.469,
+     "fight_p95": 4.209
+    },
+    {
+     "status": "receiving",
+     "seconds": 56.533,
+     "handover_coverage": 70.4,
+     "closer": [
+      129,
+      129
+     ],
+     "skipped": 58,
+     "fight_missed": [
+      1,
+      10
+     ],
+     "exchange_p95": 3.381,
+     "exchange_inference_p95": 0.376,
+     "fight_p95": 4.946
+    }
+   ],
+   "lowest_free_mb": 1005,
+   "cpu_percent": 59,
+   "order": 4
+  }
+ ]
+}

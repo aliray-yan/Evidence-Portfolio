@@ -5,6 +5,7 @@ import time
 import cv2
 import numpy as np
 from .ai_models import model_identity
+from .video_frames import frames_at
 from sentinel_ml.video import video_info
 
 CLASSES = {49: "Knife-like object", 87: "Scissors-like object"}
@@ -40,16 +41,13 @@ class LocalObjects:
         if not 0.2 <= duration <= 120.1:
             raise ValueError("Object analysis supports clips up to 120 seconds.")
         start = time.perf_counter()
-        cap = cv2.VideoCapture(str(path), cv2.CAP_FFMPEG)
+        times = np.arange(0, duration, 0.5)
+        pictures = frames_at(path, [min(count - 1, int(t * fps)) for t in times])
         events, observations = [], []
         sampled = 0
         try:
             with torch.inference_mode():
-                for t in np.arange(0, duration, 0.5):
-                    cap.set(cv2.CAP_PROP_POS_FRAMES, min(count - 1, int(t * fps)))
-                    ok, frame = cap.read()
-                    if not ok:
-                        raise ValueError("Object analysis could not decode a sampled frame.")
+                for t, frame in zip(times, pictures, strict=True):
                     h, w = frame.shape[:2]
                     frame = cv2.resize(frame, (640, max(1, round(h * 640 / w))))
                     tensor = torch.from_numpy(np.ascontiguousarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB).transpose(2, 0, 1))).float() / 255
@@ -77,7 +75,7 @@ class LocalObjects:
                                 }
                             )
         finally:
-            cap.release()
+            pictures.close()
         self.last_report = {
             "status": "completed",
             "model": self.identity,

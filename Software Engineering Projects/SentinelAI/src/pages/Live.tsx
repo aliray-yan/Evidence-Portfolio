@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Camera, Radio, Square, Play } from 'lucide-react';
+import CameraWall from './CameraWall';
 import IntervalReview from './IntervalReview';
 import { api, post, errorText } from '../api';
 import {
@@ -23,6 +24,7 @@ import {
   boxesAt,
   pictureArea,
   coverageTimeline,
+  findingLabel,
   type LiveSession,
   type Finding,
   type StreamStatus,
@@ -33,6 +35,8 @@ export default function Live() {
   return id ? <Detail key={id} id={id} /> : <Sessions />;
 }
 
+type SessionList = { items: LiveSession[]; total: number; limits: { cameras: number } };
+
 function Sessions() {
   const { user } = useApp(),
     navigate = useNavigate();
@@ -41,7 +45,11 @@ function Sessions() {
     [error, setError] = useState(''),
     [consent, setConsent] = useState(false);
   const { data: policy } = useResource<PublicConfig>('/public/config');
-  const list = useResource<{ items: LiveSession[]; total: number }>('/live?page=' + page, 5000);
+  const list = useResource<SessionList>('/live?page=' + page, 5000),
+    // Active cameras are the newest sessions, so they stay on screen while older pages are open.
+    newest = useResource<SessionList>(page === 1 ? null : '/live?page=1', 5000);
+  const reviewer = ['admin', 'supervisor'].includes(user.role),
+    active = ((page === 1 ? list : newest).data?.items ?? []).filter((s) => s.status === 'active').reverse();
   async function create(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
@@ -68,6 +76,7 @@ function Sessions() {
         <strong>Playback keeps moving.</strong> A short viewing buffer gives analysis time to catch up. Late findings
         appear separately with replay; they never label an unrelated frame.
       </Notice>
+      {reviewer && active.length > 0 && <CameraWall sessions={active} />}
       <div className="live-list-layout">
         <Panel
           title="Camera sessions"
@@ -140,8 +149,9 @@ function Sessions() {
                 </label>
               )}
               <p className="field-help">
-                One camera at a time on this laptop. Keep the phone unlocked, this page visible, and both devices on the
-                same Wi-Fi. Sessions end after 30 minutes.
+                Up to {list.data?.limits.cameras ?? 2} phones can stream at once. Create a separate session on each
+                phone and give it a name you will recognise. Keep the phone unlocked, this page visible, and all devices
+                on the same Wi-Fi. Sessions end after 30 minutes.
               </p>
               {error && <ErrorPanel message={error} />}
               <button className="button" disabled={!consent || busy}>
@@ -697,7 +707,7 @@ function Viewer({
       if (!response.ok) throw new Error(errorText(await response.json()));
       setReplay({
         url: URL.createObjectURL(await response.blob()),
-        label: label(f),
+        label: findingLabel(f),
         audio: response.headers.get('X-Replay-Audio') === 'true',
       });
     } catch (e) {
@@ -829,7 +839,10 @@ function Viewer({
                   className={f.flagged ? 'stream-finding flagged' : 'stream-finding'}
                 >
                   <div>
-                    <strong>{label(f)}</strong>
+                    <strong>
+                      {findingLabel(f)}
+                      {f.camera_moving && ' · camera was moving'}
+                    </strong>
                     <span className="stream-timing">
                       {f.epoch !== epoch
                         ? 'Previous connection'
@@ -945,13 +958,4 @@ function Viewer({
       </Confirm>
     </>
   );
-}
-function label(f: Finding) {
-  return f.kind === 'visual_exchange'
-    ? 'Possible Handover – Pending Human Review'
-    : f.kind === 'violence'
-      ? f.flagged
-        ? 'Possible physical conflict'
-        : 'Below violence threshold'
-      : 'Historical finding';
 }

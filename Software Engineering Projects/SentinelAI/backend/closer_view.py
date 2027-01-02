@@ -17,6 +17,7 @@ import torch
 from sentinel_ml.exchange_bundle import ResearchExchange
 
 from .people import PeopleFinder, overlap
+from .people_runtime import use_runtime
 
 LOOK_AT = (0, 4)
 SMALLEST_PERSON = 60
@@ -74,6 +75,7 @@ class CloserExchange(ResearchExchange):
     def __init__(self, directory, runtime, person_model):
         super().__init__(directory, runtime=runtime)
         self.people = PeopleFinder(person_model)
+        use_runtime(self.people, person_model)
         self.reset()
 
     def fork(self):

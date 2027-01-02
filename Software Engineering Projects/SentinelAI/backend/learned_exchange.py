@@ -7,6 +7,7 @@ import time
 from .exchange_import import verify_installation
 from .visual_exchange import TITLE
 from sentinel_ml.exchange_bundle import ResearchExchange
+from sentinel_ml.exchange_gpu import with_gpu
 
 SCOPE = (
     "This experimental classifier scores visible movements across eight frames. "
@@ -45,6 +46,7 @@ class LearnedExchange:
             self.model = CloserExchange(directory, directory / "runtime", person_model)
         else:
             self.model = ResearchExchange(directory, runtime=directory / "runtime")
+        self.model.encoder = with_gpu(directory, self.model.encoder)
         self.last_report = None
 
     def new_tracker(self):

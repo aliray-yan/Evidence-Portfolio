@@ -6,6 +6,7 @@ import time
 import cv2
 import numpy as np
 from .ai_models import model_identity, local_mediapipe
+from .video_frames import frames_at
 from sentinel_ml.video import video_info
 
 SAMPLE_HZ = 2
@@ -102,13 +103,10 @@ class LocalPerception:
                 if self.pose_model
                 else None
             )
-            cap = cv2.VideoCapture(str(path), cv2.CAP_FFMPEG)
-            stack.callback(cap.release)
-            for t in np.arange(0, duration, 1 / SAMPLE_HZ):
-                cap.set(cv2.CAP_PROP_POS_FRAMES, min(count - 1, int(t * fps)))
-                ok, frame = cap.read()
-                if not ok:
-                    raise ValueError("Perception could not decode a sampled frame.")
+            times = np.arange(0, duration, 1 / SAMPLE_HZ)
+            pictures = frames_at(path, [min(count - 1, int(t * fps)) for t in times])
+            stack.callback(pictures.close)
+            for t, frame in zip(times, pictures, strict=True):
                 height, width = frame.shape[:2]
                 if width > 640:
                     frame = cv2.resize(frame, (640, max(1, round(height * 640 / width))))

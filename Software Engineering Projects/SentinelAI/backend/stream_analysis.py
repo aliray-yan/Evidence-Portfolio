@@ -18,6 +18,7 @@ import numpy as np
 from .config import ROOT
 from .cpu_runtime import settings
 from .db import now, uid
+from .camera_movement import MARKED_SECONDS, fast_seconds, note, small
 from .stream_timing import FightFrameWindow, PacketRing, clip_tensor, rtp_delta
 from .exchange_adapter import configured as exchange_configured, sample_hz, create_exchange
 from .picture_direction import PictureDirection, PosePoints, turned
@@ -114,7 +115,7 @@ class StreamAnalysis:
         self.state["cpu_scheduling"] = settings()
 
     def start(self):
-        self.processor.live_active.set()
+        self.processor.camera_started(self.epoch)
         self.processor.prewarm_live()
         self.receiver, *self.workers = (
             threading.Thread(target=target, name="stream-" + name, daemon=True)
@@ -132,7 +133,7 @@ class StreamAnalysis:
             self.process.terminate()
         first_stop = self.stopped_at is None
         self.stopped_at = self.stopped_at or time.monotonic()
-        self.processor.live_active.clear()
+        self.processor.camera_stopped(self.epoch)
         with self.lock:
             self.state["status"] = "stopped"
         if first_stop:
@@ -286,7 +287,19 @@ class StreamAnalysis:
             scale = min(1, 640 / max(height, width))
             return cv2.resize(rgb, (max(1, round(width * scale)), max(1, round(height * scale))), interpolation=cv2.INTER_AREA)
 
-        frames = FightFrameWindow(5, fight_resize, review_still)
+        def small_gray(image):
+            if isinstance(image, np.ndarray):
+                gray = cv2.cvtColor(image, cv2.COLOR_RGB2GRAY)
+            else:
+                # The brightness part of the decoded picture is already gray.
+                plane = image.planes[0]
+                gray = np.frombuffer(plane, np.uint8).reshape(-1, plane.line_size)[: image.height, : image.width]
+            return small(turned(gray, turn))
+
+        def new_window(end):
+            return FightFrameWindow(end, fight_resize, review_still, small_gray)
+
+        frames = new_window(5)
         cadence = FrameCadence(sample_hz(self.engine.config))
         origin = None
         window_start = 0.0
@@ -331,7 +344,7 @@ class StreamAnalysis:
                 item["config"] = base64.b64decode(item.get("config", ""), validate=True)
                 dropped = item.get("bridge_dropped", 0)
                 if dropped != last_drop:
-                    frames = FightFrameWindow(window_start + 5, fight_resize, review_still)
+                    frames = new_window(window_start + 5)
                     need_key = True
                     decoder = av.CodecContext.create("h264", "r")
                     decoder.thread_count = 1
@@ -361,7 +374,7 @@ class StreamAnalysis:
                     except av.FFmpegError:
                         with self.lock:
                             self.state["decode_errors"] += 1
-                        frames = FightFrameWindow(window_start + 5, fight_resize, review_still)
+                        frames = new_window(window_start + 5)
                         need_key = True
                         continue
                     for frame in decoded:
@@ -388,6 +401,7 @@ class StreamAnalysis:
                                     {
                                         "frames": frames.finish(),
                                         "still": frames.still,
+                                        "grays": frames.grays,
                                         "turn": turn,
                                         "start": window_start,
                                         "end": window_start + 5,
@@ -400,7 +414,7 @@ class StreamAnalysis:
                                 with self.lock:
                                     self.state["skipped_video_windows"] += max(0, closed_windows - (1 if frames.rows else 0))
                             window_start = math.floor(frame_seconds / 5) * 5
-                            frames = FightFrameWindow(window_start + 5, fight_resize, review_still)
+                            frames = new_window(window_start + 5)
                         # Reuse swscale's conversion context on the receiver thread.
                         # A new automatic thread pool per frame competes with inference.
                         rgb = None
@@ -483,6 +497,15 @@ class StreamAnalysis:
             log.warning("Live person boxes unavailable: %s", type(exc).__name__)
             return []
 
+    @staticmethod
+    def camera_movement(item):
+        """Seconds of fast camera movement in a window. A failure here never affects the alert."""
+        try:
+            return fast_seconds(item.get("grays") or [])
+        except Exception as exc:
+            log.warning("Camera movement not measured: %s", type(exc).__name__)
+            return 0.0
+
     def snapshot_fields(self, rgb, rtp, boxes=()):
         """The saved image a reviewer sees with an alert, with the people in it boxed."""
         import cv2
@@ -521,6 +544,7 @@ class StreamAnalysis:
                 latency = time.monotonic() - item["completed_at"]
                 flagged = score >= model.manifest["threshold"]
                 still = item.get("still") if flagged else None
+                moving = self.camera_movement(item)
                 self.result(
                     "violence",
                     {
@@ -543,7 +567,10 @@ class StreamAnalysis:
                         "boxes": [],
                         "picture_turn": item["turn"],
                         **(self.snapshot_fields(still["rgb"], still["rtp"]) if still else {}),
-                        "detail": "Five-second clip classification. The exact moment and place of any action are unknown; boxes only mark people in one frame. A below-threshold score is not proof of safety.",
+                        "camera_moving": moving >= MARKED_SECONDS,
+                        "camera_moving_seconds": moving,
+                        "detail": "Five-second clip classification. The exact moment and place of any action are unknown; boxes only mark people in one frame. A below-threshold score is not proof of safety."
+                        + note(moving, flagged),
                     },
                 )
                 with self.lock:

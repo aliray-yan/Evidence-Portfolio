@@ -1,3 +1,4 @@
+from collections import deque
 from dataclasses import dataclass, field
 import json
 import logging
@@ -158,10 +159,14 @@ def prepare_media(source, temporary_directory, max_duration):
             "libx264",
             "-pix_fmt",
             "yuv420p",
+            # Temporary file: fast to write, and a complete picture every half second
+            # because the detectors jump to hundreds of moments in it.
             "-preset",
-            "fast",
+            "ultrafast",
             "-crf",
-            "18",
+            "16",
+            "-g",
+            "15",
             str(normalized),
         ]
     )
@@ -238,6 +243,36 @@ class Copies:
     face_preview: Path | None
 
 
+class TurnLock:
+    """A lock handed out in the order it was asked for.
+
+    With an ordinary lock, the thread that just finished usually gets it straight back,
+    so one live camera could keep a model to itself while the others wait.
+    """
+
+    def __init__(self):
+        self.guard = threading.Lock()
+        self.waiting = deque()
+        self.held = False
+
+    def __enter__(self):
+        with self.guard:
+            if not self.held:
+                self.held = True
+                return self
+            turn = threading.Event()
+            self.waiting.append(turn)
+        turn.wait()
+        return self
+
+    def __exit__(self, *_):
+        with self.guard:
+            if self.waiting:
+                self.waiting.popleft().set()
+            else:
+                self.held = False
+
+
 class Processor:
     def __init__(self, db, storage, config):
         self.db, self.storage, self.config = db, storage, config
@@ -246,9 +281,12 @@ class Processor:
         self.live_thread = None
         self.prewarm_thread = None
         self.prewarm_lock = threading.Lock()
-        self.vision_lock = threading.Lock()
-        self.exchange_lock = threading.Lock()
+        # Live cameras share the models, so they must get them in turn.
+        self.vision_lock = TurnLock()
+        self.exchange_lock = TurnLock()
         self.live_active = threading.Event()
+        self.live_cameras = set()
+        self.live_lock = threading.Lock()
         self.vision = None
         self.exchange = None
         self.perception = None
@@ -259,6 +297,18 @@ class Processor:
         from .retrieval import SearchService
 
         self.search = SearchService(db, storage, config)
+
+    def camera_started(self, camera):
+        with self.live_lock:
+            self.live_cameras.add(camera)
+            self.live_active.set()
+
+    def camera_stopped(self, camera):
+        """Uploads continue only when no camera is live any more."""
+        with self.live_lock:
+            self.live_cameras.discard(camera)
+            if not self.live_cameras:
+                self.live_active.clear()
 
     def prewarm_live(self):
         """Load the live classifiers before camera video arrives. Safe to call repeatedly."""
